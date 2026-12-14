@@ -1,4 +1,4 @@
-# Detonado Leonida
+# Detonado Vice
 
 Guia de fã de **GTA 6** em pt-BR: detonado completo com mapa interativo,
 checklist e fichas com fotos — site 100% estático, progresso salvo no
@@ -6,7 +6,7 @@ navegador de cada jogador.
 
 > **Projeto de fã, sem afiliação com a Rockstar Games ou a Take-Two
 > Interactive.** Grand Theft Auto e GTA são marcas de seus respectivos
-> donos. O nome do projeto é "Detonado Leonida" justamente para não usar
+> donos. O nome do projeto é "Detonado Vice" justamente para não usar
 > a marca no título; "guia de fã de GTA 6" é só a descrição.
 
 ## O que tem
@@ -76,7 +76,7 @@ prefira o servidor local.
 1. Suba o repositório para o GitHub.
 2. **Settings → Pages → Build and deployment → Source: Deploy from a
    branch**, branch `main`, pasta `/ (root)`.
-3. O site fica em `https://SEU-USUARIO.github.io/detonado-leonida/`.
+3. O site fica em `https://SEU-USUARIO.github.io/detonado-vice/`.
 
 Não precisa de build no Pages: `js/app.js` e `css/app.css` já vão
 compilados no repositório. (Não use Git LFS: o Pages não serve arquivos

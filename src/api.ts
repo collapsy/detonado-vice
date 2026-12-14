@@ -8,8 +8,8 @@
 
 export type ItemState = "pendente" | "feito" | "perdi";
 
-const PROGRESS_KEY = "detonado-leonida-progresso-v1";
-const SAVINGS_KEY = "detonado-leonida-family-savings-v1";
+const PROGRESS_KEY = "detonado-vice-progresso-v1";
+const SAVINGS_KEY = "detonado-vice-family-savings-v1";
 
 type ProgressMap = Record<string, ItemState>;
 

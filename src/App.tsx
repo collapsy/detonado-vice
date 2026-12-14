@@ -409,7 +409,7 @@ function GameMap({
   // (mapa estilizado sempre). Escolha guardada no aparelho.
   const [mapLayer, setMapLayer] = useState<"satelite" | "jogo">(() => {
     try {
-      return window.localStorage.getItem("detonado-leonida-camada-mapa") === "jogo"
+      return window.localStorage.getItem("detonado-vice-camada-mapa") === "jogo"
         ? "jogo"
         : "satelite";
     } catch {
@@ -429,7 +429,7 @@ function GameMap({
   function chooseMapLayer(layer: "satelite" | "jogo") {
     setMapLayer(layer);
     try {
-      window.localStorage.setItem("detonado-leonida-camada-mapa", layer);
+      window.localStorage.setItem("detonado-vice-camada-mapa", layer);
     } catch {
       // guardar a escolha é conveniência
     }
@@ -440,7 +440,7 @@ function GameMap({
   // ligado; preferência guardada no aparelho.
   const [labelsOn, setLabelsOn] = useState(() => {
     try {
-      return window.localStorage.getItem("detonado-leonida-nomes-mapa") !== "off";
+      return window.localStorage.getItem("detonado-vice-nomes-mapa") !== "off";
     } catch {
       return true;
     }
@@ -449,7 +449,7 @@ function GameMap({
     setLabelsOn((on) => {
       try {
         window.localStorage.setItem(
-          "detonado-leonida-nomes-mapa",
+          "detonado-vice-nomes-mapa",
           on ? "off" : "on",
         );
       } catch {
@@ -1987,9 +1987,9 @@ interface ContinueInfo {
   tudoSelectedId?: string | null;
 }
 
-const TAB_STORAGE_KEY = "detonado-leonida-ultima-aba";
-const CONTINUE_STORAGE_KEY = "detonado-leonida-continuar";
-const PERSISTED_STORAGE_KEY = "detonado-leonida-estado-v1";
+const TAB_STORAGE_KEY = "detonado-vice-ultima-aba";
+const CONTINUE_STORAGE_KEY = "detonado-vice-continuar";
+const PERSISTED_STORAGE_KEY = "detonado-vice-estado-v1";
 
 const PERSISTED_TAB_KEYS = new Set<string>(TABS.map((t) => t.key));
 const PERSISTED_AREA_KEYS = new Set<string>(MAP_AREAS);
@@ -2694,7 +2694,7 @@ function MiniBar({
   );
 }
 
-const FOCUS_PANEL_KEY = "detonado-leonida-foco-painel";
+const FOCUS_PANEL_KEY = "detonado-vice-foco-painel";
 
 // Painel do modo foco: recolhido é uma barra fina fixa sobre o mapa
 // (nome, contador, Anterior/Próximo, Feito); expandido mostra avanço,
@@ -6956,7 +6956,7 @@ export function App() {
                 )}
               </span>
               <span className="block truncate text-xs font-semibold text-[var(--dim)]">
-                <span className="hidden sm:inline">Detonado Leonida · </span>capítulo {playerChapter}
+                <span className="hidden sm:inline">Detonado Vice · </span>capítulo {playerChapter}
                 {currentMission ? ` · ${currentMission.name}` : ""}
                 {tabCounters[tab] ? ` · ${tabCounters[tab]} feitos` : ""}
               </span>
@@ -9618,7 +9618,7 @@ export function App() {
 
         <footer className="mt-10 text-xs leading-relaxed text-[var(--dim)]">
           <p className="mb-2">
-            <strong className="text-[var(--text)]">Detonado Leonida</strong> é um
+            <strong className="text-[var(--text)]">Detonado Vice</strong> é um
             guia de fã de GTA 6, feito por fãs e sem qualquer afiliação com a
             Rockstar Games ou a Take-Two Interactive. Grand Theft Auto e GTA são
             marcas de seus respectivos donos. O progresso fica salvo apenas no

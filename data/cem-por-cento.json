@@ -1,0 +1,344 @@
+{
+ "completion": [
+  {
+   "title": "História e tarefas (12 itens)",
+   "rows": [
+    {
+     "line": "Terminar a história",
+     "need": "Créditos",
+     "note": "História pesa 50% dos 100%."
+    },
+    {
+     "line": "Tarefas opcionais",
+     "need": "100",
+     "note": "Existem 200–300 (entregas, labs, pesca, estranhos, meditações)."
+    },
+    {
+     "line": "Operações de gangue",
+     "need": "39 de 39",
+     "note": "Sem folga. Saquear todos os itens-chave de cada esconderijo amarelo."
+    },
+    {
+     "line": "Bank Jobs",
+     "need": "22 de 22",
+     "note": "Sem folga. Desde Credit Check (cap. 3)."
+    },
+    {
+     "line": "Payday Loans",
+     "need": "7 de 7",
+     "note": "Sem folga. Balcão + cofre dos fundos."
+    },
+    {
+     "line": "Smash 'N' Grabs",
+     "need": "34 de 35",
+     "note": "Folga de 1. Penhores (cap. 2) e joalherias (cap. 3)."
+    },
+    {
+     "line": "Stick Ups",
+     "need": "50 de 91",
+     "note": "Folga grande."
+    },
+    {
+     "line": "Narcóticos receptados",
+     "need": "US$ 100.000",
+     "note": "Operações de gangue e flamingos."
+    },
+    {
+     "line": "Joias receptadas",
+     "need": "US$ 100.000",
+     "note": "Joalherias do capítulo 3 em diante."
+    },
+    {
+     "line": "Cédulas marcadas receptadas",
+     "need": "US$ 250.000",
+     "note": "Bancos e Payday Loans."
+    },
+    {
+     "line": "Cofres grandes (vaults)",
+     "need": "8 de 8",
+     "note": "Sem folga. Capítulo 4, após a missão da Yasmani que abre os cofres (nome atrás do spoiler do capítulo 4)."
+    },
+    {
+     "line": "Veículos receptados",
+     "need": "US$ 200.000",
+     "note": "Moses (cap. 2), Randy e Pay 'n' Spray (cap. 3)."
+    }
+   ]
+  },
+  {
+   "title": "Exploração e atividades (20 itens)",
+   "rows": [
+    {
+     "line": "Conjuntos do Kenton (naufrágios)",
+     "need": "5 de 7",
+     "note": "Pula 2 conjuntos."
+    },
+    {
+     "line": "Conjuntos de cartas",
+     "need": "15 de 18 conjuntos",
+     "note": "Não são as 480 cartas: pulando três conjuntos de 36, fecha com 372/480."
+    },
+    {
+     "line": "Locais WAiNK escaneados",
+     "need": "100",
+     "note": "De 108 escaneamentos ⚠️ (um guia conta 112 ou mais)."
+    },
+    {
+     "line": "Descobertas subaquáticas",
+     "need": "33 de 33",
+     "note": "Sem folga — Kraken e Leviatã inclusos."
+    },
+    {
+     "line": "Revistas, livros e quadrinhos",
+     "need": "30 de 34",
+     "note": "Folga de 4 cobre as perdíveis de Bayside/casa do Jason."
+    },
+    {
+     "line": "Pontos de meditação",
+     "need": "15 de 18",
+     "note": "Maioria conta 1× por personagem — precisa dos dois. Platina pede as 18."
+    },
+    {
+     "line": "Flamingos de cocaína",
+     "need": "100 de 125",
+     "note": "Só os de bico preto-e-branco quebram."
+    },
+    {
+     "line": "Playlists únicas",
+     "need": "2 de 2",
+     "note": "Sem folga. The Vault + The Sniper of La Perle."
+    },
+    {
+     "line": "Estilos descobertos",
+     "need": "70 de 79",
+     "note": "Revistas de estilo, tatuagens e 34 relógios de luxo."
+    },
+    {
+     "line": "Corridas únicas vencidas",
+     "need": "30 de 40",
+     "note": "Folga de 10."
+    },
+    {
+     "line": "Ouros em desafios de corrida",
+     "need": "10 de 13",
+     "note": "Folga de 3."
+    },
+    {
+     "line": "Ouros em estandes de tiro",
+     "need": "42 de 42",
+     "note": "Sem folga. 2 estandes × 6 desafios."
+    },
+    {
+     "line": "Videogames jogados",
+     "need": "4 de 4",
+     "note": "Sem folga. Iniciar e sair conta."
+    },
+    {
+     "line": "Oponentes de sinuca vencidos",
+     "need": "5 de 7",
+     "note": "Folga de 2."
+    },
+    {
+     "line": "Locais de minigolfe",
+     "need": "2 de 3",
+     "note": "Folga de 1."
+    },
+    {
+     "line": "Cestas de basquete",
+     "need": "90 de 100",
+     "note": "Folga de 10."
+    },
+    {
+     "line": "Time trials de drone (Top Fun)",
+     "need": "42 de 42",
+     "note": "Sem folga nos locais; só 28 tempos-par exigidos."
+    },
+    {
+     "line": "Stunts",
+     "need": "300 de 397",
+     "note": "Qualquer mistura; voos sob pontes são o caminho rápido. Mesmo com voos+base jumps (267), faltam ≥33 saltos."
+    },
+    {
+     "line": "Desafios (challenges)",
+     "need": "70 de 80",
+     "note": "8 categorias × 10."
+    },
+    {
+     "line": "Target Decks do Bret (caça)",
+     "need": "15 de 15",
+     "note": "Sem folga. Encomendas de animais do Bret Vogel (não é skate): só Jason, a partir de Veteran Hunted no capítulo 2; carcaças Good/Pristine."
+    }
+   ]
+  },
+  {
+   "title": "Descoberta (3 itens)",
+   "rows": [
+    {
+     "line": "Veículos base escaneados (WAiNK)",
+     "need": "200 de 277",
+     "note": "Standouts não contam; barcos e aeronaves contam."
+    },
+    {
+     "line": "Armas padrão encontradas",
+     "need": "50 de 66",
+     "note": "As ~130 variantes únicas não contam."
+    },
+    {
+     "line": "Animais estudados (binóculo)",
+     "need": "100 de 255",
+     "note": "Cada raça de cachorro/gato conta separada."
+    }
+   ]
+  }
+ ],
+ "collectibles": [
+  {
+   "type": "Cartas colecionáveis",
+   "total": "480 em 18 conjuntos ⚠️ (um guia conta 481 cartas)",
+   "need": "15 conjuntos completos",
+   "note": "Vender carta em penhor não remove da coleção. Troféu Don't Touch My Deck com 3 conjuntos."
+  },
+  {
+   "type": "Flamingos de cocaína",
+   "total": "125",
+   "need": "100",
+   "note": "Bico preto-e-branco quebra; cai pacote ~US$ 600. Mariana 37, Vice-Dale 39, Kelly 19, Leonard 13, Lummox 17."
+  },
+  {
+   "type": "Escaneamentos WAiNK",
+   "total": "108 ⚠️ (112 ou mais, segundo um guia)",
+   "need": "Quaisquer 100",
+   "note": "31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Peewees, 15 No Flusher Tags."
+  },
+  {
+   "type": "Arte de rua do Ahol",
+   "total": "112 em 11 grupos",
+   "need": "Não exigido",
+   "note": "Lista própria; não conta para os 100 escaneamentos. ⚠️ Um guia conta 113 artes."
+  },
+  {
+   "type": "Murais 1010",
+   "total": "5",
+   "need": "Não exigido",
+   "note": "Foto com câmera (não WAiNK). Início perdível no capítulo 3."
+  },
+  {
+   "type": "Underwater Discoveries",
+   "total": "33",
+   "need": "Todas",
+   "note": "Kraken #32, Leviatã, carcaças das Keys."
+  },
+  {
+   "type": "Conjuntos do Kenton",
+   "total": "7 conjuntos (41 relíquias)",
+   "need": "5 de 7",
+   "note": "Cerca de US$ 200 por relíquia vendida ao Kenton."
+  },
+  {
+   "type": "Revistas/livros/quadrinhos",
+   "total": "34",
+   "need": "Quaisquer 30",
+   "note": "27 itens + 7 Book Swaps. Cópias contam."
+  },
+  {
+   "type": "Revistas de tatuagem",
+   "total": "17 locais",
+   "need": "Dentro dos Styles",
+   "note": "Escanear libera o design nos 11 estúdios."
+  },
+  {
+   "type": "Relógios de luxo",
+   "total": "34",
+   "need": "Dentro dos Styles",
+   "note": "Cheats com 10 e 20 relógios."
+  },
+  {
+   "type": "Meditações",
+   "total": "18 sessões em 10 ou 11 locais ⚠️ (guias divergem)",
+   "need": "15",
+   "note": "Troféu Positive Mental Attitude aos 17 pontos marcados (a varanda do capítulo 1 não é exigida) — nada se perde."
+  },
+  {
+   "type": "Stunts",
+   "total": "397",
+   "need": "Quaisquer 300",
+   "note": "130 saltos, 202 pontes, 40 knife flights, 25 base jumps."
+  },
+  {
+   "type": "Animais",
+   "total": "255",
+   "need": "Estudar 100",
+   "note": "Ride 'Em Chihuahua conta."
+  },
+  {
+   "type": "Veículos base",
+   "total": "277 (+~280 Standouts)",
+   "need": "Escanear 200",
+   "note": "Standouts não contam para os 200."
+  },
+  {
+   "type": "Armas padrão",
+   "total": "66 + variantes únicas",
+   "need": "Descobrir 50",
+   "note": "Únicas: Tallaloko/Cursed Knife, Crabshack VF5, Laird 350, FF-50, Russo's/Brainwasher 1922…"
+  },
+  {
+   "type": "Pacotes escondidos (Hidden Packages)",
+   "total": "290",
+   "need": "Fora do 100%",
+   "note": "⚠️ Um guia lista também os meteoritos aqui (329 no total); outro nega. Não contam para o 100%."
+  }
+ ],
+ "money": [
+  {
+   "chapter": "Capítulo 1 — Key Lento",
+   "best": "Esconderijos e acampamentos de gangue",
+   "pay": "US$ 1.000–2.000 cada",
+   "methods": [
+    "Pacotes do Donnie: Donnie paga ~US$ 3.400 no total, Brian ~US$ 2.720 — vende antes de Swamped.",
+    "Mergulhos do Kenton: US$ 200–2.600 por saque, lento e seguro.",
+    "Papagaio da Three Sheets: ~US$ 1.300 + ~US$ 900 + US$ 100.",
+    "Drone Top Fun: US$ 750/1.500/3.000 por trial (entrada US$ 250).",
+    "Meta: encher o Family Savings até US$ 5.000 antes de Tourist Trap."
+   ]
+  },
+  {
+   "chapter": "Capítulo 2 — Port Gellhorn",
+   "best": "Vender carros ao Moses",
+   "pay": "US$ 1.000–5.000/carro (maioria 1–2 mil)",
+   "methods": [
+    "Moses compra carros sem rastreador; escaneia com WAiNK, entrega sem dano para bônus. Cooldown reseta dormindo.",
+    "Operações de gangue (39): pequenos alguns milhares, grandes cinco dígitos — entre os melhores dinheiros do jogo.",
+    "Roubar outros criminosos: bolsas de US$ 1.000–15.000; vai com os dois (2 bolsas cada).",
+    "Demolition derby (Ambrosia): ~US$ 3.800–6.300 por vitória, sem procurado.",
+    "Caça para o Bret: ~US$ 500/animal (javali grande rendeu US$ 2.500).",
+    "Meta: US$ 15.000 para Checking Out. Dunk paga mal — segura para o Tyrone."
+   ]
+  },
+  {
+   "chapter": "Capítulo 3 — Vice City (você está aqui)",
+   "best": "Joalherias da Yasmani",
+   "pay": "US$ 10.000–25.000 cada",
+   "methods": [
+    "Bancos pequenos: US$ 5.000–45.000 (Druthers e Lombank pagam melhor). Payday Loans: US$ 5.000–25.000 em ~3 min. Tudo em cédulas marcadas — planeja o receptador.",
+    "ATM com guincho (Kamacho): ~US$ 7.000–8.000; trabalhos da Yasmani pagam US$ 10.000–13.000. Só depois do Dye Pack Jammer (Credit Check).",
+    "Randy's Wish List: US$ 30.000 ou mais por carro perfeito ⚠️ (guias divergem se a lista tem 16 ou 22 carros).",
+    "Pay 'n' Spray compra rastreados por ~US$ 4.000 (poucos por dia).",
+    "Portas dos fundos com Snap Gun: US$ 6.000–15.000.",
+    "Faz o trabalho de Payday Loans de US$ 1.000 da Yasmani, senão ela não vende as dicas seguintes."
+   ]
+  },
+  {
+   "chapter": "Capítulo 4 em diante",
+   "best": "Cofres grandes de banco",
+   "pay": "US$ 65.000–205.000 por cofre ⚠️",
+   "methods": [
+    "Desbloqueiam após That's Where the Money Is... (Yasmani). 4 estrelas instantâneas; é o caminho para os US$ 2.000.000 do melhor final.",
+    "Entregas do Pilot Pete (só Jason): US$ 10.000–20.000 por corrida.",
+    "Custos: pagamento ao Abe de US$ 75.000 no capítulo 4 ⚠️ (um guia) e US$ 150.000 antes do final.",
+    "Operation Savage Glory (cap. 5) paga US$ 50.000.",
+    "Cheat de US$ 250.000 pós-história desliga save e troféus enquanto ativo — não usa."
+   ]
+  }
+ ]
+}

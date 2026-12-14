@@ -1,0 +1,9951 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  AlarmClock,
+  ArrowLeft,
+  BookOpen,
+  Car,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  CircleHelp,
+  Crosshair,
+  Dumbbell,
+  Ellipsis,
+  EyeOff,
+  Flag,
+  Gift,
+  Heart,
+  Home,
+  Layers,
+  Landmark,
+  LayoutGrid,
+  LocateFixed,
+  Lock,
+  Map as MapIcon,
+  MapPin,
+  Maximize,
+  Minus,
+  Moon,
+  PawPrint,
+  PiggyBank,
+  Play,
+  Plus,
+  Route,
+  Search,
+  Shirt,
+  Sparkles,
+  TriangleAlert,
+  Trophy,
+  Users,
+  Wallet,
+  X,
+} from "lucide-react";
+import { api } from "./api";
+import keyLentoMapImg from "./assets/key-lento-map.webp";
+import portGellhornMapImg from "./assets/port-gellhorn-map.webp";
+import viceCityMapImg from "./assets/vice-city-map.webp";
+import grassriversMapImg from "./assets/grassrivers-map.webp";
+import ambrosiaMapImg from "./assets/ambrosia-map.webp";
+import kalagaMapImg from "./assets/kalaga-map.webp";
+import { MAP_TILES } from "./tiles";
+import { SAT_TILES } from "./sat-tiles";
+import { PLACE_LABELS } from "./places";
+import {
+  AREAS,
+  ITEMS,
+  MAP_AREAS,
+  STATUS_LABEL,
+  type Category,
+  type Item,
+  type MapArea,
+  type Status,
+} from "./data";
+import { CHAPTERS, COLLECTIBLES, COMPLETION, ENDINGS, MONEY } from "./guide";
+import { CATALOG_ITEMS, type CatalogItem, type CatalogLayer } from "./catalog";
+import { EXPANSION_ITEMS } from "./expansion";
+import {
+  COLLECTIBLE_ITEMS,
+  type Collectible,
+  type CollectibleType,
+} from "./collectibles";
+import {
+  GENERIC_PHOTOS,
+  ITEM_PHOTOS,
+  type ItemPhoto,
+} from "./photos";
+
+type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
+type ItemState = "pendente" | "feito" | "perdi";
+type StateFilter = "todos" | ItemState | Status;
+
+const STATUS_COLOR: Record<Status, string> = {
+  disponivel: "var(--accent)",
+  "talvez-perdido": "var(--coral)",
+  "capitulo-3": "var(--amber)",
+};
+
+function statusChipStyle(status: Status): React.CSSProperties {
+  return { color: STATUS_COLOR[status], borderColor: STATUS_COLOR[status] };
+}
+
+function CategoryIcon({ category }: { category: Category }) {
+  const cls = "h-4 w-4 shrink-0";
+  if (category === "Easter egg") return <Sparkles className={cls} aria-hidden />;
+  if (category === "Recompensa") return <Gift className={cls} aria-hidden />;
+  if (category === "Alerta") return <AlarmClock className={cls} aria-hidden />;
+  if (category === "Colecionável") return <MapPin className={cls} aria-hidden />;
+  if (category === "Carro") return <Car className={cls} aria-hidden />;
+  return <CircleHelp className={cls} aria-hidden />;
+}
+
+const MAP_IMAGE: Record<MapArea, string> = {
+  "key-lento": keyLentoMapImg,
+  "port-gellhorn": portGellhornMapImg,
+  "vice-city": viceCityMapImg,
+  grassrivers: grassriversMapImg,
+  ambrosia: ambrosiaMapImg,
+  kalaga: kalagaMapImg,
+};
+
+// Mapas em alta resolução (3600px) costurados dos tiles GTADB; cada região
+// tem recorte próprio em coordenadas do jogo, então proporção e largura em
+// metros variam. Pins fora do recorte ganham seta de borda no GameMap.
+const MAP_RATIO: Record<MapArea, number> = {
+  "key-lento": 4900 / 7900,
+  "port-gellhorn": 6300 / 5300,
+  "vice-city": 5260 / 5370,
+  grassrivers: 6600 / 4900,
+  ambrosia: 2260 / 2470,
+  kalaga: 4608 / 10496,
+};
+const MAP_WIDTH_M: Record<MapArea, number> = {
+  "key-lento": 7900,
+  "port-gellhorn": 5300,
+  "vice-city": 5370,
+  grassrivers: 4900,
+  ambrosia: 2470,
+  kalaga: 5248,
+};
+
+const INITIAL_REGION: Record<MapArea, { x1: number; x2: number; y1: number; y2: number }> = {
+  "key-lento": { x1: 54, x2: 95, y1: 12, y2: 88 },
+  "port-gellhorn": { x1: 14, x2: 72, y1: 20, y2: 82 },
+  "vice-city": { x1: 4, x2: 99, y1: 6, y2: 88 },
+  grassrivers: { x1: 13, x2: 87, y1: 14, y2: 83 },
+  ambrosia: { x1: 18, x2: 79, y1: 12, y2: 74 },
+  kalaga: { x1: 0, x2: 97, y1: 2, y2: 98 },
+};
+
+const EXTRA_PINS: Record<string, Array<{ x: number; y: number; label: string; place: string }>> = {
+  "pg-cofres": [
+    { x: 40.5, y: 38.5, label: "5b", place: "Brooks Boatworks" },
+    { x: 42.8, y: 59.5, label: "5c", place: "Kingpin Bowling" },
+  ],
+  "vc-ovo": [{ x: 43.1, y: 46, label: "3b", place: "Torre em Vice City (divergência)" }],
+};
+const MAIN_PIN_LABEL: Record<string, string> = { "pg-cofres": "5a", "vc-ovo": "3a" };
+const MAIN_PIN_PLACE: Record<string, string> = {
+  "pg-cofres": "La Cascara Motel",
+  "vc-ovo": "Bluegrass Antenna Mast",
+};
+
+interface PinEntry {
+  key: string;
+  id: string;
+  x: number;
+  y: number;
+  label: string;
+  title: string;
+  place: string;
+  color: string;
+  state: ItemState;
+  arrow?: string;
+  // Pin de zona (habitat de animal): a fonte dá a área, não um ponto —
+  // o foco abre mais afastado para não fingir precisão.
+  zone?: boolean;
+  // Grupo da camada "Tudo" (segredos, colecionáveis, operações…): a cor
+  // do pin é a do grupo e o cluster de um grupo só herda essa cor;
+  // cluster misto fica neutro. Sem grupo, comportamento de sempre.
+  group?: string;
+}
+interface View {
+  s: number;
+  ox: number;
+  oy: number;
+}
+// Zoom máximo: ~90 m de largura de tela — casa de ~12 m vira ~45px e dá
+// para identificar telhado/lote. A fonte nativa tem 2 px/m, então nesse
+// teto o upscale fica em ~2x (sem borrão além disso).
+function maxScale(area: MapArea) {
+  return MAP_WIDTH_M[area] / 90;
+}
+
+function minScale(size: { w: number; h: number }, ratio: number) {
+  return Math.min(1, size.h / (size.w * ratio));
+}
+function clampView(v: View, size: { w: number; h: number }, area: MapArea): View {
+  const ratio = MAP_RATIO[area];
+  const s = Math.min(maxScale(area), Math.max(minScale(size, ratio), v.s));
+  const planeW = size.w * s;
+  const planeH = planeW * ratio;
+  const margin = 90;
+  const clampAxis = (o: number, plane: number, box: number) =>
+    plane <= box
+      ? (box - plane) / 2
+      : Math.min(margin, Math.max(box - plane - margin, o));
+  return { s, ox: clampAxis(v.ox, planeW, size.w), oy: clampAxis(v.oy, planeH, size.h) };
+}
+function regionView(
+  region: { x1: number; x2: number; y1: number; y2: number },
+  size: { w: number; h: number },
+  area: MapArea,
+): View {
+  const ratio = MAP_RATIO[area];
+  const s = Math.min(
+    100 / (region.x2 - region.x1),
+    size.h / (size.w * ratio * ((region.y2 - region.y1) / 100)),
+  );
+  const planeW = size.w * s;
+  const planeH = planeW * ratio;
+  return clampView(
+    {
+      s,
+      ox: size.w / 2 - (planeW * ((region.x1 + region.x2) / 2)) / 100,
+      oy: size.h / 2 - (planeH * ((region.y1 + region.y2) / 2)) / 100,
+    },
+    size,
+    area,
+  );
+}
+
+// Enquadramento completo do recorte ("Mostrar todos"): cabe a região
+// inteira na vista, incluindo pins na borda leste (Ocean Beach).
+function fitView(size: { w: number; h: number }, area: MapArea): View {
+  return regionView({ x1: 0, x2: 100, y1: 0, y2: 100 }, size, area);
+}
+
+// Zoom do modo foco: abre mostrando ~200 m ao redor do pin — casas
+// individuais (telhado, lote, entrada) já identificáveis, com contexto
+// da rua. Pinça/botões aproximam mais, até ~90 m de largura.
+function focusScale(area: MapArea, zone = false) {
+  return MAP_WIDTH_M[area] / (zone ? 420 : 200);
+}
+
+// Pin fora do recorte da região: o selo fica preso na borda com seta
+// apontando para onde o local continua.
+function edgeClamp(entry: PinEntry): PinEntry {
+  const outX = entry.x < 0 ? -1 : entry.x > 100 ? 1 : 0;
+  const outY = entry.y < 0 ? -1 : entry.y > 100 ? 1 : 0;
+  if (!outX && !outY) return entry;
+  const arrows: Record<string, string> = {
+    "-1,-1": "↖", "0,-1": "↑", "1,-1": "↗",
+    "-1,0": "←", "1,0": "→",
+    "-1,1": "↙", "0,1": "↓", "1,1": "↘",
+  };
+  return {
+    ...entry,
+    x: Math.min(98.5, Math.max(1.5, entry.x)),
+    y: Math.min(98.5, Math.max(1.5, entry.y)),
+    arrow: entry.arrow ?? arrows[`${outX},${outY}`],
+  };
+}
+
+// Contexto do lugar para o painel do foco: região + bairro/cidade mais
+// próximo + marco próximo ("Vice City · Southside · perto de Mami's
+// Grocery Market"), a partir dos nomes de lugares (places.ts). Sem
+// bairro a até 2,5 km ou marco a até 700 m, a parte some — nunca
+// inventa proximidade.
+function placeContext(
+  area: MapArea,
+  x: number,
+  y: number,
+  excludeName?: string,
+): string {
+  const distM = (lx: number, ly: number) =>
+    Math.hypot(
+      ((x - lx) / 100) * MAP_WIDTH_M[area],
+      ((y - ly) / 100) * MAP_WIDTH_M[area] * MAP_RATIO[area],
+    );
+  const labels = PLACE_LABELS[area];
+  const nearest = (tiers: number[], maxM: number) => {
+    let best: { name: string; d: number } | null = null;
+    for (const l of labels) {
+      if (!tiers.includes(l.tier)) continue;
+      if (excludeName && l.name === excludeName) continue;
+      const d = distM(l.x, l.y);
+      if (d <= maxM && (!best || d < best.d)) best = { name: l.name, d };
+    }
+    return best;
+  };
+  const parts = [AREAS[area].label];
+  const bairro = nearest([1], 2500);
+  if (bairro && bairro.name !== AREAS[area].label) parts.push(bairro.name);
+  const marco = nearest([2, 3], 700);
+  if (marco && marco.name !== bairro?.name)
+    parts.push(`perto de ${marco.name}`);
+  return parts.join(" · ");
+}
+
+// Cache global das imagens do mapa (base + fatias nativas). O mapa é
+// desenhado num canvas do tamanho da tela — nunca como <img> gigante do
+// tamanho do plano: no iPhone, uma camada de ~1800px CSS (×3 no retina)
+// quase toda fora da tela era rasterizada só em parte pelo Safari, e o
+// resto da vista mostrava a imagem-base borrada por baixo, com uma
+// emenda vertical no meio do modo foco.
+interface CachedMapImage {
+  img: HTMLImageElement;
+  state: "loading" | "loaded" | "error";
+  listeners: Set<() => void>;
+  retries: number;
+}
+const MAP_IMAGE_CACHE = new Map<string, CachedMapImage>();
+function cachedMapImage(url: string): CachedMapImage {
+  const existing = MAP_IMAGE_CACHE.get(url);
+  if (existing) return existing;
+  const img = new Image();
+  const entry: CachedMapImage = { img, state: "loading", listeners: new Set(), retries: 0 };
+  MAP_IMAGE_CACHE.set(url, entry);
+  img.decoding = "async";
+  img.onload = () => {
+    entry.state = "loaded";
+    entry.listeners.forEach((fn) => fn());
+  };
+  img.onerror = () => {
+    // Fatia que falhou ganha nova tentativa automática (até 3, com
+    // espera crescente) em vez de deixar buraco borrado na vista.
+    if (entry.retries < 3) {
+      entry.retries += 1;
+      entry.state = "loading";
+      const attempt = entry.retries;
+      setTimeout(() => {
+        img.src = `${url}${url.includes("?") ? "&" : "?"}retry=${attempt}`;
+      }, 400 * attempt);
+      return;
+    }
+    entry.state = "error";
+    entry.listeners.forEach((fn) => fn());
+  };
+  img.src = url;
+  if (img.complete && img.naturalWidth > 0) entry.state = "loaded";
+  return entry;
+}
+// Pré-carrega as fatias nativas ao redor de um ponto (x/y em % do recorte),
+// para o foco nele — e no próximo da rota — já abrir nítido.
+function preloadTilesAround(
+  area: MapArea,
+  xPct: number,
+  yPct: number,
+  radiusM: number,
+  source: "day" | "sat" = "day",
+) {
+  const native = source === "sat" ? SAT_TILES[area] : MAP_TILES[area];
+  const cx = (xPct / 100) * native.w;
+  const cy = (yPct / 100) * native.h;
+  const r = radiusM * 2; // fatias nativas: 2 px por metro
+  const c1 = Math.max(0, Math.floor((cx - r) / native.tile));
+  const c2 = Math.min(native.cols - 1, Math.floor((cx + r) / native.tile));
+  const r1 = Math.max(0, Math.floor((cy - r) / native.tile));
+  const r2 = Math.min(native.rows - 1, Math.floor((cy + r) / native.tile));
+  for (let row = r1; row <= r2; row++) {
+    for (let col = c1; col <= c2; col++) {
+      const url = native.urls[row * native.cols + col];
+      if (url) cachedMapImage(url);
+    }
+  }
+}
+
+function GameMap({
+  area,
+  pins,
+  selectedId,
+  selectedKey = null,
+  focusNonce = 0,
+  focusZoom = true,
+  onPick,
+  onExitFocus,
+  smallPins = false,
+  dense = false,
+}: {
+  area: MapArea;
+  pins: PinEntry[];
+  // Item selecionado = modo foco: só o pin dele aparece, aproximado.
+  selectedId: string | null;
+  // Pin exato tocado quando o item tem mais de um pin (alternativo/2ª
+  // cópia): o foco centra NELE, não no pin principal do mesmo item.
+  selectedKey?: string | null;
+  // Incrementa a cada seleção para recentralizar mesmo no mesmo item.
+  focusNonce?: number;
+  // true ao entrar no foco (aproxima); false ao navegar anterior/próximo
+  // ou avançar após marcar feito (mantém o zoom atual, só recentraliza).
+  focusZoom?: boolean;
+  onPick: (id: string, key: string) => void;
+  onExitFocus?: () => void;
+  smallPins?: boolean;
+  // Camada "Tudo" (centenas de pins): o ponto exato de cada pin é
+  // desenhado no canvas do mapa, não como botão no DOM — pan/zoom não
+  // arrasta centenas de nós. O clique continua no selo/cluster.
+  dense?: boolean;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [, setImgTick] = useState(0);
+  const [showPending, setShowPending] = useState(false);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const [view, setView] = useState<View | null>(null);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ moved: number; pinchDist: number }>({ moved: 0, pinchDist: 0 });
+  const suppressClickUntil = useRef(0);
+  const appliedFocus = useRef<string | null>(null);
+  const prevSelected = useRef<string | null>(null);
+  // Pan/zoom de antes do foco: sair do foco restaura a vista anterior
+  // em vez de descartar onde o jogador estava olhando.
+  const preFocusView = useRef<{ area: MapArea; view: View } | null>(null);
+  const [areaNotice, setAreaNotice] = useState<string | null>(null);
+  // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
+  // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
+  // (mapa estilizado sempre). Escolha guardada no aparelho.
+  const [mapLayer, setMapLayer] = useState<"satelite" | "jogo">(() => {
+    try {
+      return window.localStorage.getItem("detonado-leonida-camada-mapa") === "jogo"
+        ? "jogo"
+        : "satelite";
+    } catch {
+      return "satelite";
+    }
+  });
+  const [satDeep, setSatDeep] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  // Lista de escolha de um cluster que o zoom não dissolve (pins no
+  // mesmo ponto — tesouros do mesmo naufrágio, itens da mesma operação
+  // — ou pins fora do recorte prensados na borda): tocar abre a lista e
+  // cada pin continua alcançável, em vez de zoom infinito sem separar.
+  const [clusterChooser, setClusterChooser] = useState<{
+    title: string;
+    entries: PinEntry[];
+  } | null>(null);
+  function chooseMapLayer(layer: "satelite" | "jogo") {
+    setMapLayer(layer);
+    try {
+      window.localStorage.setItem("detonado-leonida-camada-mapa", layer);
+    } catch {
+      // guardar a escolha é conveniência
+    }
+  }
+  // Nomes de lugares sobre o mapa (cidades/bairros, marcos, POIs):
+  // valem para satélite e mapa do jogo, em foco e fora dele — sem eles
+  // o zoom fundo é foto/mapa sem referência de onde você está. Padrão
+  // ligado; preferência guardada no aparelho.
+  const [labelsOn, setLabelsOn] = useState(() => {
+    try {
+      return window.localStorage.getItem("detonado-leonida-nomes-mapa") !== "off";
+    } catch {
+      return true;
+    }
+  });
+  function toggleLabels() {
+    setLabelsOn((on) => {
+      try {
+        window.localStorage.setItem(
+          "detonado-leonida-nomes-mapa",
+          on ? "off" : "on",
+        );
+      } catch {
+        // guardar a escolha é conveniência
+      }
+      return !on;
+    });
+  }
+
+  const imgRatio = MAP_RATIO[area];
+  const focused = selectedId !== null;
+  const entries = useMemo(
+    () => (focused ? pins.filter((p) => p.id === selectedId) : pins).map(edgeClamp),
+    [pins, focused, selectedId],
+  );
+  useEffect(() => {
+    setClusterChooser(null);
+  }, [area, focused]);
+  const isSelectedPin = (e: PinEntry) =>
+    selectedKey ? e.key === selectedKey : e.id === selectedId;
+  const selectedEntry = () =>
+    entries.find((e) => e.key === selectedKey) ??
+    entries.find((e) => e.id === selectedId);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setSize((prev) =>
+          prev && Math.abs(prev.w - rect.width) < 1 && Math.abs(prev.h - rect.height) < 1
+            ? prev
+            : { w: rect.width, h: rect.height },
+        );
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (size && !view) setView(regionView(INITIAL_REGION[area], size, area));
+  }, [size, view, area]);
+  useEffect(() => {
+    if (size) setView((v) => (v ? clampView(v, size, area) : v));
+  }, [size]);
+
+  const planeW = size && view ? size.w * view.s : 0;
+  const planeH = planeW * imgRatio;
+
+  // Resolução nativa sob demanda, desenhada em canvas do tamanho da tela
+  // na escala do devicePixelRatio (retina 3× no iPhone): a imagem-base
+  // (3600px) cobre o zoom da região; quando a tela pede mais px/m do que
+  // ela tem — contando o DPR —, as fatias nativas dos tiles GTADB
+  // (2 px/m) substituem a base de uma vez, só quando TODAS as fatias da
+  // vista já carregaram (troca atômica: nada de metade nítida/metade
+  // borrada com emenda). Enquanto carrega, a base fica como placeholder
+  // uniforme, com indicador discreto se demorar. Pré-carga: vista + 1
+  // fatia de margem ao redor, para o pan não cair em buraco.
+  const dpr = typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 3) : 1;
+  const pxPerM = planeW ? planeW / MAP_WIDTH_M[area] : 0;
+  const visibleWidthM = pxPerM && size ? size.w / pxPerM : 0;
+  const showTiles = pxPerM * dpr > (3600 / MAP_WIDTH_M[area]) * 1.05;
+  const nativeTiles = MAP_TILES[area];
+  const visibleTiles: Array<{ url: string; left: number; top: number; width: number; height: number }> = [];
+  const visibleSatTiles: Array<{ url: string; left: number; top: number; width: number; height: number }> = [];
+  const preloadUrls: string[] = [];
+  if (showTiles && view && size) {
+    const marginX = Math.min((nativeTiles.tile / nativeTiles.w) * planeW, size.w * 0.6);
+    const marginY = Math.min((nativeTiles.tile / nativeTiles.h) * planeH, size.h * 0.6);
+    for (let r = 0; r < nativeTiles.rows; r++) {
+      for (let c = 0; c < nativeTiles.cols; c++) {
+        const tw = Math.min(nativeTiles.tile, nativeTiles.w - c * nativeTiles.tile);
+        const th = Math.min(nativeTiles.tile, nativeTiles.h - r * nativeTiles.tile);
+        const left = view.ox + ((c * nativeTiles.tile) / nativeTiles.w) * planeW;
+        const top = view.oy + ((r * nativeTiles.tile) / nativeTiles.h) * planeH;
+        const width = (tw / nativeTiles.w) * planeW;
+        const height = (th / nativeTiles.h) * planeH;
+        const url = nativeTiles.urls[r * nativeTiles.cols + c];
+        if (!url) continue;
+        if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
+          preloadUrls.push(url);
+        }
+        if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
+          visibleTiles.push({ url, left, top, width, height });
+        }
+      }
+    }
+  }
+  // Fatias satélite de 512 m (grade própria, mesma projeção/recorte).
+  if (showTiles && view && size && mapLayer === "satelite") {
+    const sat = SAT_TILES[area];
+    const marginX = Math.min((sat.tile / sat.w) * planeW, size.w * 0.6);
+    const marginY = Math.min((sat.tile / sat.h) * planeH, size.h * 0.6);
+    for (let r = 0; r < sat.rows; r++) {
+      for (let c = 0; c < sat.cols; c++) {
+        const url = sat.urls[r * sat.cols + c];
+        if (!url) continue;
+        const tw = Math.min(sat.tile, sat.w - c * sat.tile);
+        const th = Math.min(sat.tile, sat.h - r * sat.tile);
+        const left = view.ox + ((c * sat.tile) / sat.w) * planeW;
+        const top = view.oy + ((r * sat.tile) / sat.h) * planeH;
+        const width = (tw / sat.w) * planeW;
+        const height = (th / sat.h) * planeH;
+        if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
+          preloadUrls.push(url);
+        }
+        if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
+          visibleSatTiles.push({ url, left, top, width, height });
+        }
+      }
+    }
+  }
+  const visibleReady = visibleTiles.every((t) => cachedMapImage(t.url).state !== "loading");
+  // Satélite no zoom fundo (foco ~200 m incluso), com histerese para não
+  // piscar na fronteira. Cobertura completa do recorte (tiles de água
+  // incluídos): a camada satélite é opaca e contínua até a borda, sem
+  // faixa do day aparecendo na costa.
+  useEffect(() => {
+    if (!visibleWidthM) return;
+    if (visibleWidthM <= 430) setSatDeep(true);
+    else if (visibleWidthM >= 540) setSatDeep(false);
+  }, [visibleWidthM]);
+  const satActive = mapLayer === "satelite" && satDeep && showTiles;
+  const satReady = visibleSatTiles.every(
+    (t) => cachedMapImage(t.url).state !== "loading",
+  );
+  const satPending = satActive && !satReady;
+  const tilesPending =
+    showTiles && visibleTiles.length > 0 && (!visibleReady || satPending);
+  const preloadKey = preloadUrls.join("|");
+
+  // Redesenha quando alguma imagem da vista/margem termina de carregar.
+  useEffect(() => {
+    const bump = () => setImgTick((t) => t + 1);
+    const entries = [MAP_IMAGE[area], ...preloadKey.split("|").filter(Boolean)].map(cachedMapImage);
+    entries.forEach((e) => e.listeners.add(bump));
+    return () => entries.forEach((e) => e.listeners.delete(bump));
+  }, [area, preloadKey]);
+
+  // Indicador de carregamento só se a camada nítida demorar (>300ms).
+  useEffect(() => {
+    if (!tilesPending) {
+      setShowPending(false);
+      return;
+    }
+    const t = setTimeout(() => setShowPending(true), 300);
+    return () => clearTimeout(t);
+  }, [tilesPending]);
+
+  // Pré-carga do pin em foco e dos vizinhos prováveis da rota (anterior/
+  // próximo da lista + pendentes mais perto), para o "Próximo" já abrir
+  // nítido, sem passar pelo borrão da imagem-base.
+  useEffect(() => {
+    if (!selectedId) return;
+    const sel =
+      pins.find((p) => p.key === selectedKey) ??
+      pins.find((p) => p.id === selectedId);
+    if (sel) {
+      preloadTilesAround(area, sel.x, sel.y, 260);
+      preloadTilesAround(area, sel.x, sel.y, 260, "sat");
+    }
+    const idx = pins.findIndex((p) => p.id === selectedId);
+    const neighbors = new Map<string, PinEntry>();
+    for (const i of [idx - 2, idx - 1, idx + 1, idx + 2]) {
+      const p = pins[i];
+      if (p) neighbors.set(p.key, p);
+    }
+    if (sel) {
+      pins
+        .filter((p) => p.id !== selectedId)
+        .sort(
+          (a, b) =>
+            Math.hypot(a.x - sel.x, (a.y - sel.y) * imgRatio) -
+            Math.hypot(b.x - sel.x, (b.y - sel.y) * imgRatio),
+        )
+        .slice(0, 6)
+        .forEach((p) => neighbors.set(p.key, p));
+    }
+    neighbors.forEach((p) => {
+      preloadTilesAround(area, p.x, p.y, 170);
+      preloadTilesAround(area, p.x, p.y, 170, "sat");
+    });
+    // pins/imgRatio do momento da seleção bastam; pré-carga é idempotente.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId, selectedKey, area]);
+
+  // Desenho do mapa no canvas: só o retângulo visível de cada imagem é
+  // desenhado (nada de camada gigante fora da tela), na escala do DPR,
+  // com sobreposição de ~1px entre fatias para não abrir costura.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !view || !size) return;
+    const bw = Math.round(size.w * dpr);
+    const bh = Math.round(size.h * dpr);
+    if (canvas.width !== bw) canvas.width = bw;
+    if (canvas.height !== bh) canvas.height = bh;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    // Fora do recorte (margem do pan): cor da água da camada ativa,
+    // para não abrir faixa chapada de outra cor na borda.
+    ctx.fillStyle = satActive ? "#04384a" : "#1d6f8e";
+    ctx.fillRect(0, 0, size.w, size.h);
+    const drawRect = (url: string, left: number, top: number, width: number, height: number) => {
+      const entry = cachedMapImage(url);
+      if (entry.state !== "loaded") return;
+      const iw = entry.img.naturalWidth;
+      const ih = entry.img.naturalHeight;
+      if (!iw || !ih || width <= 0 || height <= 0) return;
+      const x1 = Math.max(0, left - 0.6);
+      const y1 = Math.max(0, top - 0.6);
+      const x2 = Math.min(size.w, left + width + 0.6);
+      const y2 = Math.min(size.h, top + height + 0.6);
+      if (x2 <= x1 || y2 <= y1) return;
+      ctx.drawImage(
+        entry.img,
+        ((x1 - left) / width) * iw,
+        ((y1 - top) / height) * ih,
+        ((x2 - x1) / width) * iw,
+        ((y2 - y1) / height) * ih,
+        x1,
+        y1,
+        x2 - x1,
+        y2 - y1,
+      );
+    };
+    drawRect(MAP_IMAGE[area], view.ox, view.oy, planeW, planeH);
+    if (showTiles && visibleReady) {
+      for (const t of visibleTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
+    }
+    // Troca atômica também no satélite: só entra quando todas as fatias
+    // da vista carregaram; até lá o day nítido fica por baixo.
+    if (satActive && satReady) {
+      for (const t of visibleSatTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
+    }
+    // Camada densa ("Tudo"): ponto exato de cada pin direto no canvas
+    // (centenas de círculos custam nada; centenas de botões no DOM
+    // travariam o pan no celular). Anel tracejado menor marca pin de
+    // zona. O pin em foco ganha o destaque em DOM por cima.
+    if (dense) {
+      for (const entry of entries) {
+        const sx = view.ox + (entry.x / 100) * planeW;
+        const sy = view.oy + (entry.y / 100) * planeH;
+        if (sx < -30 || sx > size.w + 30 || sy < -30 || sy > size.h + 30) continue;
+        const color = entry.color.startsWith("#") ? entry.color : "#2ee6a8";
+        if (entry.zone && !isSelectedPin(entry)) {
+          ctx.beginPath();
+          ctx.arc(sx, sy, 13, 0, Math.PI * 2);
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.beginPath();
+        ctx.arc(sx, sy, isSelectedPin(entry) ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.fillStyle =
+          entry.state === "feito"
+            ? "#2ee6a8"
+            : entry.state === "perdi"
+              ? "#8a8a8a"
+              : color;
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(sx, sy, isSelectedPin(entry) ? 6.4 : 4.9, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(0,0,0,0.65)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+  });
+  // Barra de escala: maior distância "redonda" que cabe em ~110px.
+  const scaleBarM = [2000, 1000, 500, 200, 100, 50, 20, 10].find((m) => m * pxPerM <= 110) ?? 10;
+  // Realce no zoom fundo: a fonte nativa tem 2 px/m e a vista de foco
+  // (~200 m) amplia ~3× numa tela retina — o mapa estilizado fica macio
+  // e os telhados somem no fundo cinza. Contraste/saturação sobem de
+  // forma progressiva conforme a largura visível cai de 900 m para
+  // 300 m, para a borda de cada casa/lote voltar a se destacar sem
+  // mudar as cores da visão geral.
+  const enhance = visibleWidthM
+    ? Math.min(1, Math.max(0, (900 - visibleWidthM) / 600))
+    : 0;
+  const canvasFilter =
+    enhance > 0.01 && !satActive
+      ? `contrast(${(1 + enhance * 0.08).toFixed(3)}) saturate(${(1 + enhance * 0.16).toFixed(3)}) brightness(${(1 + enhance * 0.015).toFixed(3)})`
+      : undefined;
+
+  // Agrupamento por proximidade na tela: no zoom da região, pins a menos
+  // de ~44px um do outro viram um selo de contagem (tocar aproxima e
+  // expande); conforme o zoom aumenta, os grupos se desfazem sozinhos.
+  // O ponto exato de cada pin continua desenhado mesmo dentro do grupo —
+  // o ponto é o pin; o selo numerado é só o rótulo.
+  const clusters = useMemo(() => {
+    interface Cluster {
+      key: string;
+      entries: PinEntry[];
+      cx: number;
+      cy: number;
+      // Pin fora do recorte (seta de borda): NUNCA entra em cluster —
+      // nem com pin de dentro (o clamp inventaria um grupo no meio do
+      // mar/terra), nem com outro de fora. Cada um fica individual na
+      // borda, com a seta e a cor do grupo; o leque de separação dos
+      // selos espalha os que caem no mesmo canto, com linha guia.
+      offCrop: boolean;
+      // Diagonal da caixa dos pontos (px do plano): se nem no zoom
+      // máximo os selos se separam, tocar abre a lista de escolha.
+      spread: number;
+    }
+    const finish = (c: Omit<Cluster, "spread">): Cluster => {
+      const xs = c.entries.map((e) => (e.x / 100) * planeW);
+      const ys = c.entries.map((e) => (e.y / 100) * planeH);
+      return {
+        ...c,
+        spread: Math.hypot(
+          Math.max(...xs) - Math.min(...xs),
+          Math.max(...ys) - Math.min(...ys),
+        ),
+      };
+    };
+    if (!planeW || focused) {
+      return entries.map((e): Cluster =>
+        finish({
+          key: e.key,
+          entries: [e],
+          cx: (e.x / 100) * planeW,
+          cy: (e.y / 100) * planeH,
+          offCrop: Boolean(e.arrow),
+        }),
+      );
+    }
+    // Em zoom alto o raio encolhe: pins do mesmo prédio (portal + topo da
+    // torre) precisam se separar antes do zoom máximo, senão o grupo
+    // nunca abre e o pin fica inclicável no mapa. (O smallPins da camada
+    // Tudo não pode passar na frente disso: com raio 34 até s=10 os
+    // clusters da vista intermediária não dissolviam.)
+    const radius =
+      view && view.s > 10 ? 16 : view && view.s > 6 ? 20 : smallPins ? 34 : 44;
+    const clusterPool = (pool: PinEntry[], offCrop: boolean) => {
+      const out: Array<Omit<Cluster, "spread">> = [];
+      for (const e of pool) {
+        const ax = (e.x / 100) * planeW;
+        const ay = (e.y / 100) * planeH;
+        const found = out.find((c) => Math.hypot(c.cx - ax, c.cy - ay) <= radius);
+        if (found) {
+          found.entries.push(e);
+          const n = found.entries.length;
+          found.cx += (ax - found.cx) / n;
+          found.cy += (ay - found.cy) / n;
+        } else {
+          out.push({ key: e.key, entries: [e], cx: ax, cy: ay, offCrop });
+        }
+      }
+      return out.map(finish);
+    };
+    return [
+      ...clusterPool(entries.filter((e) => !e.arrow), false),
+      ...entries
+        .filter((e) => e.arrow)
+        .map((e) =>
+          finish({
+            key: e.key,
+            entries: [e],
+            cx: (e.x / 100) * planeW,
+            cy: (e.y / 100) * planeH,
+            offCrop: true,
+          }),
+        ),
+    ];
+  }, [entries, planeW, planeH, focused, smallPins]);
+
+  // Deslocamento do selo em relação ao ponto exato: separação suave entre
+  // selos vizinhos, LIMITADA a 30px na tela — selo nunca flutua longe do
+  // ponto (a linha guia liga os dois sempre que há deslocamento). No modo
+  // foco o selo fica colado logo acima do ponto, sem deslocamento lateral.
+  const badgeOffsets = useMemo(() => {
+    const offsets = new Map<string, { dx: number; dy: number }>();
+    if (focused) {
+      // Selo encostado no ponto: metade do selo (19px) + raio do ponto.
+      for (const c of clusters) offsets.set(c.key, { dx: 0, dy: -27 });
+      return offsets;
+    }
+    const pos = clusters.map((c) => ({
+      key: c.key, ax: c.cx, ay: c.cy, x: c.cx, y: c.cy, offCrop: c.offCrop,
+    }));
+    const MIN_DIST = dense ? 36 : smallPins ? 26 : 32;
+    // Camada densa em zoom intermediário: centenas de selos — poucas
+    // iterações bastam (o deslocamento é limitado a 30px de qualquer
+    // forma) e o zoom não engasga recalculando separação.
+    const iterations = pos.length > 220 ? 8 : pos.length > 120 ? 24 : 60;
+    for (let iter = 0; iter < iterations; iter++) {
+      for (let i = 0; i < pos.length; i++) {
+        for (let j = i + 1; j < pos.length; j++) {
+          const a = pos[i];
+          const b = pos[j];
+          if (!a || !b) continue;
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          if (Math.abs(dx) > MIN_DIST || Math.abs(dy) > MIN_DIST) continue;
+          let dist = Math.hypot(dx, dy);
+          if (dist < 0.01) {
+            dx = Math.cos(i * 2.4 + j);
+            dy = Math.sin(i * 2.4 + j);
+            dist = 1;
+          }
+          if (dist < MIN_DIST) {
+            const push = ((MIN_DIST - dist) / dist) * 0.5;
+            a.x -= dx * push;
+            a.y -= dy * push;
+            b.x += dx * push;
+            b.y += dy * push;
+          }
+        }
+      }
+      for (const p of pos) {
+        p.x += (p.ax - p.x) * 0.06;
+        p.y += (p.ay - p.y) * 0.06;
+      }
+    }
+    for (const p of pos) {
+      // Pin fora do recorte prensado no mesmo canto (ex.: 18 pins de
+      // Belpoint no canto de Key Lento): leque maior para cada selo
+      // continuar tocável, sempre com linha guia até a borda.
+      const MAX_OFFSET = p.offCrop ? 110 : 30;
+      let dx = p.x - p.ax;
+      let dy = p.y - p.ay;
+      const mag = Math.hypot(dx, dy);
+      if (mag > MAX_OFFSET) {
+        dx = (dx / mag) * MAX_OFFSET;
+        dy = (dy / mag) * MAX_OFFSET;
+      }
+      offsets.set(p.key, mag < 3 ? { dx: 0, dy: 0 } : { dx, dy });
+    }
+    return offsets;
+  }, [clusters, focused, smallPins, dense]);
+
+  // Rótulos de lugares visíveis na vista atual. Densidade por zoom:
+  // afastado só cidades/bairros; aproximando entram marcos e POIs.
+  // Prioridade bairro/cidade > marco > POI, com anti-colisão simples
+  // (caixa estimada do texto) e teto de rótulos — nunca polui, nunca
+  // cobre o pin focado nem a coluna de controles. DOM leve (dezenas de
+  // spans no máximo), recalculado da vista como os clusters.
+  const placeLabels = useMemo(() => {
+    if (!labelsOn || !size || !view || !visibleWidthM) return [];
+    const tiers =
+      visibleWidthM > 2600
+        ? [1]
+        : visibleWidthM > 1100
+          ? [1, 2]
+          : [1, 2, 3];
+    const cap = visibleWidthM > 2600 ? 14 : visibleWidthM > 450 ? 20 : 16;
+    const pin = focused ? selectedEntry() : undefined;
+    const pinX = pin ? view.ox + (pin.x / 100) * planeW : -999;
+    const pinY = pin ? view.oy + (pin.y / 100) * planeH : -999;
+    const fontPx = (tier: number) =>
+      tier === 1 ? (visibleWidthM > 1100 ? 13 : 12) : tier === 2 ? 11 : 10;
+    // Obstáculos: selos de pin/cluster, pontos exatos e controles são
+    // caixas que nenhum rótulo pode invadir — nome coberto por selo lê
+    // errado ("CATALAN ISLAND" virando "ATALAN ISLAND", "West Mall
+    // Drive" virando "West 18 Drive"). Nome que não couber inteiro em
+    // nenhuma posição ao redor do ponto é omitido, nunca mutilado.
+    interface Box { x: number; y: number; w: number; h: number }
+    const obstacles: Box[] = [];
+    const addObstacle = (cx: number, cy: number, w: number, h: number) => {
+      if (cx + w / 2 < -8 || cx - w / 2 > size.w + 8) return;
+      if (cy + h / 2 < -8 || cy - h / 2 > size.h + 8) return;
+      obstacles.push({ x: cx - w / 2, y: cy - h / 2, w, h });
+    };
+    // Selos (mesma posição final do render: offset de separação +
+    // clamp dentro da vista para selo de borda/visível).
+    for (const cluster of clusters) {
+      const off = badgeOffsets.get(cluster.key) ?? { dx: 0, dy: 0 };
+      const rawX = view.ox + cluster.cx + off.dx;
+      const rawY = view.oy + cluster.cy + off.dy;
+      if (rawX < -24 || rawX > size.w + 24 || rawY < -24 || rawY > size.h + 24)
+        continue;
+      const bx =
+        cluster.offCrop || (rawX >= 0 && rawX <= size.w)
+          ? Math.min(size.w - 19, Math.max(19, rawX))
+          : rawX;
+      const by =
+        cluster.offCrop || (rawY >= 0 && rawY <= size.h)
+          ? Math.min(size.h - 16, Math.max(16, rawY))
+          : rawY;
+      if (cluster.entries.length > 1) {
+        // Pílula de grupo: min-w 44 + ícone + contagem (+ setas).
+        const arrows = new Set(
+          cluster.entries.map((e) => e.arrow).filter(Boolean),
+        ).size;
+        addObstacle(bx, by, 52 + arrows * 12, 34);
+      } else {
+        const entry = cluster.entries[0];
+        if (!entry) continue;
+        const isSel = isSelectedPin(entry);
+        const badge = isSel ? 34 : 26;
+        const labelW =
+          entry.state === "pendente"
+            ? entry.label.length * (isSel ? 8 : 7) + 10
+            : badge;
+        addObstacle(bx, by, Math.max(badge, labelW) + (entry.arrow ? 12 : 0) + 4, badge + 4);
+      }
+    }
+    // Pontos exatos (o pontinho com anel branco) de todos os pins.
+    for (const entry of entries) {
+      const sx = view.ox + (entry.x / 100) * planeW;
+      const sy = view.oy + (entry.y / 100) * planeH;
+      const d = isSelectedPin(entry) ? 34 : 18;
+      addObstacle(sx, sy, d, d);
+    }
+    // Controles: coluna direita (+/−/centro/[todos]/ajuda/Aa), botão
+    // Todos do foco, barra de escala, alternância Satélite/Mapa e a
+    // faixa do crédito no rodapé esquerdo.
+    const controlCount = focused ? 5 : 6;
+    obstacles.push({ x: size.w - 52, y: 6, w: 48, h: controlCount * 46 + 6 });
+    if (focused) obstacles.push({ x: 6, y: 6, w: 96, h: 48 });
+    obstacles.push({
+      x: 6,
+      y: focused ? 48 : 6,
+      w: 132,
+      h: 34,
+    }); // escala
+    obstacles.push({ x: 6, y: size.h - 72, w: 158, h: 42 }); // Satélite/Mapa
+    obstacles.push({ x: 6, y: size.h - 28, w: 252, h: 24 }); // crédito GTADB
+    const hitsObstacle = (box: Box) =>
+      obstacles.some(
+        (o) =>
+          box.x < o.x + o.w + 2 &&
+          box.x + box.w + 2 > o.x &&
+          box.y < o.y + o.h + 2 &&
+          box.y + box.h + 2 > o.y,
+      );
+    const candidates = PLACE_LABELS[area]
+      .filter((l) => tiers.includes(l.tier))
+      .map((l) => ({
+        ...l,
+        sx: view.ox + (l.x / 100) * planeW,
+        sy: view.oy + (l.y / 100) * planeH,
+      }))
+      .filter(
+        (l) =>
+          (l.sx > -70 &&
+            l.sx < size.w + 70 &&
+            l.sy > -20 &&
+            l.sy < size.h + 20) ||
+          // Cidade/bairro logo fora da vista do foco (ex.: Key Lento
+          // 160 m ao sul da torre Badger): entra preso na borda, como
+          // referência de direção — sem isso o foco fica sem nome.
+          (focused &&
+            l.tier === 1 &&
+            l.sx > -180 &&
+            l.sx < size.w + 180 &&
+            l.sy > -160 &&
+            l.sy < size.h + 160),
+      )
+      .sort(
+        (a, b) =>
+          a.tier - b.tier ||
+          Math.hypot(a.sx - size.w / 2, a.sy - size.h / 2) -
+            Math.hypot(b.sx - size.w / 2, b.sy - size.h / 2),
+      );
+    const placed: Box[] = [];
+    const out: Array<{
+      name: string;
+      tier: number;
+      street?: boolean;
+      x: number;
+      y: number;
+      font: number;
+    }> = [];
+    for (const l of candidates) {
+      if (out.length >= cap) break;
+      const font = fontPx(l.tier);
+      // Largura estimada com folga: tier 1 é caixa-alta com tracking e
+      // peso 800 — subestimar cortava o nome na borda ("EY LENTO").
+      const charW = l.tier === 1 ? 0.8 : l.tier === 2 ? 0.68 : 0.64;
+      const w = l.name.length * font * charW + 10;
+      const h = font + 8;
+      // Posições ao redor do ponto, da mais fiel à mais deslocada: a
+      // primeira que couber inteira sem invadir selo, ponto, controle
+      // ou outro rótulo. Nenhuma coube → o nome some nesta vista.
+      const spots: Array<[number, number]> = [
+        [l.sx, l.sy],
+        [l.sx, l.sy - h - 6],
+        [l.sx, l.sy + h + 6],
+        [l.sx + w / 2 + 16, l.sy],
+        [l.sx - w / 2 - 16, l.sy],
+        [l.sx + w / 2 + 16, l.sy - h - 4],
+        [l.sx - w / 2 - 16, l.sy - h - 4],
+        [l.sx + w / 2 + 16, l.sy + h + 4],
+        [l.sx - w / 2 - 16, l.sy + h + 4],
+        [l.sx, l.sy - h * 2 - 10],
+        [l.sx, l.sy + h * 2 + 10],
+      ];
+      if (l.tier === 1) {
+        // Último recurso (cidade/bairro fora da vista ou encostado na
+        // borda): preso dentro da vista, na direção do lugar, com a
+        // faixa do crédito, a alternância e os controles reservados —
+        // o nome nunca renderiza cortado nem sob o crédito.
+        const clampX = (x: number) =>
+          Math.min(size.w - w / 2 - 4, Math.max(w / 2 + 4, x));
+        const clampY = (y: number) =>
+          Math.min(
+            size.h - h / 2 - (focused ? 104 : 32),
+            Math.max(h / 2 + 4, y),
+          );
+        spots.push(
+          [clampX(l.sx), clampY(l.sy)],
+          [clampX(l.sx), clampY(l.sy - h - 8)],
+          [clampX(l.sx), clampY(l.sy + h + 8)],
+          // Desvia da faixa esquerda (alternância + crédito): entra à
+          // direita dela, ainda na altura do lugar.
+          [Math.max(clampX(l.sx), 168 + w / 2), clampY(l.sy)],
+          [clampX(l.sx), size.h - h / 2 - 80],
+        );
+      }
+      for (const [cx, cy] of spots) {
+        const box = { x: cx - w / 2, y: cy - h / 2, w, h };
+        if (box.x < 2 || box.x + w > size.w - 2) continue;
+        // Rodapé ocupado: crédito/alternância sempre; no foco, o
+        // painel recolhido cobre ainda mais — rótulo não entra aí.
+        if (box.y < 2 || box.y + h > size.h - (focused ? 96 : 26)) continue;
+        if (
+          focused &&
+          Math.abs(cx - pinX) < w / 2 + 30 &&
+          Math.abs(cy - pinY) < h / 2 + 30
+        )
+          continue;
+        if (hitsObstacle(box)) continue;
+        if (
+          placed.some(
+            (p) =>
+              box.x < p.x + p.w + 4 &&
+              box.x + w + 4 > p.x &&
+              box.y < p.y + p.h + 2 &&
+              box.y + h + 2 > p.y,
+          )
+        )
+          continue;
+        placed.push(box);
+        out.push({
+          name: l.name,
+          tier: l.tier,
+          street: l.street,
+          x: cx,
+          y: cy,
+          font: l.street ? Math.max(10, font - 1) : font,
+        });
+        break;
+      }
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [labelsOn, area, size, view, visibleWidthM, focused, entries, clusters, badgeOffsets]);
+
+  // Selo nunca sai do mapa: pin de borda prensado no canto era empurrado
+  // pelo leque de separação para fora da caixa (selo cortado/inalcançável
+  // no celular — ex.: Hovercraft naufragado em Port Gellhorn, cartas da
+  // borda oeste em Grassrivers). O centro do selo fica preso dentro da
+  // vista; a linha guia continua ligando selo e ponto exato.
+  const clampBadgePos = (x: number, y: number) =>
+    size
+      ? {
+          x: Math.min(size.w - 19, Math.max(19, x)),
+          y: Math.min(size.h - 16, Math.max(16, y)),
+        }
+      : { x, y };
+
+  function zoomAt(px: number, py: number, factor: number) {
+    if (!size) return;
+    setView((v) => {
+      if (!v) return v;
+      const s = Math.min(maxScale(area), Math.max(minScale(size, imgRatio), v.s * factor));
+      const ratio = s / v.s;
+      return clampView({ s, ox: px - (px - v.ox) * ratio, oy: py - (py - v.oy) * ratio }, size, area);
+    });
+  }
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, e.deltaY < 0 ? 1.18 : 1 / 1.18);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size]);
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const pts = pointers.current;
+      if (!pts.has(e.pointerId) || !size) return;
+      const prev = pts.get(e.pointerId);
+      if (!prev) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) {
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        gesture.current.moved += Math.abs(dx) + Math.abs(dy);
+        if (gesture.current.moved > 6) {
+          setView((v) => (v ? clampView({ ...v, ox: v.ox + dx, oy: v.oy + dy }, size, area) : v));
+        }
+      } else if (pts.size === 2) {
+        const [p1, p2] = [...pts.values()];
+        if (!p1 || !p2) return;
+        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+        const rect = boxRef.current?.getBoundingClientRect();
+        if (gesture.current.pinchDist > 0 && rect) {
+          zoomAt((p1.x + p2.x) / 2 - rect.left, (p1.y + p2.y) / 2 - rect.top, dist / gesture.current.pinchDist);
+        }
+        gesture.current.pinchDist = dist;
+        gesture.current.moved += 10;
+      }
+    };
+    const onUp = (e: PointerEvent) => {
+      if (pointers.current.delete(e.pointerId) && gesture.current.moved > 6) {
+        suppressClickUntil.current = Date.now() + 300;
+      }
+      if (pointers.current.size < 2) gesture.current.pinchDist = 0;
+      if (pointers.current.size === 0) gesture.current.moved = 0;
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [size]);
+
+  // Troca de região sem remontar (navegação anterior/próximo cruzando
+  // regiões): fora do foco volta à visão da região; no foco, libera o
+  // guard para o efeito abaixo recentralizar mantendo o zoom atual.
+  const prevArea = useRef(area);
+  useEffect(() => {
+    if (prevArea.current === area) return;
+    prevArea.current = area;
+    appliedFocus.current = null;
+    // Troca de região nunca é silenciosa: aviso visível sobre o mapa.
+    setAreaNotice(AREAS[area].label);
+    const t = setTimeout(() => setAreaNotice(null), 2600);
+    if (!selectedId && size) setView(regionView(INITIAL_REGION[area], size, area));
+    return () => clearTimeout(t);
+  }, [area, selectedId, size]);
+
+  // Modo foco: ao selecionar, centra no pin aproximando (ou mantendo o
+  // zoom ao navegar entre itens); ao sair ("Mostrar todos"), volta para a
+  // visão da região com a camada completa. O guard por nonce evita que
+  // arrastar/zoom manual dentro do foco seja desfeito a cada render.
+  useEffect(() => {
+    if (!selectedId) {
+      if (prevSelected.current && size) {
+        const saved = preFocusView.current;
+        setView(
+          saved && saved.area === area
+            ? clampView(saved.view, size, area)
+            : fitView(size, area),
+        );
+        preFocusView.current = null;
+      }
+      prevSelected.current = null;
+      appliedFocus.current = null;
+      return;
+    }
+    prevSelected.current = selectedId;
+    if (!size || !view) return;
+    // A altura do mapa cresce ao entrar no foco (painel recolhível):
+    // incluir o tamanho na chave recentraliza o pin na caixa nova, sem
+    // desfazer pan/zoom manual (tamanho não muda durante o gesto).
+    const key = `${selectedId}:${selectedKey ?? ""}:${focusNonce}:${Math.round(size.w)}x${Math.round(size.h)}`;
+    if (appliedFocus.current === key) return;
+    const entry = selectedEntry();
+    if (!entry) return;
+    if (!preFocusView.current) preFocusView.current = { area, view };
+    appliedFocus.current = key;
+    const s = focusZoom ? Math.max(view.s, focusScale(area, entry.zone)) : view.s;
+    setView(
+      clampView(
+        {
+          s,
+          ox: size.w / 2 - (entry.x / 100) * size.w * s,
+          oy: size.h / 2 - (entry.y / 100) * size.w * s * imgRatio,
+        },
+        size,
+        area,
+      ),
+    );
+  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area]);
+
+  function onPointerDown(e: React.PointerEvent) {
+    if ((e.target as HTMLElement).closest("[data-map-control]")) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 1) gesture.current.moved = 0;
+  }
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (!size) return;
+    const step = 60;
+    if (e.key === "+" || e.key === "=") zoomAt(size.w / 2, size.h / 2, 1.6);
+    else if (e.key === "-") zoomAt(size.w / 2, size.h / 2, 1 / 1.6);
+    else if (e.key.startsWith("Arrow")) {
+      e.preventDefault();
+      const dx = e.key === "ArrowLeft" ? step : e.key === "ArrowRight" ? -step : 0;
+      const dy = e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
+      setView((v) => (v ? clampView({ ...v, ox: v.ox + dx, oy: v.oy + dy }, size, area) : v));
+    }
+  }
+
+  // Controles compactos (~40px, rótulo curto): o mapa fica com a tela e
+  // nenhum botão cobre fileira de pins no celular.
+  const controlBtn =
+    "flex h-10 min-h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur-sm";
+  // Zoom +/− ancorado no pin em foco (não no centro da tela): o pin
+  // fica parado e o mapa aproxima ao redor dele.
+  const zoomAnchor = () => {
+    if (!size) return null;
+    const entry = selectedId ? selectedEntry() : undefined;
+    if (entry && view) {
+      return {
+        x: view.ox + (entry.x / 100) * planeW,
+        y: view.oy + (entry.y / 100) * planeH,
+      };
+    }
+    return { x: size.w / 2, y: size.h / 2 };
+  };
+
+  return (
+    <div>
+      <div
+        ref={boxRef}
+        role="application"
+        aria-label={
+          focused
+            ? `Mapa do jogo de ${AREAS[area].label} em modo foco, mostrando só o item selecionado aproximado. Arrasta para mover, pinça ou usa os botões para zoom, ou toca em Mostrar todos para ver a camada completa.`
+            : `Mapa do jogo de ${AREAS[area].label}. Arrasta para mover, pinça ou usa os botões para zoom, toca num pin numerado para focar só nele.`
+        }
+        tabIndex={0}
+        onScroll={(e) => {
+          // A caixa é overflow-hidden, mas fatias/pins largos criam área
+          // rolável: foco ou scrollIntoView num controle rolaria o mapa
+          // por dentro e deslocaria pins e controles. Pan é só pelo view.
+          e.currentTarget.scrollLeft = 0;
+          e.currentTarget.scrollTop = 0;
+        }}
+        onPointerDown={onPointerDown}
+        onKeyDown={onKeyDown}
+        onDoubleClick={(e) => {
+          // Toque duplo nos controles (+/−/Mostrar todos) não é zoom do
+          // mapa: sem este guard, tocar rápido no + também disparava o
+          // zoom centrado no botão e o pin fugia do centro.
+          if ((e.target as HTMLElement).closest("[data-map-control]")) return;
+          const rect = boxRef.current?.getBoundingClientRect();
+          if (rect) zoomAt(e.clientX - rect.left, e.clientY - rect.top, 1.5);
+        }}
+        className={`relative w-full cursor-grab touch-none select-none overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[#1d6f8e] active:cursor-grabbing ${
+          focused
+            ? // No foco o mapa ganha a tela: topo logo abaixo do cabeçalho
+              // fixo e base logo acima da barra recolhida do painel.
+              "h-[calc(100svh-262px)] min-h-[340px] sm:h-[68svh] sm:max-h-[720px]"
+            : "h-[64svh] max-h-[720px] min-h-[400px]"
+        }`}
+      >
+        {view && size && (
+          <>
+            {/* Mapa em canvas do tamanho da tela (base + fatias nativas
+                desenhadas só no retângulo visível, na escala do DPR).
+                Antes eram <img> gigantes do tamanho do plano, que o
+                Safari rasterizava só em parte — metade nítida, metade
+                borrada, com emenda vertical no modo foco. */}
+            <canvas
+              ref={canvasRef}
+              aria-hidden
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              style={canvasFilter ? { filter: canvasFilter } : undefined}
+            />
+            {showPending && (
+              <span
+                role="status"
+                className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm"
+              >
+                {satPending ? "Carregando satélite…" : "Carregando mapa nítido…"}
+              </span>
+            )}
+            <svg className="pointer-events-none absolute inset-0" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} aria-hidden>
+              {clusters.map((cluster) => {
+                const off = badgeOffsets.get(cluster.key) ?? { dx: 0, dy: 0 };
+                const rawBx = view.ox + cluster.cx + off.dx;
+                const rawBy = view.oy + cluster.cy + off.dy;
+                const clamped =
+                  cluster.offCrop ||
+                  (rawBx >= 0 && rawBx <= size.w && rawBy >= 0 && rawBy <= size.h)
+                    ? clampBadgePos(rawBx, rawBy)
+                    : { x: rawBx, y: rawBy };
+                const bx = clamped.x;
+                const by = clamped.y;
+                // Cluster deslocado pela separação de selos: UMA linha
+                // guia até o centro do grupo (não uma por pin — viraria
+                // teia), para o selo nunca parecer pin em outro lugar.
+                if (cluster.entries.length > 1) {
+                  const ax = view.ox + cluster.cx;
+                  const ay = view.oy + cluster.cy;
+                  if (Math.hypot(bx - ax, by - ay) < 4) return null;
+                  return (
+                    <g key={cluster.key}>
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.55)" strokeWidth={3.5} />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.95)" strokeWidth={1.8} strokeDasharray="4 2.5" />
+                    </g>
+                  );
+                }
+                // Linha guia SEMPRE que o selo não está sobre o ponto:
+                // halo escuro + tracejado branco, visível sobre água e terra.
+                return cluster.entries.map((entry) => {
+                  const ax = view.ox + (entry.x / 100) * planeW;
+                  const ay = view.oy + (entry.y / 100) * planeH;
+                  if (Math.hypot(bx - ax, by - ay) < 4) return null;
+                  return (
+                    <g key={entry.key}>
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.55)" strokeWidth={3.5} />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.95)" strokeWidth={1.8} strokeDasharray="4 2.5" />
+                    </g>
+                  );
+                });
+              })}
+            </svg>
+            {/* Nomes de lugares: sobre satélite e mapa do jogo, sob os
+                pins. Halo escuro para ler sobre qualquer fundo. */}
+            {placeLabels.map((l) => (
+              <span
+                key={`${l.name}-${l.x}-${l.y}`}
+                aria-hidden
+                className="pointer-events-none absolute whitespace-nowrap"
+                style={{
+                  left: l.x,
+                  top: l.y,
+                  transform: "translate(-50%, -50%)",
+                  zIndex: 1,
+                  fontSize: l.font,
+                  fontWeight: l.tier === 1 ? 800 : l.tier === 2 ? 700 : 600,
+                  fontStyle: l.street ? "italic" : "normal",
+                  letterSpacing: l.tier === 1 ? "0.04em" : "0.01em",
+                  textTransform: l.tier === 1 ? "uppercase" : "none",
+                  color:
+                    l.tier === 1
+                      ? "rgba(255,255,255,0.96)"
+                      : l.tier === 2
+                        ? "rgba(255,244,214,0.95)"
+                        : "rgba(232,243,240,0.88)",
+                  textShadow:
+                    "0 1px 2px rgba(0,0,0,0.9), 0 0 7px rgba(0,0,0,0.75), 1px 0 2px rgba(0,0,0,0.8), -1px 0 2px rgba(0,0,0,0.8)",
+                }}
+              >
+                {l.name}
+              </span>
+            ))}
+            {/* Ponto exato de cada pin: sempre visível, em qualquer zoom,
+                mesmo dentro de um grupo. É ele que marca o local. */}
+            {entries.map((entry) => {
+              const screenX = view.ox + (entry.x / 100) * planeW;
+              const screenY = view.oy + (entry.y / 100) * planeH;
+              if (screenX < -16 || screenX > size.w + 16 || screenY < -16 || screenY > size.h + 16) return null;
+              const isSel = isSelectedPin(entry);
+              // Denso: ponto exato já está no canvas; DOM só para o
+              // destaque do pin em foco (ping, anel de zona, contorno).
+              if (dense && !isSel) return null;
+              const dot = isSel ? 11 : 8;
+              // Contorno de ~15 m ao redor do ponto no zoom fundo:
+              // mostra a pegada de uma casa sem esconder o ponto.
+              const contour = Math.min(46, Math.max(20, 15 * pxPerM));
+              return (
+                <span key={`dot-${entry.key}`}>
+                  {isSel && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute h-11 w-11"
+                      style={{ left: screenX, top: screenY, transform: "translate(-50%, -50%)", zIndex: 3 }}
+                    >
+                      <span className="block h-full w-full animate-ping rounded-full border-[3px] border-white/90" />
+                    </span>
+                  )}
+                  {entry.zone && (
+                    // Pin de zona: anel tracejado = área (habitat/loja),
+                    // não ponto exato. No foco o anel abre para mostrar
+                    // o entorno que deve ser procurado.
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
+                      style={{
+                        left: screenX,
+                        top: screenY,
+                        width: isSel ? 104 : 52,
+                        height: isSel ? 104 : 52,
+                        border: `2px dashed ${entry.color}`,
+                        background: "rgba(0,0,0,0.08)",
+                        boxShadow: "0 0 0 1px rgba(0,0,0,0.35)",
+                        zIndex: 1,
+                      }}
+                    />
+                  )}
+                  {(isSel || visibleWidthM < 450) && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
+                      style={{
+                        left: screenX,
+                        top: screenY,
+                        width: contour,
+                        height: contour,
+                        border: `2px solid ${isSel ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)"}`,
+                        boxShadow: "0 0 0 1px rgba(0,0,0,0.45)",
+                        zIndex: 2,
+                      }}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (Date.now() < suppressClickUntil.current) return;
+                      onPick(entry.id, entry.key);
+                    }}
+                    aria-label={`Ponto exato do pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}`}
+                    className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
+                    style={{
+                      left: screenX,
+                      top: screenY,
+                      width: 44,
+                      height: 44,
+                      minHeight: 44,
+                      background: "transparent",
+                      zIndex: isSel ? 4 : 1,
+                    }}
+                  >
+                    <span
+                      aria-hidden
+                      className="block rounded-full"
+                      style={{
+                        width: dot,
+                        height: dot,
+                        background:
+                          entry.state === "feito"
+                            ? "var(--accent)"
+                            : entry.state === "perdi"
+                              ? "#8a8a8a"
+                              : entry.color,
+                        border: "2px solid #ffffff",
+                        boxShadow: "0 0 0 1.5px rgba(0,0,0,0.65), 0 1px 4px rgba(0,0,0,0.6)",
+                      }}
+                    />
+                  </button>
+                </span>
+              );
+            })}
+            {clusters.map((cluster) => {
+              const off = badgeOffsets.get(cluster.key) ?? { dx: 0, dy: 0 };
+              const rawX = view.ox + cluster.cx + off.dx;
+              const rawY = view.oy + cluster.cy + off.dy;
+              if (rawX < -24 || rawX > size.w + 24 || rawY < -24 || rawY > size.h + 24) return null;
+              const { x: screenX, y: screenY } =
+                cluster.offCrop ||
+                (rawX >= 0 && rawX <= size.w && rawY >= 0 && rawY <= size.h)
+                  ? clampBadgePos(rawX, rawY)
+                  : { x: rawX, y: rawY };
+              const badgeStyle: React.CSSProperties = {
+                minHeight: 0,
+                left: screenX,
+                top: screenY,
+                transform: "translate(-50%, -50%)",
+              };
+              if (cluster.entries.length > 1) {
+                const allDone = cluster.entries.every((e) => e.state === "feito");
+                const names = cluster.entries.slice(0, 3).map((e) => e.title).join(", ");
+                // Camada "Tudo": cluster de um grupo só herda a cor do
+                // grupo; misto fica neutro (branco) para não fingir que
+                // é de uma categoria só.
+                const clusterGroup = cluster.entries[0]?.group;
+                const singleGroup =
+                  clusterGroup !== undefined &&
+                  cluster.entries.every((e) => e.group === clusterGroup);
+                const clusterColor = singleGroup
+                  ? cluster.entries[0]!.color
+                  : clusterGroup !== undefined
+                    ? "#e8f3f0"
+                    : "var(--accent)";
+                const arrows = [
+                  ...new Set(cluster.entries.map((e) => e.arrow).filter(Boolean)),
+                ].join("");
+                // Zoom dissolve? Só se no zoom máximo os pontos se
+                // afastam o bastante para selos separados. Pins no
+                // mesmo ponto (naufrágio, operação) e pins fora do
+                // recorte (clampados na borda) nunca separam: tocar
+                // abre a lista de escolha com todos os pins do grupo.
+                const spreadAtMax =
+                  view.s > 0 ? cluster.spread * (maxScale(area) / view.s) : 0;
+                const opensChooser =
+                  cluster.offCrop || spreadAtMax < 44 || view.s > maxScale(area) * 0.9;
+                return (
+                  <button
+                    key={cluster.key}
+                    type="button"
+                    onClick={() => {
+                      if (Date.now() < suppressClickUntil.current) return;
+                      if (opensChooser) {
+                        setClusterChooser({
+                          title: cluster.offCrop
+                            ? `${cluster.entries.length} pins fora do recorte ${arrows}`
+                            : `${cluster.entries.length} pins neste ponto`,
+                          entries: cluster.entries,
+                        });
+                      } else {
+                        zoomAt(screenX, screenY, 2.2);
+                      }
+                    }}
+                    aria-label={
+                      cluster.offCrop
+                        ? `Grupo de ${cluster.entries.length} pins fora do recorte, direção ${arrows} (${names}${cluster.entries.length > 3 ? "…" : ""}). Toca para escolher um pin.`
+                        : opensChooser
+                          ? `Grupo de ${cluster.entries.length} pins no mesmo ponto (${names}${cluster.entries.length > 3 ? "…" : ""}). Toca para escolher um pin.`
+                          : `Grupo de ${cluster.entries.length} pins próximos (${names}${cluster.entries.length > 3 ? "…" : ""}). Toca para aproximar e separar.`
+                    }
+                    // Selo de GRUPO ≠ selo de item: pílula escura larga
+                    // com ícone de camadas + contagem (item é círculo
+                    // preenchido na cor do grupo com o número dele).
+                    className="absolute flex h-[30px] min-w-[44px] items-center justify-center gap-1 rounded-full border-2 px-2 text-[11px] font-black shadow-lg"
+                    style={{
+                      ...badgeStyle,
+                      background: "#06222b",
+                      borderColor: clusterColor,
+                      borderStyle: cluster.entries.every((e) => e.zone)
+                        ? "dashed"
+                        : "solid",
+                      color: clusterColor,
+                      zIndex: 3,
+                    }}
+                  >
+                    <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    {allDone ? <Check className="h-3.5 w-3.5" aria-hidden /> : cluster.entries.length}
+                    {arrows && <span aria-hidden>{arrows}</span>}
+                  </button>
+                );
+              }
+              const entry = cluster.entries[0];
+              if (!entry) return null;
+              const done = entry.state === "feito";
+              const lost = entry.state === "perdi";
+              const isSel = isSelectedPin(entry);
+              const arrow = entry.arrow ?? "";
+              const badgeSize = isSel ? 34 : 26;
+              return (
+                <button
+                  key={cluster.key}
+                  type="button"
+                  onClick={() => {
+                    if (Date.now() < suppressClickUntil.current) return;
+                    onPick(entry.id, entry.key);
+                  }}
+                  aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${arrow ? ` (fora do recorte, direção ${arrow})` : ""}${done ? " (feito)" : lost ? " (perdido)" : ""}`}
+                  aria-pressed={isSel}
+                  className="absolute flex items-center justify-center gap-0.5 rounded-full border-2 px-1 font-black shadow-lg"
+                  style={{
+                    ...badgeStyle,
+                    // Largura automática: rótulo de 3+ caracteres (ex.:
+                    // carta 171) não vaza do círculo.
+                    height: badgeSize,
+                    minWidth: badgeSize,
+                    fontSize: isSel ? 13 : smallPins ? 10 : 11,
+                    background: done ? "var(--surface)" : lost ? "#3a3a3a" : entry.color,
+                    borderColor: isSel ? "#ffffff" : "rgba(0,0,0,0.5)",
+                    borderStyle: entry.zone ? "dashed" : "solid",
+                    color: done ? "var(--accent)" : lost ? "#bbb" : "#04231a",
+                    zIndex: isSel ? 5 : 2,
+                  }}
+                >
+                  {done ? (
+                    <Check className="h-3.5 w-3.5" aria-hidden />
+                  ) : lost ? (
+                    <X className="h-4 w-4" aria-hidden />
+                  ) : (
+                    <>{entry.label}</>
+                  )}
+                  {arrow && <span aria-hidden>{arrow}</span>}
+                </button>
+              );
+            })}
+          </>
+        )}
+        {clusterChooser && !focused && (
+          <div
+            data-map-control
+            role="dialog"
+            aria-label={clusterChooser.title}
+            className="absolute inset-x-2.5 bottom-14 z-30 flex max-h-[58%] flex-col overflow-hidden rounded-[var(--radius)] border border-white/25 bg-black/85 backdrop-blur-sm"
+          >
+            <div className="flex items-center gap-2 px-3 py-2">
+              <Layers className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden />
+              <p className="min-w-0 flex-1 text-sm font-extrabold text-white">
+                {clusterChooser.title}
+              </p>
+              <button
+                type="button"
+                aria-label="Fechar lista de pins do grupo"
+                onClick={() => setClusterChooser(null)}
+                className="flex h-9 min-h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-white"
+              >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+            <ul
+              className="overflow-y-auto px-1.5 pb-1.5"
+              style={{ touchAction: "pan-y" }}
+            >
+              {clusterChooser.entries.map((entry) => (
+                <li key={entry.key}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setClusterChooser(null);
+                      onPick(entry.id, entry.key);
+                    }}
+                    aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.arrow ? ` (fora do recorte, direção ${entry.arrow})` : ""}`}
+                    className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex h-7 min-w-7 shrink-0 items-center justify-center rounded-full border-2 px-1 text-[11px] font-black"
+                      style={{
+                        background:
+                          entry.state === "feito"
+                            ? "var(--surface)"
+                            : entry.state === "perdi"
+                              ? "#3a3a3a"
+                              : entry.color,
+                        borderColor: "rgba(0,0,0,0.5)",
+                        borderStyle: entry.zone ? "dashed" : "solid",
+                        color:
+                          entry.state === "feito"
+                            ? "var(--accent)"
+                            : entry.state === "perdi"
+                              ? "#bbb"
+                              : "#04231a",
+                      }}
+                    >
+                      {entry.state === "feito" ? (
+                        <Check className="h-3.5 w-3.5" aria-hidden />
+                      ) : entry.state === "perdi" ? (
+                        <X className="h-4 w-4" aria-hidden />
+                      ) : (
+                        entry.label
+                      )}
+                      {entry.arrow ?? ""}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-bold text-white">
+                        {entry.title}
+                      </span>
+                      {entry.place && (
+                        <span className="block truncate text-xs font-semibold text-white/70">
+                          {entry.place}
+                          {entry.zone ? " · área" : ""}
+                        </span>
+                      )}
+                    </span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-white/60" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {focused && onExitFocus && (
+          <button
+            type="button"
+            data-map-control
+            onClick={onExitFocus}
+            className="absolute left-2.5 top-2.5 z-10 flex h-10 min-h-10 items-center gap-1 rounded-full border border-white/25 bg-black/65 px-2.5 text-[11px] font-extrabold text-white backdrop-blur-sm"
+          >
+            <Layers className="h-4 w-4" aria-hidden />
+            Todos
+          </button>
+        )}
+        <div className="absolute right-2.5 top-2.5 z-10 flex flex-col items-end gap-1.5" data-map-control>
+          <button type="button" aria-label="Aproximar o mapa" className={controlBtn} onClick={() => { const a = zoomAnchor(); if (a) zoomAt(a.x, a.y, 1.6); }}>
+            <Plus className="h-5 w-5" aria-hidden />
+          </button>
+          <button type="button" aria-label="Afastar o mapa" className={controlBtn} onClick={() => { const a = zoomAnchor(); if (a) zoomAt(a.x, a.y, 1 / 1.6); }}>
+            <Minus className="h-5 w-5" aria-hidden />
+          </button>
+          <button
+            type="button"
+            aria-label={focused ? "Recentralizar no pin selecionado" : "Recentralizar o mapa"}
+            className={controlBtn}
+            onClick={() => {
+              if (!size) return;
+              const entry = selectedId ? selectedEntry() : undefined;
+              if (entry && view) {
+                const s = Math.max(view.s, focusScale(area, entry.zone));
+                setView(
+                  clampView(
+                    {
+                      s,
+                      ox: size.w / 2 - (entry.x / 100) * size.w * s,
+                      oy: size.h / 2 - (entry.y / 100) * size.w * s * imgRatio,
+                    },
+                    size,
+                    area,
+                  ),
+                );
+              } else {
+                setView(regionView(INITIAL_REGION[area], size, area));
+              }
+            }}
+          >
+            <LocateFixed className="h-5 w-5" aria-hidden />
+          </button>
+          {!focused && (
+            <button type="button" aria-label="Mostrar todos os pins da região inteira" className={controlBtn} onClick={() => size && setView(fitView(size, area))}>
+              <Maximize className="h-5 w-5" aria-hidden />
+            </button>
+          )}
+          <button
+            type="button"
+            aria-label="Ajuda do mapa: o que significam os pins"
+            aria-expanded={helpOpen}
+            className="flex h-10 min-h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 text-sm font-black text-white backdrop-blur-sm"
+            onClick={() => setHelpOpen((o) => !o)}
+          >
+            ?
+          </button>
+          <button
+            type="button"
+            aria-label={
+              labelsOn
+                ? "Ocultar nomes de lugares no mapa"
+                : "Mostrar nomes de lugares no mapa"
+            }
+            aria-pressed={labelsOn}
+            className={`flex h-10 min-h-10 w-10 items-center justify-center rounded-full border text-[13px] font-black backdrop-blur-sm ${
+              labelsOn
+                ? "border-[var(--accent)] bg-black/65 text-[var(--accent)]"
+                : "border-white/25 bg-black/65 text-white/60"
+            }`}
+            onClick={toggleLabels}
+          >
+            Aa
+          </button>
+        </div>
+        {helpOpen && (
+          <div
+            role="note"
+            data-map-control
+            className="absolute left-2.5 right-[92px] top-2.5 z-20 rounded-[var(--radius)] border border-white/25 bg-black/85 p-3 text-xs leading-relaxed text-white backdrop-blur-sm"
+          >
+            <p>
+              O <strong>pontinho com anel branco</strong> é o local do item; o{" "}
+              <strong>selo redondo colorido</strong> é o rótulo dele (número =
+              posição na lista da camada). A{" "}
+              <strong>pílula escura com ícone de camadas</strong> é um grupo de
+              pins: o número é a contagem — toca para aproximar e separar, ou,
+              quando os pins estão no mesmo ponto, para escolher um da lista.
+            </p>
+            <p className="mt-1.5">
+              <strong>Anel tracejado</strong> = pin de área (habitat de animal ou
+              loja): a fonte dá a área, não um ponto exato — procura ao redor do
+              pin e confere a referência na ficha. Seta no selo = o local continua
+              fora do recorte (cada pin fica individual na borda, com a seta e
+              a cor do grupo; os do mesmo canto abrem em leque com linha guia).
+              Arrasta para mover; pinça ou Zoom para
+              aproximar até as casas; no zoom fundo entra o satélite. Os{" "}
+              <strong>nomes de lugares</strong> (cidade/bairro no zoom afastado;
+              ruas, marcos e lojas no fundo) valem nas duas camadas — o botão{" "}
+              <strong>Aa</strong> liga e desliga.
+            </p>
+            {dense && (
+              <p className="mt-1.5">
+                Na camada <strong>Tudo</strong>, a cor do selo redondo é o grupo
+                (legenda nos chips acima do mapa) e o número é o item dentro da
+                camada dele. A pílula escura é contagem de grupo: borda branca
+                mistura grupos, borda colorida é de um grupo só.
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => setHelpOpen(false)}
+              className="mt-2 min-h-10 rounded-full border border-white/40 px-3 text-xs font-extrabold"
+            >
+              Fechar ajuda
+            </button>
+          </div>
+        )}
+        {areaNotice && (
+          <span
+            role="status"
+            className="absolute left-1/2 top-14 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--accent)] bg-black/75 px-3.5 py-1.5 text-sm font-extrabold text-white backdrop-blur-sm"
+          >
+            Região: {areaNotice}
+          </span>
+        )}
+        <div
+          className="absolute bottom-8 left-2.5 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/65 backdrop-blur-sm"
+          data-map-control
+          role="group"
+          aria-label="Camada do mapa no zoom fundo"
+        >
+          {(
+            [
+              { key: "satelite", label: "Satélite" },
+              { key: "jogo", label: "Mapa" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              aria-pressed={mapLayer === opt.key}
+              onClick={() => chooseMapLayer(opt.key)}
+              className={`h-9 min-h-9 px-2 text-[10px] font-extrabold ${
+                mapLayer === opt.key
+                  ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                  : "text-white"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <span className="absolute bottom-2 left-2.5 z-10 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold text-white/85">
+          {satActive
+            ? "Satélite: tiles GTADB · map.gtadb.org"
+            : "Mapa: tiles GTADB · map.gtadb.org"}
+        </span>
+        {view && size && pxPerM > 0 && (
+          <span aria-hidden className={`absolute left-2.5 z-10 flex flex-col items-start gap-0.5 text-[9px] font-bold text-white/95 ${focused ? "top-[52px]" : "top-2.5"}`}>
+            <span className="rounded bg-black/55 px-1.5 py-px">{scaleBarM >= 1000 ? `${scaleBarM / 1000} km` : `${scaleBarM} m`}</span>
+            <span className="block h-[5px] rounded-sm border border-white/90 bg-black/40" style={{ width: Math.max(18, scaleBarM * pxPerM) }} />
+          </span>
+        )}
+      </div>
+      {/* Explicação do mapa só sob demanda, no botão "?" sobre o mapa. */}
+    </div>
+  );
+}
+
+/* ---------------- Navegação, estado persistido e foco ----------------
+   Bloco reconstruído em 2026-12-14 a partir do bundle publicado e dos
+   usos no restante do arquivo, após uma edição apagar o trecho entre o
+   GameMap e o catálogo genérico. Comportamento e textos preservados. */
+
+const TABS: Array<{ key: Tab; label: string; icon: typeof Home }> = [
+  { key: "geral", label: "Início", icon: Home },
+  { key: "capitulos", label: "Capítulos", icon: BookOpen },
+  { key: "mapa", label: "Mapa", icon: MapIcon },
+  { key: "colecionaveis", label: "Colecionáveis", icon: Layers },
+  { key: "operacoes", label: "Operações", icon: Landmark },
+  { key: "armas", label: "Armas", icon: Crosshair },
+  { key: "garagem", label: "Garagem", icon: Car },
+  { key: "dinheiro", label: "Dinheiro", icon: Wallet },
+  { key: "atividades", label: "Atividades", icon: Dumbbell },
+  { key: "animais", label: "Animais", icon: PawPrint },
+  { key: "eventos", label: "Eventos & Estilo", icon: Shirt },
+  { key: "personagem", label: "Personagem", icon: Users },
+  { key: "trofeus", label: "Troféus & Cheats", icon: Trophy },
+  { key: "cem", label: "100%", icon: Flag },
+  { key: "final", label: "Final", icon: Play },
+];
+
+const NAV_GROUPS: Array<{ label: string; tabs: Tab[] }> = [
+  { label: "Principal", tabs: ["geral", "mapa", "colecionaveis", "capitulos"] },
+  { label: "Jogar", tabs: ["final", "atividades", "eventos"] },
+  { label: "Colecionar", tabs: ["animais", "armas"] },
+  { label: "Economia", tabs: ["operacoes", "dinheiro", "garagem"] },
+  { label: "Progresso", tabs: ["cem", "trofeus", "personagem"] },
+];
+
+const BOTTOM_NAV: Array<{ key: Tab; label: string; icon: typeof Home }> = [
+  { key: "geral", label: "Início", icon: LayoutGrid },
+  { key: "mapa", label: "Mapa", icon: MapIcon },
+  { key: "colecionaveis", label: "Colecionáveis", icon: Layers },
+  { key: "capitulos", label: "Capítulos", icon: BookOpen },
+];
+
+const LAYER_TAB: Record<CatalogLayer, Tab> = {
+  operacoes: "operacoes",
+  bancos: "operacoes",
+  vaults: "operacoes",
+  "armas-padrao": "armas",
+  "armas-unicas": "armas",
+  "lojas-armas": "armas",
+  standouts: "garagem",
+  garagens: "garagem",
+  corridas: "atividades",
+  "race-challenges": "atividades",
+  tiro: "atividades",
+  sinuca: "atividades",
+  campos: "atividades",
+  fliperamas: "atividades",
+  academias: "atividades",
+  pesca: "atividades",
+  challenges: "atividades",
+  animais: "animais",
+  snapmatic: "animais",
+  strangers: "eventos",
+  styles: "eventos",
+  bonus: "personagem",
+  trofeus: "trofeus",
+  cheats: "trofeus",
+};
+
+type RouteMode = "proximidade" | "guia";
+
+interface PendingCrossRegion {
+  itemId: string;
+  targetArea: MapArea;
+  place: string;
+  kind: "next" | "prev" | "advance" | "done-next";
+}
+
+interface ContinueInfo {
+  tab: Tab;
+  title: string;
+  detail: string;
+  colType?: CollectibleType;
+  colArea?: MapArea;
+  colSelectedId?: string | null;
+  area?: MapArea;
+  selectedId?: string | null;
+  catalogItemId?: string | null;
+  // Camada do Mapa onde parou (Segredos ou Tudo) e item em foco no Tudo.
+  mapMode?: "segredos" | "tudo";
+  tudoSelectedId?: string | null;
+}
+
+const TAB_STORAGE_KEY = "detonado-leonida-ultima-aba";
+const CONTINUE_STORAGE_KEY = "detonado-leonida-continuar";
+const PERSISTED_STORAGE_KEY = "detonado-leonida-estado-v1";
+
+const PERSISTED_TAB_KEYS = new Set<string>(TABS.map((t) => t.key));
+const PERSISTED_AREA_KEYS = new Set<string>(MAP_AREAS);
+const PERSISTED_COL_TYPE_KEYS = new Set<string>([
+  "cartas", "flamingos", "stunt-jumps", "pontes", "knife", "base", "subaq",
+  "drones", "meditacoes", "kenton", "waink", "tattoo", "revistas", "decks",
+]);
+const PERSISTED_LAYER_KEYS = new Set<string>([
+  "operacoes", "bancos", "vaults", "armas-padrao", "armas-unicas",
+  "lojas-armas", "standouts", "garagens", "corridas", "race-challenges",
+  "tiro", "sinuca", "campos", "fliperamas", "academias", "pesca",
+  "challenges", "animais", "snapmatic", "trofeus", "cheats", "bonus",
+  "strangers", "styles",
+]);
+const PERSISTED_CATEGORY_KEYS = new Set<string>([
+  "todas", "Easter egg", "Curiosidade", "Recompensa", "Colecionável", "Carro",
+  "Alerta",
+]);
+const PERSISTED_STATE_FILTER_KEYS = new Set<string>([
+  "todos", "pendente", "feito", "perdi", "disponivel", "talvez-perdido",
+  "capitulo-3",
+]);
+const PERSISTED_ITEM_STATE_KEYS = new Set<string>(["todos", "pendente", "feito", "perdi"]);
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function cleanString(value: unknown, max = 200): string | undefined {
+  return typeof value === "string" && value.length <= max ? value : undefined;
+}
+
+function cleanId(value: unknown): string | null | undefined {
+  if (value === null) return null;
+  return typeof value === "string" && /^[a-z0-9-_]{1,80}$/.test(value)
+    ? value
+    : undefined;
+}
+
+function cleanChapter(value: unknown): number | undefined {
+  return typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= 5
+    ? value
+    : undefined;
+}
+
+function cleanEnum<T extends string>(
+  value: unknown,
+  allowed: Set<string>,
+): T | undefined {
+  return typeof value === "string" && allowed.has(value)
+    ? (value as T)
+    : undefined;
+}
+
+interface PersistedState {
+  tab?: Tab;
+  area?: MapArea;
+  stateFilter?: StateFilter;
+  category?: Category | "todas";
+  mapQuery?: string;
+  selectedId?: string | null;
+  // Camada do Mapa: "segredos" (de sempre) ou "tudo" (todos os pins da
+  // região), com grupos ligados, filtro de estado, busca e foco próprios.
+  mapMode?: "segredos" | "tudo";
+  tudoGroups?: TudoGroup[];
+  tudoState?: "todos" | ItemState;
+  tudoQuery?: string;
+  tudoSelectedId?: string | null;
+  colType?: CollectibleType;
+  colArea?: MapArea;
+  colQuery?: string;
+  colGroup?: string;
+  colState?: "todos" | ItemState;
+  colSelectedId?: string | null;
+  colRouteMode?: RouteMode;
+  playerChapter?: number;
+  currentMission?: { chapter: number; name: string } | null;
+  catalog?: Record<
+    string,
+    {
+      layerKey: CatalogLayer;
+      area: MapArea;
+      query: string;
+      group: string;
+      stateFilter: "todos" | ItemState;
+      selectedId: string | null;
+      routeMode: RouteMode;
+      tab?: Tab;
+    }
+  >;
+}
+
+function sanitizePersisted(value: unknown): PersistedState | null {
+  if (!isRecord(value)) return null;
+  if ("tab" in value && !cleanEnum<Tab>(value.tab, PERSISTED_TAB_KEYS)) {
+    return null;
+  }
+  const out: PersistedState = {};
+  out.tab = cleanEnum<Tab>(value.tab, PERSISTED_TAB_KEYS);
+  out.area = cleanEnum<MapArea>(value.area, PERSISTED_AREA_KEYS);
+  out.stateFilter = cleanEnum<StateFilter>(
+    value.stateFilter,
+    PERSISTED_STATE_FILTER_KEYS,
+  );
+  out.category = cleanEnum<Category | "todas">(
+    value.category,
+    PERSISTED_CATEGORY_KEYS,
+  );
+  out.mapQuery = cleanString(value.mapQuery);
+  out.selectedId = cleanId(value.selectedId);
+  out.mapMode =
+    value.mapMode === "tudo" || value.mapMode === "segredos"
+      ? value.mapMode
+      : undefined;
+  if (Array.isArray(value.tudoGroups)) {
+    const allowed = new Set<string>(TUDO_GROUPS.map((g) => g.key));
+    out.tudoGroups = value.tudoGroups.filter(
+      (g): g is TudoGroup => typeof g === "string" && allowed.has(g),
+    );
+  }
+  out.tudoState = cleanEnum<"todos" | ItemState>(
+    value.tudoState,
+    PERSISTED_ITEM_STATE_KEYS,
+  );
+  out.tudoQuery = cleanString(value.tudoQuery);
+  out.tudoSelectedId = cleanId(value.tudoSelectedId);
+  out.colType = cleanEnum<CollectibleType>(
+    value.colType,
+    PERSISTED_COL_TYPE_KEYS,
+  );
+  out.colArea = cleanEnum<MapArea>(value.colArea, PERSISTED_AREA_KEYS);
+  out.colQuery = cleanString(value.colQuery);
+  out.colGroup = cleanString(value.colGroup, 80);
+  out.colState = cleanEnum<"todos" | ItemState>(
+    value.colState,
+    PERSISTED_ITEM_STATE_KEYS,
+  );
+  out.colSelectedId = cleanId(value.colSelectedId);
+  out.colRouteMode =
+    value.colRouteMode === "proximidade" || value.colRouteMode === "guia"
+      ? value.colRouteMode
+      : undefined;
+  out.playerChapter = cleanChapter(value.playerChapter);
+  if (value.currentMission === null) {
+    out.currentMission = null;
+  } else if (isRecord(value.currentMission)) {
+    const chapter = cleanChapter(value.currentMission.chapter);
+    const name = cleanString(value.currentMission.name, 120);
+    if (chapter && name) out.currentMission = { chapter, name };
+  }
+  if (isRecord(value.catalog)) {
+    const catalog: NonNullable<PersistedState["catalog"]> = {};
+    for (const [key, raw] of Object.entries(value.catalog)) {
+      if (key.length > 80 || !isRecord(raw)) continue;
+      const layerKey = cleanEnum<CatalogLayer>(
+        raw.layerKey,
+        PERSISTED_LAYER_KEYS,
+      );
+      const area = cleanEnum<MapArea>(raw.area, PERSISTED_AREA_KEYS);
+      if (!layerKey || !area) continue;
+      catalog[key] = {
+        layerKey,
+        area,
+        query: cleanString(raw.query) ?? "",
+        group: cleanString(raw.group, 80) ?? "todos",
+        stateFilter:
+          cleanEnum<"todos" | ItemState>(
+            raw.stateFilter,
+            PERSISTED_ITEM_STATE_KEYS,
+          ) ?? "todos",
+        selectedId: cleanId(raw.selectedId) ?? null,
+        routeMode: raw.routeMode === "guia" ? "guia" : "proximidade",
+        tab: cleanEnum<Tab>(raw.tab, PERSISTED_TAB_KEYS),
+      };
+    }
+    out.catalog = catalog;
+  }
+  return out;
+}
+
+function loadPersistedState(): PersistedState {
+  try {
+    const raw = window.localStorage.getItem(PERSISTED_STORAGE_KEY);
+    if (!raw) return {};
+    const clean = sanitizePersisted(JSON.parse(raw) as unknown);
+    if (clean) return clean;
+    window.localStorage.removeItem(PERSISTED_STORAGE_KEY);
+    window.localStorage.removeItem(TAB_STORAGE_KEY);
+  } catch {
+    try {
+      window.localStorage.removeItem(PERSISTED_STORAGE_KEY);
+      window.localStorage.removeItem(TAB_STORAGE_KEY);
+    } catch {
+      // sem localStorage: abre no Início
+    }
+  }
+  return {};
+}
+
+const PERSISTED: PersistedState =
+  typeof window !== "undefined" ? loadPersistedState() : {};
+
+function savePersistedState(patch: Partial<PersistedState>) {
+  try {
+    const current = loadPersistedState();
+    window.localStorage.setItem(
+      PERSISTED_STORAGE_KEY,
+      JSON.stringify({ ...current, ...patch }),
+    );
+  } catch {
+    // persistir estado é conveniência; nunca bloqueia a navegação
+  }
+}
+
+function pageScrollY(): number {
+  try {
+    const root = document.querySelector(".hatch-space-root");
+    return Math.max(
+      window.scrollY || 0,
+      document.scrollingElement?.scrollTop ?? 0,
+      root?.scrollTop ?? 0,
+    );
+  } catch {
+    return 0;
+  }
+}
+
+function scrollPageTo(top: number, smooth = false) {
+  try {
+    const behavior = smooth ? "smooth" : "auto";
+    document
+      .querySelector(".hatch-space-root")
+      ?.scrollTo({ top, behavior: behavior as ScrollBehavior });
+    document.scrollingElement?.scrollTo({
+      top,
+      behavior: behavior as ScrollBehavior,
+    });
+    window.scrollTo({ top, behavior: behavior as ScrollBehavior });
+  } catch {
+    // rolagem é conveniência
+  }
+}
+
+function scrollToAnchor(anchor: string) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const els = document.querySelectorAll(`[data-anchor="${anchor}"]`);
+      for (const el of Array.from(els)) {
+        if ((el as HTMLElement).offsetParent !== null || el === document.body) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+      els[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }),
+  );
+}
+
+function tabInfo(key: Tab) {
+  return TABS.find((t) => t.key === key) ?? TABS[0]!;
+}
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+const ALERT_IDS = [
+  "c3-snapmatic", "c3-laptop", "c3-revistas-bayside", "c3-yago", "c3-shayna",
+  "c3-monty", "c3-gil", "c3-halifax", "c3-cartel",
+];
+// Versão pública: ninguém começa com item pré-marcado.
+const DEFAULT_DONE_IDS: string[] = [];
+const DEFAULT_LOST_IDS: string[] = [];
+const POST_1010_WARNING_IDS = new Set([
+  "vc-mural-rockridge", "vc-mural-piker", "vc-mural-newquay",
+  "vc-mural-crosstown", "vc-mural-ocean", "vc-southside",
+]);
+const MURAL_1010_IDS = [
+  "vc-mural-rockridge", "vc-mural-piker", "vc-mural-newquay",
+  "vc-mural-crosstown", "vc-mural-ocean",
+];
+
+// Cadeia 1010: marcar o post/murais/Cheetah sincroniza o passo
+// correspondente da "Ordem segura — Capítulo 3" (e vice-versa).
+function chain1010Writes(
+  itemId: string,
+  state: ItemState,
+  doneIds: Set<string>,
+): Array<{ itemId: string; state: ItemState }> {
+  const stepState: ItemState = state === "feito" ? "feito" : "pendente";
+  if (itemId === "ordem-cap3-2") {
+    return [
+      { itemId: "c3-snapmatic", state: stepState },
+      { itemId, state: stepState },
+    ];
+  }
+  if (itemId === "ordem-cap3-3") {
+    return [
+      ...MURAL_1010_IDS.map((id) => ({ itemId: id, state: stepState })),
+      { itemId, state: stepState },
+    ];
+  }
+  if (itemId === "ordem-cap3-4") {
+    return [
+      { itemId: "vc-southside", state: stepState },
+      { itemId, state: stepState },
+    ];
+  }
+  if (itemId === "c3-snapmatic") {
+    return [
+      { itemId, state },
+      { itemId: "ordem-cap3-2", state: stepState },
+    ];
+  }
+  if (MURAL_1010_IDS.includes(itemId)) {
+    const all = MURAL_1010_IDS.every((id) =>
+      id === itemId ? state === "feito" : doneIds.has(id),
+    );
+    return [
+      { itemId, state },
+      { itemId: "ordem-cap3-3", state: all ? "feito" : "pendente" },
+    ];
+  }
+  if (itemId === "vc-southside") {
+    return [
+      { itemId, state },
+      { itemId: "ordem-cap3-4", state: stepState },
+    ];
+  }
+  return [{ itemId, state }];
+}
+
+const ORDEM_CAP3: Array<{
+  id: string;
+  text: string;
+  links: Array<{ itemId: string; label: string }>;
+}> = [
+  { id: "ordem-cap3-1", text: "Salvar num slot separado agora.", links: [] },
+  {
+    id: "ordem-cap3-2",
+    text: "Ler o post 1010 no Snapmatic logo após Dealer's Choice, antes de qualquer mural (foto antes de ler não conta).",
+    links: [{ itemId: "c3-snapmatic", label: "Ficha do post 1010" }],
+  },
+  {
+    id: "ordem-cap3-3",
+    text: "Fotografar os 5 murais (Rockridge, Downtown ×2, Crosstown, Ocean Beach).",
+    links: [
+      { itemId: "vc-mural-rockridge", label: "Rockridge" },
+      { itemId: "vc-mural-piker", label: "Downtown · Piker" },
+      { itemId: "vc-mural-newquay", label: "Downtown · New Quay" },
+      { itemId: "vc-mural-crosstown", label: "Crosstown" },
+      { itemId: "vc-mural-ocean", label: "Ocean Beach" },
+    ],
+  },
+  {
+    id: "ordem-cap3-4",
+    text: "Pegar o Cheetah na Southside Storage (código 1010) e decidir: registrar ou vender sem registrar.",
+    links: [{ itemId: "vc-southside", label: "Southside no mapa" }],
+  },
+  {
+    id: "ordem-cap3-5",
+    text: "Race Against Yago e Pick Up Shayna quando a ampulheta aparecer.",
+    links: [
+      { itemId: "c3-yago", label: "Race Against Yago" },
+      { itemId: "c3-shayna", label: "Pick Up Shayna" },
+    ],
+  },
+  {
+    id: "ordem-cap3-6",
+    text: "Salvar antes de The Missing Link (pistola 1922 do Monty) e de Safe Word (Kalinga .50 do Gil).",
+    links: [
+      { itemId: "c3-monty", label: "Pistola do Monty" },
+      { itemId: "c3-gil", label: "Kalinga .50 do Gil" },
+    ],
+  },
+  {
+    id: "ordem-cap3-7",
+    text: "Pegar as revistas de Bayside (Passion B.C. no banheiro; Two Pricks in the Bush na sala) antes da mudança / de The Cartel Heist.",
+    links: [{ itemId: "c3-revistas-bayside", label: "Ficha das revistas" }],
+  },
+  {
+    id: "ordem-cap3-8",
+    text: "Save separado antes de Hidden Charges e de The Cartel Heist.",
+    links: [{ itemId: "c3-cartel", label: "Ficha do save / limpeza" }],
+  },
+];
+
+const COLLECTIBLE_TYPES: Array<{
+  key: CollectibleType;
+  label: string;
+  color: string;
+  goal: string;
+  goalCount: number;
+  how: string;
+}> = [
+  { key: "cartas", label: "Cartas", color: "#ffd166", goal: "15 de 18 conjuntos completos", goalCount: 15, how: "480 cartas em 18 conjuntos (477 com local publicado; as 3 Ed Comics sem local ficam sem pin e fora da conta). Para o 100% bastam 15 conjuntos — pulando três conjuntos de 36, fecha com 372 cartas. A carta conta ao pegar e continua contando depois de vender em penhor. Troféu Don't Touch My Deck: completar quaisquer 3 conjuntos (caminho curto: Backyard Wrestling, com 12, Delights, com 18, e um de 24). As 3 cartas do Starlet Motel (Vicki, Victor Maravilla e Bryson Powers) têm segunda cópia recuperável — cada uma mostra os dois pins. ⚠️ Guias divergem: um confirma os segundos locais; outro trata o Victor Maravilla como perdível no capítulo 2. Nenhum conjunto bloqueia o 100%." },
+  { key: "flamingos", label: "Flamingos", color: "#ff7ab6", goal: "100 de 125", goalCount: 100, how: "Flamingos rosa de jardim com cocaína dentro: bico preto-e-branco quebra (bico preto-e-amarelo é decoração). Atire no corpo e pegue o pacote Half Brick (cerca de US$ 600; melhor preço relatado é com o Tyrone em La Perle, a partir do capítulo 3). O jogo não marca no mapa. Quebrar 50 libera o cheat Inflatable Flamingo. Dá para pular 25 — Mariana, Vice-Dale e Kelly somam 95. ⚠️ A numeração é convenção dos guias, não do jogo." },
+  { key: "stunt-jumps", label: "Stunt Jumps", color: "#c792ff", goal: "Stunts: 300 de 397", goalCount: 300, how: "130 saltos de veículo nomeados. Os 397 stunts contam juntos, misturando os 4 tipos: quaisquer 300 fecham a meta do 100% e quaisquer 250 dão o troféu Cunning Stunts. Como os aéreos somam 267, o 100% exige no mínimo 33 saltos de veículo. O desafio opcional de cada salto não é necessário. ⚠️ The Hog House (nº 86) não tem local descrito nos guias; relatos dizem que o La Perle Parking Lot (nº 65) está bloqueado por obra." },
+  { key: "pontes", label: "Voos sob pontes", color: "#7ac7ff", goal: "Stunts: 300 de 397", goalCount: 300, how: "202 voos sob pontes e viadutos — o tipo mais rápido de acumular stunts (300 para o 100%, 250 para o troféu Cunning Stunts). Voe de avião ou helicóptero por baixo da estrutura nomeada. Distribuição: Vice-Dale 67, Kelly 51, Mariana 35, Leonard 32 e Lummox 17." },
+  { key: "knife", label: "Knife Flights", color: "#6ee7d8", goal: "Stunts: 300 de 397", goalCount: 300, how: "40 voos de faca entre prédios, todos em Vice City e Vice Beach (31 mais 9). Avião pequeno de lado, com as asas na vertical. Contam para os 300 stunts do 100%." },
+  { key: "base", label: "Base Jumps", color: "#a8e063", goal: "Stunts: 300 de 397", goalCount: 300, how: "25 saltos de paraquedas de mastros, telhados e montanhas: passe pelos anéis e pouse no alvo (conta mesmo errando o tempo). Vice-Dale 22, Kelly 1 e Lummox 2. Três dividem o Tequesta Tides e dois, as Arcadia Towers — dá para encadear. Contam para os 300 stunts do 100%." },
+  { key: "subaq", label: "Subaquáticas", color: "#4dd0e1", goal: "33 de 33 (sem folga)", goalCount: 33, how: "Todas as 33 são exigidas no 100%. Vá de barco, vista o equipamento de mergulho (na popa do barco amarelo do Kenton e no barco do Jason) e desça até o local — chegar já registra. Os pins desta camada são exatos, convertidos das coordenadas do jogo. Tubarões patrulham alguns pontos; a defesa é o arpão Arras, de Island Dreams. Seis naufrágios do Kenton contam aqui também." },
+  { key: "drones", label: "Drones Top Fun", color: "#ffb340", goal: "42 de 42 (28 tempos vencidos + 14 conclusões)", goalCount: 42, how: "14 vans Top Fun, 3 provas cada. Vença o tempo da prova 1 para abrir a 2, e o da 2 para abrir a 3; a 3 só precisa terminar. Prêmios de US$ 750, US$ 1.500 e US$ 3.000 por van — US$ 73.500 no total. Troféu Top Fun: vencer 1 prova em cada van. ⚠️ Guias divergem na taxa de entrada: US$ 250 por van ou US$ 500 pelo QR. Táxi chega a todas, menos Dalton Island." },
+  { key: "meditacoes", label: "Meditações", color: "#b39ddb", goal: "15 de 18 sessões", goalCount: 15, how: "10 pontos, 18 sessões: a varanda da casa do Jason (capítulo 1, 1 sessão), oito pontos ao ar livre com Jason e Lucia (16) e Ascent Mountain no fim (1). Cada sessão aumenta o Focus para sempre. Troféu Positive Mental Attitude ao marcar 17 sessões — a da varanda não é exigida. ⚠️ Se você pulou a varanda, guias relatam um ponto substituto a leste de Port Gellhorn no capítulo 2: nada do 100% nem do troféu se perde." },
+  { key: "kenton", label: "Conjuntos do Kenton", color: "#e8c872", goal: "5 de 7 conjuntos", goalCount: 5, how: "41 relíquias em 7 conjuntos de mergulho, que abrem com Island Dreams. Detector de metais na roda de armas: gire devagar — verde indica a direção do tesouro; baús enterrados abrem com L2+R2 e X/A. Venda no balcão do Kenton em Key Lento (cerca de US$ 200 cada); entregar um lote libera os próximos locais. Nada é perdível. ⚠️ Bobcat Dive Site e Belpoint Strait abrem mais tarde, depois de Maritime Dispute no capítulo 3, segundo parte dos guias." },
+  { key: "waink", label: "Escaneamentos WAiNK", color: "#8be9a8", goal: "100 de 108", goalCount: 100, how: "31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Peewees e 15 No Flusher Tags: 108 no total. Escanear 100 dá o troféu You WAiNKer! e fecha a meta do 100%. Atalho: Landmarks, Curiosities, Sculptures e Peewees somam 93 — só 7 tags fecham os 100, então deixe as tags por último. ⚠️ Um guia lista 23 No Flusher Tags, então o total é disputado. A arte do Ahol e os murais 1010 não contam aqui." },
+  { key: "tattoo", label: "Revistas de tatuagem", color: "#ff9e7a", goal: "Dentro dos 70 estilos de 79", goalCount: 17, how: "17 revistas para escanear com o WAiNK (D-pad ↑, mire e segure R1/RB); cada uma libera desenhos nos 11 estúdios e conta para os estilos descobertos (70 de 79 para o 100%). A ordem da lista é do sul para o norte: uma viagem coleta todas." },
+  { key: "revistas", label: "Revistas e livros", color: "#f2e6a2", goal: "30 de 34", goalCount: 30, how: "27 publicações e 7 Book Swaps: 34 no total, e 30 bastam. Cada título só precisa ser lido uma vez e cópias contam — os locais listados são os permanentes. ⚠️ A Wizard Wang só tem a cópia do Starlet Motel (capítulo 2) detalhada nos guias; por isso a lista mostra 35 itens para uma meta de 30 de 34." },
+  { key: "decks", label: "Cartões do Bret", color: "#d7a86e", goal: "15 de 15 (sem folga)", goalCount: 15, how: "Cartões de caça do Bret Vogel (Target Decks — não são decks de skate): encomendas de animais, só com o Jason, a partir de Veteran Hunted no capítulo 2. O Bret manda um cartão por vez, por mensagem. Só aceita carcaças em bom estado (Good ou Pristine): use a arma certa do cartão e atire nos pontos vermelhos do Focus. Total de cerca de US$ 94 mil com carcaças perfeitas, mais o Bret's Rebel no cartão 15. Troféu Fair Game ao caçar o primeiro animal único." },
+];
+
+const COLLECTIBLE_FICHA: Record<CollectibleType, { fazer: string; cem: string }> = {
+  cartas: { fazer: "Pegue a carta neste local. Vender depois em penhor não tira da coleção.", cem: "Conta para completar este conjunto — o 100% pede 15 dos 18 conjuntos, então dá para pular 3 conjuntos inteiros." },
+  flamingos: { fazer: "Atire no flamingo de bico preto-e-branco e pegue o pacote que cai (bico preto-e-amarelo é só decoração).", cem: "Conta para os 100 flamingos (de 125) que o 100% pede." },
+  "stunt-jumps": { fazer: "Passe de veículo pela rampa e complete o salto. O desafio opcional de cada salto não é necessário.", cem: "Conta para os 300 stunts do 100% (de 397 no total, misturando saltos, voos sob pontes, knife flights e base jumps)." },
+  pontes: { fazer: "Voe de avião ou helicóptero por baixo desta estrutura.", cem: "Conta para os 300 stunts do 100% (de 397 no total, misturando saltos, voos sob pontes, knife flights e base jumps)." },
+  knife: { fazer: "Voe de avião pequeno de lado, com as asas na vertical, entre os prédios.", cem: "Conta para os 300 stunts do 100% (de 397 no total, misturando saltos, voos sob pontes, knife flights e base jumps)." },
+  base: { fazer: "Pule de paraquedas, passe pelos anéis e pouse no alvo (conta mesmo errando o tempo).", cem: "Conta para os 300 stunts do 100% (de 397 no total, misturando saltos, voos sob pontes, knife flights e base jumps)." },
+  subaq: { fazer: "Vá de barco, vista o equipamento de mergulho e desça até o local — chegar já registra.", cem: "Conta para o 100% — precisa das 33, sem folga." },
+  drones: { fazer: "Na van Top Fun, pilote o drone nesta prova. Nas provas 1 e 2, vença o tempo par para abrir a próxima; a prova 3 só precisa terminar.", cem: "Conta para o 100% — precisa das 42 provas (28 tempos par + 14 conclusões)." },
+  meditacoes: { fazer: "Sente-se no ponto e medite: segure L2+R2 para inspirar e solte para expirar, com os analógicos centrados.", cem: "Conta para as 15 sessões (de 18) que o 100% pede. Cada sessão também aumenta o Focus para sempre." },
+  kenton: { fazer: "Mergulhe e procure com o detector de metais (na roda de armas): gire devagar — verde indica a direção do tesouro. Depois venda a relíquia ao Kenton em Key Lento.", cem: "Conta para completar este conjunto — o 100% pede 5 dos 7 conjuntos do Kenton." },
+  waink: { fazer: "Escaneie com o WAiNK: D-pad ↑ para abrir, mire e segure R1/RB.", cem: "Conta para os 100 scans (de 108) que o 100% pede." },
+  tattoo: { fazer: "Escaneie a revista com o WAiNK (D-pad ↑, mire e segure R1/RB) para liberar o desenho nos estúdios de tatuagem.", cem: "Conta para os 70 estilos descobertos (de 79) que o 100% pede." },
+  revistas: { fazer: "Leia a publicação neste local. Cada título só precisa ser lido uma vez — cópias em outros lugares também contam.", cem: "Conta para as 30 publicações lidas (de 34) que o 100% pede." },
+  decks: { fazer: "Cace os animais do cartão (só com o Jason) e entregue as carcaças em bom estado (Good/Pristine) na Killtelligence Provisions do Bret.", cem: "Conta para o 100% — precisa dos 15 cartões do Bret, sem folga." },
+};
+
+const STUNT_TYPES: CollectibleType[] = ["stunt-jumps", "pontes", "knife", "base"];
+
+interface CollectibleLocation {
+  area: MapArea;
+  x: number;
+  y: number;
+  label: string;
+  place: string;
+  alt: boolean;
+}
+
+function collectibleLocations(item: Collectible): CollectibleLocation[] {
+  if (item.noLocation) return [];
+  return [
+    {
+      area: item.area,
+      x: item.x,
+      y: item.y,
+      label: "pin principal",
+      place: AREAS[item.area].label,
+      alt: false,
+    },
+    ...(item.altPins ?? []).map((pin) => ({ ...pin, alt: true })),
+  ];
+}
+
+function locationInArea(
+  item: Collectible,
+  area: MapArea,
+): CollectibleLocation | undefined {
+  return collectibleLocations(item).find((loc) => loc.area === area);
+}
+
+function pinDistancePct(
+  area: MapArea,
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+): number {
+  return Math.hypot(b.x - a.x, (b.y - a.y) * MAP_RATIO[area]);
+}
+
+function formatPinDistance(dist: number): string {
+  if (dist < 0.05) return "~<0,1% da largura do mapa";
+  return `~${dist.toFixed(1).replace(".", ",")}% da largura do mapa`;
+}
+
+function chipBtnClass(active: boolean): string {
+  return `min-h-11 rounded-full border px-3.5 py-2 text-sm font-bold ${
+    active
+      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+      : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+  }`;
+}
+
+const CARD_CLASS =
+  "rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5";
+
+/* ---------------- Camada "Tudo" do Mapa ----------------
+   Todos os pins da região de uma vez: segredos + 14 tipos de
+   colecionável + camadas do catálogo com pin (operações/bancos/vaults,
+   armas únicas e lojas, animais, atividades com local, strangers,
+   garagens/Standouts, bônus). Mesmos ids, mesmas coordenadas e mesmo
+   número de selo da camada de origem; a cor passa a ser a do grupo.
+   Itens atrás de spoiler fechado não entram (nem o nome vaza). */
+type TudoGroup =
+  | "segredos"
+  | "colecionaveis"
+  | "operacoes"
+  | "armas"
+  | "animais"
+  | "atividades"
+  | "outros";
+
+const TUDO_GROUPS: Array<{ key: TudoGroup; label: string; color: string }> = [
+  { key: "segredos", label: "Segredos", color: "#2ee6a8" },
+  { key: "colecionaveis", label: "Colecionáveis", color: "#ffd166" },
+  { key: "operacoes", label: "Operações", color: "#ff5a4e" },
+  { key: "armas", label: "Armas", color: "#7ac7ff" },
+  { key: "animais", label: "Animais", color: "#a3e635" },
+  { key: "atividades", label: "Atividades", color: "#c792ff" },
+  { key: "outros", label: "Outros", color: "#f472b6" },
+];
+
+const TUDO_GROUP_COLOR: Record<TudoGroup, string> = Object.fromEntries(
+  TUDO_GROUPS.map((g) => [g.key, g.color]),
+) as Record<TudoGroup, string>;
+
+function tudoGroupOfLayer(layer: CatalogLayer): TudoGroup {
+  switch (layer) {
+    case "operacoes":
+    case "bancos":
+    case "vaults":
+      return "operacoes";
+    case "armas-unicas":
+    case "armas-padrao":
+    case "lojas-armas":
+      return "armas";
+    case "animais":
+    case "snapmatic":
+      return "animais";
+    case "corridas":
+    case "race-challenges":
+    case "tiro":
+    case "sinuca":
+    case "campos":
+    case "fliperamas":
+    case "academias":
+    case "pesca":
+    case "challenges":
+      return "atividades";
+    default:
+      return "outros";
+  }
+}
+
+const CATALOG_LAYER_LABEL: Record<CatalogLayer, string> = {
+  operacoes: "Operações ilegais",
+  bancos: "Bancos pequenos",
+  vaults: "Cofres grandes",
+  "armas-unicas": "Armas únicas",
+  "armas-padrao": "Armas padrão",
+  "lojas-armas": "Lojas de armas",
+  standouts: "Standouts",
+  garagens: "Garagens e casas",
+  corridas: "Corridas",
+  "race-challenges": "Provas contra o relógio",
+  tiro: "Estandes de tiro",
+  sinuca: "Sinuca",
+  campos: "Golfe & minigolfe",
+  fliperamas: "Video games",
+  academias: "Academias",
+  pesca: "Pesca",
+  challenges: "Desafios",
+  animais: "Animais (compêndio)",
+  snapmatic: "Snapmatic Animals",
+  strangers: "Strangers & Freaks",
+  styles: "Estilos",
+  bonus: "Bônus permanentes",
+  trofeus: "Troféus",
+  cheats: "Cheats",
+};
+
+interface TudoEntry {
+  key: string;
+  id: string;
+  kind: "segredo" | "colecionavel" | "catalogo";
+  group: TudoGroup;
+  title: string;
+  where: string;
+  // "Cartas · Backyard Wrestling", "Operações ilegais · Kingfishers"…
+  sub: string;
+  area: MapArea;
+  x: number;
+  y: number;
+  // Número do selo na camada de origem (pin do segredo, posição do
+  // item na lista da camada na região).
+  label: string;
+  zone?: boolean;
+  // Referência sem checklist (loja de armas): só mapa e ficha.
+  reference?: boolean;
+  genericKey?: string;
+  // Texto da ficha já montado nos campos curtos do padrão.
+  detail: string;
+  meta?: string;
+  note?: string;
+  subitems?: Array<{ id: string; label: string }>;
+  linkItemId?: string;
+  linkLabel?: string;
+}
+
+// Dobra só no celular: no desktop o conteúdo fica sempre visível.
+function MobileFold({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={className}>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="flex min-h-11 items-center gap-1.5 py-2 text-sm font-extrabold text-[var(--accent)] sm:hidden"
+      >
+        <span aria-hidden>{open ? "▾" : "▸"}</span>
+        {label}
+      </button>
+      <div className={open ? "block" : "hidden sm:block"}>{children}</div>
+    </div>
+  );
+}
+
+function HomeAccordion({
+  title,
+  sub,
+  children,
+}: {
+  title: string;
+  sub?: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left"
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-extrabold leading-snug">{title}</span>
+          {sub && (
+            <span className="block text-sm leading-snug text-[var(--dim)]">{sub}</span>
+          )}
+        </span>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-[var(--accent)] transition-transform ${open ? "rotate-180" : ""}`}
+          aria-hidden
+        />
+      </button>
+      {open && (
+        <div className="border-t border-[var(--border)] px-4 py-4">{children}</div>
+      )}
+    </section>
+  );
+}
+
+function MiniBar({
+  label,
+  value,
+  sub,
+  pct,
+  onOpen,
+}: {
+  label: string;
+  value: string;
+  sub: string;
+  pct: number;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`${label}: ${value}. Abrir seção`}
+      className="block w-full rounded-[var(--radius)] px-2 py-2 text-left"
+    >
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="text-base font-extrabold">{label}</span>
+        <span className="shrink-0 text-sm font-extrabold text-[var(--accent)]">
+          {value}
+        </span>
+      </span>
+      <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-[var(--border)]">
+        <span
+          className="block h-full rounded-full bg-[var(--accent)]"
+          style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
+        />
+      </span>
+      <span className="mt-1 block text-xs font-semibold text-[var(--dim)]">{sub}</span>
+    </button>
+  );
+}
+
+const FOCUS_PANEL_KEY = "detonado-leonida-foco-painel";
+
+// Painel do modo foco: recolhido é uma barra fina fixa sobre o mapa
+// (nome, contador, Anterior/Próximo, Feito); expandido mostra avanço,
+// próximo pendente e ficha resumida. A preferência fica no aparelho.
+function FocusBar({
+  title,
+  summary,
+  context,
+  index,
+  total,
+  onPrev,
+  onNext,
+  onExit,
+  doneLabel,
+  onDone,
+  doneDisabled,
+  statusText,
+  positionSub,
+  routeMode,
+  onRouteMode,
+  routeInfo,
+  crossPrompt,
+}: {
+  title?: string;
+  summary?: string;
+  // Contexto do lugar ("Vice City · Southside · perto de …") para
+  // identificar a região sem depender só do mapa.
+  context?: string;
+  index: number;
+  total: number;
+  onPrev?: () => void;
+  onNext?: () => void;
+  onExit: () => void;
+  doneLabel?: string;
+  onDone?: () => void;
+  doneDisabled?: boolean;
+  statusText?: string;
+  positionSub?: string;
+  routeMode?: RouteMode;
+  onRouteMode?: (mode: RouteMode) => void;
+  routeInfo?: string;
+  crossPrompt?: {
+    text: string;
+    confirmLabel: string;
+    onConfirm: () => void;
+    onCancel: () => void;
+  };
+}) {
+  const [expanded, setExpanded] = useState(() => {
+    try {
+      return window.localStorage.getItem(FOCUS_PANEL_KEY) === "expandido";
+    } catch {
+      return false;
+    }
+  });
+  const [helpOpen, setHelpOpen] = useState(false);
+  const dragRef = useRef<{ y: number; dragged: boolean } | null>(null);
+  const hasCross = Boolean(crossPrompt);
+  useEffect(() => {
+    if (hasCross) setExpanded(true);
+  }, [hasCross]);
+  function setPanel(next: boolean) {
+    setExpanded(next);
+    try {
+      window.localStorage.setItem(
+        FOCUS_PANEL_KEY,
+        next ? "expandido" : "recolhido",
+      );
+    } catch {
+      // preferência é conveniência
+    }
+  }
+  const position = index >= 0 ? `${index + 1} de ${total}` : "Modo foco";
+  const navBtn =
+    "flex min-h-10 items-center gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm font-extrabold disabled:opacity-35";
+  const iconBtn =
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] disabled:opacity-35";
+  return (
+    <>
+      <div
+        className="fixed inset-x-3 bottom-[76px] z-40 max-h-[56svh] overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] px-3 pb-2.5 shadow-2xl sm:static sm:mt-3 sm:max-h-none sm:overflow-visible sm:shadow-none"
+        aria-label="Modo foco: navegação entre itens"
+      >
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-label={
+            expanded
+              ? "Recolher painel do foco"
+              : "Expandir painel do foco: avanço, próximo pendente e ficha resumida"
+          }
+          onClick={() => {
+            if (dragRef.current?.dragged) {
+              dragRef.current = null;
+              return;
+            }
+            setPanel(!expanded);
+          }}
+          onPointerDown={(e) => {
+            dragRef.current = { y: e.clientY, dragged: false };
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const drag = dragRef.current;
+            if (!drag || drag.dragged) return;
+            const dy = e.clientY - drag.y;
+            if (Math.abs(dy) > 24) {
+              drag.dragged = true;
+              setPanel(dy < 0);
+            }
+          }}
+          onPointerUp={() => {
+            if (!dragRef.current?.dragged) dragRef.current = null;
+          }}
+          onPointerCancel={() => {
+            dragRef.current = null;
+          }}
+          className="flex w-full touch-none flex-col items-center gap-0.5 pb-1 pt-1.5 text-[11px] font-extrabold text-[var(--dim)]"
+          style={{ minHeight: 30 }}
+        >
+          <span aria-hidden className="h-1 w-10 rounded-full bg-[var(--border)]" />
+          <span className="flex items-center gap-0.5">
+            {expanded ? (
+              <>
+                Recolher <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+              </>
+            ) : (
+              <>
+                Detalhes <ChevronUp className="h-3.5 w-3.5" aria-hidden />
+              </>
+            )}
+          </span>
+        </button>
+        {!expanded ? (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Item anterior"
+              disabled={!onPrev}
+              onClick={onPrev}
+              className={iconBtn}
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden />
+            </button>
+            <span className="min-w-0 flex-1">
+              <span
+                className="block truncate text-sm font-extrabold leading-tight"
+                title={title}
+              >
+                {title ?? "Modo foco"}
+              </span>
+              <span className="block text-[11px] font-bold leading-tight text-[var(--dim)]">
+                {position}
+                {positionSub === "rota por proximidade" ? " · rota" : ""}
+              </span>
+              {context ? (
+                // Contexto em linha própria, sem truncar: é ele que diz
+                // onde você está ("Vice City · Southside · perto de …").
+                <span className="block text-[11px] font-extrabold leading-tight text-[var(--accent)]">
+                  {context}
+                </span>
+              ) : null}
+            </span>
+            <button
+              type="button"
+              aria-label="Próximo item"
+              disabled={!onNext}
+              onClick={onNext}
+              className={iconBtn}
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden />
+            </button>
+            {onDone && doneLabel ? (
+              <button
+                type="button"
+                disabled={doneDisabled}
+                onClick={onDone}
+                aria-label={doneLabel}
+                className="flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius)] bg-[var(--accent)] px-3.5 text-sm font-extrabold text-[var(--on-accent)] disabled:opacity-50"
+              >
+                <Check className="h-4 w-4" aria-hidden /> Feito
+              </button>
+            ) : statusText ? (
+              <span
+                className="flex h-11 shrink-0 items-center gap-1 px-1 text-xs font-extrabold text-[var(--dim)]"
+                title={statusText}
+              >
+                <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden />
+                {statusText.includes("perdido")
+                  ? "Perdido"
+                  : statusText.includes("feito")
+                    ? "Feito"
+                    : statusText}
+              </span>
+            ) : null}
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center gap-2">
+              {title && (
+                <p
+                  className="min-w-0 flex-1 truncate text-sm font-extrabold"
+                  title={title}
+                >
+                  {title}
+                </p>
+              )}
+              <button
+                type="button"
+                aria-expanded={helpOpen}
+                aria-label="Como funciona o modo foco"
+                onClick={() => setHelpOpen((o) => !o)}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--dim)]"
+                style={{ minHeight: 36 }}
+              >
+                <CircleHelp className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+            {helpOpen && (
+              <p className="mt-1 text-[13px] leading-snug text-[var(--dim)]">
+                Foco: só este pin no mapa, aproximado — pinça ou Zoom chega nas
+                casas ao redor. A referência exata (rua, prédio, andar) está em
+                Onde, aqui e na ficha abaixo.{" "}
+                <strong className="text-[var(--text)]">Todos</strong>, no mapa,
+                volta à camada completa; Anterior/Próximo seguem o avanço
+                escolhido e Feito avança ao próximo pendente.
+              </p>
+            )}
+            <div className="mt-1.5 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                aria-label="Item anterior"
+                disabled={!onPrev}
+                onClick={onPrev}
+                className={navBtn}
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden /> Anterior
+              </button>
+              <span className="text-center text-sm font-bold leading-tight text-[var(--dim)]">
+                {index >= 0 ? (
+                  <>
+                    Item {position}
+                    <span className="block whitespace-nowrap text-[10px] font-semibold">
+                      {positionSub ?? "da lista filtrada"}
+                    </span>
+                  </>
+                ) : (
+                  "Modo foco"
+                )}
+              </span>
+              <button
+                type="button"
+                aria-label="Próximo item"
+                disabled={!onNext}
+                onClick={onNext}
+                className={navBtn}
+              >
+                Próximo <ChevronRight className="h-4 w-4" aria-hidden />
+              </button>
+            </div>
+            {summary && (
+              <p
+                className="mt-1.5 flex items-start gap-1.5 text-[13px] font-semibold leading-snug text-[var(--dim)]"
+                title={summary}
+              >
+                <MapPin
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                  aria-hidden
+                />
+                <span>
+                  <span className="line-clamp-2">
+                    <strong className="text-[var(--text)]">Onde:</strong> {summary}
+                  </span>
+                  {context ? (
+                    <span className="block font-bold text-[var(--accent)]">
+                      {context}
+                    </span>
+                  ) : null}
+                </span>
+              </p>
+            )}
+            {routeMode && onRouteMode && (
+              <div
+                className="mt-2 flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Modo de avanço da rota"
+              >
+                <span className="flex items-center text-[var(--dim)]" title="Avanço">
+                  <Route className="h-4 w-4" aria-hidden />
+                </span>
+                {(
+                  [
+                    { key: "proximidade", label: "Rota por proximidade" },
+                    { key: "guia", label: "Ordem do guia" },
+                  ] as Array<{ key: RouteMode; label: string }>
+                ).map((mode) => (
+                  <button
+                    key={mode.key}
+                    type="button"
+                    aria-pressed={routeMode === mode.key}
+                    onClick={() => onRouteMode(mode.key)}
+                    className={`rounded-full border px-2.5 py-1.5 text-xs font-bold ${
+                      routeMode === mode.key
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                    }`}
+                    style={{ minHeight: 36 }}
+                  >
+                    {mode.label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {routeInfo && (
+              <p
+                className="mt-1.5 line-clamp-2 text-[13px] font-semibold leading-snug text-[var(--dim)]"
+                aria-live="polite"
+                title={routeInfo}
+              >
+                {routeInfo}
+              </p>
+            )}
+            {crossPrompt && (
+              <div
+                role="alertdialog"
+                aria-label="Confirmar troca de região"
+                className="mt-2 rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface-2)] p-2.5"
+              >
+                <p className="flex items-start gap-2 text-sm font-bold leading-snug">
+                  <TriangleAlert
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]"
+                    aria-hidden
+                  />
+                  {crossPrompt.text}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={crossPrompt.onConfirm}
+                    className="min-h-10 rounded-[var(--radius)] bg-[var(--amber)] px-4 py-2 text-sm font-extrabold text-black"
+                  >
+                    {crossPrompt.confirmLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={crossPrompt.onCancel}
+                    className="min-h-10 rounded-[var(--radius)] border border-[var(--border)] px-4 py-2 text-sm font-extrabold"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={onExit}
+                aria-label="Voltar à lista, mostrando todos os pins da camada"
+                className="flex min-h-10 items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] px-3.5 py-2 text-sm font-extrabold"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden /> Voltar à lista
+              </button>
+              {onDone && doneLabel ? (
+                <button
+                  type="button"
+                  disabled={doneDisabled}
+                  onClick={onDone}
+                  className="flex min-h-10 flex-1 items-center justify-center gap-2 rounded-[var(--radius)] bg-[var(--accent)] px-3.5 py-2 text-sm font-extrabold text-[var(--on-accent)] disabled:opacity-50"
+                >
+                  <Check className="h-4 w-4" aria-hidden /> {doneLabel}
+                </button>
+              ) : statusText ? (
+                <span className="flex flex-1 items-center justify-center text-sm font-bold text-[var(--dim)]">
+                  {statusText}
+                </span>
+              ) : null}
+            </div>
+          </>
+        )}
+      </div>
+      <div
+        aria-hidden
+        className={`${expanded ? "h-[240px]" : "h-[136px]"} sm:hidden`}
+      />
+    </>
+  );
+}
+
+function SpoilerPanel({
+  title,
+  description,
+  revealLabel,
+  onReveal,
+}: {
+  title: string;
+  description: string;
+  revealLabel: string;
+  onReveal: () => void;
+}) {
+  return (
+    <div className="rounded-[var(--radius)] border-2 border-dashed border-[var(--amber)] bg-[var(--surface)] p-6 text-center sm:p-8">
+      <Lock className="mx-auto h-10 w-10 text-[var(--amber)]" aria-hidden />
+      <h3 className="mt-3 text-xl font-black leading-tight sm:text-2xl">{title}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm text-[var(--dim)]">{description}</p>
+      <button
+        type="button"
+        onClick={onReveal}
+        className="mt-4 rounded-[var(--radius)] bg-[var(--amber)] px-5 py-3 text-base font-extrabold text-black"
+      >
+        {revealLabel}
+      </button>
+    </div>
+  );
+}
+
+const FICHA_LABELS = [
+  "O que fazer", "Onde", "Recompensa", "Prazo", "100%", "Preço", "Custo",
+  "Registro", "Venda", "Vagas", "Segurança", "Quando abre", "Código",
+  "Para desbloquear", "Efeito", "Grau", "Dica", "Atenção",
+];
+
+// Ficha em campos curtos: cada linha "Rótulo: texto" vira parágrafo com o
+// rótulo em destaque; "Onde" entra na segunda posição se ainda não houver.
+function FichaTexto({
+  text,
+  onde,
+  className = "",
+}: {
+  text: string;
+  onde?: string;
+  className?: string;
+}) {
+  const lines = text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (onde && !lines.some((line) => line.startsWith("Onde:"))) {
+    lines.splice(Math.min(1, lines.length), 0, `Onde: ${onde}`);
+  }
+  return (
+    <div className={className}>
+      {lines.map((line, i) => {
+        const label = FICHA_LABELS.find((l) => line.startsWith(`${l}:`));
+        return (
+          <p
+            key={i}
+            className="mt-1.5 text-base leading-relaxed text-[var(--dim)] first:mt-0"
+          >
+            {label ? (
+              <>
+                <strong className="font-extrabold text-[var(--text)]">
+                  {label}:{" "}
+                </strong>
+                {line.slice(label.length + 1).trim()}
+              </>
+            ) : (
+              line
+            )}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ---------------- Foto indicativa da ficha ----------------
+   Foto do item (arte da carta, render da arma/carro, arte da espécie) e,
+   quando a fonte tem, foto do local. Sem foto: nada é renderizado (sem
+   espaço reservado, sem ícone quebrado) e a ficha começa direto nos
+   campos. Foto que falha ao carregar some silenciosamente. Toque amplia
+   (lightbox). Genérica do tipo só entra rotulada como ilustração. */
+function FichaFoto({
+  itemId,
+  genericKey,
+  title,
+}: {
+  itemId: string;
+  genericKey?: string;
+  title: string;
+}) {
+  const entry = ITEM_PHOTOS[itemId];
+  const photos: ItemPhoto[] = entry
+    ? [
+        entry.item && entry.place
+          ? { ...entry.item, label: "O item" }
+          : entry.item,
+        entry.item && entry.place
+          ? { ...entry.place, label: "O local" }
+          : entry.place,
+      ].filter((p): p is ItemPhoto => Boolean(p))
+    : genericKey && GENERIC_PHOTOS[genericKey]
+      ? [GENERIC_PHOTOS[genericKey]]
+      : [];
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  const [open, setOpen] = useState<ItemPhoto | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open ]);
+  const visible = photos.filter((p) => !failed.has(p.src));
+  if (visible.length === 0) return null;
+  return (
+    <>
+      <div
+        className={`mt-3 grid gap-2 ${visible.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
+      >
+        {visible.map((photo) => (
+          <figure key={photo.src} className="min-w-0">
+            <button
+              type="button"
+              onClick={() => setOpen(photo)}
+              aria-label={`Ampliar foto: ${photo.label} — ${title}`}
+              className="block w-full overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-black/40"
+            >
+              <img
+                src={photo.src}
+                alt={`${photo.label}: ${title}`}
+                loading="lazy"
+                decoding="async"
+                onError={() =>
+                  setFailed((prev) => new Set(prev).add(photo.src))
+                }
+                className="aspect-[4/3] w-full object-contain"
+              />
+            </button>
+            <figcaption className="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 text-xs font-semibold text-[var(--dim)]">
+              <span>{photo.label} · toque para ampliar</span>
+              <span>{photo.credit}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Foto ampliada: ${open.label} — ${title}`}
+          className="fixed inset-0 z-[70] flex flex-col bg-black px-3 py-4 pb-safe pt-safe"
+          onClick={() => setOpen(null)}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <p className="min-w-0 text-sm font-extrabold text-white">
+              {open.label} — {title}
+              <span className="block text-xs font-semibold text-white/70">
+                {open.credit}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setOpen(null)}
+              aria-label="Fechar foto ampliada"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/40 text-white"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          <img
+            src={open.src}
+            alt={`${open.label}: ${title}`}
+            onClick={(e) => e.stopPropagation()}
+            onError={() => {
+              setFailed((prev) => new Set(prev).add(open.src));
+              setOpen(null);
+            }}
+            className="mt-3 min-h-0 w-full flex-1 object-contain"
+          />
+        </div>
+      )}
+    </>
+  );
+}
+
+// Miniatura da lista (foto do item; na falta, a do local). Caixa de
+// tamanho fixo: se a imagem falhar, a caixa fica vazia sem deslocar a
+// linha. Item sem foto não ganha caixa nenhuma.
+function PhotoThumb({ itemId }: { itemId: string }) {
+  const entry = ITEM_PHOTOS[itemId];
+  const photo = entry?.item ?? entry?.place;
+  const [failed, setFailed] = useState(false);
+  if (!photo) return null;
+  return (
+    <span
+      aria-hidden
+      className="block h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-2)]"
+    >
+      {!failed && (
+        <img
+          src={photo.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      )}
+    </span>
+  );
+}
+
+/* ---------------- Catálogo genérico (expansão) ----------------
+   Operações, bancos/vaults, armas, Standouts e garagens compartilham a
+   mesma mecânica dos colecionáveis: uma camada por vez no mapa, modo
+   foco com rota por proximidade (padrão) ou ordem do guia, checklist
+   persistente nos mesmos ids da tabela progress e troca de região só
+   com confirmação. Itens de capítulo 4/5 ficam atrás do bloqueio de
+   spoiler existente. */
+
+// Estado de cada seção de catálogo guardado fora do componente: trocar de
+// aba desmonta a seção, e voltar não pode perder camada, filtro, região
+// nem o item em foco.
+const catalogStateCache = new Map<
+  string,
+  {
+    layerKey: CatalogLayer;
+    area: MapArea;
+    query: string;
+    group: string;
+    stateFilter: "todos" | ItemState;
+    selectedId: string | null;
+    routeMode: RouteMode;
+    tab?: Tab;
+  }
+>(Object.entries(PERSISTED.catalog ?? {}));
+
+interface CatalogLayerInfo {
+  key: CatalogLayer;
+  label: string;
+  color: string;
+  goal: string;
+  goalCount?: number;
+  how: string;
+  // Substantivo da linha de contagem do mapa ("32 animais com habitat
+  // em Key Lento"); sem ele, usa "pins".
+  pinNoun?: string;
+}
+
+function CatalogSection({
+  title,
+  intro,
+  layers,
+  items: catalogItems,
+  stateOf,
+  onSetState,
+  isSaving,
+  spoilers,
+  onRevealSpoiler,
+  onNavigateTab,
+  onOpenItem,
+  focusRequest,
+  onEnterFocus,
+  onExitFocus,
+  onClearFocus,
+  visitTab,
+  onVisit,
+}: {
+  title: string;
+  intro: string;
+  layers: CatalogLayerInfo[];
+  items?: CatalogItem[];
+  stateOf: (id: string) => ItemState;
+  onSetState: (itemId: string, state: ItemState, onSuccess?: () => void) => void;
+  isSaving: (id: string) => boolean;
+  spoilers: Set<string>;
+  onRevealSpoiler: (key: string) => void;
+  onNavigateTab?: (tab: Tab) => void;
+  // Abre a ficha de outro item do catálogo (operação/loja) em foco.
+  onOpenItem?: (item: CatalogItem) => void;
+  // Pedido da busca global: abrir direto na ficha deste item, em foco.
+  focusRequest?: { itemId: string; nonce: number } | null;
+  // Entrada/troca no modo foco entra no histórico tipado do App.
+  onEnterFocus?: (itemId: string) => void;
+  // Saída do foco consome/ajusta a entrada do histórico (sem voltar morto).
+  onExitFocus?: (itemId: string | null) => void;
+  onClearFocus?: () => void;
+  // Avisa o Início onde o jogador parou (camada/item), para o Continuar.
+  visitTab?: Tab;
+  onVisit?: (
+    tab: Tab,
+    info: { layerLabel: string; itemId: string | null; itemTitle: string | null },
+  ) => void;
+}) {
+  const allCatalog = catalogItems ?? CATALOG_ITEMS;
+  const cached = catalogStateCache.get(title);
+  const [layerKey, setLayerKey] = useState<CatalogLayer>(() => {
+    // Armas abria na camada Padrão (sem mapa); quem tinha essa camada
+    // guardada pousa agora nas Únicas, que têm o mapa.
+    if (cached?.layerKey === "armas-padrao" && layers[0]?.key === "armas-unicas") {
+      return "armas-unicas";
+    }
+    return cached && layers.some((l) => l.key === cached.layerKey)
+      ? cached.layerKey
+      : layers[0]!.key;
+  });
+  const [area, setArea] = useState<MapArea>(() => {
+    const initialLayer =
+      cached?.layerKey === "armas-padrao" && layers[0]?.key === "armas-unicas"
+        ? "armas-unicas"
+        : cached && layers.some((l) => l.key === cached.layerKey)
+          ? cached.layerKey
+          : layers[0]!.key;
+    const counts = new Map<MapArea, number>();
+    for (const i of (catalogItems ?? CATALOG_ITEMS)) {
+      if (i.layer === initialLayer && i.area) {
+        counts.set(i.area, (counts.get(i.area) ?? 0) + 1);
+      }
+    }
+    if (cached?.area && (counts.get(cached.area) ?? 0) > 0) return cached.area;
+    let best: MapArea = "vice-city";
+    let bestCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > bestCount) { best = a; bestCount = c; }
+    }
+    return best;
+  });
+  const [query, setQuery] = useState(cached?.query ?? "");
+  const [group, setGroup] = useState(cached?.group ?? "todos");
+  const [stateFilter, setStateFilter] = useState<"todos" | ItemState>(
+    cached?.stateFilter ?? "todos",
+  );
+  const [selectedId, setSelectedId] = useState<string | null>(
+    cached?.selectedId ?? null,
+  );
+  const [focus, setFocus] = useState({ nonce: 0, zoom: true });
+  const [routeMode, setRouteMode] = useState<RouteMode>(
+    cached?.routeMode ?? "proximidade",
+  );
+
+  const prevSelectedRef = useRef(selectedId);
+  useEffect(() => {
+    if (selectedId !== null && prevSelectedRef.current !== selectedId) {
+      onEnterFocus?.(selectedId);
+    }
+    prevSelectedRef.current = selectedId;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
+  // Limpar a seleção por filtro/região/camada também consome a entrada
+  // de foco do histórico — nada de "voltar morto" depois.
+  function clearFocusLocal() {
+    if (selectedId !== null) onClearFocus?.();
+    setSelectedId(null);
+  }
+
+  // Botão voltar do navegador com ficha em foco: sai para a lista
+  // mantendo camada, filtro, região e posição.
+  useEffect(() => {
+    const onExit = (e: Event) => {
+      const detail = (e as CustomEvent<{ tab?: Tab }>).detail;
+      if (detail?.tab && visitTab && detail.tab !== visitTab) return;
+      setSelectedId(null);
+      setPendingCross(null);
+      setHistory([]);
+      requestAnimationFrame(() =>
+        mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    };
+    window.addEventListener("detonado-exit-focus", onExit);
+    return () => window.removeEventListener("detonado-exit-focus", onExit);
+  }, []);
+
+  useEffect(() => {
+    catalogStateCache.set(title, {
+      layerKey, area, query, group, stateFilter, selectedId, routeMode,
+      tab: visitTab,
+    });
+    savePersistedState({
+      catalog: Object.fromEntries(catalogStateCache.entries()),
+    });
+    if (visitTab && onVisit) {
+      const item = selectedId
+        ? allCatalog.find((i) => i.id === selectedId)
+        : undefined;
+      // Item atrás de spoiler fechado não vaza nome para o Continuar.
+      const safe = item && !(item.spoiler && !spoilers.has(item.spoiler));
+      onVisit(visitTab, {
+        layerLabel: layers.find((l) => l.key === layerKey)?.label ?? title,
+        itemId: safe ? item.id : null,
+        itemTitle: safe ? item.title : null,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, layerKey, area, query, group, stateFilter, selectedId, routeMode]);
+
+  // Busca global apontou para um item desta seção: troca a camada, limpa
+  // os filtros que esconderiam o item e entra no modo foco nele.
+  const focusNonceSeen = useRef(0);
+  useEffect(() => {
+    if (!focusRequest || focusRequest.nonce === focusNonceSeen.current) return;
+    focusNonceSeen.current = focusRequest.nonce;
+    const item = allCatalog.find((i) => i.id === focusRequest.itemId);
+    if (!item || !layers.some((l) => l.key === item.layer)) return;
+    setLayerKey(item.layer);
+    setQuery("");
+    // Item sem pin só entra na lista pelo grupo dele (senão a ficha abre
+    // sem linha correspondente e o contador do foco fica órfão).
+    setGroup(item.area ? "todos" : item.group);
+    setStateFilter("todos");
+    if (item.area) setArea(item.area);
+    setSelectedId(item.id);
+    setFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+    setPendingCross(null);
+    setHistory([]);
+    requestAnimationFrame(() =>
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusRequest]);
+  const [pendingCross, setPendingCross] = useState<PendingCrossRegion | null>(null);
+  const [history, setHistory] = useState<Array<{ id: string; area: MapArea }>>([]);
+  const mapRef = useRef<HTMLDivElement>(null);
+
+  const layer = layers.find((l) => l.key === layerKey) ?? layers[0]!;
+  const allItems = useMemo(
+    () => allCatalog.filter((i) => i.layer === layerKey),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [layerKey],
+  );
+  const unlocked = useMemo(
+    () => allItems.filter((i) => !i.spoiler || spoilers.has(i.spoiler)),
+    [allItems, spoilers],
+  );
+  const lockedSpoilers = useMemo(
+    () =>
+      [...new Set(allItems.map((i) => i.spoiler).filter(Boolean))].filter(
+        (k) => k && !spoilers.has(k),
+      ) as Array<"cap-4" | "cap-5">,
+    [allItems, spoilers],
+  );
+  const layerLocked = unlocked.length === 0 && lockedSpoilers.length > 0;
+  const hasPins = unlocked.some((i) => i.area && i.x != null);
+
+  const groups = useMemo(() => {
+    const map = new Map<string, { done: number; total: number }>();
+    for (const i of unlocked) {
+      if (i.countsForGoal === false) continue;
+      const g = map.get(i.group) ?? { done: 0, total: 0 };
+      g.total += 1;
+      if (stateOf(i.id) === "feito") g.done += 1;
+      map.set(i.group, g);
+    }
+    return [...map.entries()].map(([name, v]) => ({ name, ...v }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlocked, stateOf]);
+
+  const goalItems = unlocked.filter((i) => i.countsForGoal !== false);
+  const doneCount = goalItems.filter((i) => stateOf(i.id) === "feito").length;
+  const progressGoal = layer.goalCount ?? goalItems.length;
+  const progressNote = (() => {
+    if (layerKey === "operacoes") {
+      const subs = goalItems.flatMap((i) => i.subitems ?? []);
+      const subsDone = subs.filter((s) => stateOf(s.id) === "feito").length;
+      const groupsDone = groups.filter((g) => g.done > 0).length;
+      return `${doneCount}/39 operações · itens-chave ${subsDone}/${subs.length} · Pest Control: ${groupsDone}/9 grupos com 1 operação limpa`;
+    }
+    if (layerKey === "garagens") {
+      const buy = unlocked.filter((i) => i.group === "Compráveis (8)");
+      const buyDone = buy.filter((i) => stateOf(i.id) === "feito").length;
+      return `Compráveis ${buyDone}/8 (Little Boxes) · ${doneCount}/${goalItems.length} no total da camada`;
+    }
+    if (layerKey === "lojas-armas") {
+      return `${unlocked.length} lojas/estandes com pin · estoque padrão varia por loja`;
+    }
+    return `${doneCount}/${goalItems.length} marcados · meta: ${layer.goal}`;
+  })();
+
+  const matchesSearch = (i: CatalogItem, q: string) =>
+    `${i.title} ${i.group} ${i.where} ${i.detail} ${i.area ? AREAS[i.area].label : ""}`
+      .toLowerCase()
+      .includes(q);
+
+  // Contagens por região respeitam grupo/estado/busca ativos: o número
+  // do botão da região é o número de pins que o mapa desenha nela.
+  const areaCounts = useMemo(() => {
+    const out = {} as Record<MapArea, { done: number; total: number }>;
+    for (const a of MAP_AREAS) out[a] = { done: 0, total: 0 };
+    const q = query.trim().toLowerCase();
+    for (const i of unlocked) {
+      if (!i.area) continue;
+      if (q.length >= 2 && !matchesSearch(i, q)) continue;
+      if (group !== "todos" && i.group !== group) continue;
+      if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) continue;
+      out[i.area].total += 1;
+      if (stateOf(i.id) === "feito") out[i.area].done += 1;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlocked, stateOf, query, group, stateFilter]);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = unlocked.filter((i) => {
+      if (group !== "todos" && i.group !== group) return false;
+      if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) return false;
+      if (q.length >= 2) return matchesSearch(i, q);
+      if (!hasPins) return true;
+      // Sem pin (slot ⚠️): só aparece filtrando pelo grupo dele — na
+      // lista da região ele inflava a contagem sem pin no mapa.
+      if (!i.area) return group === i.group && group !== "todos";
+      return i.area === area;
+    });
+    // Item em foco sempre tem linha na lista (voltar pousa nela).
+    if (selectedId && !list.some((i) => i.id === selectedId)) {
+      const sel = unlocked.find((i) => i.id === selectedId);
+      if (sel) list.push(sel);
+    }
+    return list;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlocked, query, group, stateFilter, area, hasPins, stateOf, selectedId]);
+
+  const pins = useMemo<PinEntry[]>(() => {
+    const out: PinEntry[] = [];
+    visible
+      .filter((i) => i.area === area && i.x != null && i.y != null)
+      .forEach((item, idx) => {
+        out.push({
+          key: item.id, id: item.id, x: item.x!, y: item.y!,
+          label: String(idx + 1), title: item.title, place: item.group,
+          color: layer.color, state: stateOf(item.id),
+          zone: item.pinKind === "zona",
+        });
+      });
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, area, layer, stateOf]);
+  const pinLabel = useMemo(() => new Map(pins.map((p) => [p.id, p.label])), [pins]);
+
+  const selected = unlocked.find((i) => i.id === selectedId) ?? null;
+  const selectedPinned = Boolean(selected?.area && selected.x != null);
+  const focusIndex = visible.findIndex((i) => i.id === selectedId);
+  const guidePrev = focusIndex > 0 ? visible[focusIndex - 1] : undefined;
+  const guideNext =
+    focusIndex >= 0 && focusIndex < visible.length - 1 ? visible[focusIndex + 1] : undefined;
+  const guideNextPending =
+    focusIndex < 0
+      ? undefined
+      : (visible.slice(focusIndex + 1).find((i) => stateOf(i.id) === "pendente") ??
+        visible.slice(0, focusIndex).find((i) => stateOf(i.id) === "pendente"));
+
+  const routePool = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return unlocked.filter((i) => {
+      if (!i.area || i.x == null || stateOf(i.id) !== "pendente") return false;
+      if (group !== "todos" && i.group !== group) return false;
+      if (stateFilter === "feito" || stateFilter === "perdi") return false;
+      if (q.length >= 2) return matchesSearch(i, q);
+      return true;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlocked, query, group, stateFilter, stateOf]);
+
+  const nearest = useMemo(() => {
+    if (!selected?.area || selected.x == null || selected.y == null) return null;
+    const here = { x: selected.x, y: selected.y };
+    const candidates = routePool.filter((i) => i.id !== selected.id);
+    let best: { item: CatalogItem; dist: number } | null = null;
+    for (const item of candidates) {
+      if (item.area !== area || item.x == null || item.y == null) continue;
+      const dist = pinDistancePct(area, here, { x: item.x, y: item.y });
+      if (!best || dist < best.dist) best = { item, dist };
+    }
+    if (best) return { ...best, cross: false as const };
+    const cross = candidates.filter((i) => i.area !== area);
+    if (cross.length === 0) return null;
+    const counts = new Map<MapArea, number>();
+    for (const item of cross) {
+      if (item.area) counts.set(item.area, (counts.get(item.area) ?? 0) + 1);
+    }
+    let targetArea: MapArea | null = null;
+    let targetCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > targetCount) { targetArea = a; targetCount = c; }
+    }
+    if (!targetArea) return null;
+    const item = cross.find((i) => i.area === targetArea);
+    if (!item) return null;
+    return { item, dist: null, cross: true as const, pendingThere: targetCount };
+  }, [selected, area, routePool]);
+
+  function resetRoute() {
+    setPendingCross(null);
+    setHistory([]);
+  }
+  function exitFocus() {
+    const itemId = selectedId;
+    onExitFocus?.(itemId);
+    clearFocusLocal();
+    resetRoute();
+    // Volta para a LINHA tocada na lista, não para o topo do mapa.
+    if (itemId) scrollToAnchor(`row-cat-${itemId}`);
+  }
+  function pick(item: CatalogItem, opts?: { keepZoom?: boolean }) {
+    const keepZoom = opts?.keepZoom ?? (selectedId !== null && selectedId !== item.id);
+    setFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
+    setSelectedId(item.id);
+    if (item.area && item.area !== area) setArea(item.area);
+    if (item.area) {
+      requestAnimationFrame(() =>
+        mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    }
+  }
+  function navigate(item: CatalogItem, kind: PendingCrossRegion["kind"]) {
+    if (item.area && item.area !== area) {
+      setPendingCross({ itemId: item.id, targetArea: item.area, place: item.where, kind });
+      return;
+    }
+    setPendingCross(null);
+    if (kind === "prev") setHistory((h) => h.slice(0, -1));
+    else if (selected) setHistory((h) => [...h, { id: selected.id, area }]);
+    pick(item, { keepZoom: true });
+  }
+  function confirmCross() {
+    const pending = pendingCross;
+    if (!pending) return;
+    const item = unlocked.find((i) => i.id === pending.itemId);
+    setPendingCross(null);
+    if (!item) return;
+    if (pending.kind === "prev") setHistory((h) => h.slice(0, -1));
+    else if (selected) setHistory((h) => [...h, { id: selected.id, area }]);
+    pick(item, { keepZoom: true });
+  }
+  const historyPrev = history[history.length - 1];
+  const hasPrev = routeMode === "proximidade" ? Boolean(historyPrev) : Boolean(guidePrev);
+  const hasNext = routeMode === "proximidade" ? Boolean(nearest) : Boolean(guideNext);
+  const advanceTarget =
+    routeMode === "proximidade" ? nearest?.item : guideNextPending;
+
+  function prevAction() {
+    if (routeMode === "proximidade") {
+      if (!historyPrev) return;
+      const item = unlocked.find((i) => i.id === historyPrev.id);
+      if (item) navigate(item, "prev");
+      return;
+    }
+    if (guidePrev) navigate(guidePrev, "prev");
+  }
+  function nextAction() {
+    if (routeMode === "proximidade") {
+      if (nearest) navigate(nearest.item, "next");
+      return;
+    }
+    if (guideNext) navigate(guideNext, "next");
+  }
+  function doneAndAdvance(item: CatalogItem) {
+    const target = advanceTarget;
+    onSetState(item.id, "feito", () => {
+      if (target) navigate(target, "done-next");
+    });
+  }
+  function changeLayer(key: CatalogLayer) {
+    setLayerKey(key);
+    setGroup("todos");
+    setQuery("");
+    clearFocusLocal();
+    resetRoute();
+    // Região com mais pins da nova camada.
+    const counts = new Map<MapArea, number>();
+    for (const i of allCatalog) {
+      if (i.layer === key && i.area) {
+        counts.set(i.area, (counts.get(i.area) ?? 0) + 1);
+      }
+    }
+    let best: MapArea = "vice-city";
+    let bestCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > bestCount) { best = a; bestCount = c; }
+    }
+    setArea(best);
+  }
+
+  const st = selected ? stateOf(selected.id) : "pendente";
+  // Item de referência (loja de armas): sem checklist, só mapa e ficha.
+  const selectedIsReference = selected?.countsForGoal === false;
+
+  return (
+    <div>
+      <section aria-label={title}>
+        <h2 className="text-2xl font-black">{title}</h2>
+        <MobileFold label="Sobre esta seção" className="mt-1">
+          <p className="max-w-2xl text-base text-[var(--dim)] sm:block">{intro}</p>
+        </MobileFold>
+      </section>
+
+      {layers.length > 1 && (
+        <label className="mt-3 block sm:hidden">
+          <span className="text-sm font-extrabold text-[var(--dim)]">Camada</span>
+          <select
+            aria-label={`Camada de ${title}`}
+            value={layerKey}
+            onChange={(e) => changeLayer(e.target.value as CatalogLayer)}
+            className="mt-1 min-h-12 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 text-base font-extrabold text-[var(--text)]"
+          >
+            {layers.map((l) => {
+              const items = allCatalog.filter(
+                (i) => i.layer === l.key && i.countsForGoal !== false &&
+                  (!i.spoiler || spoilers.has(i.spoiler)),
+              );
+              const done = items.filter((i) => stateOf(i.id) === "feito").length;
+              return (
+                <option key={l.key} value={l.key}>
+                  {l.label} ({items.length ? `${done}/${items.length}` : "spoiler"})
+                </option>
+              );
+            })}
+          </select>
+        </label>
+      )}
+      {layers.length > 1 && (
+        <nav aria-label={`Camadas de ${title}`} className="mt-4 hidden flex-wrap gap-2 sm:flex">
+          {layers.map((l) => {
+            const items = allCatalog.filter(
+              (i) => i.layer === l.key && i.countsForGoal !== false &&
+                (!i.spoiler || spoilers.has(i.spoiler)),
+            );
+            const refCount = allCatalog.filter(
+              (i) => i.layer === l.key && i.countsForGoal === false &&
+                (!i.spoiler || spoilers.has(i.spoiler)),
+            ).length;
+            const done = items.filter((i) => stateOf(i.id) === "feito").length;
+            const active = layerKey === l.key;
+            return (
+              <button
+                key={l.key}
+                type="button"
+                aria-pressed={active}
+                onClick={() => changeLayer(l.key)}
+                className={`min-h-11 rounded-full border px-3.5 py-2 text-sm font-extrabold ${
+                  active
+                    ? "border-transparent text-black"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                }`}
+                style={active ? { background: l.color } : undefined}
+              >
+                <span
+                  aria-hidden
+                  className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle"
+                  style={{ background: active ? "#00000055" : l.color }}
+                />
+                {l.label}{" "}
+                <span className={active ? "font-bold" : "font-semibold text-[var(--dim)]"}>
+                  {items.length
+                    ? `${done}/${items.length}`
+                    : refCount
+                      ? `${refCount} no mapa`
+                      : "spoiler"}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+
+      {layerLocked ? (
+        <div className="mt-4">
+          <SpoilerPanel
+            title={`${layer.label} — contém spoilers do capítulo 4`}
+            description="Nomes e locais desta camada são do capítulo 4, então ficam atrás do mesmo bloqueio dos capítulos. Revelar aqui também abre o capítulo 4 na aba Capítulos."
+            revealLabel="Revelar spoilers do capítulo 4"
+            onReveal={() => onRevealSpoiler("cap-4")}
+          />
+        </div>
+      ) : (
+        <>
+          <section className={`${CARD_CLASS} mt-4`} aria-label={`Progresso: ${layer.label}`}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h3 className="text-xl font-black">{layer.label}</h3>
+              <span
+                className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
+                style={{ background: layer.color }}
+              >
+                Meta: {layer.goal}
+              </span>
+            </div>
+            <MobileFold label="Como funciona" className="mt-2">
+              <p className="text-sm leading-relaxed text-[var(--dim)] sm:block">{layer.how}</p>
+            </MobileFold>
+            <div className="mt-3">
+              <div className="flex flex-wrap justify-between gap-2 text-xs font-bold text-[var(--dim)]">
+                <span>{progressNote}</span>
+                <span>
+                  {progressGoal
+                    ? Math.min(100, Math.round((doneCount / progressGoal) * 100))
+                    : 0}
+                  % da meta
+                </span>
+              </div>
+              <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--border)]">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${progressGoal ? Math.min(100, (doneCount / progressGoal) * 100) : 0}%`,
+                    background: layer.color,
+                  }}
+                />
+              </div>
+            </div>
+            {groups.length > 1 && (
+              <MobileFold label={`Grupos — filtrar${group !== "todos" ? `: ${group}` : ""}`} className="mt-3">
+              <div className="mt-2 flex flex-wrap gap-2 sm:flex" role="group" aria-label={`Grupos de ${layer.label}`}>
+                {groups.map((g) => {
+                  const active = group === g.name;
+                  return (
+                    <button
+                      key={g.name}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setGroup(active ? "todos" : g.name);
+                        setQuery("");
+                        clearFocusLocal();
+                        resetRoute();
+                      }}
+                      className={chipBtnClass(active)}
+                    >
+                      {g.name}{" "}
+                      <span className={active ? "font-bold" : "font-semibold text-[var(--dim)]"}>
+                        {g.done}/{g.total}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              </MobileFold>
+            )}
+          </section>
+
+          {lockedSpoilers.map((k) => (
+            <div key={k} className="mt-4">
+              <SpoilerPanel
+                title={`Itens do capítulo ${k === "cap-4" ? 4 : 5} nesta camada — contém spoilers`}
+                description="Parte desta lista só aparece nos capítulos finais, então fica atrás do bloqueio de spoiler existente."
+                revealLabel={`Revelar spoilers do capítulo ${k === "cap-4" ? 4 : 5}`}
+                onReveal={() => onRevealSpoiler(k)}
+              />
+            </div>
+          ))}
+
+          {hasPins && (
+            <>
+              <nav aria-label={`Região do mapa de ${layer.label}`} className="mt-4 grid grid-cols-3 gap-2">
+                {MAP_AREAS.map((a) => {
+                  const c = areaCounts[a];
+                  const active = area === a;
+                  return (
+                    <button
+                      key={a}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => { setArea(a); clearFocusLocal(); resetRoute(); }}
+                      className={`rounded-[var(--radius)] border px-2 py-2 text-left sm:px-3 sm:py-2.5 ${
+                        active
+                          ? "border-[var(--accent)] bg-[var(--surface-2)]"
+                          : "border-[var(--border)] bg-[var(--surface)]"
+                      }`}
+                    >
+                      <span className="block text-sm font-extrabold leading-tight sm:text-base">{AREAS[a].label}</span>
+                      <span className="mt-0.5 block text-xs font-bold" style={{ color: layer.color }}>
+                        {c.done}/{c.total}
+                        <span className="hidden sm:inline"> {layer.label.toLowerCase()}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+              <section
+                aria-label={`Mapa de ${layer.label} em ${AREAS[area].label}`}
+                className="mt-4 scroll-mt-[76px]"
+                ref={mapRef}
+              >
+                <GameMap
+                  key={layerKey}
+                  area={area}
+                  pins={pins}
+                  selectedId={selectedPinned ? selectedId : null}
+                  focusNonce={focus.nonce}
+                  focusZoom={focus.zoom}
+                  onExitFocus={exitFocus}
+                  smallPins
+                  onPick={(id) => {
+                    const item = unlocked.find((i) => i.id === id);
+                    if (item) { resetRoute(); pick(item); }
+                  }}
+                />
+                {!selectedPinned && (
+                  <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">
+                    {pins.length} {layer.pinNoun ?? "pins"} em {AREAS[area].label}
+                    {group !== "todos" ? ` · ${group}` : ""}
+                    {stateFilter !== "todos" ? ` · ${stateFilter === "pendente" ? "pendentes" : stateFilter === "feito" ? "feitos" : "perdidos"}` : ""}
+                    {query.trim().length >= 2 ? " · busca" : ""}
+                    {pins.some((pin) => pin.zone)
+                      ? " · anel tracejado = área; a ficha traz o local"
+                      : ""}
+                    {(() => {
+                      const semPin = unlocked.filter((i) => !i.area).length;
+                      return semPin > 0 && group === "todos" && query.trim().length < 2
+                        ? ` · +${semPin} sem pin (filtra pelo grupo)`
+                        : "";
+                    })()}
+                  </p>
+                )}
+              </section>
+            </>
+          )}
+
+          {selected && selectedPinned && (
+            <FocusBar
+              title={selected.title}
+              summary={selected.where}
+              context={
+                selected.area && selected.x != null && selected.y != null
+                  ? placeContext(selected.area, selected.x, selected.y, selected.title)
+                  : undefined
+              }
+              index={focusIndex}
+              total={visible.length}
+              positionSub={routeMode === "proximidade" ? "rota por proximidade" : "da lista filtrada"}
+              onPrev={hasPrev ? prevAction : undefined}
+              onNext={hasNext ? nextAction : undefined}
+              onExit={exitFocus}
+              routeMode={routeMode}
+              onRouteMode={(mode) => { setRouteMode(mode); resetRoute(); }}
+              routeInfo={
+                routeMode === "proximidade"
+                  ? nearest
+                    ? nearest.cross
+                      ? `Sem pendentes deste filtro em ${AREAS[area].label}. Próximo destino sugerido: ${nearest.item.title} em ${nearest.item.area ? AREAS[nearest.item.area].label : ""} (${nearest.pendingThere} pendentes do filtro lá) — trocar de mapa só com a sua confirmação.`
+                      : `Próximo pendente mais perto: ${nearest.item.title} · ${formatPinDistance(nearest.dist)} (aproximado, entre pins).`
+                    : "Sem outro pendente neste filtro — rota esgotada."
+                  : "Avanço pela ordem da lista filtrada (ordem do guia)."
+              }
+              crossPrompt={
+                pendingCross
+                  ? {
+                      text: `Próximo pendente fica em ${AREAS[pendingCross.targetArea].label} (${pendingCross.place}). Trocar de mapa?`,
+                      confirmLabel: `Trocar para ${AREAS[pendingCross.targetArea].label}`,
+                      onConfirm: confirmCross,
+                      onCancel: () => setPendingCross(null),
+                    }
+                  : undefined
+              }
+              doneLabel={
+                !selectedIsReference && st === "pendente"
+                  ? advanceTarget
+                    ? "Feito — próximo pendente"
+                    : "Marcar como feito"
+                  : undefined
+              }
+              onDone={
+                !selectedIsReference && st === "pendente"
+                  ? () => doneAndAdvance(selected)
+                  : undefined
+              }
+              doneDisabled={isSaving(selected.id)}
+              statusText={
+                selectedIsReference
+                  ? "Loja de referência"
+                  : st === "feito"
+                    ? "Já marcado como feito"
+                    : st === "perdi"
+                      ? "Marcado como perdido"
+                      : undefined
+              }
+            />
+          )}
+
+          {selected && (
+            <article className={`${CARD_CLASS} mt-4`} aria-label={`Ficha: ${selected.title}`}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-[var(--dim)]">
+                    {layer.label} · {selected.group}
+                    {selected.area ? ` · ${AREAS[selected.area].label}` : ""}
+                    {pinLabel.get(selected.id) ? ` · pin ${pinLabel.get(selected.id)}` : ""}
+                  </p>
+                  <h3 className="mt-1 text-2xl font-black leading-tight">{selected.title}</h3>
+                </div>
+                <span
+                  className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
+                  style={{ background: layer.color }}
+                >
+                  {!selectedPinned ? "Sem pin" : selected.pinKind === "zona" ? "Pin na área do habitat" : selected.pinKind === "marco" ? "Pin no local" : "Pin aproximado"}
+                </span>
+              </div>
+              <FichaFoto
+                itemId={selected.id}
+                genericKey={selected.layer}
+                title={selected.title}
+              />
+              <p className="mt-2 text-sm font-bold" style={{ color: layer.color }}>
+                {selected.meta}
+              </p>
+              <FichaTexto text={selected.detail} onde={selected.where} className="mt-2" />
+              {selected.linkTab && selected.linkLabel && onNavigateTab && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab(selected.linkTab as Tab)}
+                  className="mt-3 rounded-[var(--radius)] border border-[var(--accent)] px-4 py-2.5 text-sm font-extrabold text-[var(--accent)]"
+                >
+                  {selected.linkLabel} →
+                </button>
+              )}
+              {selected.linkItemId && selected.linkLabel && onOpenItem && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+                      (i) => i.id === selected.linkItemId,
+                    );
+                    if (!target) return;
+                    // Mesmo destino dentro desta seção (arma padrão ->
+                    // loja): foca direto, sem depender do foco global.
+                    if (layers.some((l) => l.key === target.layer)) {
+                      setLayerKey(target.layer);
+                      setQuery("");
+                      setGroup(target.area ? "todos" : target.group);
+                      setStateFilter("todos");
+                      resetRoute();
+                      pick(target, { keepZoom: false });
+                    } else {
+                      onOpenItem(target);
+                    }
+                  }}
+                  className="mt-3 rounded-[var(--radius)] border border-[var(--accent)] px-4 py-2.5 text-sm font-extrabold text-[var(--accent)]"
+                >
+                  {selected.linkLabel} →
+                </button>
+              )}
+              {selected.linkLayer && selected.linkLabel &&
+                layers.some((l) => l.key === selected.linkLayer) && (
+                  <button
+                    type="button"
+                    onClick={() => changeLayer(selected.linkLayer!)}
+                    className="mt-3 rounded-[var(--radius)] border border-[var(--accent)] px-4 py-2.5 text-sm font-extrabold text-[var(--accent)]"
+                  >
+                    {selected.linkLabel} →
+                  </button>
+                )}
+              {selected.subitems && selected.subitems.length > 0 && (
+                <fieldset className="mt-4">
+                  <legend className="text-sm font-extrabold">
+                    Itens-chave ({selected.subitems.filter((s) => stateOf(s.id) === "feito").length}/
+                    {selected.subitems.length})
+                  </legend>
+                  <ul className="mt-2 space-y-1.5">
+                    {selected.subitems.map((sub) => (
+                      <li key={sub.id}>
+                        <label className="flex cursor-pointer items-center gap-2.5 rounded-lg bg-[var(--surface-2)] px-3 py-2 text-sm font-semibold">
+                          <input
+                            type="checkbox"
+                            checked={stateOf(sub.id) === "feito"}
+                            disabled={isSaving(sub.id)}
+                            onChange={(e) =>
+                              onSetState(sub.id, e.target.checked ? "feito" : "pendente")
+                            }
+                            className="h-5 w-5 shrink-0 accent-[#2ee6a8]"
+                          />
+                          <span className={stateOf(sub.id) === "feito" ? "text-[var(--dim)] line-through" : ""}>
+                            {sub.label}
+                          </span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                </fieldset>
+              )}
+              {!selectedIsReference && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={isSaving(selected.id)}
+                  aria-pressed={st === "feito"}
+                  onClick={() => onSetState(selected.id, st === "feito" ? "pendente" : "feito")}
+                  className={`flex items-center gap-2 rounded-[var(--radius)] px-4 py-2.5 text-sm font-extrabold ${
+                    st === "feito"
+                      ? "border border-[var(--accent)] text-[var(--accent)]"
+                      : "bg-[var(--accent)] text-[var(--on-accent)]"
+                  }`}
+                >
+                  <Check className="h-4 w-4" aria-hidden />
+                  {st === "feito" ? "Feito — desmarcar" : "Marcar como feito"}
+                </button>
+                <button
+                  type="button"
+                  disabled={isSaving(selected.id)}
+                  aria-pressed={st === "perdi"}
+                  onClick={() => onSetState(selected.id, st === "perdi" ? "pendente" : "perdi")}
+                  className={`flex items-center gap-2 rounded-[var(--radius)] border px-4 py-2.5 text-sm font-bold ${
+                    st === "perdi"
+                      ? "border-[var(--coral)] text-[var(--coral)]"
+                      : "border-[var(--border)] text-[var(--dim)]"
+                  }`}
+                >
+                  <X className="h-4 w-4" aria-hidden />
+                  {st === "perdi" ? "Perdi — desfazer" : "Perdi esse"}
+                </button>
+              </div>
+              )}
+            </article>
+          )}
+
+          <section aria-label={`Buscar e filtrar ${layer.label}`} className="mt-5">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  const value = e.target.value;
+                  setQuery(value);
+                  clearFocusLocal();
+                  resetRoute();
+                  // Busca sem resultado com pin na região atual: o mapa
+                  // acompanha para a região com mais resultados, em vez
+                  // de ficar vazio com a lista cheia de outra região.
+                  const q = value.trim().toLowerCase();
+                  if (q.length >= 2 && hasPins) {
+                    const counts = new Map<MapArea, number>();
+                    for (const i of unlocked) {
+                      if (!i.area || !matchesSearch(i, q)) continue;
+                      if (group !== "todos" && i.group !== group) continue;
+                      if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) continue;
+                      counts.set(i.area, (counts.get(i.area) ?? 0) + 1);
+                    }
+                    if ((counts.get(area) ?? 0) === 0 && counts.size > 0) {
+                      let best: MapArea = area;
+                      let bestCount = -1;
+                      for (const a of MAP_AREAS) {
+                        const c = counts.get(a) ?? 0;
+                        if (c > bestCount) { best = a; bestCount = c; }
+                      }
+                      setArea(best);
+                    }
+                  }
+                }}
+                aria-label={`Buscar em ${layer.label} (todas as regiões)`}
+                placeholder={`Buscar em ${layer.label}: nome, grupo, local… (todas as regiões)`}
+                className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+              />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={`Filtrar ${layer.label} por estado`}>
+                {(
+                  [
+                    { key: "todos", label: "Todos" },
+                    { key: "pendente", label: "Pendentes" },
+                    { key: "feito", label: "Feitos" },
+                    { key: "perdi", label: "Perdi" },
+                  ] as Array<{ key: "todos" | ItemState; label: string }>
+                ).map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    aria-pressed={stateFilter === chip.key}
+                    onClick={() => { setStateFilter(chip.key); clearFocusLocal(); resetRoute(); }}
+                    className={chipBtnClass(stateFilter === chip.key)}
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+              {groups.length > 1 && (
+                <label className="flex items-center gap-2 text-sm font-bold text-[var(--dim)]">
+                  Grupo
+                  <select
+                    value={group}
+                    onChange={(e) => { setGroup(e.target.value); clearFocusLocal(); resetRoute(); }}
+                    aria-label={`Filtrar ${layer.label} por grupo`}
+                    className="max-w-[240px] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm font-bold text-[var(--text)]"
+                  >
+                    <option value="todos">Todos os grupos</option>
+                    {groups.map((g) => (
+                      <option key={g.name} value={g.name}>
+                        {g.name} ({g.done}/{g.total})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+            </div>
+          </section>
+
+          <section aria-label={`Lista de ${layer.label}`} className="mt-4">
+            <h3 className="text-lg font-extrabold">
+              {query.trim().length >= 2
+                ? `Resultados da busca em ${layer.label}`
+                : hasPins
+                  ? `${layer.label} em ${AREAS[area].label}`
+                  : layer.label}
+              <span className="text-sm font-semibold text-[var(--dim)]">
+                {" "}· {visible.length} {visible.length === 1 ? "item" : "itens"}
+              </span>
+            </h3>
+            {visible.length === 0 ? (
+              <p className={`mt-3 ${CARD_CLASS} text-[var(--dim)]`}>
+                Nada com esses filtros. Troca a região, o grupo ou limpa a busca.
+              </p>
+            ) : (
+              <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+                {visible.slice(0, 400).map((item) => {
+                  const itemState = stateOf(item.id);
+                  const label = pinLabel.get(item.id);
+                  const subTotal = item.subitems?.length ?? 0;
+                  const subDone = item.subitems?.filter((s) => stateOf(s.id) === "feito").length ?? 0;
+                  return (
+                    <li key={item.id} data-anchor={`row-cat-${item.id}`} className="flex scroll-mt-24 items-stretch">
+                      {item.countsForGoal !== false && (
+                      <label
+                        className="flex cursor-pointer items-center px-3"
+                        aria-label={`Marcar ${item.title} como feito`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={itemState === "feito"}
+                          disabled={isSaving(item.id)}
+                          onChange={(e) =>
+                            onSetState(item.id, e.target.checked ? "feito" : "pendente")
+                          }
+                          className="h-6 w-6 accent-[#2ee6a8]"
+                        />
+                      </label>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => { resetRoute(); pick(item); }}
+                        aria-pressed={selectedId === item.id}
+                        className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-2 text-left"
+                      >
+                        <span
+                          className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-black"
+                          style={{
+                            background:
+                              itemState === "feito"
+                                ? "var(--surface-2)"
+                                : itemState === "perdi"
+                                  ? "#3a3a3a"
+                                  : layer.color,
+                            color:
+                              itemState === "feito"
+                                ? "var(--accent)"
+                                : itemState === "perdi"
+                                  ? "#bbb"
+                                  : "#111111",
+                          }}
+                        >
+                          {itemState === "feito" ? (
+                            <Check className="h-4 w-4" aria-hidden />
+                          ) : itemState === "perdi" ? (
+                            <X className="h-4 w-4" aria-hidden />
+                          ) : (
+                            (label ?? "•")
+                          )}
+                        </span>
+                        <PhotoThumb itemId={item.id} />
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block break-words text-base font-bold leading-snug ${
+                              itemState !== "pendente" ? "text-[var(--dim)] line-through" : ""
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          <span className="block break-words text-sm leading-snug text-[var(--dim)]">
+                            {item.group}
+                            {item.area ? ` · ${AREAS[item.area].label}` : ""} · {item.meta}
+                            {subTotal ? ` · itens-chave ${subDone}/${subTotal}` : ""} · {item.where}
+                          </span>
+                        </span>
+                        <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {visible.length > 400 && (
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                Mostrando os primeiros 400 — usa a busca ou o filtro de grupo para estreitar.
+              </p>
+            )}
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- Tracker do Family Savings ---------------- */
+
+function SavingsTracker({ onNavigateTab }: { onNavigateTab: (tab: Tab) => void }) {
+  const queryClient = useQueryClient();
+  const savings = useQuery({ queryKey: ["savings"], queryFn: () => api.getSavings({}) });
+  const [draft, setDraft] = useState("");
+  const [error, setError] = useState("");
+  const save = useMutation({
+    mutationFn: (balance: number) => api.setSavings({ balance }),
+    onSuccess: () => {
+      setError("");
+      setDraft("");
+      queryClient.invalidateQueries({ queryKey: ["savings"] });
+    },
+    onError: () => setError("Não consegui salvar o saldo agora. Tenta de novo."),
+  });
+  const balance = savings.data?.balance ?? 0;
+  const goal = 2_000_000;
+  const missing = Math.max(0, goal - balance);
+  const pct = Math.min(100, Math.round((balance / goal) * 100));
+  const fmt = (n: number) => `US$ ${n.toLocaleString("pt-BR")}`;
+  const milestones = [5_000, 15_000, 100_000, 2_000_000];
+
+  function submit() {
+    const value = Number(draft.replace(/[^\d]/g, ""));
+    if (!draft.trim() || Number.isNaN(value)) {
+      setError("Digita o saldo atual do Family Savings (só números).");
+      return;
+    }
+    save.mutate(value);
+  }
+
+  return (
+    <section id="family-savings-tracker" className={`${CARD_CLASS} scroll-mt-20`} aria-label="Acompanhamento do Family Savings">
+      <h2 className="flex items-center gap-2 text-2xl font-black">
+        <PiggyBank className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Family Savings — rumo aos US$ 2 milhões
+      </h2>
+      <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+        O cofrinho compartilhado do BuckMe: <strong className="text-[var(--text)]">depósito não
+        sai</strong> e não paga juros ⚠️. Metas: US$ 5 mil → 15 mil → 100 mil (BuckMe Gold, −20% em
+        garagens) → <strong className="text-[var(--text)]">US$ 2.000.000 antes da missão
+        final</strong>, requisito do melhor final (detalhe atrás do spoiler). Depositar também sobe
+        o relacionamento.
+      </p>
+      <div className="mt-4">
+        <div className="flex flex-wrap justify-between gap-2 text-sm font-bold">
+          <span>
+            Saldo registrado: <span className="text-[var(--accent)]">{fmt(balance)}</span>
+          </span>
+          <span className="text-[var(--dim)]">
+            {missing > 0 ? `Faltam ${fmt(missing)} · ${pct}% da meta` : "Meta batida — US$ 2M no cofre"}
+          </span>
+        </div>
+        <div className="mt-1 h-3 overflow-hidden rounded-full bg-[var(--border)]">
+          <div
+            className="h-full rounded-full bg-[var(--accent)]"
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+        <ul className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
+          {milestones.map((m) => (
+            <li
+              key={m}
+              className={`rounded-full border px-2.5 py-1 ${
+                balance >= m
+                  ? "border-[var(--accent)] text-[var(--accent)]"
+                  : "border-[var(--border)] text-[var(--dim)]"
+              }`}
+            >
+              {balance >= m ? "✓ " : ""}{fmt(m)}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-4 flex flex-wrap items-end gap-2">
+        <label className="flex min-w-52 flex-1 flex-col gap-1 text-sm font-bold text-[var(--dim)]">
+          Atualizar saldo (US$)
+          <input
+            min={0}
+            max={100000000}
+            step={1}
+            type="number"
+            inputMode="numeric"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={String(balance)}
+            aria-label="Saldo atual do Family Savings em dólares"
+            className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2.5 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={submit}
+          disabled={save.isPending}
+          className="rounded-[var(--radius)] bg-[var(--accent)] px-5 py-2.5 text-sm font-extrabold text-[var(--on-accent)] disabled:opacity-60"
+        >
+          {save.isPending ? "Salvando…" : "Salvar saldo"}
+        </button>
+      </div>
+      {error && (
+        <p role="status" className="mt-2 text-sm font-semibold text-[var(--coral)]">{error}</p>
+      )}
+      {savings.isError && (
+        <p role="status" className="mt-2 text-sm font-semibold text-[var(--coral)]">
+          Não consegui carregar o saldo salvo. Recarrega para tentar de novo.
+        </p>
+      )}
+      <p className="mt-3 text-sm leading-relaxed text-[var(--dim)]">
+        Melhor método por capítulo: no capítulo 3, bancos pequenos, operações e receptadores; os cofres grandes
+        grandes do capítulo 4 (US$ 65–205 mil cada) são o caminho dos US$ 2M. Ver{" "}
+        <button type="button" onClick={() => onNavigateTab("operacoes")} className="font-extrabold text-[var(--accent)]">Operações &amp; Bancos</button>{" "}
+        e <button type="button" onClick={() => onNavigateTab("dinheiro")} className="font-extrabold text-[var(--accent)]">Dinheiro por capítulo</button>.
+        Não vende carro bom cedo por trocado — o cofre cobra no fim.
+      </p>
+    </section>
+  );
+}
+
+export function App() {
+  const queryClient = useQueryClient();
+  const [tab, setTab] = useState<Tab>(() => {
+    if (PERSISTED.tab && TABS.some((t) => t.key === PERSISTED.tab))
+      return PERSISTED.tab;
+    try {
+      const saved = window.localStorage.getItem(TAB_STORAGE_KEY);
+      if (saved && TABS.some((t) => t.key === saved)) return saved as Tab;
+    } catch {
+      // sem localStorage: abre na visão geral
+    }
+    return "geral";
+  });
+  const [area, setArea] = useState<MapArea>(
+    PERSISTED.area && MAP_AREAS.includes(PERSISTED.area)
+      ? PERSISTED.area
+      : "vice-city",
+  );
+  const [stateFilter, setStateFilter] = useState<StateFilter>(
+    PERSISTED.stateFilter ?? "todos",
+  );
+  const [category, setCategory] = useState<Category | "todas">(
+    PERSISTED.category ?? "todas",
+  );
+  const [query, setQuery] = useState("");
+  const [mapQuery, setMapQuery] = useState(PERSISTED.mapQuery ?? "");
+  const [selectedId, setSelectedId] = useState<string | null>(
+    PERSISTED.selectedId ?? null,
+  );
+  // Camada do Mapa: Segredos (de sempre) ou Tudo (todos os pins da
+  // região). A última camada escolhida fica guardada no aparelho.
+  const [mapMode, setMapMode] = useState<"segredos" | "tudo">(
+    PERSISTED.mapMode ?? "segredos",
+  );
+  const [tudoGroups, setTudoGroups] = useState<Set<TudoGroup>>(
+    () =>
+      new Set(
+        PERSISTED.tudoGroups && PERSISTED.tudoGroups.length > 0
+          ? PERSISTED.tudoGroups
+          : TUDO_GROUPS.map((g) => g.key),
+      ),
+  );
+  const [tudoState, setTudoState] = useState<"todos" | ItemState>(
+    PERSISTED.tudoState ?? "todos",
+  );
+  const [tudoQuery, setTudoQuery] = useState(PERSISTED.tudoQuery ?? "");
+  const [tudoSelectedId, setTudoSelectedId] = useState<string | null>(
+    PERSISTED.tudoSelectedId ?? null,
+  );
+  // Pin exato em foco no Tudo/Segredos (item com pin alternativo ou 2ª
+  // cópia): sem isso, tocar no pin alternativo focava o principal.
+  const [tudoSelectedKey, setTudoSelectedKey] = useState<string | null>(null);
+  const [mapPinKey, setMapPinKey] = useState<string | null>(null);
+  const [tudoFocus, setTudoFocus] = useState({ nonce: 0, zoom: true });
+  const [tudoRouteMode, setTudoRouteMode] = useState<RouteMode>("proximidade");
+  const [tudoPendingCross, setTudoPendingCross] =
+    useState<PendingCrossRegion | null>(null);
+  const [tudoRouteHistory, setTudoRouteHistory] = useState<
+    Array<{ id: string; area: MapArea }>
+  >([]);
+  const [tudoListLimit, setTudoListLimit] = useState(80);
+  const [playerChapter, setPlayerChapter] = useState<number>(
+    PERSISTED.playerChapter ?? PERSISTED.currentMission?.chapter ?? 1,
+  );
+  const [currentMission, setCurrentMission] = useState<{
+    chapter: number;
+    name: string;
+  } | null>(PERSISTED.currentMission ?? null);
+  const [highlightAnchor, setHighlightAnchor] = useState<string | null>(null);
+  const [expandedSearchGroups, setExpandedSearchGroups] = useState<Set<string>>(
+    new Set(),
+  );
+  const [modalId, setModalId] = useState<string | null>(null);
+  const [ordemOpen, setOrdemOpen] = useState(false);
+  const [continueInfo, setContinueInfo] = useState<ContinueInfo | null>(() => {
+    try {
+      const raw = window.localStorage.getItem(CONTINUE_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (isRecord(parsed)) {
+          const tab = cleanEnum<Tab>(parsed.tab, PERSISTED_TAB_KEYS);
+          const title = cleanString(parsed.title, 160);
+          if (tab && tab !== "geral" && title) {
+            return {
+              tab,
+              title,
+              detail: cleanString(parsed.detail, 200) ?? "",
+              colType: cleanEnum<CollectibleType>(
+                parsed.colType,
+                PERSISTED_COL_TYPE_KEYS,
+              ),
+              colArea: cleanEnum<MapArea>(
+                parsed.colArea,
+                PERSISTED_AREA_KEYS,
+              ),
+              colSelectedId: cleanId(parsed.colSelectedId),
+              area: cleanEnum<MapArea>(parsed.area, PERSISTED_AREA_KEYS),
+              selectedId: cleanId(parsed.selectedId),
+              catalogItemId: cleanId(parsed.catalogItemId),
+              mapMode:
+                parsed.mapMode === "tudo" || parsed.mapMode === "segredos"
+                  ? parsed.mapMode
+                  : undefined,
+              tudoSelectedId: cleanId(parsed.tudoSelectedId),
+            };
+          }
+        }
+        // Formato incompatível: limpa para não quebrar o Início.
+        window.localStorage.removeItem(CONTINUE_STORAGE_KEY);
+      }
+    } catch {
+      // sem histórico: o Início mostra "Começar pelo capítulo 3"
+      try {
+        window.localStorage.removeItem(CONTINUE_STORAGE_KEY);
+      } catch {
+        // sem localStorage: nada a limpar
+      }
+    }
+    return null;
+  });
+  const [notice, setNotice] = useState("");
+  const [spoilers, setSpoilers] = useState<Set<string>>(new Set());
+  const [colType, setColType] = useState<CollectibleType>(
+    PERSISTED.colType &&
+      COLLECTIBLE_TYPES.some((t) => t.key === PERSISTED.colType)
+      ? PERSISTED.colType
+      : "cartas",
+  );
+  const [colArea, setColArea] = useState<MapArea>(
+    PERSISTED.colArea && MAP_AREAS.includes(PERSISTED.colArea)
+      ? PERSISTED.colArea
+      : "vice-city",
+  );
+  const [colQuery, setColQuery] = useState(PERSISTED.colQuery ?? "");
+  const [colGroup, setColGroup] = useState<string>(PERSISTED.colGroup ?? "todos");
+  const [colState, setColState] = useState<"todos" | ItemState>(
+    PERSISTED.colState ?? "todos",
+  );
+  const [colSelectedId, setColSelectedId] = useState<string | null>(
+    PERSISTED.colSelectedId ?? null,
+  );
+  // Modo foco: nonce recentraliza a cada seleção; zoom=false mantém o
+  // nível atual ao navegar anterior/próximo ou avançar após marcar feito.
+  const [mapFocus, setMapFocus] = useState({ nonce: 0, zoom: true });
+  const [colFocus, setColFocus] = useState({ nonce: 0, zoom: true });
+  // Avanço no foco dos colecionáveis: rota por proximidade (padrão) leva
+  // ao pendente mais perto; ordem do guia segue a lista filtrada. Troca
+  // de região na navegação automática nunca é silenciosa: vira confirmação.
+  const [colRouteMode, setColRouteMode] = useState<RouteMode>(PERSISTED.colRouteMode ?? "proximidade");
+  const [colPendingCross, setColPendingCross] = useState<PendingCrossRegion | null>(null);
+  const [colRouteHistory, setColRouteHistory] = useState<Array<{ id: string; area: MapArea }>>([]);
+  const colMapRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  // Navegação mobile: menu "Mais", busca global em tela cheia e pilha de
+  // navegação própria sincronizada com o botão voltar do navegador.
+  const [maisOpen, setMaisOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [catalogFocus, setCatalogFocus] = useState<{
+    tab: Tab;
+    itemId: string;
+    nonce: number;
+  } | null>(null);
+  const scrollByTab = useRef<Partial<Record<Tab, number>>>({});
+  const tabRef = useRef(tab);
+  const selectedIdRef = useRef(selectedId);
+  selectedIdRef.current = selectedId;
+  const tudoSelectedIdRef = useRef(tudoSelectedId);
+  tudoSelectedIdRef.current = tudoSelectedId;
+  const mapModeRef = useRef(mapMode);
+  mapModeRef.current = mapMode;
+  const colSelectedIdRef = useRef(colSelectedId);
+  colSelectedIdRef.current = colSelectedId;
+  useEffect(() => {
+    tabRef.current = tab;
+    try {
+      window.localStorage.setItem(TAB_STORAGE_KEY, tab);
+    } catch {
+      // lembrar a aba é conveniência; falhar aqui não quebra nada
+    }
+  }, [tab]);
+
+  // Persiste o subestado inteiro: recarregar restaura onde estava.
+  useEffect(() => {
+    savePersistedState({
+      tab, area, stateFilter, category, mapQuery, selectedId,
+      mapMode, tudoGroups: [...tudoGroups], tudoState, tudoQuery,
+      tudoSelectedId,
+      colType, colArea, colQuery, colGroup, colState, colSelectedId,
+      colRouteMode, playerChapter, currentMission,
+    });
+  }, [
+    tab, area, stateFilter, category, mapQuery, selectedId,
+    mapMode, tudoGroups, tudoState, tudoQuery, tudoSelectedId,
+    colType, colArea, colQuery, colGroup, colState, colSelectedId,
+    colRouteMode, playerChapter, currentMission,
+  ]);
+
+  /* ---- Histórico como fonte única de verdade ----
+     Entradas tipadas (seção / overlay / ficha, com foco opcional na
+     seção). Regras:
+     - Navegar a partir de um overlay (Mais/Busca) SUBSTITUI a entrada
+       do overlay pelo destino: o primeiro Voltar nunca reabre o
+       menu/busca que acabou de ser usado.
+     - Entrar em foco empilha uma entrada; trocar de item no foco
+       substitui o item da entrada; sair do foco (Voltar à lista,
+       Mostrar todos, filtro, região) substitui a entrada de foco pela
+       seção — zero "voltar morto".
+     - Ficha (modal) empilha: da ficha do post 1010 abrir um mural e
+       voltar restaura a ficha do post.
+     - Voltar/Avançar do navegador aplicam a entrada guardada no
+       history.state, sem corromper a pilha. */
+  type FocusSurface = "mapa" | "colecionaveis" | "catalogo";
+  interface NavFocus {
+    surface: FocusSurface;
+    itemId: string;
+    area?: MapArea;
+    colType?: CollectibleType;
+    // Foco na camada "Tudo" do Mapa (item pode ser de qualquer grupo).
+    tudo?: boolean;
+  }
+  interface NavEntry {
+    id: number;
+    kind: "section" | "overlay" | "detail";
+    tab: Tab;
+    overlay?: "mais" | "busca";
+    modalId?: string;
+    focus?: NavFocus | null;
+  }
+  const navIdRef = useRef(0);
+  const navEntries = useRef<NavEntry[]>([]);
+  const navIndex = useRef(0);
+  const currentEntry = useRef<NavEntry | null>(null);
+
+  function restoreScroll(t: Tab) {
+    const y = scrollByTab.current[t] ?? 0;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => scrollPageTo(y)),
+    );
+  }
+  function writeHistory(entry: NavEntry, mode: "push" | "replace") {
+    try {
+      if (mode === "push")
+        window.history.pushState({ detonadoEntry: entry }, "");
+      else window.history.replaceState({ detonadoEntry: entry }, "");
+    } catch {
+      // histórico indisponível: a navegação na tela continua funcionando
+    }
+  }
+  function pushNav(entry: Omit<NavEntry, "id">) {
+    const full: NavEntry = { ...entry, id: ++navIdRef.current };
+    navEntries.current = navEntries.current.slice(0, navIndex.current + 1);
+    navEntries.current.push(full);
+    navIndex.current = navEntries.current.length - 1;
+    currentEntry.current = full;
+    writeHistory(full, "push");
+    return full;
+  }
+  function replaceNav(entry: Omit<NavEntry, "id">) {
+    const id = currentEntry.current?.id ?? ++navIdRef.current;
+    const full: NavEntry = { ...entry, id };
+    if (navEntries.current.length === 0) navEntries.current = [full];
+    else navEntries.current[navIndex.current] = full;
+    currentEntry.current = full;
+    writeHistory(full, "replace");
+    return full;
+  }
+  // Entrada da seção destino, já com o foco ativo dela (se houver):
+  // voltar para uma seção restaura o item em foco que ela tinha.
+  function sectionEntry(next: Tab): Omit<NavEntry, "id"> {
+    if (next === "mapa" && mapModeRef.current === "tudo" && tudoSelectedIdRef.current)
+      return {
+        kind: "section", tab: next,
+        focus: {
+          surface: "mapa", itemId: tudoSelectedIdRef.current, area, tudo: true,
+        },
+      };
+    if (next === "mapa" && selectedIdRef.current)
+      return {
+        kind: "section", tab: next,
+        focus: { surface: "mapa", itemId: selectedIdRef.current, area },
+      };
+    if (next === "colecionaveis" && colSelectedIdRef.current)
+      return {
+        kind: "section", tab: next,
+        focus: {
+          surface: "colecionaveis",
+          itemId: colSelectedIdRef.current,
+          area: colArea,
+          colType,
+        },
+      };
+    for (const cached of catalogStateCache.values()) {
+      if (cached.tab === next && cached.selectedId)
+        return {
+          kind: "section", tab: next,
+          focus: { surface: "catalogo", itemId: cached.selectedId, area: cached.area },
+        };
+    }
+    return { kind: "section", tab: next, focus: null };
+  }
+  // Prepara a entrada da seção destino antes de empilhar foco/ficha:
+  // overlay é substituído (nunca fica embaixo do destino).
+  function prepareDestination(next: Tab) {
+    const cur = currentEntry.current;
+    if (cur?.kind === "overlay") {
+      replaceNav({ kind: "section", tab: next, focus: null });
+    } else if (cur?.kind === "detail") {
+      // Ficha embaixo: o foco empilha direto sobre ela (pilha de fichas).
+      return;
+    } else if (next !== tabRef.current) {
+      scrollByTab.current[tabRef.current] = pageScrollY();
+      pushNav({ kind: "section", tab: next, focus: null });
+    }
+  }
+  function enterFocusNav(focus: NavFocus, focusTab: Tab) {
+    const cur = currentEntry.current;
+    if (cur?.kind === "section" && cur.focus?.surface === focus.surface) {
+      // Troca de item dentro do foco: mesma entrada, item novo.
+      replaceNav({ kind: "section", tab: focusTab, focus });
+    } else if (cur?.kind === "overlay") {
+      replaceNav({ kind: "section", tab: focusTab, focus });
+    } else {
+      pushNav({ kind: "section", tab: focusTab, focus });
+    }
+  }
+  // Consome a entrada de foco atual (vira a seção sem foco).
+  function consumeFocusNav(surface: FocusSurface, focusTab: Tab) {
+    const cur = currentEntry.current;
+    if (cur?.kind === "section" && cur.focus?.surface === surface) {
+      replaceNav({ kind: "section", tab: focusTab, focus: null });
+    }
+  }
+  function goTab(next: Tab, opts?: { top?: boolean }) {
+    const cur = currentEntry.current;
+    setMaisOpen(false);
+    setSearchOpen(false);
+    setModalId(null);
+    if (next === tab && cur?.kind !== "overlay") {
+      scrollPageTo(0, true);
+      return;
+    }
+    scrollByTab.current[tab] = pageScrollY();
+    if (opts?.top) scrollByTab.current[next] = 0;
+    if (cur?.kind === "overlay") replaceNav(sectionEntry(next));
+    else pushNav(sectionEntry(next));
+    setTab(next);
+    restoreScroll(next);
+  }
+  function openMais() {
+    if (maisOpen) return;
+    const cur = currentEntry.current;
+    if (cur?.kind === "overlay")
+      replaceNav({ kind: "overlay", tab, overlay: "mais" });
+    else pushNav({ kind: "overlay", tab, overlay: "mais" });
+    setSearchOpen(false);
+    setMaisOpen(true);
+  }
+  function openSearch() {
+    if (searchOpen) return;
+    const cur = currentEntry.current;
+    if (cur?.kind === "overlay")
+      replaceNav({ kind: "overlay", tab, overlay: "busca" });
+    else pushNav({ kind: "overlay", tab, overlay: "busca" });
+    setMaisOpen(false);
+    setSearchOpen(true);
+  }
+  // Fechar overlay/ficha pelo X consome a entrada via Voltar, para o
+  // botão voltar do navegador não reabrir o que já foi fechado.
+  function closeOverlay(kind: "mais" | "busca" | "ficha") {
+    const cur = currentEntry.current;
+    if (
+      (kind === "ficha" && cur?.kind === "detail") ||
+      (kind !== "ficha" && cur?.kind === "overlay" && cur.overlay === kind)
+    ) {
+      window.history.back();
+      return;
+    }
+    if (kind === "mais") setMaisOpen(false);
+    if (kind === "busca") setSearchOpen(false);
+    if (kind === "ficha") setModalId(null);
+  }
+  function goToAnchor(next: Tab, anchor: string) {
+    setHighlightAnchor(anchor);
+    prepareDestination(next);
+    setMaisOpen(false);
+    setSearchOpen(false);
+    setModalId(null);
+    if (next !== tabRef.current) {
+      scrollByTab.current[tabRef.current] = pageScrollY();
+      setTab(next);
+    }
+    scrollToAnchor(anchor);
+  }
+
+  // Entrada do histórico em formato antigo/inválido nunca é aplicada:
+  // o Voltar cai no Início em vez de travar ou abrir seção inexistente.
+  function validNavEntry(v: unknown): NavEntry | null {
+    if (!isRecord(v)) return null;
+    const tab = cleanEnum<Tab>(v.tab, PERSISTED_TAB_KEYS);
+    if (!tab || typeof v.id !== "number") return null;
+    if (v.kind === "overlay") {
+      if (v.overlay !== "mais" && v.overlay !== "busca") return null;
+      return { id: v.id, kind: "overlay", tab, overlay: v.overlay };
+    }
+    if (v.kind === "detail") {
+      const modalId = cleanId(v.modalId);
+      if (!modalId) return null;
+      return { id: v.id, kind: "detail", tab, modalId };
+    }
+    if (v.kind !== "section") return null;
+    let focus: NavFocus | null = null;
+    if (isRecord(v.focus)) {
+      const itemId = cleanId(v.focus.itemId);
+      const surface = v.focus.surface;
+      if (
+        itemId &&
+        (surface === "mapa" ||
+          surface === "colecionaveis" ||
+          surface === "catalogo")
+      ) {
+        focus = {
+          surface,
+          itemId,
+          area: cleanEnum<MapArea>(v.focus.area, PERSISTED_AREA_KEYS),
+          colType: cleanEnum<CollectibleType>(
+            v.focus.colType,
+            PERSISTED_COL_TYPE_KEYS,
+          ),
+          tudo: v.focus.tudo === true ? true : undefined,
+        };
+      }
+    }
+    return { id: v.id, kind: "section", tab, focus };
+  }
+
+  // Aplica uma entrada do histórico (Voltar/Avançar): seção, overlay,
+  // ficha e foco voltam exatamente como estavam naquela entrada.
+  function applyEntry(entry: NavEntry) {
+    const prevTab = tabRef.current;
+    currentEntry.current = entry;
+    setMaisOpen(entry.kind === "overlay" && entry.overlay === "mais");
+    setSearchOpen(entry.kind === "overlay" && entry.overlay === "busca");
+    setModalId(entry.kind === "detail" ? (entry.modalId ?? null) : null);
+    if (entry.tab !== prevTab) {
+      scrollByTab.current[prevTab] = pageScrollY();
+      setTab(entry.tab);
+    }
+    if (entry.kind === "section") {
+      const focus = entry.focus ?? null;
+      if (focus?.surface === "mapa") {
+        if (focus.area) setArea(focus.area);
+        if (focus.tudo) {
+          setMapMode("tudo");
+          setTudoSelectedId(focus.itemId);
+          setTudoFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+        } else {
+          setMapMode("segredos");
+          setSelectedId(focus.itemId);
+          setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+        }
+        requestAnimationFrame(() =>
+          mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+      } else if (entry.tab === "mapa" && tudoSelectedIdRef.current) {
+        const rowId = `row-tudo-${tudoSelectedIdRef.current}`;
+        setTudoSelectedId(null);
+        setTudoPendingCross(null);
+        setTudoRouteHistory([]);
+        scrollToAnchor(rowId);
+      } else if (entry.tab === "mapa" && selectedIdRef.current) {
+        const rowId = `row-mapa-${selectedIdRef.current}`;
+        setSelectedId(null);
+        scrollToAnchor(rowId);
+      }
+      if (focus?.surface === "colecionaveis") {
+        if (focus.colType) setColType(focus.colType);
+        if (focus.area) setColArea(focus.area);
+        setColSelectedId(focus.itemId);
+        setColFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+        requestAnimationFrame(() =>
+          colMapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
+      } else if (entry.tab === "colecionaveis" && colSelectedIdRef.current) {
+        const rowId = `row-col-${colSelectedIdRef.current}`;
+        setColSelectedId(null);
+        setColPendingCross(null);
+        setColRouteHistory([]);
+        scrollToAnchor(rowId);
+      }
+      if (focus?.surface === "catalogo") {
+        setCatalogFocus({ tab: entry.tab, itemId: focus.itemId, nonce: Date.now() });
+      } else {
+        window.dispatchEvent(
+          new CustomEvent("detonado-exit-focus", { detail: { tab: entry.tab } }),
+        );
+      }
+      if (!focus && entry.tab !== prevTab) restoreScroll(entry.tab);
+    }
+  }
+
+  useEffect(() => {
+    // Entrada inicial reflete o subestado restaurado (seção + foco).
+    const initial: NavEntry = { ...sectionEntry(tabRef.current), id: ++navIdRef.current };
+    navEntries.current = [initial];
+    navIndex.current = 0;
+    currentEntry.current = initial;
+    writeHistory(initial, "replace");
+    const onPop = (e: PopStateEvent) => {
+      const raw = (e.state as { detonadoEntry?: unknown } | null)
+        ?.detonadoEntry;
+      if (raw === undefined) return;
+      const entry = validNavEntry(raw);
+      if (!entry) {
+        // Entrada incompatível: fecha overlays e volta ao Início.
+        const fallback: NavEntry = {
+          id: ++navIdRef.current,
+          kind: "section",
+          tab: "geral",
+          focus: null,
+        };
+        navEntries.current = [fallback];
+        navIndex.current = 0;
+        applyEntry(fallback);
+        return;
+      }
+      const idx = navEntries.current.findIndex((n) => n.id === entry.id);
+      if (idx >= 0) navIndex.current = idx;
+      applyEntry(entry);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const progress = useQuery({ queryKey: ["progress"], queryFn: () => api.getProgress({}) });
+  const savingsQuery = useQuery({ queryKey: ["savings"], queryFn: () => api.getSavings({}) });
+  const doneIds = useMemo(() => {
+    const ids = new Set(progress.data?.doneIds ?? []);
+    // Padrão "já resolvido" só vale enquanto o jogador não tiver mexido no
+    // item: qualquer marcação explícita (inclusive desmarcar) prevalece.
+    if (progress.data) {
+      const touched = new Set(progress.data.touchedIds);
+      for (const id of DEFAULT_DONE_IDS) {
+        if (!touched.has(id)) ids.add(id);
+      }
+    }
+    return ids;
+  }, [progress.data]);
+  const lostIds = useMemo(() => {
+    const ids = new Set(progress.data?.lostIds ?? []);
+    if (progress.data) {
+      const touched = new Set(progress.data.touchedIds);
+      for (const id of DEFAULT_LOST_IDS) {
+        if (!touched.has(id) && !doneIds.has(id)) ids.add(id);
+      }
+    }
+    return ids;
+  }, [progress.data, doneIds]);
+
+  const setState = useMutation({
+    mutationFn: async (args: { itemId: string; state: ItemState }) => {
+      // Cadeia 1010 grava item + passo da ordem juntos (ver chain1010Writes).
+      let last = await api.setState(args);
+      for (const write of chain1010Writes(args.itemId, args.state, doneIds)) {
+        if (write.itemId === args.itemId && write.state === args.state) continue;
+        last = await api.setState(write);
+      }
+      return last;
+    },
+    onSuccess: () => setNotice(""),
+    onError: () => setNotice("Não consegui salvar agora. Tenta de novo."),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["progress"] }),
+  });
+
+  const catalogSetState = (
+    itemId: string,
+    state: ItemState,
+    onSuccess?: () => void,
+  ) => setState.mutate({ itemId, state }, { onSuccess });
+
+  const stateOf = (id: string): ItemState =>
+    doneIds.has(id) ? "feito" : lostIds.has(id) ? "perdi" : "pendente";
+
+  // Só o controle do item sendo salvo fica desabilitado; o resto do
+  // checklist continua clicável durante a gravação.
+  const isSaving = (id: string) =>
+    setState.isPending && setState.variables?.itemId === id;
+
+  const totals = useMemo(() => {
+    const done = ITEMS.filter((i) => doneIds.has(i.id)).length;
+    const lost = ITEMS.filter((i) => lostIds.has(i.id)).length;
+    const base = ITEMS.length - lost;
+    return { done, lost, total: ITEMS.length, pct: base ? Math.round((done / base) * 100) : 0 };
+  }, [doneIds, lostIds]);
+
+  const areaCounts = useMemo(() => {
+    const out = {} as Record<MapArea, { done: number; lost: number; total: number }>;
+    for (const a of MAP_AREAS) {
+      const items = ITEMS.filter((i) => i.area === a);
+      out[a] = {
+        done: items.filter((i) => doneIds.has(i.id)).length,
+        lost: items.filter((i) => lostIds.has(i.id)).length,
+        total: items.length,
+      };
+    }
+    return out;
+  }, [doneIds, lostIds]);
+
+  const areaItems = useMemo(() => ITEMS.filter((i) => i.area === area), [area]);
+  const visible = useMemo(
+    () =>
+      areaItems.filter((i) => {
+        if (stateFilter === "feito" && !doneIds.has(i.id)) return false;
+        if (stateFilter === "perdi" && !lostIds.has(i.id)) return false;
+        if (stateFilter === "pendente" && (doneIds.has(i.id) || lostIds.has(i.id))) return false;
+        if (
+          stateFilter !== "todos" &&
+          stateFilter !== "feito" &&
+          stateFilter !== "perdi" &&
+          stateFilter !== "pendente" &&
+          i.status !== stateFilter
+        )
+          return false;
+        if (category !== "todas" && i.category !== category) return false;
+        const mq = normalizeText(mapQuery.trim());
+        if (mq.length >= 2) {
+          const hay = normalizeText(
+            `${i.title} ${i.where} ${i.category} ${i.reward}`,
+          );
+          if (!mq.split(/\s+/).every((w) => hay.includes(w))) return false;
+        }
+        return true;
+      }),
+    [areaItems, stateFilter, category, mapQuery, doneIds, lostIds],
+  );
+
+
+  const secretPins = useMemo<PinEntry[]>(() => {
+    const out: PinEntry[] = [];
+    for (const item of visible) {
+      if (item.pin <= 0) continue;
+      out.push({
+        key: item.id, id: item.id, x: item.x, y: item.y,
+        label: MAIN_PIN_LABEL[item.id] ?? String(item.pin),
+        title: item.title, place: MAIN_PIN_PLACE[item.id] ?? "",
+        color: STATUS_COLOR[item.status], state: stateOf(item.id),
+      });
+      for (const extra of EXTRA_PINS[item.id] ?? []) {
+        out.push({
+          key: `${item.id}-${extra.label}`, id: item.id, x: extra.x, y: extra.y,
+          label: extra.label, title: item.title, place: extra.place,
+          color: STATUS_COLOR[item.status], state: stateOf(item.id),
+        });
+      }
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, doneIds, lostIds]);
+
+  // Navegação do modo foco (segredos): ordem da lista filtrada atual.
+  const secretFocusList = useMemo(() => visible.filter((i) => i.pin > 0), [visible]);
+  const secretFocusIndex = secretFocusList.findIndex((i) => i.id === selectedId);
+  const secretPrev = secretFocusIndex > 0 ? secretFocusList[secretFocusIndex - 1] : undefined;
+  const secretNext =
+    secretFocusIndex >= 0 && secretFocusIndex < secretFocusList.length - 1
+      ? secretFocusList[secretFocusIndex + 1]
+      : undefined;
+  const secretNextPending =
+    secretFocusIndex < 0
+      ? undefined
+      : (secretFocusList.slice(secretFocusIndex + 1).find((i) => stateOf(i.id) === "pendente") ??
+        secretFocusList.slice(0, secretFocusIndex).find((i) => stateOf(i.id) === "pendente"));
+
+  /* ---- Camada "Tudo": todos os pins da região, de todos os grupos.
+     Entradas montadas das mesmas fontes das outras camadas (ids,
+     coordenadas e número de selo da camada de origem preservados);
+     spoiler fechado não entra. A numeração de colecionável/catálogo é
+     a posição do item na lista da camada dele naquela região — a mesma
+     que a aba de origem mostra sem filtros. ---- */
+  const allTudoEntries = useMemo<TudoEntry[]>(() => {
+    const out: TudoEntry[] = [];
+    for (const item of ITEMS) {
+      if (item.pin <= 0 || item.area === "capitulo-3") continue;
+      out.push({
+        key: `seg-${item.id}`,
+        id: item.id,
+        kind: "segredo",
+        group: "segredos",
+        title: item.title,
+        where: item.where,
+        sub: `Segredos · ${item.category}`,
+        area: item.area,
+        x: item.x,
+        y: item.y,
+        label: MAIN_PIN_LABEL[item.id] ?? String(item.pin),
+        detail: `O que fazer: ${item.how}\nRecompensa: ${item.reward}`,
+      });
+      for (const extra of EXTRA_PINS[item.id] ?? []) {
+        out.push({
+          key: `seg-${item.id}-${extra.label}`,
+          id: item.id,
+          kind: "segredo",
+          group: "segredos",
+          title: item.title,
+          where: `${extra.place} — ${item.where}`,
+          sub: `Segredos · ${item.category} · pin alternativo`,
+          area: item.area,
+          x: extra.x,
+          y: extra.y,
+          label: extra.label,
+          detail: `O que fazer: ${item.how}\nRecompensa: ${item.reward}`,
+        });
+      }
+    }
+    const colCounters = new Map<string, number>();
+    for (const item of COLLECTIBLE_ITEMS) {
+      if (item.noLocation) continue;
+      const typeLabel =
+        COLLECTIBLE_TYPES.find((t) => t.key === item.type)?.label ?? item.type;
+      for (const loc of collectibleLocations(item)) {
+        const counterKey = `${item.type}:${loc.area}`;
+        const n = (colCounters.get(counterKey) ?? 0) + 1;
+        colCounters.set(counterKey, n);
+        out.push({
+          key: `col-${item.id}-${loc.area}${loc.alt ? "-alt" : ""}`,
+          id: item.id,
+          kind: "colecionavel",
+          group: "colecionaveis",
+          title: item.title,
+          where: item.where,
+          sub: `${typeLabel} · ${item.group}${loc.alt ? " · 2ª cópia" : ""}`,
+          area: loc.area,
+          x: loc.x,
+          y: loc.y,
+          label: loc.alt ? `${n}b` : String(n),
+          genericKey: item.type,
+          detail: `O que fazer: ${COLLECTIBLE_FICHA[item.type].fazer}\n100%: ${COLLECTIBLE_FICHA[item.type].cem}`,
+          note: item.note,
+        });
+      }
+    }
+    const catCounters = new Map<string, number>();
+    for (const item of [...CATALOG_ITEMS, ...EXPANSION_ITEMS]) {
+      if (!item.area || item.x == null || item.y == null) continue;
+      if (item.spoiler && !spoilers.has(item.spoiler)) continue;
+      const counterKey = `${item.layer}:${item.area}`;
+      const n = (catCounters.get(counterKey) ?? 0) + 1;
+      catCounters.set(counterKey, n);
+      out.push({
+        key: `cat-${item.id}`,
+        id: item.id,
+        kind: "catalogo",
+        group: tudoGroupOfLayer(item.layer),
+        title: item.title,
+        where: item.where,
+        sub: `${CATALOG_LAYER_LABEL[item.layer]} · ${item.group}`,
+        area: item.area,
+        x: item.x,
+        y: item.y,
+        label: String(n),
+        zone: item.pinKind === "zona",
+        reference: item.countsForGoal === false,
+        genericKey: item.layer,
+        detail: item.detail,
+        meta: item.meta,
+        subitems: item.subitems,
+        linkItemId: item.linkItemId,
+        linkLabel: item.linkLabel,
+      });
+    }
+    return out;
+  }, [spoilers]);
+
+  const tudoMatchesQuery = (entry: TudoEntry, q: string) => {
+    if (q.length < 2) return true;
+    const hay = normalizeText(
+      `${entry.title} ${entry.sub} ${entry.where} ${AREAS[entry.area].label}`,
+    );
+    return q.split(/\s+/).every((w) => hay.includes(w));
+  };
+  // Filtro de grupo + estado + busca, sem travar na região (contadores
+  // por região e pool da rota usam esta base).
+  const tudoFiltered = useMemo(() => {
+    const q = normalizeText(tudoQuery.trim());
+    return allTudoEntries.filter((entry) => {
+      if (!tudoGroups.has(entry.group)) return false;
+      if (tudoState !== "todos" && stateOf(entry.id) !== tudoState) return false;
+      return tudoMatchesQuery(entry, q);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allTudoEntries, tudoGroups, tudoState, tudoQuery, doneIds, lostIds]);
+
+  const tudoAreaCounts = useMemo(() => {
+    const out = {} as Record<MapArea, { done: number; total: number }>;
+    for (const a of MAP_AREAS) out[a] = { done: 0, total: 0 };
+    for (const entry of tudoFiltered) {
+      out[entry.area].total += 1;
+      if (stateOf(entry.id) === "feito") out[entry.area].done += 1;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tudoFiltered, doneIds, lostIds]);
+
+  const tudoGroupCounts = useMemo(() => {
+    const q = normalizeText(tudoQuery.trim());
+    const out = {} as Record<TudoGroup, number>;
+    for (const g of TUDO_GROUPS) out[g.key] = 0;
+    for (const entry of allTudoEntries) {
+      if (entry.area !== area) continue;
+      if (tudoState !== "todos" && stateOf(entry.id) !== tudoState) continue;
+      if (!tudoMatchesQuery(entry, q)) continue;
+      out[entry.group] += 1;
+    }
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allTudoEntries, area, tudoState, tudoQuery, doneIds, lostIds]);
+
+  const tudoVisible = useMemo(
+    () => tudoFiltered.filter((entry) => entry.area === area),
+    [tudoFiltered, area],
+  );
+  const tudoPins = useMemo<PinEntry[]>(() => {
+    const entries = [...tudoVisible];
+    // Item em foco sempre tem pin, mesmo se marcar feito o tirar do
+    // filtro de pendentes no meio da rota.
+    if (
+      tudoSelectedId &&
+      !entries.some((e) => e.id === tudoSelectedId)
+    ) {
+      const sel =
+        allTudoEntries.find((e) => e.key === tudoSelectedKey) ??
+        allTudoEntries.find(
+          (e) => e.id === tudoSelectedId && e.area === area,
+        );
+      if (sel) entries.push(sel);
+    }
+    return entries.map((entry) => ({
+      key: entry.key,
+      id: entry.id,
+      x: entry.x,
+      y: entry.y,
+      label: entry.label,
+      title: entry.title,
+      place: entry.sub,
+      color: TUDO_GROUP_COLOR[entry.group],
+      state: stateOf(entry.id),
+      zone: entry.zone,
+      group: entry.group,
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tudoVisible, tudoSelectedId, tudoSelectedKey, allTudoEntries, area, doneIds, lostIds]);
+  // Lista da região: um item por linha (pin alternativo/2ª cópia não
+  // duplica a linha), ordenada por grupo e número do selo.
+  const tudoList = useMemo(() => {
+    const seen = new Set<string>();
+    const list: TudoEntry[] = [];
+    for (const entry of tudoVisible) {
+      const dedupeKey = `${entry.kind}:${entry.id}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+      list.push(entry);
+    }
+    const groupOrder = new Map(TUDO_GROUPS.map((g, i) => [g.key, i]));
+    return list.sort(
+      (a, b) =>
+        (groupOrder.get(a.group) ?? 0) - (groupOrder.get(b.group) ?? 0) ||
+        a.sub.localeCompare(b.sub, "pt-BR") ||
+        (parseInt(a.label, 10) || 0) - (parseInt(b.label, 10) || 0) ||
+        a.title.localeCompare(b.title, "pt-BR"),
+    );
+  }, [tudoVisible]);
+  const tudoSelected =
+    allTudoEntries.find(
+      (entry) => entry.key === tudoSelectedKey && entry.id === tudoSelectedId,
+    ) ??
+    tudoVisible.find((entry) => entry.id === tudoSelectedId) ??
+    allTudoEntries.find(
+      (entry) => entry.id === tudoSelectedId && entry.area === area,
+    ) ??
+    null;
+  const tudoFocusIndex = tudoList.findIndex((e) => e.id === tudoSelectedId);
+  const tudoGuidePrev =
+    tudoFocusIndex > 0 ? tudoList[tudoFocusIndex - 1] : undefined;
+  const tudoGuideNext =
+    tudoFocusIndex >= 0 && tudoFocusIndex < tudoList.length - 1
+      ? tudoList[tudoFocusIndex + 1]
+      : undefined;
+  const tudoGuideNextPending =
+    tudoFocusIndex < 0
+      ? undefined
+      : (tudoList
+          .slice(tudoFocusIndex + 1)
+          .find((e) => !e.reference && stateOf(e.id) === "pendente") ??
+        tudoList
+          .slice(0, tudoFocusIndex)
+          .find((e) => !e.reference && stateOf(e.id) === "pendente"));
+  // Pool da rota: pendentes visíveis pelos filtros ligados (grupo,
+  // estado e busca), em qualquer região — trocar de região pede
+  // confirmação, como nas outras camadas.
+  const tudoRoutePool = useMemo(
+    () =>
+      tudoFiltered.filter(
+        (entry) => !entry.reference && stateOf(entry.id) === "pendente",
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tudoFiltered, doneIds, lostIds],
+  );
+  const tudoNearest = useMemo(() => {
+    if (!tudoSelected) return null;
+    const here = { x: tudoSelected.x, y: tudoSelected.y };
+    const candidates = tudoRoutePool.filter((e) => e.id !== tudoSelected.id);
+    let best: { entry: TudoEntry; dist: number } | null = null;
+    for (const entry of candidates) {
+      if (entry.area !== area) continue;
+      const dist = pinDistancePct(area, here, entry);
+      if (!best || dist < best.dist) best = { entry, dist };
+    }
+    if (best) return { ...best, cross: false as const };
+    const cross = candidates.filter((e) => e.area !== area);
+    if (cross.length === 0) return null;
+    const counts = new Map<MapArea, number>();
+    for (const entry of cross) {
+      counts.set(entry.area, (counts.get(entry.area) ?? 0) + 1);
+    }
+    let targetArea: MapArea | null = null;
+    let targetCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > targetCount) { targetArea = a; targetCount = c; }
+    }
+    if (!targetArea) return null;
+    const entry = cross.find((e) => e.area === targetArea);
+    if (!entry) return null;
+    return { entry, dist: null, cross: true as const, pendingThere: targetCount };
+  }, [tudoSelected, area, tudoRoutePool]);
+
+  const colTypeInfo = COLLECTIBLE_TYPES.find((t) => t.key === colType) ?? COLLECTIBLE_TYPES[0]!;
+  const colOfType = useMemo(
+    () => COLLECTIBLE_ITEMS.filter((i) => i.type === colType),
+    [colType],
+  );
+  // Totais por tipo contam só itens com local publicado: as 3 Ed Comics
+  // sem local ficam fora da conta (não são pendentes impossíveis).
+  const colDoneByType = useMemo(() => {
+    const out = {} as Record<CollectibleType, { done: number; total: number }>;
+    for (const t of COLLECTIBLE_TYPES) out[t.key] = { done: 0, total: 0 };
+    for (const i of COLLECTIBLE_ITEMS) {
+      if (i.noLocation) continue;
+      out[i.type].total += 1;
+      if (doneIds.has(i.id)) out[i.type].done += 1;
+    }
+    return out;
+  }, [doneIds]);
+  const tabCounters = useMemo<Partial<Record<Tab, string>>>(() => {
+    const count = (items: Array<{ id: string; countsForGoal?: boolean }>) => {
+      const goal = items.filter((i) => i.countsForGoal !== false);
+      return `${goal.filter((i) => doneIds.has(i.id)).length}/${goal.length}`;
+    };
+    const byLayers = (layers: string[]) =>
+      count(
+        [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter((i) =>
+          layers.includes(i.layer),
+        ),
+      );
+    const colDone = COLLECTIBLE_TYPES.reduce(
+      (n, t) => n + colDoneByType[t.key].done,
+      0,
+    );
+    const colTotal = COLLECTIBLE_TYPES.reduce(
+      (n, t) => n + colDoneByType[t.key].total,
+      0,
+    );
+    return {
+      geral: `${totals.done}/${totals.total - totals.lost}`,
+      mapa: `${totals.done}/${totals.total - totals.lost}`,
+      colecionaveis: `${colDone}/${colTotal}`,
+      operacoes: byLayers(["operacoes", "bancos", "vaults"]),
+      armas: byLayers(["armas-padrao", "armas-unicas"]),
+      garagem: byLayers(["standouts", "garagens"]),
+      atividades: byLayers([
+        "corridas", "race-challenges", "tiro", "sinuca", "campos",
+        "fliperamas", "academias", "pesca", "challenges",
+      ]),
+      animais: byLayers(["animais", "snapmatic"]),
+      eventos: byLayers(["strangers", "styles"]),
+      personagem: byLayers(["bonus"]),
+      trofeus: byLayers(["trofeus", "cheats"]),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doneIds, totals, colDoneByType]);
+
+  const stuntPoolDone = STUNT_TYPES.reduce((n, t) => n + colDoneByType[t].done, 0);
+  const tabCountersRef = useRef(tabCounters);
+  tabCountersRef.current = tabCounters;
+  // done/total = itens com local publicado (denominador de fechamento);
+  // unknown = sem local publicado (Ed Comics #4–#6), fora dessa conta.
+  // Um conjunto só conta como completo para a meta se TODAS as cartas
+  // estiverem feitas, inclusive as sem local.
+  const colGroups = useMemo(() => {
+    const groups = new Map<
+      string,
+      { done: number; total: number; unknown: number; doneAll: number; totalAll: number }
+    >();
+    for (const i of colOfType) {
+      const g =
+        groups.get(i.group) ?? { done: 0, total: 0, unknown: 0, doneAll: 0, totalAll: 0 };
+      g.totalAll += 1;
+      if (doneIds.has(i.id)) g.doneAll += 1;
+      if (i.noLocation) {
+        g.unknown += 1;
+      } else {
+        g.total += 1;
+        if (doneIds.has(i.id)) g.done += 1;
+      }
+      groups.set(i.group, g);
+    }
+    return [...groups.entries()].map(([name, v]) => ({
+      name,
+      ...v,
+      complete: v.doneAll === v.totalAll,
+    }));
+  }, [colOfType, doneIds]);
+  const colSetsComplete = colGroups.filter((g) => g.complete).length;
+  // Contagem por região é por local pinável: a segunda cópia de uma carta
+  // do Starlet conta na região dela também (é pegável lá).
+  const colAreaCounts = useMemo(() => {
+    const out = {} as Record<MapArea, { done: number; total: number }>;
+    for (const a of MAP_AREAS) out[a] = { done: 0, total: 0 };
+    for (const i of colOfType) {
+      for (const loc of collectibleLocations(i)) {
+        out[loc.area].total += 1;
+        if (doneIds.has(i.id)) out[loc.area].done += 1;
+      }
+    }
+    return out;
+  }, [colOfType, doneIds]);
+  const colVisible = useMemo(() => {
+    const q = colQuery.trim().toLowerCase();
+    return colOfType.filter((i) => {
+      if (q.length >= 2) {
+        const areas = collectibleLocations(i)
+          .map((l) => AREAS[l.area].label)
+          .join(" ");
+        return `${i.title} ${i.group} ${i.where} ${areas}`.toLowerCase().includes(q);
+      }
+      if (colGroup !== "todos" && i.group !== colGroup) return false;
+      if (colState !== "todos" && stateOf(i.id) !== colState) return false;
+      // Sem local publicado: aparece na lista do conjunto (com ⚠️, sem
+      // foco no mapa), mas não entra em nenhuma região.
+      if (i.noLocation) return colGroup === i.group;
+      // Item com segunda cópia aparece na lista das duas regiões.
+      return collectibleLocations(i).some((l) => l.area === colArea);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [colOfType, colQuery, colArea, colGroup, colState, doneIds, lostIds]);
+  const colPins = useMemo<PinEntry[]>(() => {
+    const out: PinEntry[] = [];
+    const inArea = colVisible.filter((i) => locationInArea(i, colArea));
+    inArea.forEach((item, idx) => {
+      for (const loc of collectibleLocations(item)) {
+        if (loc.area !== colArea) continue;
+        out.push({
+          key: loc.alt ? `${item.id}-alt` : item.id,
+          id: item.id, x: loc.x, y: loc.y,
+          label: loc.alt ? `${idx + 1}b` : String(idx + 1),
+          title: item.title,
+          place: loc.alt ? `${item.group} · ${loc.label} — ${loc.place}` : item.group,
+          color: colTypeInfo.color,
+          state: stateOf(item.id),
+        });
+      }
+    });
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [colVisible, colArea, colTypeInfo, doneIds, lostIds]);
+  const colPinLabel = useMemo(
+    () => new Map(colPins.map((p) => [p.id, p.label])),
+    [colPins],
+  );
+  const colSelected =
+    COLLECTIBLE_ITEMS.find((i) => i.id === colSelectedId && i.type === colType) ?? null;
+  const colProgress = useMemo(() => {
+    if (colType === "cartas" || colType === "kenton") {
+      return {
+        done: colSetsComplete,
+        goal: colTypeInfo.goalCount,
+        text:
+          colType === "cartas"
+            ? `${colSetsComplete}/${colGroups.length} conjuntos completos · meta ${colTypeInfo.goalCount} de 18 · ${colDoneByType[colType].done}/${colDoneByType[colType].total} cartas localizadas · 3 Ed Comics sem local publicado, fora da conta`
+            : `${colSetsComplete}/${colGroups.length} conjuntos completos · meta ${colTypeInfo.goalCount} · ${colDoneByType[colType].done}/${colDoneByType[colType].total} itens`,
+      };
+    }
+    if (STUNT_TYPES.includes(colType)) {
+      return {
+        done: stuntPoolDone,
+        goal: 300,
+        text: `Pool de stunts ${stuntPoolDone}/397 · meta 300 · troféu Cunning Stunts aos 250 · este tipo: ${colDoneByType[colType].done}/${colDoneByType[colType].total}`,
+      };
+    }
+    return {
+      done: colDoneByType[colType].done,
+      goal: colTypeInfo.goalCount,
+      text: `${colDoneByType[colType].done}/${colDoneByType[colType].total} · meta do 100%: ${colTypeInfo.goal}`,
+    };
+  }, [colType, colSetsComplete, colGroups.length, colDoneByType, colTypeInfo, stuntPoolDone]);
+
+  // Navegação do modo foco (colecionáveis), dois modos de avanço:
+  // - "guia": anterior/próximo e próximo pendente seguem a lista filtrada;
+  // - "proximidade" (padrão): Próximo e "Feito — próximo pendente" levam
+  //   ao pendente mais perto do pin atual, na mesma região e no filtro
+  //   ativo (tipo + busca/grupo/estado). Esgotou a região, o destino vira
+  //   a região com mais pendentes do filtro — e trocar de mapa exige
+  //   confirmação, nunca acontece em silêncio.
+  const colFocusIndex = colVisible.findIndex((i) => i.id === colSelectedId);
+  const colGuidePrev = colFocusIndex > 0 ? colVisible[colFocusIndex - 1] : undefined;
+  const colGuideNext =
+    colFocusIndex >= 0 && colFocusIndex < colVisible.length - 1
+      ? colVisible[colFocusIndex + 1]
+      : undefined;
+  const colGuideNextPending =
+    colFocusIndex < 0
+      ? undefined
+      : (colVisible.slice(colFocusIndex + 1).find((i) => stateOf(i.id) === "pendente") ??
+        colVisible.slice(0, colFocusIndex).find((i) => stateOf(i.id) === "pendente"));
+
+  // Pool da rota: pendentes do tipo que casam com busca/grupo/estado
+  // ativos, sem travar na região atual (a região entra como preferência).
+  const colRoutePool = useMemo(() => {
+    const q = colQuery.trim().toLowerCase();
+    return colOfType.filter((i) => {
+      if (i.noLocation || stateOf(i.id) !== "pendente") return false;
+      if (q.length >= 2) {
+        const areas = collectibleLocations(i)
+          .map((l) => AREAS[l.area].label)
+          .join(" ");
+        return `${i.title} ${i.group} ${i.where} ${areas}`.toLowerCase().includes(q);
+      }
+      if (colGroup !== "todos" && i.group !== colGroup) return false;
+      // Filtro de estado em feitos/perdi: nenhum pendente casa com ele.
+      if (colState === "feito" || colState === "perdi") return false;
+      return true;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [colOfType, colQuery, colGroup, colState, doneIds, lostIds]);
+
+  const colNearest = useMemo(() => {
+    if (!colSelected) return null;
+    const here = locationInArea(colSelected, colArea);
+    if (!here) return null;
+    const candidates = colRoutePool.filter((i) => i.id !== colSelected.id);
+    let best: { item: Collectible; loc: CollectibleLocation; dist: number } | null = null;
+    for (const item of candidates) {
+      const loc = locationInArea(item, colArea);
+      if (!loc) continue;
+      const dist = pinDistancePct(colArea, here, loc);
+      if (!best || dist < best.dist) best = { item, loc, dist };
+    }
+    if (best) return { ...best, cross: false as const };
+    // Região atual esgotada: destino = região com mais pendentes do
+    // filtro (distância entre mapas diferentes não é comparável).
+    const cross = candidates.filter((i) => !locationInArea(i, colArea));
+    if (cross.length === 0) return null;
+    const counts = new Map<MapArea, number>();
+    for (const item of cross) {
+      for (const loc of collectibleLocations(item)) {
+        if (loc.area !== colArea) counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
+      }
+    }
+    let targetArea: MapArea | null = null;
+    let targetCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > targetCount) { targetArea = a; targetCount = c; }
+    }
+    if (!targetArea) return null;
+    const item = cross.find((i) => locationInArea(i, targetArea!));
+    const loc = item ? locationInArea(item, targetArea) : undefined;
+    if (!item || !loc) return null;
+    return { item, loc, dist: null, cross: true as const, pendingThere: targetCount };
+  }, [colSelected, colArea, colRoutePool]);
+
+  function bestAreaForType(type: CollectibleType): MapArea {
+    const counts = new Map<MapArea, number>();
+    for (const i of COLLECTIBLE_ITEMS) {
+      if (i.type !== type) continue;
+      for (const loc of collectibleLocations(i)) {
+        counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
+      }
+    }
+    let best: MapArea = "vice-city";
+    let bestCount = -1;
+    for (const a of MAP_AREAS) {
+      const c = counts.get(a) ?? 0;
+      if (c > bestCount) { best = a; bestCount = c; }
+    }
+    return best;
+  }
+
+  function resetColRoute() {
+    setColPendingCross(null);
+    setColRouteHistory([]);
+  }
+
+  // Selecionar um colecionável (lista, busca ou pin) entra no modo foco:
+  // só o pin dele no mapa, aproximado, com a ficha logo abaixo. Se o item
+  // tem cópia na região atual (segunda cópia do Starlet), o foco fica nela.
+  // Rola até o mapa (não até a ficha) para o pin não ficar escondido.
+  function pickCollectibleAt(
+    item: Collectible,
+    loc: CollectibleLocation,
+    opts?: { keepZoom?: boolean },
+  ) {
+    const keepZoom =
+      opts?.keepZoom ?? (colSelectedId !== null && colSelectedId !== item.id);
+    enterFocusNav(
+      { surface: "colecionaveis", itemId: item.id, area: loc.area, colType: item.type },
+      "colecionaveis",
+    );
+    setColFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
+    setColSelectedId(item.id);
+    if (loc.area !== colArea) setColArea(loc.area);
+    requestAnimationFrame(() =>
+      colMapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  }
+  function pickCollectible(item: Collectible, opts?: { keepZoom?: boolean }) {
+    if (item.noLocation) return;
+    const loc = locationInArea(item, colArea) ?? collectibleLocations(item)[0];
+    if (!loc) return;
+    resetColRoute();
+    pickCollectibleAt(item, loc, opts);
+  }
+  function clearColFocus() {
+    if (colSelectedIdRef.current)
+      consumeFocusNav("colecionaveis", "colecionaveis");
+    setColSelectedId(null);
+    resetColRoute();
+  }
+  function exitColFocus() {
+    const itemId = colSelectedIdRef.current;
+    clearColFocus();
+    if (itemId) scrollToAnchor(`row-col-${itemId}`);
+  }
+  function clearMapFocus() {
+    if (selectedIdRef.current) consumeFocusNav("mapa", "mapa");
+    setSelectedId(null);
+  }
+
+  // Navegação automática (anterior/próximo/feito): dentro da região vai
+  // direto; para outra região, pede confirmação antes de trocar o mapa.
+  function navigateCollectible(
+    item: Collectible,
+    loc: CollectibleLocation,
+    kind: PendingCrossRegion["kind"],
+  ) {
+    if (loc.area !== colArea) {
+      setColPendingCross({ itemId: item.id, targetArea: loc.area, place: loc.place, kind });
+      return;
+    }
+    setColPendingCross(null);
+    if (kind === "prev") {
+      setColRouteHistory((h) => h.slice(0, -1));
+    } else if (colSelected) {
+      setColRouteHistory((h) => [...h, { id: colSelected.id, area: colArea }]);
+    }
+    pickCollectibleAt(item, loc, { keepZoom: true });
+  }
+  function confirmCrossRegion() {
+    const pending = colPendingCross;
+    if (!pending) return;
+    const item = COLLECTIBLE_ITEMS.find((i) => i.id === pending.itemId);
+    const loc = item ? locationInArea(item, pending.targetArea) : undefined;
+    setColPendingCross(null);
+    if (!item || !loc) return;
+    if (pending.kind === "prev") {
+      setColRouteHistory((h) => h.slice(0, -1));
+    } else if (colSelected) {
+      setColRouteHistory((h) => [...h, { id: colSelected.id, area: colArea }]);
+    }
+    pickCollectibleAt(item, loc, { keepZoom: true });
+  }
+
+  const colHistoryPrev = colRouteHistory[colRouteHistory.length - 1];
+  function colPrevAction() {
+    if (colRouteMode === "proximidade") {
+      if (!colHistoryPrev) return;
+      const item = COLLECTIBLE_ITEMS.find((i) => i.id === colHistoryPrev.id);
+      const loc = item ? locationInArea(item, colHistoryPrev.area) : undefined;
+      if (item && loc) navigateCollectible(item, loc, "prev");
+      return;
+    }
+    if (!colGuidePrev) return;
+    const loc =
+      locationInArea(colGuidePrev, colArea) ?? collectibleLocations(colGuidePrev)[0];
+    if (loc) navigateCollectible(colGuidePrev, loc, "prev");
+  }
+  function colNextAction() {
+    if (colRouteMode === "proximidade") {
+      if (colNearest) navigateCollectible(colNearest.item, colNearest.loc, "next");
+      return;
+    }
+    if (!colGuideNext) return;
+    const loc =
+      locationInArea(colGuideNext, colArea) ?? collectibleLocations(colGuideNext)[0];
+    if (loc) navigateCollectible(colGuideNext, loc, "next");
+  }
+  const colHasPrev =
+    colRouteMode === "proximidade" ? Boolean(colHistoryPrev) : Boolean(colGuidePrev);
+  const colHasNext =
+    colRouteMode === "proximidade" ? Boolean(colNearest) : Boolean(colGuideNext);
+  const colAdvanceTarget =
+    colRouteMode === "proximidade"
+      ? colNearest
+        ? { item: colNearest.item, loc: colNearest.loc }
+        : undefined
+      : colGuideNextPending
+        ? {
+            item: colGuideNextPending,
+            loc:
+              locationInArea(colGuideNextPending, colArea) ??
+              collectibleLocations(colGuideNextPending)[0],
+          }
+        : undefined;
+
+  // Marcar feito dentro do foco avança para o próximo pendente (mais
+  // perto, na rota por proximidade; da lista, na ordem do guia). Se ele
+  // estiver em outra região, a troca de mapa pede confirmação depois de
+  // marcar. Sem forçar: os botões da ficha marcam no lugar.
+  function doneAndAdvanceCollectible(item: Collectible) {
+    const target = colAdvanceTarget;
+    setState.mutate(
+      { itemId: item.id, state: "feito" },
+      {
+        onSuccess: () => {
+          if (target?.loc) navigateCollectible(target.item, target.loc, "done-next");
+        },
+      },
+    );
+  }
+
+  const selected = ITEMS.find((i) => i.id === selectedId) ?? null;
+  const modalItem = ITEMS.find((i) => i.id === modalId) ?? null;
+
+  // Ficha detalhada em painel sobreposto: é o destino dos alertas do
+  // capítulo 3 (que não têm pin) e de qualquer item aberto fora do mapa.
+  function openDetail(item: Item) {
+    const cur = currentEntry.current;
+    if (cur?.kind === "overlay")
+      replaceNav({ kind: "detail", tab, modalId: item.id });
+    else pushNav({ kind: "detail", tab, modalId: item.id });
+    setSearchOpen(false);
+    setMaisOpen(false);
+    setModalId(item.id);
+    setQuery("");
+  }
+  function openItem(item: Item) {
+    if (item.area === "capitulo-3") {
+      openDetail(item);
+      return;
+    }
+    setArea(item.area);
+    prepareDestination("mapa");
+    enterFocusNav(
+      { surface: "mapa", itemId: item.id, area: item.area },
+      "mapa",
+    );
+    setSearchOpen(false);
+    setMaisOpen(false);
+    setTab("mapa");
+    // Segredo abre na camada Segredos, mesmo se o Mapa estava no Tudo.
+    setMapMode("segredos");
+    setTudoSelectedId(null);
+    // Sem filtros escondendo o item: o modo foco precisa do pin dele.
+    setStateFilter("todos");
+    setCategory("todas");
+    setMapQuery("");
+    setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+    setSelectedId(item.id);
+    setModalId(null);
+    setQuery("");
+    requestAnimationFrame(() =>
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  }
+
+  useEffect(() => {
+    if (!modalId && !maisOpen && !searchOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (modalId) closeOverlay("ficha");
+      else if (searchOpen) closeOverlay("busca");
+      else if (maisOpen) closeOverlay("mais");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modalId, maisOpen, searchOpen]);
+  function pick(item: Item, opts?: { keepZoom?: boolean; pinKey?: string }) {
+    const keepZoom =
+      opts?.keepZoom ?? (selectedId !== null && selectedId !== item.id);
+    enterFocusNav(
+      { surface: "mapa", itemId: item.id, area: item.area === "capitulo-3" ? area : item.area },
+      "mapa",
+    );
+    setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
+    setMapPinKey(opts?.pinKey ?? null);
+    setSelectedId(item.id);
+    requestAnimationFrame(() =>
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  }
+  function exitMapFocus() {
+    const itemId = selectedIdRef.current;
+    clearMapFocus();
+    if (itemId) scrollToAnchor(`row-mapa-${itemId}`);
+  }
+  function doneAndAdvanceSecret(item: Item) {
+    const next = secretNextPending;
+    setState.mutate(
+      { itemId: item.id, state: "feito" },
+      {
+        onSuccess: () => {
+          if (next) pick(next, { keepZoom: true });
+        },
+      },
+    );
+  }
+
+  /* ---- Camada "Tudo": foco, rota e troca de camada ---- */
+  function clearTudoFocus() {
+    if (tudoSelectedIdRef.current) consumeFocusNav("mapa", "mapa");
+    setTudoSelectedId(null);
+    setTudoPendingCross(null);
+    setTudoRouteHistory([]);
+  }
+  function changeMapMode(mode: "segredos" | "tudo") {
+    if (mode === mapMode) return;
+    // Trocar de camada sai do foco das duas (consome a entrada do
+    // histórico): nada de foco órfão nem voltar morto.
+    clearMapFocus();
+    clearTudoFocus();
+    setMapMode(mode);
+    setTudoListLimit(80);
+  }
+  function pickTudo(entry: TudoEntry, opts?: { keepZoom?: boolean }) {
+    const keepZoom =
+      opts?.keepZoom ??
+      (tudoSelectedIdRef.current !== null &&
+        tudoSelectedIdRef.current !== entry.id);
+    enterFocusNav(
+      { surface: "mapa", itemId: entry.id, area: entry.area, tudo: true },
+      "mapa",
+    );
+    setMapMode("tudo");
+    setTudoFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
+    setTudoSelectedKey(entry.key);
+    setTudoSelectedId(entry.id);
+    if (entry.area !== area) setArea(entry.area);
+    requestAnimationFrame(() =>
+      mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  }
+  function exitTudoFocus() {
+    const itemId = tudoSelectedIdRef.current;
+    // A linha de destino precisa existir na lista (ela é paginada).
+    const idx = tudoList.findIndex((e) => e.id === itemId);
+    if (idx >= tudoListLimit) setTudoListLimit(idx + 20);
+    clearTudoFocus();
+    if (itemId) scrollToAnchor(`row-tudo-${itemId}`);
+  }
+  function navigateTudo(
+    entry: TudoEntry,
+    kind: PendingCrossRegion["kind"],
+  ) {
+    if (entry.area !== area) {
+      setTudoPendingCross({
+        itemId: entry.id,
+        targetArea: entry.area,
+        place: entry.where,
+        kind,
+      });
+      return;
+    }
+    setTudoPendingCross(null);
+    if (kind === "prev") {
+      setTudoRouteHistory((h) => h.slice(0, -1));
+    } else if (tudoSelected) {
+      setTudoRouteHistory((h) => [...h, { id: tudoSelected.id, area }]);
+    }
+    pickTudo(entry, { keepZoom: true });
+  }
+  function confirmTudoCross() {
+    const pending = tudoPendingCross;
+    if (!pending) return;
+    const entry = allTudoEntries.find(
+      (e) => e.id === pending.itemId && e.area === pending.targetArea,
+    );
+    setTudoPendingCross(null);
+    if (!entry) return;
+    if (pending.kind === "prev") {
+      setTudoRouteHistory((h) => h.slice(0, -1));
+    } else if (tudoSelected) {
+      setTudoRouteHistory((h) => [...h, { id: tudoSelected.id, area }]);
+    }
+    pickTudo(entry, { keepZoom: true });
+  }
+  const tudoHistoryPrev = tudoRouteHistory[tudoRouteHistory.length - 1];
+  function tudoPrevAction() {
+    if (tudoRouteMode === "proximidade") {
+      if (!tudoHistoryPrev) return;
+      const entry = allTudoEntries.find(
+        (e) => e.id === tudoHistoryPrev.id && e.area === tudoHistoryPrev.area,
+      );
+      if (entry) navigateTudo(entry, "prev");
+      return;
+    }
+    if (tudoGuidePrev) navigateTudo(tudoGuidePrev, "prev");
+  }
+  function tudoNextAction() {
+    if (tudoRouteMode === "proximidade") {
+      if (tudoNearest) navigateTudo(tudoNearest.entry, "next");
+      return;
+    }
+    if (tudoGuideNext) navigateTudo(tudoGuideNext, "next");
+  }
+  const tudoHasPrev =
+    tudoRouteMode === "proximidade" ? Boolean(tudoHistoryPrev) : Boolean(tudoGuidePrev);
+  const tudoHasNext =
+    tudoRouteMode === "proximidade" ? Boolean(tudoNearest) : Boolean(tudoGuideNext);
+  const tudoAdvanceTarget =
+    tudoRouteMode === "proximidade" ? tudoNearest?.entry : tudoGuideNextPending;
+  function doneAndAdvanceTudo(entry: TudoEntry) {
+    const target = tudoAdvanceTarget;
+    setState.mutate(
+      { itemId: entry.id, state: "feito" },
+      {
+        onSuccess: () => {
+          if (target) navigateTudo(target, "done-next");
+        },
+      },
+    );
+  }
+  function toggleTudoGroup(group: TudoGroup) {
+    clearTudoFocus();
+    setTudoListLimit(80);
+    setTudoGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(group)) next.delete(group);
+      else next.add(group);
+      return next;
+    });
+  }
+  function toggleSpoiler(key: string) {
+    setSpoilers((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }
+
+  function openCollectibleFromSearch(item: Collectible) {
+    setSearchOpen(false);
+    setMaisOpen(false);
+    setColType(item.type);
+    setColGroup("todos");
+    setColState("todos");
+    prepareDestination("colecionaveis");
+    setTab("colecionaveis");
+    if (item.noLocation) {
+      // Sem local publicado: abre a lista filtrada pelo nome, com o aviso.
+      setColQuery(item.title);
+      setColSelectedId(null);
+      scrollByTab.current.colecionaveis = 0;
+      restoreScroll("colecionaveis");
+      return;
+    }
+    setColQuery("");
+    pickCollectible(item, { keepZoom: false });
+  }
+  function openCatalogFromSearch(item: CatalogItem) {
+    const target = LAYER_TAB[item.layer];
+    if (!target) return;
+    setSearchOpen(false);
+    setMaisOpen(false);
+    prepareDestination(target);
+    setTab(target);
+    setCatalogFocus({ tab: target, itemId: item.id, nonce: Date.now() });
+  }
+
+  interface SearchHit {
+    key: string;
+    title: string;
+    sub: string;
+    section: string;
+    group: string;
+    state: ItemState;
+    open: () => void;
+  }
+  // Linha do 100% -> seção que ajuda nela (link, não texto morto).
+  function completionTarget(line: string): Tab {
+    const l = normalizeText(line);
+    if (/operac|bank|payday|smash|stick|vault|narcot|joias|cédulas|cedulas|veiculos recept/.test(l))
+      return "operacoes";
+    if (/carta|kenton|waink|subaqu|revista|medita|flamingo|deck|drone|stunt|salto|ponte/.test(l))
+      return "colecionaveis";
+    if (/corrida|tiro|sinuca|videogame|fliperama|challenge|atividade/.test(l))
+      return "atividades";
+    if (/arma/.test(l)) return "armas";
+    if (/animal|pesca/.test(l)) return "animais";
+    if (/estilo|style|tatuagem|relogio/.test(l)) return "eventos";
+    if (/historia|tarefa/.test(l)) return "capitulos";
+    return "cem";
+  }
+  const globalHits = useMemo<SearchHit[]>(() => {
+    const q = normalizeText(query.trim());
+    if (q.length < 2) return [];
+    const words = q.split(/\s+/).filter(Boolean);
+    const match = (...parts: string[]) => {
+      const haystack = normalizeText(parts.join(" "));
+      return words.every((w) => haystack.includes(w));
+    };
+    const hits: SearchHit[] = [];
+    // Capítulos e missões (cap. 4–5 só se o spoiler estiver aberto).
+    for (const c of CHAPTERS) {
+      const hidden = c.spoiler && !spoilers.has(`cap-${c.num}`);
+      if (!hidden && match(`capítulo ${c.num}`, c.name, c.region, c.protagonist)) {
+        hits.push({
+          key: `cap-${c.num}`,
+          title: `Capítulo ${c.num} — ${c.name}`,
+          sub: `${c.region} · ${c.missions.length} missões`,
+          section: "Capítulos",
+          group: "Capítulos e missões",
+          state: "pendente",
+          open: () => goToAnchor("capitulos", `capitulo-${c.num}`),
+        });
+      }
+      if (hidden) continue;
+      c.missions.forEach((m, idx) => {
+        if (match(m, `capítulo ${c.num}`, c.name)) {
+          hits.push({
+            key: `missao-${c.num}-${idx}`,
+            title: m,
+            sub: `Missão ${idx + 1} de ${c.missions.length} · Capítulo ${c.num} (${c.region})`,
+            section: "Capítulos · missões",
+            group: "Capítulos e missões",
+            state: "pendente",
+            open: () => goToAnchor("capitulos", `missao-${c.num}-${idx}`),
+          });
+        }
+      });
+      for (const mb of c.missables) {
+        if (match(mb.title, mb.prazo, mb.how, `capítulo ${c.num}`)) {
+          hits.push({
+            key: `missable-${c.num}-${mb.title}`,
+            title: mb.title,
+            sub: `Perdível · Capítulo ${c.num} · prazo: ${mb.prazo}`,
+            section: "Capítulos · itens perdíveis",
+            group: "Capítulos e missões",
+            state: "pendente",
+            open: () => goToAnchor("capitulos", `capitulo-${c.num}`),
+          });
+        }
+      }
+    }
+    for (const item of ITEMS) {
+      if (match(item.title, item.where, item.how, item.reward, AREAS[item.area].label)) {
+        hits.push({
+          key: `segredo-${item.id}`,
+          title: item.title,
+          sub: `${AREAS[item.area].label} · ${item.where}`,
+          section: "Mapa · segredos",
+          group: "Mapa · segredos",
+          state: stateOf(item.id),
+          open: () => openItem(item),
+        });
+      }
+    }
+    for (const item of COLLECTIBLE_ITEMS) {
+      const typeLabel =
+        COLLECTIBLE_TYPES.find((t) => t.key === item.type)?.label ?? item.type;
+      const alias =
+        item.type === "flamingos"
+          ? "flamingos de cocaína"
+          : item.type === "cartas"
+            ? "cartas colecionáveis"
+            : item.type === "subaq"
+              ? "descobertas subaquáticas mergulho"
+              : item.type === "decks"
+                ? "decks de caça do bret"
+                : "";
+      if (match(item.title, item.group, item.where, typeLabel, alias, "colecionável")) {
+        hits.push({
+          key: `col-${item.id}`,
+          title: item.title,
+          sub: `${item.group} · ${item.where}`,
+          section: `Colecionáveis · ${typeLabel}`,
+          group: "Colecionáveis",
+          state: stateOf(item.id),
+          open: () => openCollectibleFromSearch(item),
+        });
+      }
+    }
+    for (const item of [...CATALOG_ITEMS, ...EXPANSION_ITEMS]) {
+      // Item atrás de spoiler fechado não aparece nem na busca.
+      if (item.spoiler && !spoilers.has(item.spoiler)) continue;
+      const target = LAYER_TAB[item.layer];
+      const targetLabel = target ? tabInfo(target).label : "";
+      if (match(item.title, item.group, item.where, item.detail, targetLabel)) {
+        hits.push({
+          key: `cat-${item.id}`,
+          title: item.title,
+          sub: `${item.group} · ${item.where}`,
+          section: target ? tabInfo(target).label : item.layer,
+          group: "Catálogos",
+          state: stateOf(item.id),
+          open: () => openCatalogFromSearch(item),
+        });
+      }
+    }
+    COMPLETION.forEach((g, gi) => {
+      g.rows.forEach((r, ri) => {
+        if (match(r.line, r.need, r.note, "100% cem por cento")) {
+          const target = completionTarget(r.line);
+          hits.push({
+            key: `cem-${gi}-${ri}`,
+            title: r.line,
+            sub: `100% · precisa ${r.need} · ${r.note}`,
+            section: `100% → ${tabInfo(target).label}`,
+            group: "100%",
+            state: "pendente",
+            open: () =>
+              target === "cem"
+                ? goToAnchor("cem", `cem-${gi}-${ri}`)
+                : goTab(target, { top: true }),
+          });
+        }
+      });
+    });
+    MONEY.forEach((m, mi) => {
+      const chapterHidden =
+        /capítulo [45]/i.test(m.chapter) &&
+        !spoilers.has(m.chapter.includes("5") ? "cap-5" : "cap-4");
+      if (chapterHidden) return;
+      if (match(m.chapter, m.best, m.pay, m.methods.join(" "), "dinheiro")) {
+        hits.push({
+          key: `dinheiro-${mi}`,
+          title: `Dinheiro — ${m.chapter}`,
+          sub: `${m.best} · ${m.pay}`,
+          section: "Dinheiro",
+          group: "Dinheiro",
+          state: "pendente",
+          open: () => goToAnchor("dinheiro", `dinheiro-${mi}`),
+        });
+      }
+    });
+    return hits;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, doneIds, lostIds, spoilers, colArea, tab]);
+  const globalHitGroups = useMemo(() => {
+    const order = [
+      "Capítulos e missões",
+      "Mapa · segredos",
+      "Colecionáveis",
+      "Catálogos",
+      "100%",
+      "Dinheiro",
+    ];
+    return order
+      .map((group) => ({
+        group,
+        hits: globalHits.filter((h) => h.group === group),
+      }))
+      .filter((g) => g.hits.length > 0);
+  }, [globalHits]);
+
+  const categories: Array<Category | "todas"> = [
+    "todas", "Easter egg", "Carro", "Colecionável", "Recompensa", "Curiosidade", "Alerta",
+  ];
+  const stateChips: Array<{ key: StateFilter; label: string }> = [
+    { key: "todos", label: "Todos" },
+    { key: "pendente", label: "Pendentes" },
+    { key: "feito", label: "Feitos" },
+    { key: "perdi", label: "Perdi" },
+    { key: "disponivel", label: "Disponível agora" },
+    { key: "capitulo-3", label: "Perdível cap. 3" },
+    { key: "talvez-perdido", label: "Talvez perdido" },
+  ];
+
+  const card = "rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5";
+  const chipBtn = chipBtnClass;
+
+  function StateButtons({ item }: { item: { id: string } }) {
+    const st = stateOf(item.id);
+    return (
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={isSaving(item.id)}
+          aria-pressed={st === "feito"}
+          onClick={() => setState.mutate({ itemId: item.id, state: st === "feito" ? "pendente" : "feito" })}
+          className={`flex items-center gap-2 rounded-[var(--radius)] px-4 py-2.5 text-sm font-extrabold ${
+            st === "feito"
+              ? "border border-[var(--accent)] text-[var(--accent)]"
+              : "bg-[var(--accent)] text-[var(--on-accent)]"
+          }`}
+        >
+          <Check className="h-4 w-4" aria-hidden />
+          {st === "feito" ? "Feito — desmarcar" : "Marcar como feito"}
+        </button>
+        <button
+          type="button"
+          disabled={isSaving(item.id)}
+          aria-pressed={st === "perdi"}
+          onClick={() => setState.mutate({ itemId: item.id, state: st === "perdi" ? "pendente" : "perdi" })}
+          className={`flex items-center gap-2 rounded-[var(--radius)] border px-4 py-2.5 text-sm font-bold ${
+            st === "perdi"
+              ? "border-[var(--coral)] text-[var(--coral)]"
+              : "border-[var(--border)] text-[var(--dim)]"
+          }`}
+        >
+          <X className="h-4 w-4" aria-hidden />
+          {st === "perdi" ? "Perdi — desfazer" : "Perdi esse"}
+        </button>
+      </div>
+    );
+  }
+
+  function ItemRow({
+    item,
+    showArea = false,
+    onOpen,
+  }: {
+    item: Item;
+    showArea?: boolean;
+    onOpen?: (item: Item) => void;
+  }) {
+    const st = stateOf(item.id);
+    return (
+      <li data-anchor={`row-mapa-${item.id}`} className="flex scroll-mt-24 items-stretch">
+        <label className="flex cursor-pointer items-center px-3" aria-label={`Marcar ${item.title} como feito`}>
+          <input
+            type="checkbox"
+            checked={st === "feito"}
+            disabled={isSaving(item.id)}
+            onChange={(e) =>
+              setState.mutate({ itemId: item.id, state: e.target.checked ? "feito" : "pendente" })
+            }
+            className="h-6 w-6 accent-[#2ee6a8]"
+          />
+        </label>
+        <button
+          type="button"
+          onClick={() => (onOpen ?? openItem)(item)}
+          aria-pressed={selectedId === item.id || modalId === item.id}
+          className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-2 text-left"
+        >
+          {item.pin > 0 && (
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black"
+              style={{
+                background: st === "feito" ? "var(--surface-2)" : st === "perdi" ? "#3a3a3a" : STATUS_COLOR[item.status],
+                color: st === "feito" ? "var(--accent)" : st === "perdi" ? "#bbb" : "#04231a",
+              }}
+            >
+              {st === "feito" ? <Check className="h-4 w-4" aria-hidden /> : st === "perdi" ? <X className="h-4 w-4" aria-hidden /> : item.pin}
+            </span>
+          )}
+          <PhotoThumb itemId={item.id} />
+          <span className="min-w-0 flex-1">
+            <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
+              {item.title}
+            </span>
+            <span className="block break-words text-sm leading-snug text-[var(--dim)]">
+              {showArea ? `${AREAS[item.area].label} · ` : ""}{item.where}
+            </span>
+            <span className="mt-0.5 block text-xs font-bold" style={{ color: STATUS_COLOR[item.status] }}>
+              {STATUS_LABEL[item.status]} · {item.category}
+              {st === "perdi" ? " · marcado como perdido (não afeta o 100%)" : ""}
+            </span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+        </button>
+      </li>
+    );
+  }
+
+  function ItemDetail({ item, className = "" }: { item: Item; className?: string }) {
+    const st = stateOf(item.id);
+    return (
+      <article className={`${card} ${className}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-bold text-[var(--dim)]">
+              <CategoryIcon category={item.category} />
+              {item.pin > 0 ? `Pin ${item.pin} · ` : "Sem pin (ver referência) · "}
+              {item.category} · {AREAS[item.area].label}
+            </p>
+            <h2 className="mt-1 text-2xl font-black leading-tight">{item.title}</h2>
+          </div>
+          <span className="rounded-full border px-3 py-1 text-sm font-bold" style={statusChipStyle(item.status)}>
+            {STATUS_LABEL[item.status]}
+          </span>
+        </div>
+        {POST_1010_WARNING_IDS.has(item.id) && (
+          <p
+            role="note"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--amber)] bg-[var(--surface-2)] px-3 py-2.5 text-base font-extrabold text-[var(--amber)]"
+          >
+            <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+            Leia o post 1010 no Snapmatic ANTES de fotografar — foto tirada antes não conta.
+          </p>
+        )}
+        {DEFAULT_DONE_IDS.includes(item.id) && (
+          <p
+            role="note"
+            className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--accent)] bg-[var(--surface-2)] px-3 py-2.5 text-sm font-bold text-[var(--accent)]"
+          >
+            <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+            Item de referência: marque como feito quando concluir no seu jogo.
+          </p>
+        )}
+        <FichaFoto itemId={item.id} title={item.title} />
+        <FichaTexto
+          className="mt-3"
+          text={`O que fazer: ${item.how}\nRecompensa: ${item.reward}`}
+          onde={item.where}
+        />
+        {item.id === "c3-snapmatic" && (
+          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
+            <p className="text-sm font-extrabold">
+              Os 5 murais ({MURAL_1010_IDS.filter((id) => doneIds.has(id)).length}/5
+              feitos) — toca para abrir cada um em foco no mapa:
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {MURAL_1010_IDS.map((id) => {
+                const mural = ITEMS.find((i) => i.id === id);
+                if (!mural) return null;
+                const muralDone = doneIds.has(id);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => openItem(mural)}
+                    aria-label={`Abrir ${mural.title} em foco no mapa${muralDone ? " (feito)" : ""}`}
+                    className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-extrabold ${
+                      muralDone
+                        ? "border-[var(--accent)] text-[var(--accent)]"
+                        : "border-[var(--amber)] text-[var(--amber)]"
+                    }`}
+                  >
+                    {muralDone ? (
+                      <Check className="h-4 w-4" aria-hidden />
+                    ) : (
+                      <MapPin className="h-4 w-4" aria-hidden />
+                    )}
+                    {mural.title.replace("Mural 1010 — ", "")}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  const southside = ITEMS.find((i) => i.id === "vc-southside");
+                  if (southside) openItem(southside);
+                }}
+                aria-label="Abrir a garagem Southside Storage e o Cheetah em foco no mapa"
+                className="flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--accent)] px-3 py-2 text-sm font-extrabold text-[var(--accent)]"
+              >
+                <Car className="h-4 w-4" aria-hidden />
+                Southside · código 1010
+              </button>
+            </div>
+          </div>
+        )}
+        {item.status !== "disponivel" && (
+          <p className="mt-2 text-sm text-[var(--dim)]">
+            Se já passou, marca como “perdi” — nada aqui bloqueia os 100%
+            nem troféus, e o progresso recalcula sem esse item.
+          </p>
+        )}
+        <div className="mt-4">
+          <StateButtons item={item} />
+        </div>
+      </article>
+    );
+  }
+
+  // Linha da lista da camada "Tudo": selo na cor do grupo com o número
+  // do item na camada dele, miniatura e categoria · local.
+  function TudoRow({ entry }: { entry: TudoEntry }) {
+    const st = stateOf(entry.id);
+    const color = TUDO_GROUP_COLOR[entry.group];
+    return (
+      <li data-anchor={`row-tudo-${entry.id}`} className="flex scroll-mt-24 items-stretch">
+        {!entry.reference ? (
+          <label className="flex cursor-pointer items-center px-3" aria-label={`Marcar ${entry.title} como feito`}>
+            <input
+              type="checkbox"
+              checked={st === "feito"}
+              disabled={isSaving(entry.id)}
+              onChange={(e) =>
+                setState.mutate({ itemId: entry.id, state: e.target.checked ? "feito" : "pendente" })
+              }
+              className="h-6 w-6 accent-[#2ee6a8]"
+            />
+          </label>
+        ) : (
+          <span className="w-[52px] shrink-0" aria-hidden />
+        )}
+        <button
+          type="button"
+          onClick={() => pickTudo(entry)}
+          aria-pressed={tudoSelectedId === entry.id}
+          className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-2 text-left"
+        >
+          <span
+            className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-1 text-xs font-black"
+            style={{
+              background: st === "feito" ? "var(--surface-2)" : st === "perdi" ? "#3a3a3a" : color,
+              color: st === "feito" ? "var(--accent)" : st === "perdi" ? "#bbb" : "#04231a",
+              border: entry.zone ? `2px dashed ${color}` : undefined,
+            }}
+          >
+            {st === "feito" ? <Check className="h-4 w-4" aria-hidden /> : st === "perdi" ? <X className="h-4 w-4" aria-hidden /> : entry.label}
+          </span>
+          <PhotoThumb itemId={entry.id} />
+          <span className="min-w-0 flex-1">
+            <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
+              {entry.title}
+            </span>
+            <span className="block break-words text-sm leading-snug text-[var(--dim)]">
+              {entry.where}
+            </span>
+            <span className="mt-0.5 block text-xs font-bold" style={{ color }}>
+              {entry.sub}
+              {entry.reference ? " · referência (sem checklist)" : ""}
+              {st === "perdi" ? " · marcado como perdido" : ""}
+            </span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+        </button>
+      </li>
+    );
+  }
+
+  // Ficha do item em foco no "Tudo": mesma estrutura das fichas das
+  // outras camadas (foto do item/local, campos curtos, checklist,
+  // itens-chave) + atalho para abrir na aba de origem.
+  function TudoDetail({ entry }: { entry: TudoEntry }) {
+    const st = stateOf(entry.id);
+    const color = TUDO_GROUP_COLOR[entry.group];
+    const groupLabel =
+      TUDO_GROUPS.find((g) => g.key === entry.group)?.label ?? entry.group;
+    if (entry.kind === "segredo") {
+      const item = ITEMS.find((i) => i.id === entry.id);
+      if (item) return <ItemDetail item={item} className="mt-4" />;
+    }
+    const openInOrigin = () => {
+      if (entry.kind === "colecionavel") {
+        const item = COLLECTIBLE_ITEMS.find((i) => i.id === entry.id);
+        if (item) openCollectibleFromSearch(item);
+      } else if (entry.kind === "catalogo") {
+        const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+          (i) => i.id === entry.id,
+        );
+        if (item) openCatalogFromSearch(item);
+      }
+    };
+    const originLabel =
+      entry.kind === "colecionavel"
+        ? "Colecionáveis"
+        : (() => {
+            const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+              (i) => i.id === entry.id,
+            );
+            return item ? tabInfo(LAYER_TAB[item.layer]).label : "aba de origem";
+          })();
+    return (
+      <article className={`${card} mt-4`} aria-label={`Ficha: ${entry.title}`}>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-[var(--dim)]">
+              {entry.sub} · {AREAS[entry.area].label} · pin {entry.label}
+            </p>
+            <h2 className="mt-1 text-2xl font-black leading-tight">{entry.title}</h2>
+          </div>
+          <span
+            className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
+            style={{ background: color }}
+          >
+            {groupLabel}
+            {entry.zone ? " · pin de área" : ""}
+          </span>
+        </div>
+        <FichaFoto itemId={entry.id} genericKey={entry.genericKey} title={entry.title} />
+        {entry.meta && (
+          <p className="mt-2 text-sm font-bold" style={{ color }}>
+            {entry.meta}
+          </p>
+        )}
+        <FichaTexto className="mt-3" text={entry.detail} onde={entry.where} />
+        {entry.note && (
+          <div className="mt-3 rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface-2)] p-3">
+            <p className="flex items-start gap-2 text-sm font-semibold leading-relaxed">
+              <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
+              {entry.note}
+            </p>
+          </div>
+        )}
+        {entry.linkItemId && entry.linkLabel && (
+          <button
+            type="button"
+            onClick={() => {
+              const target =
+                allTudoEntries.find((e) => e.id === entry.linkItemId) ?? null;
+              if (target) {
+                pickTudo(target, { keepZoom: false });
+                return;
+              }
+              const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+                (i) => i.id === entry.linkItemId,
+              );
+              if (item) openCatalogFromSearch(item);
+            }}
+            className="mt-3 rounded-[var(--radius)] border border-[var(--accent)] px-4 py-2.5 text-sm font-extrabold text-[var(--accent)]"
+          >
+            {entry.linkLabel} →
+          </button>
+        )}
+        {entry.subitems && entry.subitems.length > 0 && (
+          <fieldset className="mt-4">
+            <legend className="text-sm font-extrabold">
+              Itens-chave ({entry.subitems.filter((s) => stateOf(s.id) === "feito").length}/
+              {entry.subitems.length})
+            </legend>
+            <ul className="mt-2 space-y-1.5">
+              {entry.subitems.map((sub) => (
+                <li key={sub.id}>
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-lg bg-[var(--surface-2)] px-3 py-2 text-sm font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={stateOf(sub.id) === "feito"}
+                      disabled={isSaving(sub.id)}
+                      onChange={(e) =>
+                        setState.mutate({
+                          itemId: sub.id,
+                          state: e.target.checked ? "feito" : "pendente",
+                        })
+                      }
+                      className="h-5 w-5 shrink-0 accent-[#2ee6a8]"
+                    />
+                    <span className={stateOf(sub.id) === "feito" ? "text-[var(--dim)] line-through" : ""}>
+                      {sub.label}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        )}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {!entry.reference && <StateButtons item={entry} />}
+          <button
+            type="button"
+            onClick={openInOrigin}
+            className="flex items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] px-4 py-2.5 text-sm font-extrabold"
+          >
+            Abrir em {originLabel} →
+          </button>
+          {entry.reference && (
+            <span className="text-sm font-bold text-[var(--dim)]">
+              Loja de referência — sem checklist
+              {st === "feito" ? " (marcado como feito em outra tela)" : ""}
+            </span>
+          )}
+        </div>
+      </article>
+    );
+  }
+
+  /* ----- Início: Continuar / Agora / Progresso ----- */
+
+  const recordContinue = useCallback((info: ContinueInfo) => {
+    setContinueInfo((prev) =>
+      JSON.stringify(prev) === JSON.stringify(info) ? prev : info,
+    );
+    try {
+      window.localStorage.setItem(CONTINUE_STORAGE_KEY, JSON.stringify(info));
+    } catch {
+      // lembrar onde parou é conveniência; falhar aqui não quebra nada
+    }
+  }, []);
+
+  const recordCatalogVisit = useCallback(
+    (
+      tabKey: Tab,
+      info: { layerLabel: string; itemId: string | null; itemTitle: string | null },
+    ) => {
+      recordContinue({
+        tab: tabKey,
+        title: `${tabInfo(tabKey).label} · ${info.layerLabel}`,
+        detail: info.itemTitle ?? tabCountersRef.current[tabKey] ?? "",
+        catalogItemId: info.itemId,
+      });
+    },
+    [recordContinue],
+  );
+
+  // Seções sem catálogo próprio registram a visita aqui; as de catálogo
+  // avisam pelo onVisit (camada/item em foco). O Início nunca se registra.
+  useEffect(() => {
+    if (tab === "geral") return;
+    if (tab === "colecionaveis") {
+      const item = colSelectedId
+        ? COLLECTIBLE_ITEMS.find((i) => i.id === colSelectedId)
+        : undefined;
+      const pos = item ? colVisible.findIndex((i) => i.id === item.id) : -1;
+      recordContinue({
+        tab,
+        title: `Colecionáveis · ${colTypeInfo.label} em ${AREAS[colArea].label}`,
+        detail: item
+          ? `${item.title}${pos >= 0 ? ` · item ${pos + 1} de ${colVisible.length}` : ""}`
+          : `${colDoneByType[colType].done}/${colDoneByType[colType].total} marcados neste tipo`,
+        colType,
+        colArea,
+        colSelectedId,
+      });
+    } else if (tab === "mapa") {
+      const c = areaCounts[area];
+      if (mapMode === "tudo") {
+        const entry = tudoSelectedId
+          ? allTudoEntries.find((e) => e.id === tudoSelectedId)
+          : undefined;
+        recordContinue({
+          tab,
+          title: `Mapa · Tudo em ${AREAS[area].label}`,
+          detail: entry
+            ? entry.title
+            : `${tudoAreaCounts[area].total} pins visíveis nesta região`,
+          area,
+          mapMode,
+          tudoSelectedId,
+        });
+      } else {
+        const item = selectedId ? ITEMS.find((i) => i.id === selectedId) : undefined;
+        recordContinue({
+          tab,
+          title: `Mapa · ${AREAS[area].label}`,
+          detail: item
+            ? item.title
+            : `${c.done}/${c.total - c.lost} segredos feitos nesta região`,
+          area,
+          selectedId,
+          mapMode,
+        });
+      }
+    } else if (
+      tab === "capitulos" || tab === "dinheiro" || tab === "cem" || tab === "final"
+    ) {
+      recordContinue({
+        tab,
+        title: tabInfo(tab).label,
+        detail:
+          tab === "capitulos"
+            ? `Capítulo ${playerChapter} — você está aqui`
+            : tab === "cem"
+              ? "35 itens, nenhum perdível"
+              : tab === "dinheiro"
+                ? "Métodos por capítulo"
+                : spoilers.has("final")
+                  ? "Preparação para o melhor final"
+                  : "Spoilers fechados",
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tab, area, selectedId, mapMode, tudoSelectedId, colType, colArea, colSelectedId]);
+
+  function openContinue() {
+    const c = continueInfo;
+    if (!c) {
+      setOrdemOpen(true);
+      requestAnimationFrame(() =>
+        document
+          .getElementById("inicio-agora")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+      return;
+    }
+    if (c.tab === "colecionaveis") {
+      const item = c.colSelectedId
+        ? COLLECTIBLE_ITEMS.find((i) => i.id === c.colSelectedId)
+        : undefined;
+      if (item) {
+        openCollectibleFromSearch(item);
+        return;
+      }
+      if (c.colType) setColType(c.colType);
+      if (c.colArea) setColArea(c.colArea);
+      goTab("colecionaveis");
+      return;
+    }
+    if (c.tab === "mapa") {
+      if (c.mapMode === "tudo") {
+        if (c.area) setArea(c.area);
+        setMapMode("tudo");
+        const entry = c.tudoSelectedId
+          ? allTudoEntries.find(
+              (e) => e.id === c.tudoSelectedId && (!c.area || e.area === c.area),
+            )
+          : undefined;
+        goTab("mapa");
+        if (entry) pickTudo(entry, { keepZoom: false });
+        return;
+      }
+      const item = c.selectedId
+        ? ITEMS.find((i) => i.id === c.selectedId)
+        : undefined;
+      if (item) {
+        openItem(item);
+        return;
+      }
+      if (c.area) setArea(c.area);
+      setMapMode("segredos");
+      goTab("mapa");
+      return;
+    }
+    if (c.catalogItemId) {
+      const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+        (i) => i.id === c.catalogItemId,
+      );
+      if (item && !(item.spoiler && !spoilers.has(item.spoiler))) {
+        openCatalogFromSearch(item);
+        return;
+      }
+    }
+    goTab(c.tab);
+  }
+
+  const post1010Done = doneIds.has("c3-snapmatic");
+  const murais1010Done = MURAL_1010_IDS.filter((id) => doneIds.has(id)).length;
+  const cheetah1010Done = doneIds.has("vc-southside");
+  const ordemStepDone = (stepId: string) =>
+    stepId === "ordem-cap3-2"
+      ? post1010Done
+      : stepId === "ordem-cap3-3"
+        ? murais1010Done === MURAL_1010_IDS.length
+        : stepId === "ordem-cap3-4"
+          ? cheetah1010Done
+          : doneIds.has(stepId);
+  const ordemDoneCount = ORDEM_CAP3.filter((s) => ordemStepDone(s.id)).length;
+  const ordemNextIndex = ORDEM_CAP3.findIndex((s) => !ordemStepDone(s.id));
+  const ordemNext = ordemNextIndex >= 0 ? ORDEM_CAP3[ordemNextIndex] : undefined;
+  const urgentAlert: { text: string; itemId: string } | null =
+    murais1010Done === MURAL_1010_IDS.length && !cheetah1010Done
+      ? { text: "Murais 5/5! Vai à Southside Storage em Salton e digita o código 1010 para pegar o Cheetah.", itemId: "vc-southside" }
+      : !post1010Done
+        ? { text: "Leia o post 1010 logo após Dealer's Choice — foto de mural antes de ler não conta.", itemId: "c3-snapmatic" }
+        : !doneIds.has("ordem-cap3-5")
+      ? { text: "Ampulheta apareceu? Race Against Yago e Pick Up Shayna expiram de vez.", itemId: "c3-yago" }
+      : !doneIds.has("ordem-cap3-8")
+        ? { text: "Save separado antes de Hidden Charges e de The Cartel Heist.", itemId: "c3-cartel" }
+        : null;
+
+  // Progresso do Início, derivado dos mesmos checklists das seções.
+  const layerDone = (layer: string) =>
+    [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
+      (i) => i.layer === layer && i.countsForGoal !== false && doneIds.has(i.id),
+    ).length;
+  const layerTotal = (layer: string) =>
+    [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
+      (i) => i.layer === layer && i.countsForGoal !== false,
+    ).length;
+  const setsCompleteOf = (type: CollectibleType) => {
+    const groups = new Map<string, { done: number; total: number }>();
+    for (const i of COLLECTIBLE_ITEMS) {
+      if (i.type !== type) continue;
+      const g = groups.get(i.group) ?? { done: 0, total: 0 };
+      g.total += 1;
+      if (doneIds.has(i.id)) g.done += 1;
+      groups.set(i.group, g);
+    }
+    return [...groups.values()].filter((g) => g.done === g.total).length;
+  };
+  const colDoneTotal = COLLECTIBLE_TYPES.reduce((n, t) => n + colDoneByType[t.key].done, 0);
+  const colTotalAll = COLLECTIBLE_TYPES.reduce((n, t) => n + colDoneByType[t.key].total, 0);
+  const colMetas = [
+    setsCompleteOf("cartas") >= 15,
+    colDoneByType.flamingos.done >= 100,
+    stuntPoolDone >= 300,
+    colDoneByType.subaq.done >= 33,
+    colDoneByType.drones.done >= 42,
+    colDoneByType.meditacoes.done >= 15,
+    setsCompleteOf("kenton") >= 5,
+    colDoneByType.waink.done >= 100,
+    colDoneByType.revistas.done >= 30,
+    colDoneByType.decks.done >= 15,
+  ].filter(Boolean).length;
+  const opsDone = layerDone("operacoes") + layerDone("bancos");
+  const opsTotal = layerTotal("operacoes") + layerTotal("bancos");
+  // Linhas do 100% cuja meta dá para conferir nos checklists do detonado;
+  // as demais (história, receptados em US$ etc.) não têm marcação própria.
+  const cemLinesMet = [
+    layerDone("operacoes") >= 39,
+    layerDone("bancos") + layerDone("vaults") >= 22,
+    layerDone("vaults") >= 8,
+    setsCompleteOf("kenton") >= 5,
+    setsCompleteOf("cartas") >= 15,
+    colDoneByType.waink.done >= 100,
+    colDoneByType.subaq.done >= 33,
+    colDoneByType.revistas.done >= 30,
+    colDoneByType.meditacoes.done >= 15,
+    colDoneByType.flamingos.done >= 100,
+    layerDone("styles") >= 70,
+    layerDone("corridas") >= 30,
+    layerDone("race-challenges") >= 10,
+    layerDone("tiro") >= 42,
+    layerDone("fliperamas") >= 4,
+    layerDone("sinuca") >= 5,
+    colDoneByType.drones.done >= 42,
+    stuntPoolDone >= 300,
+    layerDone("challenges") >= 70,
+    colDoneByType.decks.done >= 15,
+    layerDone("armas-padrao") >= 50,
+    layerDone("animais") >= 100,
+  ].filter(Boolean).length;
+  const savingsBalance = savingsQuery.data?.balance ?? 0;
+
+  const tabLocked = (key: Tab) =>
+    (key === "final" && !spoilers.has("final")) ||
+    (key === "capitulos" && (!spoilers.has("cap-4") || !spoilers.has("cap-5")));
+  const CurrentIcon = tabInfo(tab).icon;
+  const maisActive = !BOTTOM_NAV.some((b) => b.key === tab);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <main className="mx-auto w-full max-w-5xl px-4 pb-32 sm:pb-10">
+        {/* Topo fixo: seção atual sempre visível + busca de qualquer tela */}
+        <header className="sticky top-0 z-40 -mx-4 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 backdrop-blur">
+          <div className="flex min-h-14 items-center gap-2.5 py-1.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent)]">
+              <CurrentIcon className="h-5 w-5" aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1.5 truncate text-base font-black leading-tight">
+                {tabInfo(tab).label}
+                {tabLocked(tab) && (
+                  <Lock className="h-4 w-4 shrink-0 text-[var(--amber)]" aria-label="(spoilers fechados)" />
+                )}
+              </span>
+              <span className="block truncate text-xs font-semibold text-[var(--dim)]">
+                <span className="hidden sm:inline">Detonado Leonida · </span>capítulo {playerChapter}
+                {currentMission ? ` · ${currentMission.name}` : ""}
+                {tabCounters[tab] ? ` · ${tabCounters[tab]} feitos` : ""}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Buscar no detonado inteiro"
+              className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-extrabold"
+            >
+              <Search className="h-5 w-5" aria-hidden />
+              <span>Buscar</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Abas (desktop; no celular quem navega é a barra inferior) */}
+        <nav aria-label="Seções do detonado" className="mt-4 hidden flex-wrap gap-2 sm:flex">
+          {TABS.map(({ key, label, icon: Icon }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => goTab(key)}
+              aria-pressed={tab === key}
+              className={`flex min-h-11 items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-extrabold ${
+                tab === key
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+              }`}
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+              {label}
+              {tabLocked(key) && (
+                <Lock className="h-3.5 w-3.5 text-[var(--amber)]" aria-label="(spoilers fechados)" />
+              )}
+            </button>
+          ))}
+        </nav>
+
+        {notice && (
+          <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">{notice}</p>
+        )}
+        {progress.isError && (
+          <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">
+            Não consegui carregar seu checklist salvo. O detonado continua utilizável; recarrega para tentar de novo.
+          </p>
+        )}
+
+        {tab === "geral" && (
+          <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-6">
+            {/* 1. Continuar de onde parou */}
+            <section
+              className="rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4 sm:p-5"
+              aria-label="Continuar de onde parou"
+            >
+              <p className="text-sm font-bold text-[var(--accent)]">
+                Você está no capítulo {playerChapter}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <h1 className="text-xl font-black leading-tight sm:text-2xl">
+                    {continueInfo ? continueInfo.title : "Começar pelo capítulo 3"}
+                  </h1>
+                  <p className="mt-0.5 text-sm leading-snug text-[var(--dim)]">
+                    {continueInfo
+                      ? continueInfo.detail || "Volta exatamente para onde você parou."
+                      : "Ordem segura, alertas com prazo e o próximo passo — sem perder nada."}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={openContinue}
+                  className="flex min-h-12 shrink-0 items-center gap-2 rounded-[var(--radius)] bg-[var(--accent)] px-5 text-base font-extrabold text-[var(--on-accent)]"
+                >
+                  <Play className="h-5 w-5" aria-hidden />
+                  {continueInfo ? "Continuar" : "Começar"}
+                </button>
+              </div>
+            </section>
+
+            <div className="grid items-start gap-4 sm:gap-6 lg:grid-cols-2">
+              {/* 2. Agora — capítulo 3 */}
+              <section
+                id="inicio-agora"
+                className={`${card} scroll-mt-20`}
+                aria-label="Agora, no capítulo 3"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className="flex items-center gap-2 text-lg font-black sm:text-xl">
+                    <Route className="h-6 w-6 shrink-0 text-[var(--accent)]" aria-hidden />
+                    Agora — capítulo 3
+                  </h2>
+                  <span className="shrink-0 rounded-full bg-[var(--surface-2)] px-3 py-1 text-sm font-bold text-[var(--accent)]">
+                    {ordemDoneCount}/{ORDEM_CAP3.length} passos
+                  </span>
+                </div>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--border)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent)]"
+                    style={{ width: `${(ordemDoneCount / ORDEM_CAP3.length) * 100}%` }}
+                  />
+                </div>
+                <div
+                  className="mt-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3"
+                  aria-label={`Cadeia 1010: post ${post1010Done ? "lido" : "pendente"}, murais ${murais1010Done} de 5, Cheetah ${cheetah1010Done ? "pego" : "pendente"}`}
+                >
+                  <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                    Cadeia 1010
+                  </p>
+                  <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-1.5">
+                    {[
+                      {
+                        label: "Post 1010",
+                        sub: post1010Done ? "lido" : "ler no Snapmatic",
+                        done: post1010Done,
+                        open: () => {
+                          const item = ITEMS.find((i) => i.id === "c3-snapmatic");
+                          if (item) openDetail(item);
+                        },
+                      },
+                      {
+                        label: `Murais ${murais1010Done}/5`,
+                        sub:
+                          murais1010Done === 5
+                            ? "todos fotografados"
+                            : "fotografar os 5",
+                        done: murais1010Done === 5,
+                        open: () => {
+                          const nextId =
+                            MURAL_1010_IDS.find((id) => !doneIds.has(id)) ??
+                            "vc-southside";
+                          const item = ITEMS.find((i) => i.id === nextId);
+                          if (item) openItem(item);
+                        },
+                      },
+                      {
+                        label: "Cheetah",
+                        sub: cheetah1010Done
+                          ? "pego na Southside"
+                          : murais1010Done === 5
+                            ? "Southside · código 1010"
+                            : "Southside Storage",
+                        done: cheetah1010Done,
+                        open: () => {
+                          const item = ITEMS.find((i) => i.id === "vc-southside");
+                          if (item) openItem(item);
+                        },
+                      },
+                    ].map((milestone, idx) => (
+                      <span key={milestone.label} className="contents">
+                        {idx > 0 && (
+                          <span key={`${milestone.label}-arrow`} aria-hidden className="flex items-center font-black text-[var(--dim)]">
+                            →
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={milestone.open}
+                          aria-label={`${milestone.label}: ${milestone.sub}${milestone.done ? " (feito)" : ""}`}
+                          className={`flex min-h-14 w-full min-w-0 flex-col items-start justify-center gap-0.5 rounded-lg border px-2.5 py-2 text-left ${
+                            milestone.done
+                              ? "border-[var(--accent)] text-[var(--accent)]"
+                              : "border-[var(--border)] text-[var(--text)]"
+                          }`}
+                        >
+                          <span className="flex min-w-0 items-center gap-1 break-words text-sm font-extrabold leading-tight">
+                            {milestone.done ? (
+                              <Check className="h-4 w-4 shrink-0" aria-hidden />
+                            ) : (
+                              <MapPin className="h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
+                            )}
+                            {milestone.label}
+                          </span>
+                          <span className="min-w-0 break-words text-xs font-semibold leading-tight text-[var(--dim)]">
+                            {milestone.sub}
+                          </span>
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                  {murais1010Done === 5 && !cheetah1010Done && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const item = ITEMS.find((i) => i.id === "vc-southside");
+                        if (item) openItem(item);
+                      }}
+                      className="mt-2.5 flex w-full items-center gap-2 rounded-lg border border-[var(--amber)] px-3 py-2.5 text-left text-sm font-extrabold leading-snug text-[var(--amber)]"
+                    >
+                      <Car className="h-5 w-5 shrink-0" aria-hidden />
+                      Próximo passo: Southside Storage em Salton, código 1010 —
+                      toca para ver o pin em foco.
+                    </button>
+                  )}
+                </div>
+                {urgentAlert && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const item = ITEMS.find((i) => i.id === urgentAlert.itemId);
+                      if (item) openItem(item);
+                    }}
+                    className="mt-3 flex w-full items-start gap-2 rounded-lg border border-[var(--amber)] bg-[var(--surface-2)] px-3 py-2.5 text-left text-sm font-extrabold leading-snug text-[var(--amber)]"
+                  >
+                    <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+                    {urgentAlert.text}
+                  </button>
+                )}
+                {ordemNext ? (
+                  <div className="mt-3 rounded-[var(--radius)] bg-[var(--surface-2)] px-3 py-3">
+                    <p className="text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+                      Próximo passo · {ordemNextIndex + 1} de {ORDEM_CAP3.length}
+                    </p>
+                    <label className="mt-1.5 flex cursor-pointer items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={false}
+                        disabled={isSaving(ordemNext.id)}
+                        onChange={(e) =>
+                          setState.mutate({
+                            itemId: ordemNext.id,
+                            state: e.target.checked ? "feito" : "pendente",
+                          })
+                        }
+                        aria-label={`Marcar passo ${ordemNextIndex + 1} da ordem segura como feito`}
+                        className="mt-0.5 h-6 w-6 shrink-0 accent-[#2ee6a8]"
+                      />
+                      <span className="text-base font-semibold leading-relaxed">
+                        {ordemNext.text}
+                      </span>
+                    </label>
+                    {ordemNext.links.length > 0 && (
+                      <span className="mt-2 flex flex-wrap gap-1.5 pl-9">
+                        {ordemNext.links.map((link) => {
+                          const target = ITEMS.find((i) => i.id === link.itemId);
+                          return target ? (
+                            <button
+                              key={link.itemId}
+                              type="button"
+                              onClick={() => openItem(target)}
+                              className="rounded-full border border-[var(--accent)] px-2.5 py-1 text-xs font-extrabold text-[var(--accent)]"
+                            >
+                              {link.label}
+                            </button>
+                          ) : null;
+                        })}
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-3 flex items-start gap-2 rounded-[var(--radius)] bg-[var(--surface-2)] px-3 py-3 text-base font-semibold leading-relaxed">
+                    <Check className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+                    Ordem segura completa — nada do capítulo 3 ficou para trás.
+                  </p>
+                )}
+                <button
+                  type="button"
+                  aria-expanded={ordemOpen}
+                  onClick={() => setOrdemOpen((o) => !o)}
+                  className="mt-2 flex min-h-11 items-center gap-1.5 py-2 text-sm font-extrabold text-[var(--accent)]"
+                >
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${ordemOpen ? "rotate-180" : ""}`}
+                    aria-hidden
+                  />
+                  {ordemOpen ? "Recolher ordem completa" : "Ver ordem completa (8 passos)"}
+                </button>
+                {ordemOpen && (
+                  <>
+                    <p className="text-sm text-[var(--dim)]">
+                      A sequência que não perde nada antes de The Cartel Heist.
+                      Marca cada passo conforme for fazendo — fica salvo.
+                    </p>
+                    <ol className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)]">
+                {ORDEM_CAP3.map((step, idx) => {
+                  const done = ordemStepDone(step.id);
+                  return (
+                    <li key={step.id} className="flex items-start gap-3 px-3 py-3">
+                      <span
+                        aria-hidden
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black"
+                        style={{
+                          background: done ? "var(--surface)" : "var(--amber)",
+                          color: done ? "var(--accent)" : "#1a1200",
+                        }}
+                      >
+                        {done ? <Check className="h-4 w-4" aria-hidden /> : idx + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <label className="flex cursor-pointer items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={done}
+                            disabled={isSaving(step.id)}
+                            onChange={(e) =>
+                              setState.mutate({
+                                itemId: step.id,
+                                state: e.target.checked ? "feito" : "pendente",
+                              })
+                            }
+                            aria-label={`Marcar passo ${idx + 1} da ordem segura como feito`}
+                            className="mt-0.5 h-6 w-6 shrink-0 accent-[#2ee6a8]"
+                          />
+                          <span
+                            className={`text-base leading-relaxed ${
+                              done ? "text-[var(--dim)] line-through" : ""
+                            }`}
+                          >
+                            {step.text}
+                          </span>
+                        </label>
+                        {step.links.length > 0 && (
+                          <span className="mt-1.5 flex flex-wrap gap-1.5 pl-9">
+                            {step.links.map((link) => {
+                              const target = ITEMS.find((i) => i.id === link.itemId);
+                              return target ? (
+                                <button
+                                  key={link.itemId}
+                                  type="button"
+                                  onClick={() => openItem(target)}
+                                  className="rounded-full border border-[var(--accent)] px-2.5 py-1 text-xs font-extrabold text-[var(--accent)]"
+                                >
+                                  {link.label}
+                                </button>
+                              ) : null;
+                            })}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+                  </>
+                )}
+              </section>
+
+              {/* 3. Progresso */}
+              <section className={card} aria-label="Progresso">
+                <h2 className="text-xl font-black">Progresso</h2>
+                <div className="mt-1 divide-y divide-[var(--border)]">
+                  <MiniBar
+                    label="Geral"
+                    value={`${totals.done}/${totals.total - totals.lost}`}
+                    sub={`Segredos e alertas do mapa · ${totals.pct}%${totals.lost ? ` · ${totals.lost} perdido(s), sem bloquear o 100%` : ""}`}
+                    pct={totals.pct}
+                    onOpen={() => goTab("mapa")}
+                  />
+                  <MiniBar
+                    label="Colecionáveis"
+                    value={`${colDoneTotal}/${colTotalAll}`}
+                    sub={`${colMetas}/10 metas do 100% batidas (cartas, flamingos, stunts…)`}
+                    pct={colTotalAll ? (colDoneTotal / colTotalAll) * 100 : 0}
+                    onOpen={() => goTab("colecionaveis")}
+                  />
+                  <MiniBar
+                    label="Operações e bancos"
+                    value={`${opsDone}/${opsTotal}`}
+                    sub={
+                      spoilers.has("cap-4")
+                        ? "39 operações e bancos pequenos · cofres grandes na mesma seção"
+                        : "39 operações e bancos pequenos · cofres grandes atrás do spoiler do capítulo 4"
+                    }
+                    pct={opsTotal ? (opsDone / opsTotal) * 100 : 0}
+                    onOpen={() => goTab("operacoes")}
+                  />
+                  <MiniBar
+                    label="100%"
+                    value={`${cemLinesMet}/22 itens conferíveis`}
+                    sub="Metas batidas nos checklists · os outros 13 dos 35 itens não têm marcação no detonado"
+                    pct={(cemLinesMet / 22) * 100}
+                    onOpen={() => goTab("cem")}
+                  />
+                  <MiniBar
+                    label="Family Savings"
+                    value={`US$ ${savingsBalance.toLocaleString("pt-BR")} / US$ 2M`}
+                    sub={
+                      savingsBalance > 0
+                        ? `Faltam US$ ${Math.max(0, 2_000_000 - savingsBalance).toLocaleString("pt-BR")} para o melhor final`
+                        : "Registre seu saldo no acompanhamento (aba Personagem)"
+                    }
+                    pct={(savingsBalance / 2_000_000) * 100}
+                    onOpen={() => {
+                      goTab("personagem");
+                      // Depois da restauração de rolagem da aba (2 frames),
+                      // pousa direto no tracker.
+                      requestAnimationFrame(() =>
+                        requestAnimationFrame(() =>
+                          requestAnimationFrame(() =>
+                            document
+                              .getElementById("family-savings-tracker")
+                              ?.scrollIntoView({ behavior: "auto", block: "start" }),
+                          ),
+                        ),
+                      );
+                    }}
+                  />
+                </div>
+              </section>
+            </div>
+
+            {/* 4. Atalhos */}
+            <section aria-label="Atalhos">
+              <h2 className="text-xl font-black">Atalhos</h2>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {[
+                  { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
+                  { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
+                  { label: "Garagem", sub: "Standouts e garagens", icon: Car, open: () => goTab("garagem") },
+                  { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
+                ].map(({ label, sub, icon: Icon, open }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={open}
+                    className="flex min-h-[84px] flex-col items-start justify-center gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left"
+                  >
+                    <Icon className="h-6 w-6 text-[var(--accent)]" aria-hidden />
+                    <span className="text-base font-extrabold leading-tight">{label}</span>
+                    <span className="text-xs font-semibold text-[var(--dim)]">{sub}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* 5. Referência recolhida */}
+            <section aria-label="Referência">
+              <h2 className="text-xl font-black">Referência</h2>
+              <p className="mt-1 text-sm text-[var(--dim)]">
+                O resto do detonado, recolhido — abre só quando precisar.
+              </p>
+              <div className="mt-3 space-y-2">
+                <HomeAccordion
+                  title="Os 5 capítulos e pontos de não retorno"
+                  sub="Capítulos 4 e 5 fechados atrás de spoiler"
+                >
+                  <p className="text-sm leading-relaxed text-[var(--dim)]">
+                    91 missões principais (22 + 11 + 26 + 25 + 7) ⚠️ contagens
+                    variam entre guias (93–109) conforme opcionais e tarefas
+                    curtas. A história pesa 50% dos 100%.
+                  </p>
+                  <p className="mt-2 flex items-start gap-2 rounded-lg border border-[var(--amber)] bg-[var(--surface-2)] px-3 py-2.5 text-sm font-bold text-[var(--amber)]">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    Capítulos 4 e 5 e o final ficam fechados atrás dos painéis de
+                    spoiler nas abas Capítulos e Final.
+                  </p>
+                  <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)]">
+                {CHAPTERS.map((c) => {
+                  const locked = c.spoiler && !spoilers.has(`cap-${c.num}`);
+                  return (
+                    <li key={c.num} className={`px-3 py-3 ${c.num === 3 ? "bg-[var(--surface-2)]" : ""}`}>
+                      <p className="flex flex-wrap items-center gap-1.5 text-base font-extrabold">
+                        {locked ? (
+                          <>
+                            <Lock className="h-4 w-4 text-[var(--amber)]" aria-hidden />
+                            Capítulo {c.num}
+                            <span className="rounded-full bg-[var(--amber)] px-2 py-0.5 text-[11px] font-black text-black">spoiler fechado</span>
+                          </>
+                        ) : (
+                          <>
+                            {c.num}. {c.name}
+                            {c.num === 3 && <span className="rounded-full bg-[var(--amber)] px-2 py-0.5 text-[11px] font-black text-black">você está aqui</span>}
+                          </>
+                        )}
+                      </p>
+                      <p className="mt-1 text-sm text-[var(--dim)]">
+                        {c.region}
+                        {locked ? " · missões: spoiler" : ` · ${c.missions.length} missões`}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-[var(--coral)]">
+                        {locked ? (
+                          <span className="flex items-center gap-1 text-[var(--dim)]">
+                            <Lock className="h-3.5 w-3.5" aria-hidden /> Ponto de não retorno: spoiler
+                          </span>
+                        ) : (
+                          <>Não retorno: {c.noReturn}</>
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+                  <button type="button" onClick={() => goTab("capitulos", { top: true })} className="mt-3 flex items-center gap-1 text-sm font-extrabold text-[var(--accent)]">
+                    Ver missões e itens perdíveis por capítulo <ChevronRight className="h-4 w-4" aria-hidden />
+                  </button>
+                </HomeAccordion>
+
+                <HomeAccordion
+                  title="Alertas completos do capítulo 3"
+                  sub="Todos os prazos, com ficha detalhada"
+                >
+                  <p className="text-sm leading-relaxed text-[var(--dim)]">
+                    O laptop da Vanessa já está resolvido e marcado como feito
+                    (Growler é teu, garagem Del Rio liberada). O resto tem prazo:
+                    post 1010 logo após Dealer's Choice, ampulhetas quando
+                    aparecerem e save separado antes de The Cartel Heist. Toca
+                    num alerta para abrir a ficha com as instruções.
+                  </p>
+                  <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)]">
+                {ALERT_IDS.map((id) => {
+                  const item = ITEMS.find((i) => i.id === id);
+                  return item ? (
+                    <ItemRow key={id} item={item} showArea onOpen={openDetail} />
+                  ) : null;
+                })}
+              </ul>
+                </HomeAccordion>
+
+                <HomeAccordion
+                  title="Regras de save e avisos gerais"
+                  sub="Valem o jogo todo"
+                >
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed">
+                <li><strong>Sem replay de missão, sem seleção de capítulo, sem New Game Plus.</strong> São 15 slots de save manual + 1 autosave sobrescrito a cada missão. Não dá para salvar durante missão.</li>
+                <li>Mantém um <strong>save próprio no início e no fim de cada capítulo</strong> — é o único jeito de rever finais e recuperar itens perdíveis.</li>
+                <li>Missões com <strong>ampulheta</strong> expiram de vez.</li>
+                <li>Perfil criminal <strong>Irredeemable é permanente</strong> (só volta com save antigo) e empurra para finais ruins.</li>
+                <li><strong>Nada do checklist de 100% e nenhum troféu é perdível.</strong> O que se perde: missões pontuais, itens únicos dentro de missões, colecionáveis em casas que fecham e dinheiro.</li>
+                <li>Cheats desligam save e troféus na sessão em que são usados.</li>
+              </ul>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <span className="rounded-full border px-3 py-1 text-sm font-semibold" style={statusChipStyle("disponivel")}>
+                      ● Disponível agora
+                    </span>
+                    <span className="rounded-full border px-3 py-1 text-sm font-semibold" style={statusChipStyle("capitulo-3")}>
+                      ● Perdível do capítulo 3
+                    </span>
+                    <span className="rounded-full border px-3 py-1 text-sm font-semibold" style={statusChipStyle("talvez-perdido")}>
+                      ● Talvez perdido
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--dim)]">
+                    E o alívio de sempre:{" "}
+                    <strong className="text-[var(--text)]">
+                      nada do 100% nem troféu nenhum é perdível
+                    </strong>{" "}
+                    — o que some são itens únicos e missões pontuais.
+                  </p>
+                </HomeAccordion>
+
+                <HomeAccordion
+                  title="Rota sugerida de revisita"
+                  sub="Key Lento e Port Gellhorn, do capítulo 3"
+                >
+                  <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <h3 className="font-extrabold text-[var(--accent)]">Passada por Key Lento</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                    Torre Badger (portal + SM-69) → Party House da Coquette → papagaio
+                    da Three Sheets → casa queimada do Jason (Dolores + US$ 5.000) →
+                    mergulhos do Kenton. De quebra, nada mar adentro pro Cool Dog.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-[var(--accent)]">Passada por Port Gellhorn</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                    De dia: chapéu do Arthur, cofres dos Kolts, Elegy no autódromo e
+                    entregas do Moses. À noite, sozinho: Hell Hole entre meia-noite e
+                    4h e, depois das 2h, a estrada do OVNI perto do Starlet Motel.
+                  </p>
+                  <p className="mt-2 flex items-center gap-1 text-sm font-semibold text-[var(--amber)]">
+                    <Moon className="h-4 w-4" aria-hidden /> Os dois grandes são noturnos e solo — planeja a madrugada.
+                  </p>
+                </div>
+              </div>
+                </HomeAccordion>
+
+                <HomeAccordion
+                  title="Precisão dos pins"
+                  sub="Verificação pin a pin nas 6 regiões — relatório"
+                >
+                  <div className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--dim)]">
+                    <p>
+                      Cada pin foi conferido sobre a imagem de tiles em zoom, contra o
+                      prédio/rua/marco da ficha e os POIs com coordenadas do jogo.
+                      Critério: coordenada publicada ≤25 m do ponto; prédio/rua na
+                      ficha, pin sobre o marco (≤50 m); só bairro/cidade na fonte,
+                      pin no marco mais provável do bairro, com selo de aproximado e
+                      a referência exata na ficha. A rota por proximidade recalcula
+                      das posições novas.
+                    </p>
+                    <ul className="space-y-2.5">
+                      <li><strong className="text-[var(--text)]">Vice City — 659 pins verificados, 22 movidos</strong> (mediana de 1.294 m, máximo de 8,1 km): operações de Southside e a 2ª cópia da carta Vicki estavam 2 km ao norte, em Salton — agora em Southside; o ovo do Bluegrass Antenna Mast foi para a coordenada publicada do mastro (X -2543, Y -2346, norte de Hamlet); Leaf Links saiu de um parque de Vice Beach para a ilha do golfe; Ajax Gym, Sumerian (flamingo), Waxman Island, Cheetah 1010 (estava em Ocean Beach), Thrax/Toros alinhados aos segredos, armas únicas alinhadas às operações. Segredos de Vice Beach (Scarface, Pennywise, Dexter, atiradores) e murais 1010 conferidos em zoom e mantidos. Só 3 pins fora do recorte.</li>
+                      <li><strong className="text-[var(--text)]">Grassrivers — 213 verificados, 20 movidos</strong> (mediana de 1.031 m, máximo de 7,2 km): Manatee Motel saiu da água para o sul de Hamlet/nordeste do Cottonmouth Lake; laboratório alienígena foi para o South Point Airfield; Paradise Garage encaixada no POI; Boone Speedway (trial e carta do Hamlet Car Wash) saiu do mapa errado para Hamlet; King Gator/Kowaachobee/Buckskin foram para o recorte que contém Buckskin Swamp. 36 pins fora do recorte (Capri, Bobcat Key e arredores) seguem na borda com seta, na direção e distância certas.</li>
+                      <li><strong className="text-[var(--text)]">Ambrosia — 214 verificados, 46 movidos</strong> (mediana de 255 m, máximo de 9,7 km): registro conferido por marcos visíveis (estádio oval, malha urbana, refinaria) e Spaceship House confirmada no bairro oeste; os 34 pins de Waning Sands, que estavam todos empilhados no mesmo ponto do rótulo, foram espalhados ao redor da cidade; campos de golfe de Waning Sands saíram do noroeste de Ambrosia para a borda leste; Little Hardin Island saiu do mapa de Vice City. 81 pins fora do recorte (Waning Sands, Belville, Little Hardin) — a região é maior que o recorte; eles apontam na borda com seta.</li>
+                      <li><strong className="text-[var(--text)]">Kalaga/Lummox — 177 verificados, 24 movidos</strong> (mediana de 1.060 m, máximo de 13,0 km): flamingos de Saint Attaway saíram do mapa de Vice City para a borda norte de Kalaga; pilhas de Featherstone/Bonanza espalhadas ao redor dos povoados; carta do Overkeel Boatyard foi para a costa leste de Lummox. 25 pins fora do recorte (Bonanza, Grayson, Featherstone) com seta de borda.</li>
+                      <li><strong className="text-[var(--text)]">Key Lento e Port Gellhorn</strong> já tinham recebido a mesma conferência individual em zoom na passada anterior (Portal/Badger na torre, segredos sobre o marco).</li>
+                    </ul>
+                    <p>
+                      <strong className="text-[var(--text)]">Por camada</strong> (verificados → movidos;
+                      mediana/máximo do deslocamento): Vice City — segredos 34→1 (1.858 m), colecionáveis
+                      481→5 (1.146 m/8,1 km), operações 17→5 (1.917 m/2,2 km), bancos 9→0, vaults
+                      8→0, armas únicas 25→5 (1.293 m/1.423 m), Standouts 15→3 (1.218 m/3.673 m), garagens 15→0, atividades
+                      (corridas/tiro/campos/sinuca/academias/pesca) 41→2 (campo 1.541 m, academia 614 m), Snapmatic 1→1 (1.557 m), eventos
+                      (strangers/styles/bônus) 13→0. Grassrivers — segredos 7→1 (1.006 m), colecionáveis
+                      158→10 (94 m/7,2 km), operações 8→2 (1.556 m/2.469 m), bancos 2→0, armas únicas 19→5 (1.263 m/4.156 m),
+                      Standouts/garagens 6→1 (1.056 m), atividades 7→1 (4.103 m), Snapmatic 3→0, eventos 3→0.
+                      Ambrosia — segredos 4→0, colecionáveis 162→42 (248 m/9,7 km), operações
+                      5→0, bancos 2→0, armas únicas 6→1 (2.048 m), Standouts/garagens 5→1 (3.876 m), atividades
+                      23→2 (3.350 m/3.361 m), Snapmatic 1→0, eventos 6→0. Kalaga — segredos 12→0, colecionáveis
+                      134→22 (1.122 m/13,0 km), operações 2→0, armas únicas 9→0, Standouts 1→0,
+                      atividades 8→0, Snapmatic 2→0, eventos 9→2 (700 m/998 m). No total foram 118 pins
+                      movidos: 112 com destino nas 4 regiões acima e 6 devolvidos a Key
+                      Lento/Port Gellhorn (revistas de Southwind/Key Lento, sinuca e campo do
+                      Buckskin Swamp, jacaré do Buckskin e deck de North Kelly).
+                    </p>
+                    <p>
+                      <strong className="text-[var(--text)]">Itens que permanecem aproximados, por motivo:</strong>{" "}
+                      fora do recorte da região, na borda com seta — Ambrosia: 81 itens de
+                      Waning Sands, Belville e Little Hardin Island (73 colecionáveis, 2 campos,
+                      operação, banco, arma única, garagem, sinuca e Snapmatic); Grassrivers: 36
+                      de Capri, Bobcat Key e arredores (29 colecionáveis e 7 de outras camadas);
+                      Kalaga: 25 de Bonanza, Grayson e Featherstone (22 colecionáveis, 2 styles,
+                      1 Snapmatic); Vice City: 3 colecionáveis. Só bairro/cidade na fonte, sem
+                      coordenada publicada: a maioria das cartas, flamingos, WAiNK, corridas e
+                      strangers das 4 regiões — pin no marco mais provável do bairro, selo de
+                      aproximado e referência exata na ficha. Sem localização publicada: as 3
+                      cartas Ed Comics #4–#6, sem pin. Divergência entre guias mantida com ⚠️:
+                      Saber Shipping (operação em Balsero × Chino em Little Cuba) e a torre
+                      alternativa do ovo (pin 3b em Vice City).
+                    </p>
+                    <p>
+                      <strong className="text-[var(--text)]">O que continua aproximado, e por quê:</strong>{" "}
+                      pins cuja fonte só dá bairro/cidade (a maioria das cartas, flamingos
+                      e atividades) ficam ancorados no marco mais provável do bairro —
+                      sem coordenada publicada não dá para garantir ≤50 m um a um, e a
+                      ficha traz a referência exata (rua, prédio, andar) para a
+                      orientação fina; pins fora do recorte da região ficam na borda com
+                      seta; as 3 cartas Ed Comics sem local publicado seguem sem pin.
+                      Itens de água (subaquáticas com coordenada exata, pontes, knife
+                      flights, Kraken, naufrágios) ficam na água de propósito.
+                    </p>
+                  </div>
+                </HomeAccordion>
+
+                <HomeAccordion
+                  title="Atualizações do detonado"
+                  sub="Histórico do que mudou, com data"
+                >
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                    <li><strong className="text-[var(--text)]">Versão inicial pública:</strong> detonado completo em pt-BR — 5 capítulos (4–5 e final atrás de spoiler), mapa das 6 regiões com pins, clusters, modo foco, camada Tudo, satélite/mapa do jogo e nomes de lugares (botão Aa), 1.311 colecionáveis mapeados, operações, armas, Standouts e garagens, atividades, animais, eventos, personagem com tracker do Family Savings, troféus, cheats e checklist de 100%. O progresso fica salvo no seu navegador.</li>
+                  </ul>
+                  <p className="mt-2 text-xs text-[var(--dim)]">
+                    Os guias ainda divergem em vários pontos (⚠️ nas fichas) e vão se consolidar —
+                    revisões futuras entram aqui com data. Achou um pin fora do lugar?
+                    Correções são bem-vindas via pull request no repositório do projeto.
+                  </p>
+                </HomeAccordion>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === "capitulos" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Seu capítulo atual">
+              <label className="flex flex-wrap items-center gap-3 text-base font-extrabold">
+                Seu capítulo atual
+                <select
+                  value={playerChapter}
+                  onChange={(e) => {
+                    const n = Number(e.target.value);
+                    setPlayerChapter(n);
+                    setCurrentMission((cur) =>
+                      cur && cur.chapter !== n ? null : cur,
+                    );
+                  }}
+                  aria-label="Seu capítulo atual no jogo"
+                  className="min-h-11 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 text-base font-extrabold text-[var(--text)]"
+                >
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <option key={n} value={n}>
+                      Capítulo {n}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="mt-1 text-sm text-[var(--dim)]">
+                {currentMission
+                  ? `Missão atual marcada: ${currentMission.name} (capítulo ${currentMission.chapter}). Toca numa missão abaixo para trocar.`
+                  : "Toca numa missão abaixo para marcar onde você está — o topo e o Início acompanham."}
+              </p>
+            </section>
+            <p className="flex items-start gap-2 rounded-lg border border-[var(--amber)] bg-[var(--surface)] px-3 py-2.5 text-sm font-bold text-[var(--amber)]">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              Bloqueio de spoilers: os capítulos 4 e 5 ficam fechados nos painéis
+              abaixo — nenhum nome de missão aparece até você tocar para revelar.
+            </p>
+            {CHAPTERS.map((c) => {
+              const hidden = c.spoiler && !spoilers.has(`cap-${c.num}`);
+              return (
+                <section
+                  key={c.num}
+                  data-anchor={`capitulo-${c.num}`}
+                  className={`${card} scroll-mt-24 ${highlightAnchor === `capitulo-${c.num}` ? "outline outline-2 outline-[var(--accent)]" : ""}`}
+                  aria-label={hidden ? `Capítulo ${c.num} (spoilers fechados)` : `Capítulo ${c.num}: ${c.name}`}
+                >
+                  {hidden ? (
+                    <>
+                      <p className="text-sm font-bold text-[var(--accent)]">
+                        Capítulo {c.num} · {c.region}
+                      </p>
+                      <h2 className="mt-0.5 flex items-center gap-2 text-2xl font-black">
+                        <Lock className="h-6 w-6 text-[var(--amber)]" aria-hidden />
+                        Capítulo {c.num}
+                      </h2>
+                      <div className="mt-4">
+                        <SpoilerPanel
+                          title={`Capítulo ${c.num} — contém spoilers`}
+                          description={`Missões, itens perdíveis e dicas do capítulo ${c.num} ficam escondidos aqui para não estragar sua jogatina no capítulo 3. Nada aparece até você tocar para revelar.`}
+                          revealLabel={`Revelar spoilers do capítulo ${c.num}`}
+                          onReveal={() => toggleSpoiler(`cap-${c.num}`)}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <p className="text-sm font-bold text-[var(--accent)]">
+                            Capítulo {c.num} · {c.region} · {c.protagonist}
+                            {c.num === playerChapter ? " · você está aqui" : ""}
+                          </p>
+                          <h2 className="mt-0.5 text-2xl font-black">{c.name}</h2>
+                        </div>
+                        <span className="rounded-full border border-[var(--coral)] px-3 py-1 text-sm font-bold text-[var(--coral)]">
+                          Não retorno: {c.noReturn}
+                        </span>
+                      </div>
+                      <p className="mt-3 text-base leading-relaxed">{c.intro}</p>
+                      <h3 className="mt-4 font-extrabold">Missões principais em ordem ({c.missions.length})</h3>
+                      <ol className="mt-2 flex flex-wrap gap-1.5">
+                        {c.missions.map((m, idx) => {
+                          const isCurrent =
+                            currentMission?.chapter === c.num &&
+                            currentMission?.name === m;
+                          const anchor = `missao-${c.num}-${idx}`;
+                          return (
+                            <li key={m} data-anchor={anchor} className="scroll-mt-32">
+                              <button
+                                type="button"
+                                aria-pressed={isCurrent}
+                                aria-label={`Missão ${idx + 1} do capítulo ${c.num}: ${m}${isCurrent ? " (tua missão atual)" : ". Toca para marcar como tua missão atual"}`}
+                                onClick={() => {
+                                  setCurrentMission({ chapter: c.num, name: m });
+                                  setPlayerChapter(c.num);
+                                  setHighlightAnchor(anchor);
+                                }}
+                                className={`min-h-9 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                                  isCurrent
+                                    ? "bg-[var(--accent)] font-extrabold text-[var(--on-accent)]"
+                                    : highlightAnchor === anchor
+                                      ? "bg-[var(--surface-2)] outline outline-2 outline-[var(--accent)]"
+                                      : "bg-[var(--surface-2)]"
+                                }`}
+                              >
+                                {idx + 1}. {m}
+                                {isCurrent ? " · você está aqui" : ""}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                      <h3 className="mt-5 font-extrabold text-[var(--coral)]">O que pode perder — e até quando</h3>
+                      <ul className="mt-2 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] sm:hidden">
+                        {c.missables.map((m) => (
+                          <li key={m.title} className="px-3 py-3">
+                            <p className="text-base font-bold">{m.title}</p>
+                            <p className="mt-1 text-sm font-semibold text-[var(--amber)]">Prazo: {m.prazo}</p>
+                            <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{m.how}</p>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-2 hidden overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] sm:block">
+                        <table className="w-full min-w-[520px] text-left text-sm">
+                          <thead>
+                            <tr className="border-b border-[var(--border)] text-[var(--dim)]">
+                              <th className="px-3 py-2 font-bold">O que some</th>
+                              <th className="px-3 py-2 font-bold">Prazo</th>
+                              <th className="px-3 py-2 font-bold">Como pegar</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {c.missables.map((m) => (
+                              <tr key={m.title} className="border-b border-[var(--border)] last:border-0 align-top">
+                                <td className="px-3 py-2.5 font-bold">{m.title}</td>
+                                <td className="px-3 py-2.5 font-semibold text-[var(--amber)]">{m.prazo}</td>
+                                <td className="px-3 py-2.5 text-[var(--dim)]">{m.how}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <h3 className="mt-4 font-extrabold">Dicas</h3>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[var(--dim)]">
+                        {c.tips.map((t) => <li key={t}>{t}</li>)}
+                      </ul>
+                      {c.spoiler && (
+                        <button type="button" onClick={() => toggleSpoiler(`cap-${c.num}`)} className="mt-3 flex items-center gap-1 text-sm font-bold text-[var(--dim)]">
+                          <EyeOff className="h-4 w-4" aria-hidden /> Esconder spoilers
+                        </button>
+                      )}
+                    </>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        {tab === "mapa" && (
+          <div className="mt-6">
+            {/* Camada do Mapa: Segredos (de sempre) ou Tudo (todos os
+                pins da região, de todas as categorias). A última
+                escolhida fica guardada. */}
+            <div className="flex gap-2" role="group" aria-label="Camada do mapa">
+              <button
+                type="button"
+                aria-pressed={mapMode === "segredos"}
+                aria-label="Camada Segredos: só os segredos e easter eggs da região"
+                onClick={() => changeMapMode("segredos")}
+                className={`min-h-11 flex-1 rounded-full border px-3 py-2 text-sm font-extrabold ${
+                  mapMode === "segredos"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                }`}
+              >
+                Segredos{" "}
+                <span className={mapMode === "segredos" ? "font-bold" : "font-semibold text-[var(--dim)]"}>
+                  {totals.done}/{totals.total - totals.lost}
+                </span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={mapMode === "tudo"}
+                aria-label="Camada Tudo: todos os pins da região, de todas as categorias"
+                onClick={() => changeMapMode("tudo")}
+                className={`min-h-11 flex-1 rounded-full border px-3 py-2 text-sm font-extrabold ${
+                  mapMode === "tudo"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                }`}
+              >
+                Tudo · todos os pins{" "}
+                <span className={mapMode === "tudo" ? "font-bold" : "font-semibold text-[var(--dim)]"}>
+                  {allTudoEntries.filter((e) => e.area === area).length} em {AREAS[area].label}
+                </span>
+              </button>
+            </div>
+
+            <nav aria-label="Região do mapa" className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {MAP_AREAS.map((a) => {
+                const active = area === a;
+                const seg = areaCounts[a];
+                const segBase = seg.total - seg.lost;
+                const tudo = tudoAreaCounts[a];
+                const done = mapMode === "tudo" ? tudo.done : seg.done;
+                const base = mapMode === "tudo" ? tudo.total : segBase;
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => { setArea(a); clearMapFocus(); clearTudoFocus(); setTudoListLimit(80); }}
+                    aria-pressed={active}
+                    aria-label={
+                      mapMode === "tudo"
+                        ? `${AREAS[a].label}: ${tudo.total} pins visíveis no Tudo, ${tudo.done} feitos`
+                        : `${AREAS[a].label}: ${seg.done} de ${segBase} feitos${seg.lost ? `, ${seg.lost} perdido(s)` : ""}`
+                    }
+                    className={`h-[52px] min-h-[52px] shrink-0 rounded-full border px-3.5 py-1.5 text-left transition-colors ${
+                      active ? "border-[var(--accent)] bg-[var(--surface-2)]" : "border-[var(--border)] bg-[var(--surface)]"
+                    }`}
+                  >
+                    <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+                      <span className="text-sm font-extrabold leading-tight">{AREAS[a].label}</span>
+                      <span className="text-xs font-bold text-[var(--accent)]">{done}/{base}</span>
+                      {mapMode === "segredos" && seg.lost > 0 && <span className="text-[10px] font-bold text-[var(--dim)]">· {seg.lost} perdido(s)</span>}
+                      {mapMode === "tudo" && <span className="text-[10px] font-bold text-[var(--dim)]">pins</span>}
+                    </span>
+                    <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-[var(--border)]">
+                      <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: base ? `${(done / base) * 100}%` : "0%" }} />
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            {mapMode === "tudo" && (
+              <div
+                className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                role="group"
+                aria-label="Grupos visíveis no mapa Tudo (legenda e filtro)"
+              >
+                {TUDO_GROUPS.map((g) => {
+                  const on = tudoGroups.has(g.key);
+                  return (
+                    <button
+                      key={g.key}
+                      type="button"
+                      aria-pressed={on}
+                      aria-label={`${on ? "Esconder" : "Mostrar"} ${g.label} no mapa Tudo (${tudoGroupCounts[g.key]} pins em ${AREAS[area].label})`}
+                      onClick={() => toggleTudoGroup(g.key)}
+                      className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-extrabold ${
+                        on
+                          ? "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] opacity-55"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{
+                          background: on ? g.color : "transparent",
+                          border: `2px solid ${g.color}`,
+                        }}
+                      />
+                      {g.label}
+                      <span className="font-semibold text-[var(--dim)]">{tudoGroupCounts[g.key]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <section
+              aria-label={
+                mapMode === "tudo"
+                  ? `Mapa Tudo de ${AREAS[area].label}: todos os pins da região`
+                  : `Mapa do jogo de ${AREAS[area].label}`
+              }
+              className="mt-2 scroll-mt-[76px]"
+              ref={mapRef}
+            >
+              <GameMap
+                key={`${area}-${mapMode}`}
+                area={area}
+                pins={mapMode === "tudo" ? tudoPins : secretPins}
+                selectedId={mapMode === "tudo" ? tudoSelectedId : selectedId}
+                selectedKey={mapMode === "tudo" ? tudoSelectedKey : mapPinKey}
+                focusNonce={mapMode === "tudo" ? tudoFocus.nonce : mapFocus.nonce}
+                focusZoom={mapMode === "tudo" ? tudoFocus.zoom : mapFocus.zoom}
+                onExitFocus={mapMode === "tudo" ? exitTudoFocus : exitMapFocus}
+                smallPins={mapMode === "tudo"}
+                dense={mapMode === "tudo"}
+                onPick={(id, key) => {
+                  if (mapMode === "tudo") {
+                    const entry =
+                      tudoVisible.find((e) => e.key === key) ??
+                      tudoVisible.find((e) => e.id === id) ??
+                      allTudoEntries.find((e) => e.id === id && e.area === area);
+                    if (entry) {
+                      setTudoPendingCross(null);
+                      setTudoRouteHistory([]);
+                      pickTudo(entry);
+                    }
+                    return;
+                  }
+                  const item = ITEMS.find((i) => i.id === id);
+                  if (item) pick(item, { pinKey: key });
+                }}
+              />
+              {mapMode === "tudo" && !tudoSelected && (
+                <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]" aria-live="polite">
+                  {tudoPins.length} de {allTudoEntries.filter((e) => e.area === area).length} pins em {AREAS[area].label}
+                  {tudoGroups.size < TUDO_GROUPS.length
+                    ? ` · só ${TUDO_GROUPS.filter((g) => tudoGroups.has(g.key)).map((g) => g.label).join(", ")}`
+                    : ""}
+                  {tudoState !== "todos"
+                    ? ` · só ${tudoState === "pendente" ? "pendentes" : tudoState === "feito" ? "feitos" : "perdidos"}`
+                    : ` · ${tudoVisible.filter((e) => !e.reference && stateOf(e.id) === "pendente").length} pendentes`}
+                  {tudoQuery.trim().length >= 2 ? " · busca ativa" : ""}
+                  {" · selo colorido = item (número na camada dele); pílula escura com ícone = grupo de pins, toca para aproximar ou escolher"}
+                </p>
+              )}
+            </section>
+
+            {mapMode === "tudo" && tudoSelected && (
+              <>
+                <FocusBar
+                  title={tudoSelected.title}
+                  summary={`${tudoSelected.sub} · ${tudoSelected.where}`}
+                  context={placeContext(
+                    tudoSelected.area,
+                    tudoSelected.x,
+                    tudoSelected.y,
+                    tudoSelected.title,
+                  )}
+                  index={tudoFocusIndex}
+                  total={tudoList.length}
+                  positionSub={tudoRouteMode === "proximidade" ? "rota por proximidade" : "da lista filtrada"}
+                  onPrev={tudoHasPrev ? tudoPrevAction : undefined}
+                  onNext={tudoHasNext ? tudoNextAction : undefined}
+                  onExit={exitTudoFocus}
+                  routeMode={tudoRouteMode}
+                  onRouteMode={(mode) => {
+                    setTudoRouteMode(mode);
+                    setTudoPendingCross(null);
+                    setTudoRouteHistory([]);
+                  }}
+                  routeInfo={
+                    tudoRouteMode === "proximidade"
+                      ? tudoNearest
+                        ? tudoNearest.cross
+                          ? `Sem pendentes dos filtros ligados em ${AREAS[area].label}. Próximo destino sugerido: ${tudoNearest.entry.title} (${tudoNearest.entry.sub}) em ${AREAS[tudoNearest.entry.area].label} (${tudoNearest.pendingThere} pendentes lá) — trocar de mapa só com a sua confirmação.`
+                          : `Próximo pendente mais perto: ${tudoNearest.entry.title} · ${tudoNearest.entry.sub} · ${formatPinDistance(tudoNearest.dist)} (aproximado, entre pins).`
+                        : "Sem outro pendente nos filtros ligados — rota esgotada."
+                      : "Avanço pela ordem da lista filtrada (grupo, camada e número)."
+                  }
+                  crossPrompt={
+                    tudoPendingCross
+                      ? {
+                          text: `Próximo pendente fica em ${AREAS[tudoPendingCross.targetArea].label} (${tudoPendingCross.place}). Trocar de mapa?`,
+                          confirmLabel: `Trocar para ${AREAS[tudoPendingCross.targetArea].label}`,
+                          onConfirm: confirmTudoCross,
+                          onCancel: () => setTudoPendingCross(null),
+                        }
+                      : undefined
+                  }
+                  doneLabel={
+                    !tudoSelected.reference && stateOf(tudoSelected.id) === "pendente"
+                      ? tudoAdvanceTarget
+                        ? "Feito — próximo pendente"
+                        : "Marcar como feito"
+                      : undefined
+                  }
+                  onDone={
+                    !tudoSelected.reference && stateOf(tudoSelected.id) === "pendente"
+                      ? () => doneAndAdvanceTudo(tudoSelected)
+                      : undefined
+                  }
+                  doneDisabled={isSaving(tudoSelected.id)}
+                  statusText={
+                    tudoSelected.reference
+                      ? "Loja de referência"
+                      : stateOf(tudoSelected.id) === "feito"
+                        ? "Já marcado como feito"
+                        : stateOf(tudoSelected.id) === "perdi"
+                          ? "Marcado como perdido"
+                          : undefined
+                  }
+                />
+                <TudoDetail entry={tudoSelected} />
+              </>
+            )}
+
+            {mapMode === "segredos" && selected && selected.area === area && (
+              <>
+                <FocusBar
+                  title={selected.title}
+                  summary={selected.where}
+                  context={placeContext(
+                    selected.area,
+                    selected.x,
+                    selected.y,
+                    selected.title,
+                  )}
+                  index={secretFocusIndex}
+                  total={secretFocusList.length}
+                  onPrev={secretPrev ? () => pick(secretPrev, { keepZoom: true }) : undefined}
+                  onNext={secretNext ? () => pick(secretNext, { keepZoom: true }) : undefined}
+                  onExit={exitMapFocus}
+                  doneLabel={
+                    stateOf(selected.id) === "pendente"
+                      ? secretNextPending
+                        ? "Feito — próximo pendente"
+                        : "Marcar como feito"
+                      : undefined
+                  }
+                  onDone={
+                    stateOf(selected.id) === "pendente"
+                      ? () => doneAndAdvanceSecret(selected)
+                      : undefined
+                  }
+                  doneDisabled={isSaving(selected.id)}
+                  statusText={
+                    stateOf(selected.id) === "feito"
+                      ? "Já marcado como feito"
+                      : stateOf(selected.id) === "perdi"
+                        ? "Marcado como perdido"
+                        : undefined
+                  }
+                />
+                <ItemDetail item={selected} className="mt-4" />
+              </>
+            )}
+
+            {mapMode === "tudo" ? (
+              <>
+                <section aria-label="Filtros do mapa Tudo" className="mt-6">
+                  <div className="relative mb-3">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
+                    <input
+                      type="search"
+                      value={tudoQuery}
+                      onChange={(e) => { setTudoQuery(e.target.value); clearTudoFocus(); setTudoListLimit(80); }}
+                      aria-label={`Buscar pins de todas as categorias em ${AREAS[area].label} por nome, categoria ou local`}
+                      placeholder={`Buscar no Tudo em ${AREAS[area].label}: nome, categoria, local…`}
+                      className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar pins do Tudo por estado">
+                    {(
+                      [
+                        { key: "todos", label: "Todos os estados" },
+                        { key: "pendente", label: "Pendentes" },
+                        { key: "feito", label: "Feitos" },
+                        { key: "perdi", label: "Perdi" },
+                      ] as Array<{ key: "todos" | ItemState; label: string }>
+                    ).map((chip) => (
+                      <button
+                        key={chip.key}
+                        type="button"
+                        onClick={() => { setTudoState(chip.key); clearTudoFocus(); setTudoListLimit(80); }}
+                        aria-pressed={tudoState === chip.key}
+                        className={chipBtn(tudoState === chip.key)}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section aria-label={`Todos os itens de ${AREAS[area].label}`} className="mt-4">
+                  <h2 className="text-lg font-extrabold">
+                    Tudo em {AREAS[area].label}{" "}
+                    <span className="text-sm font-semibold text-[var(--dim)]">
+                      · {tudoPins.length} pins · {tudoList.length} {tudoList.length === 1 ? "item" : "itens"} na lista
+                    </span>
+                  </h2>
+                  {tudoList.length === 0 ? (
+                    <p className={`mt-3 ${card} text-[var(--dim)]`}>
+                      Nenhum pin com esses filtros. Liga um grupo acima do mapa ou troca o estado/busca para ver o resto.
+                    </p>
+                  ) : (
+                    <>
+                      <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+                        {tudoList.slice(0, tudoListLimit).map((entry) => (
+                          <TudoRow key={`${entry.kind}-${entry.id}`} entry={entry} />
+                        ))}
+                      </ul>
+                      {tudoList.length > tudoListLimit && (
+                        <button
+                          type="button"
+                          onClick={() => setTudoListLimit((n) => n + 120)}
+                          className="mt-3 min-h-11 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-extrabold"
+                        >
+                          Mostrar mais itens da lista (restam {tudoList.length - tudoListLimit})
+                        </button>
+                      )}
+                    </>
+                  )}
+                </section>
+              </>
+            ) : (
+              <>
+                <section aria-label="Filtros do mapa" className="mt-6">
+                  <div className="relative mb-3">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
+                    <input
+                      type="search"
+                      value={mapQuery}
+                      onChange={(e) => { setMapQuery(e.target.value); clearMapFocus(); }}
+                      aria-label={`Buscar pins em ${AREAS[area].label} por nome ou local`}
+                      placeholder={`Buscar pins em ${AREAS[area].label}: nome, local, recompensa…`}
+                      className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
+                    {stateChips.map((chip) => (
+                      <button key={chip.key} type="button" onClick={() => { setStateFilter(chip.key); clearMapFocus(); }} aria-pressed={stateFilter === chip.key} className={chipBtn(stateFilter === chip.key)}>
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+                    {categories.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => { setCategory(c); clearMapFocus(); }}
+                        aria-pressed={category === c}
+                        className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
+                          category === c
+                            ? "border-[var(--text)] bg-[var(--text)] text-[var(--bg)]"
+                            : "border-[var(--border)] bg-transparent text-[var(--dim)]"
+                        }`}
+                      >
+                        {c === "todas" ? "Todas as categorias" : c}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                <section aria-label={`Itens de ${AREAS[area].label}`} className="mt-4">
+                  <h2 className="text-lg font-extrabold">
+                    {AREAS[area].label}{" "}
+                    <span className="text-sm font-semibold text-[var(--dim)]">
+                      · {areaCounts[area].done}/{areaCounts[area].total - areaCounts[area].lost} feitos
+                      {areaCounts[area].lost > 0 ? ` · ${areaCounts[area].lost} perdido(s)` : ""}
+                      {" · "}{visible.length} {visible.length === 1 ? "item" : "itens"}
+                    </span>
+                  </h2>
+                  {visible.length === 0 ? (
+                    <p className={`mt-3 ${card} text-[var(--dim)]`}>
+                      Nada com esses filtros. Troca o estado ou a categoria para ver o resto.
+                    </p>
+                  ) : (
+                    <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+                      {visible.map((item) => (
+                        <ItemRow key={item.id} item={item} />
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              </>
+            )}
+          </div>
+        )}
+
+        {tab === "colecionaveis" && (
+          <div className="mt-6">
+            <section aria-label="Colecionáveis mapeados">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <Layers className="h-7 w-7 text-[var(--accent)]" aria-hidden />
+                Colecionáveis mapeados
+              </h2>
+              <p className="mt-1 text-base text-[var(--dim)] sm:hidden">
+                Toca num item ou pin: o mapa foca só nele. Avanço = pendente mais
+                perto. Pin aproximado; a referência exata está na ficha.
+              </p>
+              <MobileFold label="Como funciona o modo foco e a rota">
+              <p className="mt-1 max-w-2xl text-base text-[var(--dim)] sm:block">
+                Uma camada por vez no mapa, para não virar confete de pins. Toca num
+                item da lista (ou num pin) e o mapa entra em{" "}
+                <strong className="text-[var(--text)]">modo foco</strong>: só aquele pin,
+                aproximado na área dele. O avanço padrão é a{" "}
+                <strong className="text-[var(--text)]">rota por proximidade</strong>:
+                Próximo e "Feito — próximo pendente" levam ao pendente mais perto
+                do pin atual (dá para trocar para a ordem do guia na barra do foco;
+                trocar de região sempre pede confirmação). Pins de colecionável são{" "}
+                <strong className="text-[var(--text)]">aproximados por área</strong>{" "}
+                (a referência exata — rua, prédio, andar — está na ficha de cada item),
+                exceto as subaquáticas, convertidas das coordenadas do jogo. Checklist
+                próprio por tipo, salvo junto com o resto do detonado.
+              </p>
+              </MobileFold>
+            </section>
+
+            <label className="mt-3 block sm:hidden">
+              <span className="text-sm font-extrabold text-[var(--dim)]">Tipo de colecionável</span>
+              <select
+                aria-label="Tipo de colecionável"
+                value={colType}
+                onChange={(e) => {
+                  const key = e.target.value as CollectibleType;
+                  setColType(key);
+                  setColArea(bestAreaForType(key));
+                  setColGroup("todos");
+                  setColQuery("");
+                  clearColFocus();
+                }}
+                className="mt-1 min-h-12 w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 text-base font-extrabold text-[var(--text)]"
+              >
+                {COLLECTIBLE_TYPES.map((t) => (
+                  <option key={t.key} value={t.key}>
+                    {t.label} ({colDoneByType[t.key].done}/{colDoneByType[t.key].total})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <nav aria-label="Tipo de colecionável" className="mt-4 hidden flex-wrap gap-2 sm:flex">
+              {COLLECTIBLE_TYPES.map((t) => {
+                const c = colDoneByType[t.key];
+                const active = colType === t.key;
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setColType(t.key);
+                      setColArea(bestAreaForType(t.key));
+                      setColGroup("todos");
+                      setColQuery("");
+                      clearColFocus();
+                    }}
+                    className={`min-h-11 rounded-full border px-3.5 py-2 text-sm font-extrabold ${
+                      active
+                        ? "border-transparent text-black"
+                        : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                    }`}
+                    style={active ? { background: t.color } : undefined}
+                  >
+                    <span
+                      aria-hidden
+                      className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle"
+                      style={{ background: active ? "#00000055" : t.color }}
+                    />
+                    {t.label}{" "}
+                    <span className={active ? "font-bold" : "font-semibold text-[var(--dim)]"}>
+                      {c.done}/{c.total}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <section className={`${card} mt-4`} aria-label={`Progresso: ${colTypeInfo.label}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="text-xl font-black">{colTypeInfo.label}</h3>
+                <span
+                  className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
+                  style={{ background: colTypeInfo.color }}
+                >
+                  Meta 100%: {colTypeInfo.goal}
+                </span>
+              </div>
+              <MobileFold label="Como funciona" className="mt-2">
+                <p className="text-sm leading-relaxed text-[var(--dim)] sm:block">{colTypeInfo.how}</p>
+              </MobileFold>
+              <div className="mt-3">
+                <div className="flex justify-between text-xs font-bold text-[var(--dim)]">
+                  <span>{colProgress.text}</span>
+                  <span>
+                    {Math.min(100, Math.round((colProgress.done / colProgress.goal) * 100))}%
+                    da meta
+                  </span>
+                </div>
+                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--border)]">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.min(100, (colProgress.done / colProgress.goal) * 100)}%`,
+                      background: colTypeInfo.color,
+                    }}
+                  />
+                </div>
+                {colProgress.done >= colProgress.goal && (
+                  <p className="mt-1.5 flex items-center gap-1 text-sm font-extrabold text-[var(--accent)]">
+                    <Check className="h-4 w-4" aria-hidden /> Meta do 100% atingida neste tipo.
+                  </p>
+                )}
+              </div>
+
+              {(colType === "cartas" || colType === "kenton") && (
+                <MobileFold label={`Conjuntos — filtrar${colGroup !== "todos" ? `: ${colGroup}` : ""}`} className="mt-3">
+                <div className="sm:block">
+                  <h4 className="hidden text-sm font-extrabold sm:block">
+                    Conjuntos {colType === "cartas" ? "(toca num conjunto para filtrar a lista)" : ""}
+                  </h4>
+                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {colGroups.map((g) => {
+                      const complete = g.complete;
+                      const active = colGroup === g.name;
+                      return (
+                        <button
+                          key={g.name}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            setColGroup(active ? "todos" : g.name);
+                            setColQuery("");
+                            clearColFocus();
+                          }}
+                          className={`rounded-[var(--radius)] border px-3 py-2.5 text-left ${
+                            active
+                              ? "border-[var(--accent)] bg-[var(--surface-2)]"
+                              : "border-[var(--border)] bg-[var(--surface-2)]"
+                          }`}
+                        >
+                          <span className="flex items-center justify-between gap-2 text-sm font-extrabold leading-tight">
+                            {g.name}
+                            {complete && <Check className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-label="conjunto completo" />}
+                          </span>
+                          <span className="mt-0.5 block text-xs font-bold text-[var(--dim)]">
+                            {g.unknown > 0 ? (
+                              <>
+                                {g.done}/{g.total} localizadas · {g.unknown} sem local
+                                publicado
+                                {complete
+                                  ? " · completo"
+                                  : g.done === g.total
+                                    ? " · só faltam as sem local (100% pede 15 de 18 conjuntos)"
+                                    : ` · faltam ${g.total - g.done} localizadas`}
+                              </>
+                            ) : (
+                              <>
+                                {g.done}/{g.total}
+                                {complete ? " · completo" : ` · faltam ${g.total - g.done}`}
+                              </>
+                            )}
+                          </span>
+                          <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-[var(--border)]">
+                            <span
+                              className="block h-full rounded-full"
+                              style={{
+                                width: `${g.total ? (g.done / g.total) * 100 : 0}%`,
+                                background: complete ? "var(--accent)" : colTypeInfo.color,
+                              }}
+                            />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                </MobileFold>
+              )}
+            </section>
+
+            <nav aria-label="Região do mapa de colecionáveis" className="mt-4 grid grid-cols-3 gap-2">
+              {MAP_AREAS.map((a) => {
+                const c = colAreaCounts[a];
+                const active = colArea === a;
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => { setColArea(a); clearColFocus(); }}
+                    className={`rounded-[var(--radius)] border px-2 py-2 text-left sm:px-3 sm:py-2.5 ${
+                      active
+                        ? "border-[var(--accent)] bg-[var(--surface-2)]"
+                        : "border-[var(--border)] bg-[var(--surface)]"
+                    }`}
+                  >
+                    <span className="block text-sm font-extrabold leading-tight sm:text-base">{AREAS[a].label}</span>
+                    <span className="mt-0.5 block text-xs font-bold" style={{ color: colTypeInfo.color }}>
+                      {c.done}/{c.total}
+                      <span className="hidden sm:inline"> {colTypeInfo.label.toLowerCase()}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <section aria-label={`Mapa de ${colTypeInfo.label} em ${AREAS[colArea].label}`} className="mt-4 scroll-mt-[76px]" ref={colMapRef}>
+              <GameMap
+                key={colType}
+                area={colArea}
+                pins={colPins}
+                selectedId={colSelectedId}
+                focusNonce={colFocus.nonce}
+                focusZoom={colFocus.zoom}
+                onExitFocus={exitColFocus}
+                smallPins
+                onPick={(id) => {
+                  const item = COLLECTIBLE_ITEMS.find((i) => i.id === id);
+                  if (item) pickCollectible(item);
+                }}
+              />
+              {!colSelected && (
+                <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]">
+                  {colPins.length} pins de {colTypeInfo.label.toLowerCase()} em{" "}
+                  {AREAS[colArea].label}
+                  {colGroup !== "todos" ? ` · ${colGroup}` : ""}
+                  {colQuery.trim().length >= 2 ? " · busca" : ""}
+                </p>
+              )}
+            </section>
+
+            {colSelected && (
+              <FocusBar
+                title={colSelected.title}
+                summary={colSelected.where}
+                context={(() => {
+                  const loc =
+                    locationInArea(colSelected, colArea) ??
+                    collectibleLocations(colSelected)[0];
+                  return loc
+                    ? placeContext(loc.area, loc.x, loc.y, colSelected.title)
+                    : undefined;
+                })()}
+                index={colFocusIndex}
+                total={colVisible.length}
+                positionSub={
+                  colRouteMode === "proximidade" ? "rota por proximidade" : "da lista filtrada"
+                }
+                onPrev={colHasPrev ? colPrevAction : undefined}
+                onNext={colHasNext ? colNextAction : undefined}
+                onExit={exitColFocus}
+                routeMode={colRouteMode}
+                onRouteMode={(mode) => {
+                  setColRouteMode(mode);
+                  resetColRoute();
+                }}
+                routeInfo={
+                  colRouteMode === "proximidade"
+                    ? colNearest
+                      ? colNearest.cross
+                        ? `Sem pendentes deste filtro em ${AREAS[colArea].label}. Próximo destino sugerido: ${colNearest.item.title} em ${AREAS[colNearest.loc.area].label} (${colNearest.pendingThere} pendentes do filtro lá) — trocar de mapa só com a sua confirmação.`
+                        : `Próximo pendente mais perto: ${colNearest.item.title} · ${formatPinDistance(colNearest.dist)} (aproximado, entre pins).`
+                      : "Sem outro pendente neste filtro — rota esgotada."
+                    : "Avanço pela ordem da lista filtrada (ordem do guia)."
+                }
+                crossPrompt={
+                  colPendingCross
+                    ? {
+                        text: `Próximo pendente fica em ${AREAS[colPendingCross.targetArea].label} (${colPendingCross.place}). Trocar de mapa?`,
+                        confirmLabel: `Trocar para ${AREAS[colPendingCross.targetArea].label}`,
+                        onConfirm: confirmCrossRegion,
+                        onCancel: () => setColPendingCross(null),
+                      }
+                    : undefined
+                }
+                doneLabel={
+                  stateOf(colSelected.id) === "pendente"
+                    ? colAdvanceTarget
+                      ? "Feito — próximo pendente"
+                      : "Marcar como feito"
+                    : undefined
+                }
+                onDone={
+                  stateOf(colSelected.id) === "pendente"
+                    ? () => doneAndAdvanceCollectible(colSelected)
+                    : undefined
+                }
+                doneDisabled={isSaving(colSelected.id)}
+                statusText={
+                  stateOf(colSelected.id) === "feito"
+                    ? "Já marcado como feito"
+                    : stateOf(colSelected.id) === "perdi"
+                      ? "Marcado como perdido"
+                      : undefined
+                }
+              />
+            )}
+
+            <div>
+              {colSelected && (
+                <article className={`${card} mt-4`} aria-label={`Ficha: ${colSelected.title}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-[var(--dim)]">
+                        {colTypeInfo.label} · {colSelected.group} ·{" "}
+                        {collectibleLocations(colSelected)
+                          .map((l) => AREAS[l.area].label)
+                          .join(" + ")}
+                        {colPinLabel.get(colSelected.id)
+                          ? ` · pin ${colPinLabel.get(colSelected.id)}`
+                          : ""}
+                      </p>
+                      <h3 className="mt-1 text-2xl font-black leading-tight">{colSelected.title}</h3>
+                    </div>
+                    <span
+                      className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
+                      style={{ background: colTypeInfo.color }}
+                    >
+                      {colSelected.exact ? "Pin exato (coordenadas)" : "Pin aproximado"}
+                    </span>
+                  </div>
+                  <FichaFoto
+                    itemId={colSelected.id}
+                    genericKey={colSelected.type}
+                    title={colSelected.title}
+                  />
+                  <FichaTexto
+                    className="mt-3"
+                    text={`O que fazer: ${COLLECTIBLE_FICHA[colSelected.type].fazer}\n100%: ${COLLECTIBLE_FICHA[colSelected.type].cem}`}
+                    onde={colSelected.where}
+                  />
+                  {!colSelected.exact && !colSelected.noLocation && (
+                    <p className="mt-2 text-sm text-[var(--dim)]">
+                      O pin marca a área; quem te coloca no item é a referência
+                      do campo Onde (rua, prédio, andar).
+                    </p>
+                  )}
+                  {colSelected.note && (
+                    <div className="mt-3 rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface-2)] p-3">
+                      <p className="flex items-start gap-2 text-sm font-semibold leading-relaxed">
+                        <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
+                        {colSelected.note}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {collectibleLocations(colSelected).map((loc) => (
+                          <button
+                            key={`${loc.area}-${loc.alt ? "alt" : "main"}`}
+                            type="button"
+                            aria-pressed={colArea === loc.area}
+                            onClick={() => {
+                              resetColRoute();
+                              pickCollectibleAt(colSelected, loc, { keepZoom: false });
+                            }}
+                            className={chipBtn(colArea === loc.area)}
+                          >
+                            {loc.alt
+                              ? `Ver pin da 2ª cópia — ${loc.place}`
+                              : `Ver pin do Starlet — ${AREAS[loc.area].label}`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  <div className="mt-4">
+                    <StateButtons item={colSelected} />
+                  </div>
+                </article>
+              )}
+            </div>
+
+            <section aria-label={`Buscar e filtrar ${colTypeInfo.label}`} className="mt-5">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
+                <input
+                  type="search"
+                  value={colQuery}
+                  onChange={(e) => { setColQuery(e.target.value); clearColFocus(); }}
+                  aria-label={`Buscar em ${colTypeInfo.label} (todas as regiões)`}
+                  placeholder={`Buscar em ${colTypeInfo.label}: nome, rua, prédio… (todas as regiões)`}
+                  className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+                />
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar colecionáveis por estado">
+                  {(
+                    [
+                      { key: "todos", label: "Todos" },
+                      { key: "pendente", label: "Pendentes" },
+                      { key: "feito", label: "Feitos" },
+                      { key: "perdi", label: "Perdi" },
+                    ] as Array<{ key: "todos" | ItemState; label: string }>
+                  ).map((chip) => (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      aria-pressed={colState === chip.key}
+                      onClick={() => { setColState(chip.key); clearColFocus(); }}
+                      className={chipBtn(colState === chip.key)}
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+                {colGroups.length > 1 && (
+                  <label className="flex items-center gap-2 text-sm font-bold text-[var(--dim)]">
+                    Grupo
+                    <select
+                      value={colGroup}
+                      onChange={(e) => { setColGroup(e.target.value); clearColFocus(); }}
+                      aria-label={`Filtrar ${colTypeInfo.label} por grupo`}
+                      className="max-w-[220px] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-2 py-2 text-sm font-bold text-[var(--text)]"
+                    >
+                      <option value="todos">Todos os grupos</option>
+                      {colGroups.map((g) => (
+                        <option key={g.name} value={g.name}>
+                          {g.name} ({g.done}/{g.total}
+                          {g.unknown > 0 ? ` localizadas, ${g.unknown} sem local` : ""})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+            </section>
+
+            <section aria-label={`Lista de ${colTypeInfo.label}`} className="mt-4">
+              <h3 className="text-lg font-extrabold">
+                {colQuery.trim().length >= 2
+                  ? `Resultados da busca em ${colTypeInfo.label}`
+                  : `${colTypeInfo.label} em ${AREAS[colArea].label}`}
+                <span className="text-sm font-semibold text-[var(--dim)]">
+                  {" "}· {colVisible.length} {colVisible.length === 1 ? "item" : "itens"}
+                </span>
+              </h3>
+              {colVisible.length === 0 ? (
+                <p className={`mt-3 ${card} text-[var(--dim)]`}>
+                  Nada com esses filtros. Troca a região, o grupo ou limpa a busca.
+                </p>
+              ) : (
+                <ul className="mt-3 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)]">
+                  {colVisible.slice(0, 400).map((item) => {
+                    const st = stateOf(item.id);
+                    const label = colPinLabel.get(item.id);
+                    const locations = collectibleLocations(item);
+                    const areaSummary = item.noLocation
+                      ? "⚠️ local ainda não publicado pelos guias"
+                      : locations.map((l) => AREAS[l.area].label).join(" + ") +
+                        (locations.length > 1 ? " · 2 cópias" : "");
+                    const rowInner = (
+                      <>
+                        <span
+                          className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-1 text-[11px] font-black"
+                          style={{
+                            background:
+                              st === "feito"
+                                ? "var(--surface-2)"
+                                : st === "perdi" || item.noLocation
+                                  ? "#3a3a3a"
+                                  : colTypeInfo.color,
+                            color:
+                              st === "feito"
+                                ? "var(--accent)"
+                                : st === "perdi" || item.noLocation
+                                  ? "#bbb"
+                                  : "#111111",
+                          }}
+                        >
+                          {st === "feito" ? (
+                            <Check className="h-4 w-4" aria-hidden />
+                          ) : st === "perdi" ? (
+                            <X className="h-4 w-4" aria-hidden />
+                          ) : item.noLocation ? (
+                            <span aria-hidden>⚠️</span>
+                          ) : (
+                            (label ?? "•")
+                          )}
+                        </span>
+                        <PhotoThumb itemId={item.id} />
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block break-words text-base font-bold leading-snug ${
+                              st !== "pendente" ? "text-[var(--dim)] line-through" : ""
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          <span className="block break-words text-sm leading-snug text-[var(--dim)]">
+                            {item.group} · {areaSummary} · {item.where}
+                          </span>
+                        </span>
+                        {!item.noLocation && (
+                          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+                        )}
+                      </>
+                    );
+                    return (
+                      <li key={item.id} data-anchor={`row-col-${item.id}`} className="flex scroll-mt-24 items-stretch">
+                        <label
+                          className="flex cursor-pointer items-center px-3"
+                          aria-label={`Marcar ${item.title} como feito`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={st === "feito"}
+                            disabled={isSaving(item.id)}
+                            onChange={(e) =>
+                              setState.mutate({
+                                itemId: item.id,
+                                state: e.target.checked ? "feito" : "pendente",
+                              })
+                            }
+                            className="h-6 w-6 accent-[#2ee6a8]"
+                          />
+                        </label>
+                        {item.noLocation ? (
+                          // Sem local publicado: sem pin e sem botão de foco,
+                          // para não mandar o jogador para um lugar inventado.
+                          <div
+                            className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-2"
+                            aria-label={`${item.title}: local ainda não publicado pelos guias, sem pin no mapa`}
+                          >
+                            {rowInner}
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => pickCollectible(item)}
+                            aria-pressed={colSelectedId === item.id}
+                            className="flex min-w-0 flex-1 items-center gap-3 py-3 pr-2 text-left"
+                          >
+                            {rowInner}
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {colVisible.length > 400 && (
+                <p className="mt-2 text-sm text-[var(--dim)]">
+                  Mostrando os primeiros 400 — usa a busca ou o filtro de grupo para
+                  estreitar.
+                </p>
+              )}
+            </section>
+          </div>
+        )}
+
+
+        {tab === "operacoes" && (
+          <div className="mt-6 space-y-6">
+            <CatalogSection
+              title="Operações ilegais, bancos e cofres grandes"
+              focusRequest={catalogFocus?.tab === "operacoes" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "operacoes")}
+              onExitFocus={() => consumeFocusNav("catalogo", "operacoes")}
+              onClearFocus={() => consumeFocusNav("catalogo", "operacoes")}
+              visitTab="operacoes"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="A economia criminal do GTA 6 é assaltar e vender para um receptador: não há empresas compráveis nem renda passiva. Operações são esconderijos de gangues para invadir e pegar os itens-chave; bancos pequenos abrem no capítulo 3 e os cofres grandes ficam atrás do spoiler do capítulo 4."
+              layers={[
+                {
+                  key: "operacoes", label: "Operações ilegais", color: "#ff5a4e",
+                  goal: "39/39 (sem folga)", goalCount: 39,
+                  how: "São 39 operações em 9 gangues (mais 1 da Ultimate Edition, fora do 100%), com 96 itens-chave no total: 30 armas únicas, 19 veículos, 8 relógios e 39 cofres ⚠️ (um guia conta 9 relógios). Limpar é pegar todos os itens-chave — matar os guardas sem pegar não conta, e não precisa ser numa visita só. O valor do saque só foi publicado para umas 24 das 39 ⚠️; onde falta, a ficha avisa. Troféu Pest Control: limpar 1 operação de cada gangue. Nada é perdível: depois de limpa, os guardas e o saque vendável voltam, mas os itens-chave não.",
+                },
+                {
+                  key: "bancos", label: "Bancos pequenos", color: "#2ee6a8",
+                  goal: "14/14 (parte dos 22 assaltos a banco)", goalCount: 14,
+                  how: "14 bancos pequenos, que abrem no capítulo 3 depois de Credit Check (a missão que entrega o Dye Pack Jammer). Entre de máscara, renda o saguão, esvazie a gaveta e o cofre e venda as notas marcadas para a Yasmani. Os valores das fichas são faixas relatadas pelos guias ⚠️, sem número oficial.",
+                },
+                {
+                  key: "vaults", label: "Cofres grandes", color: "#ffb340",
+                  goal: "8/8 (sem folga)", goalCount: 8,
+                  how: "8 cofres grandes em Vice City, de US$ 65 mil a US$ 205 mil cada, e dá para repetir. Eles só abrem durante a entrega do carro-forte, no fim do capítulo 4. Troféu Maximum Withdrawal: assaltar 5 e escapar.",
+                },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+            />
+
+            <section className={card} aria-label="Receptadores">
+              <h2 className="text-2xl font-black">Receptadores — onde o saque vira dinheiro</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                Não existe lavagem separada nem renda passiva: narcóticos, joias e notas
+                marcadas só viram dinheiro vendendo a um dos 7 receptadores (5 de mercadorias +
+                Randy e Moses para carros). Do capítulo 3 em diante a regra é simples:{" "}
+                <strong className="text-[var(--text)]">narcóticos → Tyrone; joias e notas
+                marcadas → Yasmani</strong>. Metas de receptação do 100%:{" "}
+                <strong className="text-[var(--text)]">US$ 250 mil em notas marcadas ·
+                US$ 100 mil em narcóticos · US$ 100 mil em joias · US$ 200 mil em
+                veículos</strong>.
+              </p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {[
+                  ["Brian", "Galpão em Key Lento (código 7700) · capítulo 1, Lab Fees", "Muito baixo", "Muito baixo", "Muito baixo", "Caixa de entrega, pagamento depois"],
+                  ["Donnie", "Trailer em Key Lento · capítulo 1, Clean Up After Donnie", "Baixo", "Muito baixo", "Muito baixo", "Caixa de entrega, pagamento depois"],
+                  ["Dunk", "Trailer em Port Gellhorn · capítulo 2, Slam Dunk", "Baixo", "Baixo", "Muito baixo", "Porta-malas, BuckMe depois"],
+                  ["Tyrone", "Apartamento em La Perle · capítulo 3, Here, Kitty Kitty", "Alto", "Médio", "Médio", "Na hora"],
+                  ["Yasmani", "Smoke shop em Little Cuba · capítulo 3, Boobie Time", "Médio", "Alto", "Alto", "Na hora (BuckMe)"],
+                  ["Moses (carros)", "Watkins Auto Parts, Port Gellhorn · capítulo 2", "—", "—", "—", "Carros sem rastreador; 1º registro grátis"],
+                  ["Randy (carros)", "Leonida Auto World, Balsero · capítulo 3", "—", "—", "—", "Só Wish List; ~US$ 30–35 mil por supercarro limpo ⚠️"],
+                ].map(([name, where, narc, jewels, bills, pay]) => (
+                  <li key={name} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                    <p className="font-extrabold">{name}</p>
+                    <p className="mt-0.5 text-sm text-[var(--dim)]">{where}</p>
+                    <p className="mt-1.5 text-sm">
+                      Narcóticos <strong>{narc}</strong> · Joias <strong>{jewels}</strong> ·
+                      Notas marcadas <strong>{bills}</strong>
+                    </p>
+                    <p className="mt-0.5 text-sm text-[var(--dim)]">Pagamento: {pay}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                Brian e Donnie fecham durante o capítulo 1 ⚠️ (guias divergem se é de vez ou
+                temporário; Dunk some e volta). Com a Yasmani aberta, dá para deixar bens em
+                qualquer garagem e escolher o comprador — e o parceiro pode vender por você.
+                Exemplo de diferença: um estoque de narcóticos de US$ 9.600 rendeu US$ 9.600
+                com a Yasmani e US$ 4.800 com o Dunk.
+              </p>
+            </section>
+          </div>
+        )}
+
+        {tab === "armas" && (
+          <div className="mt-6">
+            <CatalogSection
+              title="Armas"
+              focusRequest={catalogFocus?.tab === "armas" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "armas")}
+              onExitFocus={() => consumeFocusNav("catalogo", "armas")}
+              onClearFocus={() => consumeFocusNav("catalogo", "armas")}
+              visitTab="armas"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Duas coleções diferentes: as 66 armas padrão do menu Progress (quaisquer 50 fecham a meta do 100%) e as variantes únicas de nome amarelo — permanentes, não modificáveis e fora dessa conta, exceto as 30 que são itens-chave das operações."
+              layers={[
+                {
+                  key: "armas-unicas", label: "Únicas/lendárias", color: "#ffd166",
+                  goal: "coleção opcional (30 são itens-chave)",
+                  pinNoun: "armas únicas com pin",
+                  how: "Variantes únicas de nome amarelo: permanentes (retire de volta no armário de armas de qualquer Ammu-Nation depois de morte ou prisão), valem para Jason e Lucia e não dá para modificar. 93 das 118 têm pin no local de obtenção: as 31 de operações pinam na operação (a ficha abre a operação), as de vitrine pinam na loja e as escondidas, no ponto do mundo. As 25 sem pin são recompensa de missão/Ultimate Edition ou ainda não têm local/endereço publicado ⚠️ — filtra pelo grupo para ver. Arma só de missão está avisada na ficha, sem pin inventado em local livre. Duas são perdíveis de coleção: a Donnie's H&L .38 (capítulo 1) e uma do capítulo 4, atrás do spoiler. Nenhuma afeta o 100% nem troféus.",
+                },
+                {
+                  key: "armas-padrao", label: "Padrão (66)", color: "#7ac7ff",
+                  goal: "50 de 66 quaisquer", goalCount: 50,
+                  how: "53 armas de fogo, 9 de corpo a corpo e 4 explosivos. Só segurar a arma já registra — pegar de um inimigo caído conta, então dá para pular as mais caras (lançadores de US$ 12 mil a US$ 16 mil, metralhadoras de US$ 10 mil a US$ 15 mil). Vendidas nas lojas da camada Lojas de armas: os guias não detalham o estoque de cada loja (3 tipos — Standard, Expanded e Hunting — e parte abre conforme você compra), então a ficha de cada arma leva às lojas sem inventar estoque. Exceção confirmada: a Duke 556 vende na Chuck's Tackle & Shot, em Key Lento. ⚠️ Heavy-Duty Blade e Pool Cue ainda não têm local publicado. A Hawk & Little Morgan é da Ultimate Edition e não prejudica a meta dos 50.",
+                },
+                {
+                  key: "lojas-armas", label: "Lojas de armas", color: "#8be9a8",
+                  goal: "15 lojas/estandes com âncora publicada",
+                  pinNoun: "lojas de armas",
+                  how: "Pins de área nas lojas com âncora publicada nos guias (prédio vizinho, carta atrás da loja, bairro). A ficha de cada loja lista a vitrine única vendida ali e avisa que o estoque padrão varia por loja e por tipo — confira na prateleira. Lojas citadas só pelo nome, sem endereço publicado, não ganharam pin para não inventar ponto.",
+                },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+            />
+          </div>
+        )}
+
+        {tab === "garagem" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Garagem: registrar ou vender">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <Car className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Registrar ou vender?
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                Standout único não volta: vendido, some para sempre; registrado,
+                repinta e perde o nome especial. A decisão é sua — abaixo, os
+                valores dos Standouts mais disputados do capítulo 3 para você
+                montar o seu plano. Vagas grátis que adiam a compra de garagem:
+                a Del Rio (código 92665, após o Growler da Vanessa) e a Southside
+                Storage (código 1010, pelos murais) — a Mitchell Auto Center
+                (US$ 5.000 / US$ 4.000 Gold) só entra se algum registro travar por
+                falta de vaga.
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <h3 className="font-extrabold text-[var(--accent)]">Custo de registrar</h3>
+                  <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                    {[
+                      ["vc-windsor", "Windsor Bourbon", "registrar US$ 9.500"],
+                      ["vc-nightlight", "Nightlight Schafter", "registrar US$ 3.650"],
+                      ["vc-kamacho", "Gunrunner Kamacho", "registrar US$ 6.700"],
+                    ].map(([id, name, note]) => {
+                      const item = ITEMS.find((i) => i.id === id);
+                      return (
+                        <li key={id} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-2)] px-3 py-2">
+                          <span><strong>{name}</strong> · {note}</span>
+                          {item && (
+                            <button type="button" onClick={() => openItem(item)} className="shrink-0 text-xs font-extrabold text-[var(--accent)]">
+                              ver no mapa
+                            </button>
+                          )}
+                        </li>
+                      );
+                    })}
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Sultan do Moses</strong> · registrar US$ 1.600 — Standout único</li>
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Dominator Firebug (nitro)</strong> · registrar US$ 2.950 — único</li>
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Growler da Vanessa</strong> · libera a garagem Del Rio grátis</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-extrabold text-[var(--coral)]">Valor de venda (após escanear com WAiNK)</h3>
+                  <ul className="mt-2 space-y-2 text-sm leading-relaxed">
+                    {[
+                      ["vc-chino", "Cherry Bomb Chino", "US$ 13.695"],
+                      ["vc-tulip", "Pink Gin Tulip", "US$ 6.325"],
+                    ].map(([id, name, note]) => {
+                      const item = ITEMS.find((i) => i.id === id);
+                      return (
+                        <li key={id} className="flex items-center justify-between gap-2 rounded-lg bg-[var(--surface-2)] px-3 py-2">
+                          <span><strong>{name}</strong> · vender por {note}</span>
+                          {item && (
+                            <button type="button" onClick={() => openItem(item)} className="shrink-0 text-xs font-extrabold text-[var(--accent)]">
+                              ver no mapa
+                            </button>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <div className="mt-4 rounded-lg border border-[var(--accent)] px-3 py-3 text-sm leading-relaxed">
+                    <p className="font-extrabold">Exemplo de conta:</p>
+                    <p className="mt-1">
+                      Vender Chino + Tulip rende US$ 20.020 — o bastante para
+                      registrar Nightlight (3.650) + Kamacho (6.700) + Windsor
+                      (9.500) e ainda sobrar US$ 170.
+                    </p>
+                    <p className="mt-1 text-[var(--dim)]">
+                      Sultan (1.600) e Firebug (2.950) pediriam outra fonte de
+                      grana — joalherias da Yasmani pagam isso numa ida.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface)] p-4 sm:p-5" aria-label="Cheetah 1010: registrar ou vender">
+              <h2 className="text-xl font-black text-[var(--amber)]">Cheetah 1010 — registrar ou vender?</h2>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-base leading-relaxed">
+                <li>Lê o post 1010 logo após Dealer&apos;s Choice.</li>
+                <li>Fotografa os 5 murais (pins 20–24 de Vice City).</li>
+                <li>Pega o Cheetah na Southside Storage (código 1010, pin 25).</li>
+                <li>Decide: <strong>vender sem registrar</strong> por US$ 16.775–22.950 ⚠️ (guias divergem) ou <strong>registrar</strong> por até US$ 32.750 e ficar com ele.</li>
+              </ol>
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                A vaga grátis da Southside fica de qualquer jeito. Vender o Cheetah
+                pagaria vários registros de uma vez — e ainda sobraria para a
+                Mitchell, se um dia precisar.
+              </p>
+            </section>
+
+            <section className={card} aria-label="Avisos de registro">
+              <h2 className="text-xl font-black">Avisos antes de registrar/vender</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed">
+                <li>Registrar <strong>repinta e apaga o acabamento especial</strong> (camo do Kamacho, rosa da Tulip) e o Standout perde o nome especial na lista.</li>
+                <li><strong>Escaneia com o WAiNK antes de vender</strong> qualquer Standout — conta para a coleção e vendido some para sempre.</li>
+                <li>Roubos de ATM com o guincho do Kamacho só depois do <strong>Dye Pack Jammer</strong> (capítulo 3, após Credit Check).</li>
+                <li>Registro exige vaga livre; a taxa aparece no WAiNK (US$ 800–100.000 no jogo todo, geralmente maior que a venda). O 1º registro no Moses é grátis.</li>
+                <li>Carro sem rastreador registra no Moses (cap. 2); rastreador padrão no Pay 'n' Spray (cap. 3); keyless com Key Cloner.</li>
+                <li>Garagens no jogo: 21 no total ⚠️ (8 compráveis, 4 de história e 9 de bônus/edições — guias divergem no que incluir na conta). Compráveis de US$ 5.000 a 50.000 (total US$ 200 mil; Gold −20%).</li>
+              </ul>
+            </section>
+
+            <section className={card} aria-label="Veículos: os 277 modelos comuns">
+              <h2 className="text-2xl font-black">Veículos — 277 modelos comuns + 280 Standouts</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                O banco do menu Progress tem 557 entradas: <strong className="text-[var(--text)]">277
+                modelos comuns</strong> (157 carros, 29 motos/bikes, 28 embarcações, 16 aeronaves e 47
+                de serviço) + <strong className="text-[var(--text)]">280 Standouts</strong> únicos.
+                O 100% pede <strong className="text-[var(--text)]">200 dos 277 modelos comuns escaneados
+                com o WAiNK</strong> (barcos e aeronaves contam; Standouts não) e{" "}
+                <strong className="text-[var(--text)]">US$ 200 mil em veículos vendidos</strong> a
+                receptadores. Troféu Whip It Good aos 100 escaneados. Não há concessionária: todo carro para
+                guardar é roubado primeiro e registrado depois, com vaga livre.
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed">
+                <li><strong>Sem rastreador</strong> → Moses (Port Gellhorn), desde o capítulo 2; o 1º registro é grátis.</li>
+                <li><strong>Rastreador padrão</strong> → Pay 'n' Spray, desde o início do capítulo 3. Registrar remove o rastreador.</li>
+                <li><strong>Rastreador avançado</strong> → só após o job do Mamba GT do Randy (capítulo 3 ou 4 ⚠️ — guias divergem); antes, só a Wish List dele aceita.</li>
+                <li>Carro sem chave ou com segurança avançada exige o <strong>Key Cloner</strong> (capítulo 3). O Slim Jim abre os comuns desde o capítulo 2.</li>
+                <li>Ao registrar um Standout, o nome único vira o nome comum do modelo — escaneia antes (coleção WAiNK) e pensa antes de tunar.</li>
+              </ul>
+              <h3 className="mt-4 font-extrabold">Os 25 conjuntos de Standouts</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                All-Terrain 17 · Blinged Up 15 · Chopper 7 · Clout Chaser 8 · Demolition Derby 6 ·
+                Donks 5 · DriveShaft Famous 8 · Fine Art 17 · Girlypop 16 · Hot Rods 10 · Law &amp;
+                Order 4 ⚠️ · Leonida Man 29 ⚠️ · Lowriders 5 · Mudder 6 · Patriot 12 · Pedal Power
+                6 · Race Bikes 11 · Retro 17 · Ripped &amp; Shredded 13 · Stock Car 7 · Street Racer
+                16 · Swamp Style 10 · Throwback 5 · Topper 6 · Ultra-Luxe 19. Total de 280 (mais 1 do GTA+) ⚠️ — guias divergem na contagem de alguns conjuntos, e os mapas mais completos cobrem no máximo 275 dos 280. A lista abaixo traz os Standouts já detalhados, com local, registro e venda.
+              </p>
+            </section>
+
+            <CatalogSection
+              title="Standouts e garagens"
+              focusRequest={catalogFocus?.tab === "garagem" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "garagem")}
+              onExitFocus={() => consumeFocusNav("catalogo", "garagem")}
+              onClearFocus={() => consumeFocusNav("catalogo", "garagem")}
+              visitTab="garagem"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Standouts não contam para o 100%, mas contam para as coleções do WAiNK e rendem os carros mais fortes e baratos de registrar. As garagens compráveis são as únicas propriedades à venda (app Vice City Real Estate, depois de Daily Driver); as casas da história vêm de graça com as missões — as dos capítulos 4 e 5 ficam atrás do spoiler."
+              layers={[
+                {
+                  key: "standouts", label: "Standouts detalhados", color: "#c792ff",
+                  goal: "coleção (280 em 25 conjuntos)",
+                  how: "Versões únicas em ponto fixo (nunca no trânsito), incluindo Windsor, Nightlight, Sultan do Moses, Firebug, Kamacho, Chino, Tulip, Cheetah 1010 e Growler. Muitos são itens-chave de operações e reaparecem no ponto fixo depois de um tempo ⚠️ (o tempo exato ainda não foi publicado). Atenção: o Infernus da delegacia de Crosstown (código 5270) é o modelo comum, não um Standout — o Standout equivalente é o Gold Rope Infernus, em Ambrosia.",
+                },
+                {
+                  key: "garagens", label: "Garagens e casas", color: "#8be9a8",
+                  goal: "8 compráveis (Little Boxes)", goalCount: 8,
+                  how: "8 compráveis, da Mitchell (US$ 5.000) à Atlantic Court (US$ 50.000): total de US$ 200 mil, ou US$ 160 mil com BuckMe Gold ⚠️ (guias divergem sobre o que libera o desconto: US$ 100 mil no Family Savings ou avanço na história). Mais 4 grátis da história (8 vagas) e as secretas/bônus — Del Rio (código 92665) e Southside (código 1010) são perdíveis no capítulo 3. São 21 garagens no total ⚠️ e 5 casas da história, nenhuma comprável.",
+                },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+            />
+          </div>
+        )}
+
+        {tab === "dinheiro" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Regras do dinheiro">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <PiggyBank className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Regras do dinheiro
+              </h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed">
+                <li>Bolso carrega até <strong>US$ 20.000 por personagem</strong> e some tudo ao morrer/ser preso (bolsas no carro também; carro apreendido). Deposita em ATM sempre que passar por um.</li>
+                <li>Conta corrente: US$ 15.000 (cap. 1) → 100.000 (após Coffee Break) → 500.000 (cap. 3) → 2.000.000 (cap. 4).</li>
+                <li><strong>Family Savings</strong>: metas de 5.000 → 15.000 → 100.000 → 2.000.000, <strong>sem saque</strong>. É o cofre do melhor final.</li>
+                <li>Joias, narcóticos e cédulas marcadas ficam em bolsas até receptar; cada receptador paga taxas próprias por tipo.</li>
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--dim)]">
+                Registra teu saldo e vê quanto falta para os US$ 2M no{" "}
+                <button type="button" onClick={() => goTab("personagem", { top: true })} className="font-extrabold text-[var(--accent)]">
+                  acompanhamento do Family Savings (aba Personagem)
+                </button>.
+              </p>
+            </section>
+            {MONEY.map((m, mi) =>
+              m.chapter.startsWith("Capítulo 4") && !spoilers.has("cap-4") ? (
+                <SpoilerPanel
+                  key={m.chapter}
+                  title="Capítulo 4 em diante — contém spoilers"
+                  description="Os métodos de dinheiro do capítulo 4 em diante citam missões futuras, então ficam atrás do mesmo bloqueio do capítulo 4."
+                  revealLabel="Revelar spoilers do capítulo 4"
+                  onReveal={() => toggleSpoiler("cap-4")}
+                />
+              ) : (
+                <section key={m.chapter} data-anchor={`dinheiro-${mi}`} className={`${card} scroll-mt-24 ${highlightAnchor === `dinheiro-${mi}` ? "outline outline-2 outline-[var(--accent)]" : ""}`} aria-label={`Dinheiro: ${m.chapter}`}>
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h2 className="text-xl font-black">{m.chapter}</h2>
+                    <span className="rounded-full bg-[var(--surface-2)] px-3 py-1 text-sm font-bold text-[var(--accent)]">
+                      Melhor: {m.best} · {m.pay}
+                    </span>
+                  </div>
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[var(--dim)]">
+                    {m.methods.map((x) => <li key={x}>{x}</li>)}
+                  </ul>
+                </section>
+              ),
+            )}
+          </div>
+        )}
+
+        {tab === "atividades" && (
+          <div className="mt-6 space-y-6">
+            <CatalogSection
+              title="Atividades"
+              focusRequest={catalogFocus?.tab === "atividades" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "atividades")}
+              onExitFocus={() => consumeFocusNav("catalogo", "atividades")}
+              onClearFocus={() => consumeFocusNav("catalogo", "atividades")}
+              visitTab="atividades"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Corridas, provas contra o relógio, tiro, sinuca, campos, fliperamas, academias, pesca e os 80 desafios. Drones Top Fun (42), meditações e os cartões de caça do Bret já estão mapeados em Colecionáveis."
+              items={EXPANSION_ITEMS}
+              layers={[
+                { key: "corridas", label: "Corridas únicas", color: "#ffb340", goal: "vencer 30 de 40 ⚠️", goalCount: 30,
+                  how: "40 corridas únicas em 6 locais ⚠️ (alguns guias contam 39 — a disputada é a Rallycross Loop, em Gellhorn). Vencer abre a próxima do mesmo local; repetir a mesma não conta. Troféu Earn Cash, Not Kudos ao vencer 20. O cheat Repair Vehicle libera com 10 primeiros lugares somando Gellhorn, Mud Club e Boone. Nenhuma corrida é de barco ou avião." },
+                { key: "race-challenges", label: "Provas contra o relógio", color: "#7ac7ff", goal: "ouro em 10 de 13", goalCount: 10,
+                  how: "13 provas sozinho, com medalha de bronze, prata ou ouro (ícone azul no mapa do jogo). O 100% pede ouro em 10 das 13. ⚠️ Nem todos os tempos de ouro foram publicados — a ficha de cada prova traz o que já saiu. Para asfalto, Nagasaki SFB 1000 preparada com Boost; para terra, Maibatsu Sanchez preparada (Dirt Merchants, em Port Gellhorn)." },
+                { key: "tiro", label: "Estandes de tiro", color: "#ff5a4e", goal: "42/42 ouros (sem folga)", goalCount: 42,
+                  how: "Griffin, em Balsero (18 ouros), e Rodgers, no nordeste de Port Gellhorn (24 ouros) — os 42 são obrigatórios para o 100%, sem folga. Passe de US$ 5 e aluguel de US$ 10 por desafio bastam para o ouro. Cada desafio aumenta o Focus para sempre. Para farmar Focus rápido, repita o nível iniciante do curso Market. Troféu The Shootist (prata)." },
+                { key: "sinuca", label: "Sinuca", color: "#2ee6a8", goal: "vencer 5 de 7 oponentes", goalCount: 5,
+                  how: "17 mesas no total (as sem oponente são treino grátis) e 7 com oponente valendo aposta. Vencer 5 oponentes diferentes fecha a meta do 100%. ⚠️ Os valores das apostas variam entre guias (US$ 5 a US$ 100). Vencer também aumenta o Focus." },
+                { key: "campos", label: "Golfe & minigolfe", color: "#a3e635", goal: "minigolfe: jogar 2 de 3", goalCount: 2,
+                  how: "Minigolfe conta para o 100%: termine uma rodada em 2 dos 3 campos, sem precisar vencer. Golfe completo (Leaf Links, 9 buracos; Mount Hailes, 18) não conta para o 100% — só aumenta o Focus." },
+                { key: "fliperamas", label: "Video games", color: "#c084fc", goal: "iniciar 4/4", goalCount: 4,
+                  how: "4 jogos em 31 fliperamas (15 de Bang For Your Buck e 16 de Street Trash III), mais o console JoySystem em casa — que some no capítulo 2 e volta no capítulo 3. Iniciar cada jogo uma vez fecha a meta do 100%; terminar todos os níveis de um deles dá o troféu Stick Fiddler." },
+                { key: "academias", label: "Academias", color: "#f472b6", goal: "Strength/Cardio nível 4 nos dois",
+                  how: "9 academias em Vice City e Vice Beach, mais os pesos grátis na casa do Jason. A mensalidade é única e vale para os dois personagens. Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness); Focus não treina na academia e não cai. Troféu Personal Best: Strength nível 4 nos dois ao mesmo tempo." },
+                { key: "pesca", label: "Pesca (Cal + raro)", color: "#38bdf8", goal: "5 desafios do Cal", goalCount: 5,
+                  how: "Pesque e solte: peixe não vende. Vara grátis no píer atrás da casa do Jason; iscas no Chuck's Tackle & Shot e nas Ammu-Nations com ícone de peixe. As 35 espécies estão na aba Animais e contam para os 100 animais estudados do 100% — a pesca em si não tem meta própria." },
+                { key: "challenges", label: "Desafios (80)", color: "#ffd166", goal: "70 de 80", goalCount: 70,
+                  how: "80 desafios em 8 categorias de 10 (menu Progress > Challenges), abertos desde o início e dá para fazer depois da história. Completar 50 dá o troféu One Last Thing; 70 fecha a meta do 100%; os 80 liberam o cheat do jato Hauners P-996 Lazer. Cada categoria libera um cheat de veículo aos 5 e outro aos 10 desafios (só funcionam depois da história). Dá para pular os 10 piores." },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+              onNavigateTab={(t) => goTab(t, { top: true })}
+            />
+
+            <section className={card} aria-label="Basquete, drones, caça e meditação">
+              <h2 className="text-2xl font-black">Basquete, drones, caça e meditação</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">Basquete:</strong> sem partidas — pegar a bola ao lado da cesta e arremessar. Acertar em <strong className="text-[var(--text)]">90 cestas distintas</strong> (de 100) fecha a meta do 100%; cada cesta aumenta o Focus para sempre. Distribuição: Vice-Dale 49, Mariana 18, Leonard 14, Kelly 14 e Lummox 5 ⚠️ (outro guia distribui diferente). 1ª cesta: quintal da casa do Jason. Filtro no jogo: Map &gt; Exploration &gt; Points of Interest.</li>
+                <li><strong className="text-[var(--text)]">Drones Top Fun:</strong> 42 provas em 14 vans, <strong className="text-[var(--text)]">42/42 sem folga</strong> — já mapeados em <button type="button" onClick={() => goTab("colecionaveis", { top: true })} className="font-extrabold text-[var(--accent)]">Colecionáveis &gt; Drones</button>.</li>
+                <li><strong className="text-[var(--text)]">Caça do Bret:</strong> 15 cartões de caça (Target Decks), <strong className="text-[var(--text)]">15/15 sem folga</strong>, só Jason — mapeados em <button type="button" onClick={() => goTab("colecionaveis", { top: true })} className="font-extrabold text-[var(--accent)]">Colecionáveis &gt; Cartões do Bret</button>. Caça livre: vender carcaças Good/Pristine ao Bret (valores divergem ⚠️).</li>
+                <li><strong className="text-[var(--text)]">Meditação:</strong> 18 sessões em 10 locais, 15/18 para o 100% — em <button type="button" onClick={() => goTab("colecionaveis", { top: true })} className="font-extrabold text-[var(--accent)]">Colecionáveis &gt; Meditações</button>. Aumenta o Focus para sempre.</li>
+                <li><strong className="text-[var(--text)]">Stunts:</strong> 397 no total, misturando os 4 tipos (300 para o 100%, troféu aos 250) — em <button type="button" onClick={() => goTab("colecionaveis", { top: true })} className="font-extrabold text-[var(--accent)]">Colecionáveis</button> (saltos, pontes, knife flights, base jumps).</li>
+              </ul>
+            </section>
+
+            <section className={card} aria-label="O que não existe como minigame">
+              <h2 className="text-2xl font-black">O que NÃO existe (não procura)</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                Sem táxi dirigível (Paradise Taxi/RydeMe são transporte que você <em>pega</em>),
+                vigilante de polícia, paramédico, bombeiro, guincho como trabalho, entregador, caça a
+                recompensas repetível, tênis jogável (as quadras são cenário ⚠️), dardos, boliche jogável
+                (o Kingpin Bowling é local de roubo), cassino e cartas, triatlo e clube da luta repetível
+                (há 1 luta de backyard wrestling em Hamlet que dá a Luchador Mask). Trabalho pago é por contatos:
+              </p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {[
+                  ["Moses — carros roubados", "Capítulo 2 · Watkins Auto Parts, Port Gellhorn", "US$ 1.000 a US$ 6.300 por carro ⚠️ (guias divergem)"],
+                  ["Randy — Wish List de luxo", "Capítulo 3 · precisa do Key Cloner", "US$ 30.000 ou mais por carro impecável ⚠️ (valor relatado)"],
+                  ["Kyle McKittrick — pulverização e químicos", "Capítulo 2 · fazenda (anúncio no Starlet Motel)", "US$ 400, depois US$ 1.000"],
+                  ["Tyrone — ataques a laboratórios", "Capítulo 3 · 14 laboratórios", "US$ 2.000 a US$ 2.500 por laboratório"],
+                  ["Bret — caça", "Capítulo 2 · só Jason", "Cartões somam cerca de US$ 94.460, mais armas e a caminhonete"],
+                  ["Kenton — mergulho de tesouro", "Capítulo 1 · Island Dreams, Key Lento", "Conjunto completo paga muito mais que peças soltas"],
+                  ["Yago — corridas de rua", "Capítulo 3 · Vice City", "Prêmio por corrida (veja a camada Corridas)"],
+                  ["Pilot Pete — voos de entrega", "Capítulo 4 (atrás do spoiler)", "Cerca de US$ 92.000 no total ⚠️ (valor relatado)"],
+                ].map(([name, when, pay]) => (
+                  <li key={name} className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                    <p className="font-extrabold">{name}</p>
+                    <p className="mt-0.5 text-sm text-[var(--dim)]">{when}</p>
+                    <p className="mt-1 text-sm">{pay}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                Esses trabalhos contam para as 100 tarefas opcionais do 100%. O guincho do
+                Kamacho serve para roubar caixas eletrônicos e para o desafio Cop Tow — não há trabalho de reboque.
+              </p>
+            </section>
+          </div>
+        )}
+
+        {tab === "animais" && (
+          <div className="mt-6 space-y-6">
+            <CatalogSection
+              title="Animais — compêndio de 255"
+              focusRequest={catalogFocus?.tab === "animais" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "animais")}
+              onExitFocus={() => consumeFocusNav("catalogo", "animais")}
+              onClearFocus={() => consumeFocusNav("catalogo", "animais")}
+              visitTab="animais"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Menu Progress > Animals: 255 entradas em 8 abas, com mapa de habitats nas 6 regiões. Registrar é estudar o animal vivo com o binóculo (zoom com ↑ até aparecer Study e segure R1/RB), sem matar. O 100% pede quaisquer 100. Das 216 espécies nomeadas, 18 têm pin no local específico (únicos do Bret, Karkinos, pontos de pesca do Cal) e 198 têm pin na área do habitat principal (pântano, mata, cidade, mar) — procure ao redor do pin. As 39 entradas ainda sem nome publicado ficam sem pin, para você marcar conforme estudar."
+              items={EXPANSION_ITEMS}
+              layers={[
+                { key: "animais", label: "Compêndio (255)", color: "#a3e635", goal: "estudar 100 de 255", goalCount: 100, pinNoun: "animais com habitat",
+                  how: "Caça 61 · Aves 60 · Peixes 35 · Gatos e cachorros 34 · Outros 23 · Mamíferos 18 · Aquáticos 18 · Répteis e anfíbios 6. Cada raça de pet, peixe e variante rara de cor é uma entrada. Rota rápida: pets nas cidades, aves nos pântanos e na costa, animais de caça nas matas do Mount Kalaga. ⚠️ Peixes: guias divergem se dá para estudar nadando perto ou só pescando — pescar é o caminho seguro, e nenhum peixe é necessário para fechar os 100. ⚠️ Animal de zoológico ou oceanário conta? Sem confirmação — estude os selvagens. Desafios Zoologist (20 animais) e Encyclopedia (100) acompanham o progresso." },
+                { key: "snapmatic", label: "Snapmatic Animals", color: "#ffb340", goal: "8 únicos (Legendary Hunter)", goalCount: 8, pinNoun: "caçadas Snapmatic",
+                  how: "As caçadas únicas do Bret: 8 no registro dele, mais o Golf Course Alligator e 2 secretos sem pista — 11 no total ⚠️ (guias divergem se os 3 extras entram na conta oficial). Pagamentos de até US$ 28.250 (o crocodilo). Sem a dica do Bret no Snapmatic, o animal não aparece — os secretos são a exceção. Troféu Fair Game no primeiro animal único." },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+              onNavigateTab={(t) => goTab(t, { top: true })}
+            />
+          </div>
+        )}
+
+        {tab === "eventos" && (
+          <div className="mt-6 space-y-6">
+            <CatalogSection
+              title="Eventos & Estilo"
+              focusRequest={catalogFocus?.tab === "eventos" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "eventos")}
+              onExitFocus={() => consumeFocusNav("catalogo", "eventos")}
+              onClearFocus={() => consumeFocusNav("catalogo", "eventos")}
+              visitTab="eventos"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Personagens secundários (Strangers & Freaks), encontros aleatórios e os 79 estilos descobertos. Lojas, salões e estúdios estão resumidos abaixo das camadas. Missões com ícone de ampulheta são cronometradas: faça quando aparecerem, porque somem se você ignorar."
+              items={EXPANSION_ITEMS}
+              layers={[
+                { key: "strangers", label: "Strangers & Freaks", color: "#c084fc", goal: "8 cadeias (troféu)", goalCount: 8,
+                  how: "25 cadeias listadas aqui ⚠️ (guias contam de 15 a 25, conforme o que cada um considera personagem secundário). Perdíveis: as 2 tarefas da Shirley (capítulo 1), Race Against Yago (capítulo 3, cronometrada — ícone de ampulheta) e a Shayna ⚠️ (capítulo disputado entre guias). O troféu pede completar 8 cadeias, mas o jogo não diz quais contam; Andy, Billy, Kenton, Randy e Tyrone têm troféu próprio e não contam para esse. O Halifax é da história principal, não é personagem secundário. As cadeias do capítulo 4 ficam atrás do spoiler." },
+                { key: "styles", label: "Estilos descobertos (79)", color: "#f472b6", goal: "70 de 79", goalCount: 70,
+                  how: "13 estilos do Jason e 15 da Lucia (revistas escaneadas com o WAiNK), 17 revistas de tatuagem (mapeadas em Colecionáveis, mesmo checklist) e 34 relógios de luxo (pickups dourados, a maioria dentro das operações de gangue). Com 10 relógios libera o cheat de avançar o tempo; com 20, o de pausar a hora. Dá para pular 9 estilos e nada é perdível para sempre." },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+              onNavigateTab={(t) => goTab(t, { top: true })}
+            />
+
+            <section className={card} aria-label="Encontros aleatórios">
+              <h2 className="text-2xl font-black">Encontros aleatórios</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                De 70 a 103 documentados ⚠️ (guias divergem sobre o que conta como encontro e o que já é missão de personagem secundário). Sem ícone até acontecer: ouça gritos, sirenes ou tiros e use o Focus para apontar a direção do som. Muitos têm escolha com recompensas diferentes e afetam o Criminal Profile, o Focus,
+                dinheiro, armas ou veículos. Exemplos: a queda do Sahara (chantagem de US$ 37.500), a armadilha
+                do sofá que vira a caçada Manhunt em Hyde Island, a perseguição furry em Crosstown (21h–4h,
+                a partir do capítulo 3), o tigre no Manatee Motel, o Gene pelado em Ocean Beach (relógio de
+                luxo) e o Iguana Contest (aumenta o Focus). Não têm meta própria no 100% nem troféu dedicado.
+              </p>
+            </section>
+
+            <section className={card} aria-label="Lojas, salões e estúdios">
+              <h2 className="text-2xl font-black">Lojas, salões e estúdios</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">Roupa:</strong> 67 lojas ⚠️ (um guia conta 37, por outro critério de contagem) em 5 tipos — Casual &amp; Street 17 (Slinger, This/That, Mid, Suburban, Urban Legendz, Drip Drops, Stock 305 Ultimate), Sportswear 11, Formal 10 (Nola/Tucci), Souvenir &amp; Swimwear 24, Thrift 5. Calçados: 17 (Flip Flop House, Podium Sports, Callus, WHS). Item mais caro relatado: Nola Finery, US$ 4.249.</li>
+                <li><strong className="text-[var(--text)]">Salões:</strong> 18 barbearias e salões (corte de US$ 35 a US$ 65 ⚠️ — valores relatados). Cortes padrão são iguais em todo lugar; os exclusivos variam por salão. O primeiro é o Barnacle Beauties, em Key Lento.</li>
+                <li><strong className="text-[var(--text)]">Tatuagem:</strong> 11 estúdios, cada um com um estilo próprio (o The Inked Mermaid, em Key Lento, é o primeiro; o Electric Fang é da Ultimate Edition). Preços relatados de US$ 110 a cerca de US$ 1.975 ⚠️, com faixa geral de até US$ 14.500.</li>
+                <li><strong className="text-[var(--text)]">Grillz:</strong> aba nos estúdios de tatuagem, de US$ 1.260 a US$ 22.000 (o Full Gold &amp; Diamond Bejeweled é a customização mais cara do jogo). Piercings ficam nas mesmas abas.</li>
+                <li><strong className="text-[var(--text)]">Guarda-roupa:</strong> troque de roupa em casa ou no provador; dá para salvar favoritos e levar 5 conjuntos no porta-malas do carro registrado ⚠️ (15 favoritos salvos). Máscara ou lenço de pescoço esconde o rosto e ajuda com a polícia — o primeiro comum é o Reel Neck Gaiter, cerca de US$ 35 no Chuck's Tackle &amp; Shot.</li>
+              </ul>
+            </section>
+
+            <section className={card} aria-label="Extras: meteoritos, Leonida Man e SOS Island">
+              <h2 className="text-2xl font-black">Extras</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">Meteoritos:</strong> fragmentos com brilho roxo ⚠️ (um guia diz vermelho), mais visíveis à noite; Focus e detector de metais ajudam. <strong className="text-[var(--text)]">O total oficial é desconhecido</strong> ⚠️ — contagens publicadas vão de 36 a 319 e nenhuma é oficial. Ficam fora do 100%; vendem por US$ 50 em penhor ou para o Kenton. Cratera inicial: acampamento a leste do Mount Kalaga.</li>
+                <li><strong className="text-[var(--text)]">Leonida Man:</strong> não é NPC — é um conjunto de 30 veículos Standout. Ver em <button type="button" onClick={() => goTab("garagem", { top: true })} className="font-extrabold text-[var(--accent)]">Garagem &gt; Standouts</button>.</li>
+                <li><strong className="text-[var(--text)]">SOS Island:</strong> ⚠️ sem detalhe confirmado nos guias (há um meteorito relatado numa ilha SOS em Leonida Bay). Não trate como colecionável fechado.</li>
+              </ul>
+            </section>
+          </div>
+        )}
+
+        {tab === "personagem" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Stats dos personagens">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <Heart className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Stats — Jason e Lucia
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                3 atributos por personagem (app Fitness), até o nível 4.{" "}
+                <strong className="text-[var(--text)]">Strength</strong> (pesos → vida máxima + dano
+                corpo a corpo) e <strong className="text-[var(--text)]">Cardio</strong> (esteira, bike, saco de pancada,
+                correr, pedalar e nadar — aumenta a stamina) <strong className="text-[var(--text)]">caem</strong>{" "}
+                se pular as janelas de treino. <strong className="text-[var(--text)]">Focus</strong>{" "}
+                (duração do Combat Focus, câmera lenta L3+R3) sobe com estande de tiro, golfe, sinuca,
+                pesca, basquete, meditação e derrubadas não-letais — e <strong className="text-[var(--text)]">não cai</strong>.
+                Treinar em dupla sobe os dois; proteína depois corta a recuperação.
+              </p>
+            </section>
+
+            <CatalogSection
+              title="Bônus permanentes"
+              focusRequest={catalogFocus?.tab === "personagem" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "personagem")}
+              onExitFocus={() => consumeFocusNav("catalogo", "personagem")}
+              onClearFocus={() => consumeFocusNav("catalogo", "personagem")}
+              visitTab="personagem"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Aumentos permanentes que não caem com o tempo. ⚠️ Guias contam de 5 a 12 bônus — aqui vão todos os nomeados, com os dois estandes de tiro separados. O perdível do capítulo 1 vem marcado como perdido para você; desmarque se tiver pegado."
+              items={EXPANSION_ITEMS}
+              layers={[
+                { key: "bonus", label: "Bônus permanentes", color: "#2ee6a8", goal: "coleção opcional (não bloqueia 100%)",
+                  how: "⚠️ Guias divergem se cada bônus vale para os dois personagens ou só para quem executa — confira a tela de atributos depois de cada um. Nenhum bônus bloqueia o 100% nem troféus. O item do capítulo 4 fica atrás do spoiler." },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+              onNavigateTab={(t) => goTab(t, { top: true })}
+            />
+
+            <section className={card} aria-label="Criminal Profile">
+              <h2 className="text-2xl font-black">Criminal Profile</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                5 níveis por personagem: <strong className="text-[var(--text)]">Professional →
+                Hardened → Violent → Psycho → Irredeemable</strong>. Melhora (rumo a Professional) com
+                furtividade, derrubadas não-letais, ameaçar sem ferir, desativar alarme, destruir fitas,
+                fugir antes da polícia e gentilezas; piora com tiros na cabeça, matar civis, polícia ou
+                testemunhas e destruição gratuita. Os 4 primeiros são reversíveis jogando limpo;{" "}
+                <strong className="text-[var(--coral)]">Irredeemable é permanente</strong> (só save
+                antigo resolve) — o aviso de que está perto do Irredeemable é o último alerta. Melhor final pede
+                Professional nos dois (detalhe atrás do spoiler na aba Final). Troféu Actions Speak
+                Louder: 500 ações que movem o perfil.
+              </p>
+            </section>
+
+            <section className={card} aria-label="Relacionamento Hot Together">
+              <h2 className="text-2xl font-black">Relacionamento — rumo ao Hot Together</h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                4 níveis: Running on Empty → Not So Hot → Crazy in Love →{" "}
+                <strong className="text-[var(--text)]">Hot Together (4/4)</strong>, requisito do
+                melhor final. Sobe com: cumprimentar e conversar, andar de mãos dadas (segure R2/RT), abraço e
+                beijo, abrir a porta do carro, dar comida e bebida, comprar roupas um para o outro,
+                atividades em dupla (minigolfe, sinuca, academia, mergulho, dançar), crimes juntos
+                bem-sucedidos, responder mensagens e ligações, fazer check-in, dormir ao mesmo tempo e
+                depositar no Family Savings. Desce ignorando mensagens, passando tempo separados (o
+                check-in reinicia o contador), falhando um trabalho juntos ou batendo no parceiro.{" "}
+                <strong className="text-[var(--text)]">Precisa dos dois lados</strong> — alterna de
+                personagem (segurar → + R1/RB). Impulso grande: a Old Goliath, a figueira gigante no noroeste de
+                Ambrosia (Magnolia Rd com Sycamore Ave) — leve os dois com uma faca e entalhe J+L.
+                ⚠️ Os impulsos do capítulo 1 (reparos na casa, colar de US$ 475) já passaram para você.
+              </p>
+            </section>
+
+            <SavingsTracker onNavigateTab={(t) => goTab(t, { top: true })} />
+          </div>
+        )}
+
+        {tab === "trofeus" && (
+          <div className="mt-6 space-y-6">
+            <section className="rounded-[var(--radius)] border-2 border-[var(--coral)] bg-[var(--surface)] p-4 sm:p-5" aria-label="Aviso de cheats">
+              <h2 className="flex items-center gap-2 text-xl font-black text-[var(--coral)]">
+                <TriangleAlert className="h-6 w-6" aria-hidden /> Cheats desativam troféus e salvamento
+              </h2>
+              <p className="mt-1 text-base leading-relaxed text-[var(--dim)]">
+                Os 61 cheats ⚠️ só funcionam <strong className="text-[var(--text)]">depois de
+                terminar a história</strong> e cumprir o requisito de cada um. Usar qualquer um{" "}
+                <strong className="text-[var(--text)]">desliga troféus/conquistas e o salvamento</strong>{" "}
+                até sair ou recarregar um save limpo. Salva antes, sempre.
+              </p>
+            </section>
+            <CatalogSection
+              title="Troféus & Cheats"
+              focusRequest={catalogFocus?.tab === "trofeus" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "trofeus")}
+              onExitFocus={() => consumeFocusNav("catalogo", "trofeus")}
+              onClearFocus={() => consumeFocusNav("catalogo", "trofeus")}
+              visitTab="trofeus"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Os 55 troféus (1 platina, 2 ouro, 6 prata e 46 bronze; nenhum online e nenhum perdível confirmado ⚠️), cada um com atalho para a aba que ajuda, e os 61 cheats com código e requisito. Troféus de história dos capítulos 4 e 5 ficam atrás do bloqueio de spoiler."
+              items={EXPANSION_ITEMS}
+              layers={[
+                { key: "trofeus", label: "Troféus (55)", color: "#ffd166", goal: "platina: 55/55", goalCount: 55,
+                  how: "Platina de umas 200 horas (história de 60 a 80h e 100% em umas 100h), dificuldade 4 de 10, sem nível de dificuldade para escolher nem medalhas de missão. 28 troféus são ocultos. ⚠️ No Xbox, guias divergem: 55 conquistas ou 54 mais uma especial. ⚠️ O Positive Mental Attitude pode ser perdível por causa do convite de meditação do capítulo 1 — ainda em disputa entre guias." },
+                { key: "cheats", label: "Cheats (61)", color: "#ff5a4e", goal: "desbloquear os 61", goalCount: 61,
+                  how: "10 de jogador, 11 de combate, 21 de veículos, 3 de ambiente e 16 filtros de tela ⚠️ (um guia conta 62 no total). Para ativar: ↑ pega o celular, segure L1/LB, aperte R1/RB e digite a sequência no D-Pad. Marque aqui os que já desbloqueou — o requisito conta desde já, mas o uso só funciona depois de terminar a história." },
+              ]}
+              stateOf={stateOf}
+              onSetState={catalogSetState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+              onNavigateTab={(t) => goTab(t, { top: true })}
+            />
+          </div>
+        )}
+
+        {tab === "cem" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Resumo dos 100%">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <Trophy className="h-6 w-6 text-[var(--accent)]" aria-hidden /> 100% — 35 itens, nenhum perdível
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                Pesos: História 50% · Tarefas 27% · Exploração 20% · Descoberta 3%.
+                A lista (Progress &gt; Stats) só aparece depois dos créditos, mas tudo
+                feito antes conta. Completar rende o troféu de ouro{" "}
+                <strong className="text-[var(--text)]">A Long Road</strong>. ⚠️ Um guia
+                conta 34 itens; a maioria, 35. Tempo estimado: 100 a 200 horas ⚠️ (estimativa dos guias).
+              </p>
+              <p className="mt-2 text-base leading-relaxed">
+                <strong>Itens sem folga</strong> (exigem tudo): 39 operações, 22 assaltos a banco,
+                7 Payday Loans, 8 cofres grandes, 33 descobertas subaquáticas, 2 playlists, 42 ouros
+                de tiro, 42 drones, 4 videogames e os 15 cartões de caça do Bret. O resto tem folga
+                generosa — cartas só pedem 15 dos 18 conjuntos e stunts, 300 de 397.
+              </p>
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                100% não é platina: são 54 troféus no total (55 com a platina ⚠️ — guias divergem na contagem do Xbox), incluindo limpar a névoa do mapa, as 8 cadeias de personagens secundários e as 18 meditações.
+              </p>
+            </section>
+            {COMPLETION.map((g, gi) => (
+              <section key={g.title} aria-label={g.title}>
+                <h2 className="text-xl font-black">{g.title}</h2>
+                <ul className="mt-2 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] sm:hidden">
+                  {g.rows.map((r, ri) => {
+                    const target = completionTarget(r.line);
+                    const anchor = `cem-${gi}-${ri}`;
+                    return (
+                      <li
+                        key={r.line}
+                        data-anchor={anchor}
+                        className={`scroll-mt-24 px-3 py-3 ${highlightAnchor === anchor ? "outline outline-2 outline-[var(--accent)]" : ""}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => goTab(target, { top: true })}
+                          aria-label={`${r.line}: precisa ${r.need}. Abrir ${tabInfo(target).label}`}
+                          className="block w-full text-left"
+                        >
+                          <span className="flex flex-wrap items-baseline justify-between gap-2">
+                            <span className="text-base font-bold text-[var(--accent)] underline decoration-dotted underline-offset-4">{r.line}</span>
+                            <span className="text-sm font-extrabold text-[var(--accent)]">{r.need}</span>
+                          </span>
+                          <span className="mt-1 block text-sm leading-relaxed text-[var(--dim)]">{r.note}</span>
+                          <span className="mt-0.5 block text-xs font-bold text-[var(--dim)]">
+                            Abrir {tabInfo(target).label} →
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="mt-2 hidden overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] sm:block">
+                  <table className="w-full min-w-[520px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] text-[var(--dim)]">
+                        <th className="px-3 py-2 font-bold">Item</th>
+                        <th className="px-3 py-2 font-bold">Necessário</th>
+                        <th className="px-3 py-2 font-bold">Folga / observação</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {g.rows.map((r, ri) => (
+                        <tr key={r.line} data-anchor={`cem-${gi}-${ri}`} className={`scroll-mt-24 border-b border-[var(--border)] last:border-0 align-top ${highlightAnchor === `cem-${gi}-${ri}` ? "outline outline-2 outline-[var(--accent)]" : ""}`}>
+                          <td className="px-3 py-2.5 font-bold">
+                            <button
+                              type="button"
+                              onClick={() => goTab(completionTarget(r.line), { top: true })}
+                              aria-label={`${r.line}: precisa ${r.need}. Abrir ${tabInfo(completionTarget(r.line)).label}`}
+                              className="text-left font-bold text-[var(--accent)] underline decoration-dotted underline-offset-4"
+                            >
+                              {r.line}
+                            </button>
+                          </td>
+                          <td className="px-3 py-2.5 font-semibold text-[var(--accent)]">{r.need}</td>
+                          <td className="px-3 py-2.5 text-[var(--dim)]">{r.note}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ))}
+            <p className="text-sm text-[var(--dim)]">
+              Todos os colecionáveis abaixo estão mapeados um a um, com checklist e
+              progresso contra a meta, na aba{" "}
+              <button type="button" onClick={() => goTab("colecionaveis", { top: true })} className="font-extrabold text-[var(--accent)] underline">
+                Colecionáveis
+              </button>
+              .
+            </p>
+            <section aria-label="Colecionáveis e quantidades">
+              <h2 className="text-xl font-black">Colecionáveis — totais e quanto o 100% pede</h2>
+              <ul className="mt-2 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] sm:hidden">
+                {COLLECTIBLES.map((r) => (
+                  <li key={r.type} className="px-3 py-3">
+                    <p className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="text-base font-bold">{r.type}</span>
+                      <span className="text-sm font-semibold text-[var(--dim)]">
+                        {r.total} no jogo ·{" "}
+                        <span className="font-extrabold text-[var(--accent)]">{r.need} p/ 100%</span>
+                      </span>
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">{r.note}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-2 hidden overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] sm:block">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--border)] text-[var(--dim)]">
+                      <th className="px-3 py-2 font-bold">Tipo</th>
+                      <th className="px-3 py-2 font-bold">Total no jogo</th>
+                      <th className="px-3 py-2 font-bold">P/ 100%</th>
+                      <th className="px-3 py-2 font-bold">Observação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {COLLECTIBLES.map((r) => (
+                      <tr key={r.type} className="border-b border-[var(--border)] last:border-0 align-top">
+                        <td className="px-3 py-2.5 font-bold">{r.type}</td>
+                        <td className="px-3 py-2.5">{r.total}</td>
+                        <td className="px-3 py-2.5 font-semibold text-[var(--accent)]">{r.need}</td>
+                        <td className="px-3 py-2.5 text-[var(--dim)]">{r.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {tab === "final" && (
+          <div className="mt-6 space-y-6">
+            {!spoilers.has("final") ? (
+              <SpoilerPanel
+                title="Final — contém spoilers do desfecho"
+                description="A preparação para o melhor final, o passo a passo do finale e os desfechos ficam escondidos aqui. Nada aparece até você tocar para revelar."
+                revealLabel="Revelar spoilers do final"
+                onReveal={() => toggleSpoiler("final")}
+              />
+            ) : (
+              <>
+            <section className={card} aria-label="Preparação para o melhor final">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <Flag className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Melhor final — como se preparar
+              </h2>
+              <p className="mt-2 text-sm text-[var(--dim)]">
+                Os requisitos que você constrói ao longo do jogo. ⚠️ A maioria dos
+                guias conta 8 finais; um
+                mais antigo fala em 4–5. A Rockstar não publicou limiares oficiais.
+              </p>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-base leading-relaxed">
+                <li><strong>Relacionamento em Hot Together (4/4)</strong> e não terminar antes do finale: missões e atividades a dois, responder ligações/mensagens, evitar trechos longos solo. Cuidado com o trecho do capítulo 4 em que eles não saem juntos — sobe antes.</li>
+                <li><strong>Perfis criminais Professional nos dois</strong>: evitar matar civis e policiais, preferir imobilização não letal e furtividade. Irredeemable é irreversível.</li>
+                <li><strong>US$ 2.000.000 no Family Savings</strong> antes de Protective Custody (só o depositado conta; sem saque). Caminho: cofres grandes do capítulo 4.</li>
+                <li>Ter <strong>US$ 150.000 no BuckMe</strong> para a taxa do Abe e <strong>salvar em slot separado</strong> antes de Proceed (Postpone mantém o mundo aberto). Sem replay de missões, esse save é o único jeito de ver outros finais.</li>
+              </ol>
+            </section>
+
+            <section className={card} aria-label="Desfechos (spoilers)">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-xl font-black">Passo a passo e desfechos</h2>
+                  <button type="button" onClick={() => toggleSpoiler("final")} className="flex items-center gap-1 text-sm font-bold text-[var(--dim)]">
+                    <EyeOff className="h-4 w-4" aria-hidden /> Esconder
+                  </button>
+                </div>
+                <p className="mt-3 text-base leading-relaxed">
+                  <strong>Melhor final:</strong> Hot Together + 2 Professional + US$ 2M
+                  salvos → em Protective Custody, escolhe <strong>Shoot</strong> assim
+                  que o prompt aparecer → na ponte, <strong>Swim for It</strong> → aperta{" "}
+                  <strong>Exit</strong> antes de o prompt acabar, para sair do carro desarmado.
+                </p>
+                <ul className="mt-4 divide-y divide-[var(--border)] rounded-[var(--radius)] border border-[var(--border)] sm:hidden">
+                  {ENDINGS.map((e) => (
+                    <li key={e.name} className="px-3 py-3">
+                      <p className="text-base font-bold">{e.name}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                        <strong className="text-[var(--text)]">Requisitos:</strong> {e.req}
+                      </p>
+                      <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+                        <strong className="text-[var(--text)]">Desfecho:</strong> {e.outcome}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4 hidden overflow-x-auto rounded-[var(--radius)] border border-[var(--border)] sm:block">
+                  <table className="w-full min-w-[560px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[var(--border)] text-[var(--dim)]">
+                        <th className="px-3 py-2 font-bold">Final</th>
+                        <th className="px-3 py-2 font-bold">Requisitos (reportado)</th>
+                        <th className="px-3 py-2 font-bold">Desfecho</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ENDINGS.map((e) => (
+                        <tr key={e.name} className="border-b border-[var(--border)] last:border-0 align-top">
+                          <td className="px-3 py-2.5 font-bold">{e.name}</td>
+                          <td className="px-3 py-2.5 text-[var(--dim)]">{e.req}</td>
+                          <td className="px-3 py-2.5 text-[var(--dim)]">{e.outcome}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-3 text-sm text-[var(--dim)]">
+                  Relacionamento 3/4 ou 4/4 + atirar no Méndez é o que leva à ponte;
+                  Hot Together é exigido para o melhor. Após os créditos dá para
+                  continuar jogando, e o troféu You Gotta Know When to Get Off
+                  desbloqueia com qualquer final.
+                </p>
+            </section>
+              </>
+            )}
+          </div>
+        )}
+
+        {modalItem && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Ficha: ${modalItem.title}`}
+            className="fixed inset-0 z-50 bg-black/70"
+            onClick={() => closeOverlay("ficha")}
+          >
+            <div className="flex h-full items-end justify-center px-3 pt-6 pb-safe sm:items-center sm:py-6">
+              <div
+                className="relative max-h-full w-full max-w-2xl overflow-y-auto rounded-[var(--radius)]"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  onClick={() => closeOverlay("ficha")}
+                  className="absolute left-3 top-3 z-10 flex min-h-11 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-extrabold text-[var(--text)]"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> Voltar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => closeOverlay("ficha")}
+                  aria-label="Fechar ficha"
+                  className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
+                >
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
+                <ItemDetail item={modalItem} className="[&>div:first-child]:pt-12" />
+              </div>
+            </div>
+          </div>
+        )}
+
+        <footer className="mt-10 text-xs leading-relaxed text-[var(--dim)]">
+          <p className="mb-2">
+            <strong className="text-[var(--text)]">Detonado Leonida</strong> é um
+            guia de fã de GTA 6, feito por fãs e sem qualquer afiliação com a
+            Rockstar Games ou a Take-Two Interactive. Grand Theft Auto e GTA são
+            marcas de seus respectivos donos. O progresso fica salvo apenas no
+            seu navegador.
+          </p>
+          <p>
+            Fotos indicativas das fichas: arte/renders/screenshots de{" "}
+            <a className="underline" href="https://mappulse.gg/gta-6/collectible-cards" target="_blank" rel="noopener">mappulse.gg</a>{" "}
+            (cartas e o ponto exato de cada carta, armas únicas, Standouts, locais WAiNK/flamingos/pontes/bancos e ilustrações de tipo),{" "}
+            <a className="underline" href="https://gamemapa.com/en/gta-6/tools/animals/" target="_blank" rel="noopener">gamemapa.com</a>{" "}
+            (animais, armas padrão, styles, strangers e safehouses),{" "}
+            <a className="underline" href="https://gta6arabi.com/wikis/gta-6/Stunt_Jumps" target="_blank" rel="noopener">gta6arabi.com</a>{" "}
+            (stunt/knife/base jumps, drones, operações e segredos),{" "}
+            <a className="underline" href="https://www.gta6heists.com/robberies" target="_blank" rel="noopener">gta6heists.com</a>{" "}
+            (entrada das operações e bancos),{" "}
+            <a className="underline" href="https://www.wikigtavi.com/properties" target="_blank" rel="noopener">wikigtavi.com</a>{" "}
+            (fachada das garagens) e allgta6.org (meditações), baixadas e embutidas no detonado com crédito em cada foto.{" "}
+            Mapas em alta resolução costurados dos tiles do GTADB
+            (map.gtadb.org), com camada satélite no zoom fundo; pins posicionados a partir das
+            coordenadas in-game dos locais, ainda assim aproximados — a ficha traz a
+            referência exata. Preços, códigos e janelas de horário variam entre
+            guias; onde divergem, mostramos os dois valores com ⚠️.
+          </p>
+          <p className="mt-2">
+            Fontes consultadas em dez/2026 (pesquisas completas do detonado):
+            capítulos e itens perdíveis —{" "}
+            <a className="underline" href="https://gta6eggs.com/guides/missables-points-of-no-return" target="_blank" rel="noopener">GTA6Eggs</a>,{" "}
+            <a className="underline" href="https://gtaside.com/tips/gta6/missables/" target="_blank" rel="noopener">GTASide</a>,{" "}
+            <a className="underline" href="https://gta6codebook.com/mission-list/" target="_blank" rel="noopener">GTA6 Codebook</a>; Vice City —{" "}
+            <a className="underline" href="https://screenrant.com/gta-6-chapter-3-missable-items-quests-weapons/" target="_blank" rel="noopener">ScreenRant</a>,{" "}
+            <a className="underline" href="https://oploot.com/blog/gta-6-easter-eggs" target="_blank" rel="noopener">OpLoot</a>,{" "}
+            <a className="underline" href="https://everyeasteregg.com/region/vice-city" target="_blank" rel="noopener">Every Easter Egg</a>; regiões e colecionáveis —{" "}
+            <a className="underline" href="https://gtascoop.com/guides/gta-6-collectibles/" target="_blank" rel="noopener">GTAScoop</a>,{" "}
+            <a className="underline" href="https://gtafieldguide.com/guides/100-percent-completion/" target="_blank" rel="noopener">GTA Field Guide</a>,{" "}
+            <a className="underline" href="https://gameoverdrive.com.br/easter-eggs-gta-6-onde-encontrar/" target="_blank" rel="noopener">Game Overdrive</a>{" "}
+            e os demais guias citados nas pesquisas.
+          </p>
+        </footer>
+      </main>
+
+      {/* Barra inferior (celular): 4 destinos + Mais, sempre ao alcance */}
+      <nav
+        aria-label="Navegação principal"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/97 backdrop-blur sm:hidden"
+      >
+        <div className="mx-auto grid max-w-5xl grid-cols-5 pb-safe">
+          {BOTTOM_NAV.map(({ key, label, icon: Icon }) => {
+            const active = tab === key && !maisOpen;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => goTab(key)}
+                aria-current={tab === key ? "page" : undefined}
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[10px] font-extrabold leading-tight ${
+                  active ? "text-[var(--accent)]" : "text-[var(--dim)]"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`h-1 w-8 rounded-full ${active ? "bg-[var(--accent)]" : "bg-transparent"}`}
+                />
+                <Icon className="h-6 w-6" aria-hidden />
+                <span className="whitespace-nowrap">{label}</span>
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={openMais}
+            aria-haspopup="dialog"
+            aria-expanded={maisOpen}
+            aria-current={maisActive ? "page" : undefined}
+            aria-label={maisActive ? `Mais seções (atual: ${tabInfo(tab).label})` : "Mais seções"}
+            className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[10px] font-extrabold leading-tight ${
+              maisOpen || maisActive ? "text-[var(--accent)]" : "text-[var(--dim)]"
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`h-1 w-8 rounded-full ${maisOpen || maisActive ? "bg-[var(--accent)]" : "bg-transparent"}`}
+            />
+            {maisActive ? (
+              <CurrentIcon className="h-6 w-6" aria-hidden />
+            ) : (
+              <Ellipsis className="h-6 w-6" aria-hidden />
+            )}
+            <span className="max-w-full truncate">
+              {maisActive ? tabInfo(tab).label : "Mais"}
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      {/* Menu Mais: todas as seções agrupadas, com contador e cadeado */}
+      {maisOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Todas as seções do detonado"
+          className="fixed inset-0 z-50 bg-black/70"
+          onClick={() => closeOverlay("mais")}
+        >
+          <div
+            className="absolute inset-x-0 bottom-0 max-h-[90svh] overflow-y-auto rounded-t-3xl bg-[var(--bg)] px-4 pt-3 pb-safe sm:left-1/2 sm:right-auto sm:w-full sm:max-w-2xl sm:-translate-x-1/2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2 pb-1">
+              <h2 className="text-xl font-black">Todas as seções</h2>
+              <button
+                type="button"
+                onClick={() => closeOverlay("mais")}
+                aria-label="Fechar menu de seções"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]"
+              >
+                <X className="h-5 w-5" aria-hidden />
+              </button>
+            </div>
+            {NAV_GROUPS.map((group) => (
+              <section key={group.label} aria-label={group.label} className="mt-3">
+                <h3 className="text-sm font-black text-[var(--dim)]">{group.label}</h3>
+                <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
+                  {group.tabs.map((key) => {
+                    const info = tabInfo(key);
+                    const Icon = info.icon;
+                    const active = tab === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => goTab(key)}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex min-h-[56px] items-center gap-3 rounded-[var(--radius)] border px-3 py-2 text-left ${
+                          active
+                            ? "border-[var(--accent)] bg-[var(--surface-2)]"
+                            : "border-[var(--border)] bg-[var(--surface)]"
+                        }`}
+                      >
+                        <span
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                            active
+                              ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                              : "bg-[var(--surface-2)] text-[var(--accent)]"
+                          }`}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1.5 truncate text-base font-extrabold">
+                            {info.label}
+                            {tabLocked(key) && (
+                              <Lock className="h-4 w-4 shrink-0 text-[var(--amber)]" aria-label="(spoilers fechados)" />
+                            )}
+                          </span>
+                          {tabCounters[key] && (
+                            <span className="block text-sm font-semibold text-[var(--dim)]">
+                              {tabCounters[key]} feitos
+                            </span>
+                          )}
+                        </span>
+                        {active ? (
+                          <Check className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+                        ) : (
+                          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+            <div className="h-3" />
+          </div>
+        </div>
+      )}
+
+      {/* Busca global em tela cheia: segredos, colecionáveis e catálogos */}
+      {searchOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Buscar no detonado inteiro"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--bg)]"
+        >
+          <div className="mx-auto flex w-full max-w-5xl items-center gap-2 px-4 pt-3">
+            <button
+              type="button"
+              onClick={() => closeOverlay("busca")}
+              aria-label="Voltar da busca"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]"
+            >
+              <ArrowLeft className="h-5 w-5" aria-hidden />
+            </button>
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]"
+                aria-hidden
+              />
+              <input
+                type="search"
+                autoFocus
+                value={query}
+                onChange={(e) => { setQuery(e.target.value); setExpandedSearchGroups(new Set()); }}
+                aria-label="Buscar no detonado inteiro"
+                placeholder="OVNI, código, carta, cofre, Cheetah…"
+                className="min-h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-11 pr-11 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Limpar busca"
+                  className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dim)]"
+                >
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-5xl flex-1 overflow-y-auto px-4 pb-safe pt-3">
+            {query.trim().length < 2 ? (
+              <>
+                <p className="text-base text-[var(--dim)]">
+                  Busca em tudo: capítulos e missões, segredos do mapa, os
+                  1.311 colecionáveis, operações, armas, animais, troféus,
+                  itens do 100% e dinheiro… Tocar num resultado abre
+                  direto na ficha, já em foco no mapa quando tem pin.
+                </p>
+                <h3 className="mt-5 text-sm font-black text-[var(--dim)]">Atalhos</h3>
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  {(["mapa", "colecionaveis", "capitulos", "cem"] as Tab[]).map(
+                    (key) => {
+                      const info = tabInfo(key);
+                      const Icon = info.icon;
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => goTab(key)}
+                          className="flex min-h-[56px] items-center gap-3 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-left"
+                        >
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent)]">
+                            <Icon className="h-5 w-5" aria-hidden />
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-base font-extrabold">
+                            {info.label}
+                          </span>
+                          {tabCounters[key] && (
+                            <span className="text-sm font-semibold text-[var(--dim)]">
+                              {tabCounters[key]}
+                            </span>
+                          )}
+                          <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+                        </button>
+                      );
+                    },
+                  )}
+                </div>
+              </>
+            ) : globalHits.length === 0 ? (
+              <p className="text-base text-[var(--dim)]">
+                Nada encontrado para “{query}”. Itens atrás de spoiler fechado
+                não aparecem na busca.
+              </p>
+            ) : (
+              <div>
+                <p className="text-sm font-bold text-[var(--dim)]" aria-live="polite">
+                  {globalHits.length} resultado(s) em {globalHitGroups.length}{" "}
+                  grupo(s) — sem corte: cada grupo mostra a contagem total.
+                </p>
+                {globalHitGroups.map(({ group, hits }) => {
+                  const expanded = expandedSearchGroups.has(group);
+                  const shown = expanded ? hits : hits.slice(0, 25);
+                  return (
+                    <section key={group} aria-label={`Resultados: ${group}`} className="mt-4">
+                      <h3 className="text-sm font-black text-[var(--accent)]">
+                        {group} <span className="text-[var(--dim)]">· {hits.length}</span>
+                      </h3>
+                      <ul className="divide-y divide-[var(--border)]">
+                        {shown.map((hit) => (
+                          <li key={hit.key}>
+                            <button
+                              type="button"
+                              onClick={hit.open}
+                              className="flex min-h-[60px] w-full items-center gap-3 py-2.5 text-left"
+                            >
+                              <span className="min-w-0 flex-1">
+                                <span
+                                  className={`block break-words text-base font-bold leading-snug ${
+                                    hit.state !== "pendente" ? "text-[var(--dim)] line-through" : ""
+                                  }`}
+                                >
+                                  {hit.title}
+                                </span>
+                                <span className="block break-words text-sm leading-snug text-[var(--dim)]">
+                                  {hit.sub}
+                                </span>
+                                <span className="mt-0.5 block text-xs font-bold text-[var(--accent)]">
+                                  {hit.section}
+                                  {hit.state === "feito" ? " · feito" : hit.state === "perdi" ? " · perdi" : ""}
+                                </span>
+                              </span>
+                              <ChevronRight className="h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                      {hits.length > shown.length && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedSearchGroups((prev) => new Set(prev).add(group))
+                          }
+                          className="mt-2 min-h-11 rounded-full border border-[var(--accent)] px-4 py-2 text-sm font-extrabold text-[var(--accent)]"
+                        >
+                          Mostrar todos os {hits.length} de {group}
+                        </button>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            )}
+            <div className="h-4" />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

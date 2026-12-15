@@ -154,8 +154,29 @@ const SKUNK: ItemLocation[] = [
     "As 3 missões noturnas do Kirk terminam no Cottonmouth Lake (Mr. Mangrove; a última é só com a Lucia e fecha no capítulo 2). O pin marca a trilha do lago."), exact: true },
 ];
 
+// Gun Nut SMS-01: quatro casas Gun Nut com a mesma maleta preta no
+// balcão da cozinha — o rifle só spawna com o dono em casa, então
+// são cópias alternativas (marcar a casa onde pegou fecha o item).
+// Cada casa foi posicionada sobre o telhado no satélite cruzando o
+// relato fb da arma com o cofre dos arquivos do jogo na mesma casa
+// (SE -2765,-6496; Gambit -2241,-5392; Watson -4758,-3143;
+// Ambrosia -3255,4088) — selo verificado no marco, sem coordenada
+// de arquivo da própria arma.
+const GUN_NUT: ItemLocation[] = [
+  { ...L("key-lento", 66.9, 72.37, "Casa da costa sudeste — sudeste do Wonder Whale",
+    "Casa de palafita creme na fileira de casas de praia da costa sudeste de Key Lento, sudeste do The Wonder Whale e em frente ao bar com piscina: carport embaixo, antena parabólica na parede, placa Beware of the Dog e escada externa à direita. Confere o dono em casa com o Focus na porta (vermelha = fora, maleta vazia), sobe, arromba e pega o rifle na maleta preta do balcão. Loot extra desta casa: cofre, colete, espingarda, LMG 6 no quarto e lança-foguetes H-AT na banheira.", false, "casa"), verified: true },
+  { ...L("key-lento", 73.53, 49.84, "Casa de Gambit Bay — ao sul do Rusty Anchor",
+    "Orla de Gambit Bay, logo ao sul do The Rusty Anchor, no nordeste de Key Lento (do outro lado do canal). Entra por baixo da casa até a escada externa, sobe os dois lances até o deck e arromba a porta branca de vidro — se o dono estiver em casa, ele grita antes. Mesma maleta preta no balcão da cozinha; maleta vazia = dono fora ou rifle em outra casa.", false, "casa"), verified: true },
+  { ...L("grassrivers", 34.53, 52.17, "Casa de Watson Bay — rua em loop no nordeste",
+    "Casa de palafita na rua em loop do nordeste de Watson Bay, escada externa lateral até a porta do deck. Mesmo interior: maleta preta no balcão da cozinha, logo depois da porta. Há relato de que aqui o rifle só aparece se você perdeu nas Keys — se a maleta estiver vazia, volta depois com o dono em casa ou tenta as casas de Key Lento.", false, "casa"), verified: true },
+  { ...L("ambrosia", 40.28, 39.47, "Casa de Ambrosia oeste — perto da Spaceship House",
+    "Oeste de Ambrosia, a poucos metros a oeste da Spaceship House: entra pela porta lateral. Maleta preta no balcão da cozinha com munição ao lado e colete no quarto. Como nas outras, o rifle só está lá com o dono em casa — Focus na porta antes de arrombar.", false, "casa"), verified: true },
+];
+
 export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   /* ---------------- Segredos ---------------- */
+  "kl-gun-nut": GUN_NUT,
+  "unica-gun-nut-sms-01": GUN_NUT,
   "kl-portal": [
     { ...L("key-lento", 68.35, 62.86, "Torre Badger R&D",
       "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (Locais 2 a 13) apertando o interruptor da letra certa de cada uma — a frase é LIFEISPASSINGMEBY."), exact: true },

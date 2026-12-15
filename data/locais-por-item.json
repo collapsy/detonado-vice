@@ -1,5 +1,81 @@
 {
  "itemLocations": {
+  "kl-gun-nut": [
+   {
+    "area": "key-lento",
+    "x": 66.9,
+    "y": 72.37,
+    "name": "Casa da costa sudeste — sudeste do Wonder Whale",
+    "task": "Casa de palafita creme na fileira de casas de praia da costa sudeste de Key Lento, sudeste do The Wonder Whale e em frente ao bar com piscina: carport embaixo, antena parabólica na parede, placa Beware of the Dog e escada externa à direita. Confere o dono em casa com o Focus na porta (vermelha = fora, maleta vazia), sobe, arromba e pega o rifle na maleta preta do balcão. Loot extra desta casa: cofre, colete, espingarda, LMG 6 no quarto e lança-foguetes H-AT na banheira.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "key-lento",
+    "x": 73.53,
+    "y": 49.84,
+    "name": "Casa de Gambit Bay — ao sul do Rusty Anchor",
+    "task": "Orla de Gambit Bay, logo ao sul do The Rusty Anchor, no nordeste de Key Lento (do outro lado do canal). Entra por baixo da casa até a escada externa, sobe os dois lances até o deck e arromba a porta branca de vidro — se o dono estiver em casa, ele grita antes. Mesma maleta preta no balcão da cozinha; maleta vazia = dono fora ou rifle em outra casa.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "grassrivers",
+    "x": 34.53,
+    "y": 52.17,
+    "name": "Casa de Watson Bay — rua em loop no nordeste",
+    "task": "Casa de palafita na rua em loop do nordeste de Watson Bay, escada externa lateral até a porta do deck. Mesmo interior: maleta preta no balcão da cozinha, logo depois da porta. Há relato de que aqui o rifle só aparece se você perdeu nas Keys — se a maleta estiver vazia, volta depois com o dono em casa ou tenta as casas de Key Lento.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "ambrosia",
+    "x": 40.28,
+    "y": 39.47,
+    "name": "Casa de Ambrosia oeste — perto da Spaceship House",
+    "task": "Oeste de Ambrosia, a poucos metros a oeste da Spaceship House: entra pela porta lateral. Maleta preta no balcão da cozinha com munição ao lado e colete no quarto. Como nas outras, o rifle só está lá com o dono em casa — Focus na porta antes de arrombar.",
+    "altGroup": "casa",
+    "verified": true
+   }
+  ],
+  "unica-gun-nut-sms-01": [
+   {
+    "area": "key-lento",
+    "x": 66.9,
+    "y": 72.37,
+    "name": "Casa da costa sudeste — sudeste do Wonder Whale",
+    "task": "Casa de palafita creme na fileira de casas de praia da costa sudeste de Key Lento, sudeste do The Wonder Whale e em frente ao bar com piscina: carport embaixo, antena parabólica na parede, placa Beware of the Dog e escada externa à direita. Confere o dono em casa com o Focus na porta (vermelha = fora, maleta vazia), sobe, arromba e pega o rifle na maleta preta do balcão. Loot extra desta casa: cofre, colete, espingarda, LMG 6 no quarto e lança-foguetes H-AT na banheira.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "key-lento",
+    "x": 73.53,
+    "y": 49.84,
+    "name": "Casa de Gambit Bay — ao sul do Rusty Anchor",
+    "task": "Orla de Gambit Bay, logo ao sul do The Rusty Anchor, no nordeste de Key Lento (do outro lado do canal). Entra por baixo da casa até a escada externa, sobe os dois lances até o deck e arromba a porta branca de vidro — se o dono estiver em casa, ele grita antes. Mesma maleta preta no balcão da cozinha; maleta vazia = dono fora ou rifle em outra casa.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "grassrivers",
+    "x": 34.53,
+    "y": 52.17,
+    "name": "Casa de Watson Bay — rua em loop no nordeste",
+    "task": "Casa de palafita na rua em loop do nordeste de Watson Bay, escada externa lateral até a porta do deck. Mesmo interior: maleta preta no balcão da cozinha, logo depois da porta. Há relato de que aqui o rifle só aparece se você perdeu nas Keys — se a maleta estiver vazia, volta depois com o dono em casa ou tenta as casas de Key Lento.",
+    "altGroup": "casa",
+    "verified": true
+   },
+   {
+    "area": "ambrosia",
+    "x": 40.28,
+    "y": 39.47,
+    "name": "Casa de Ambrosia oeste — perto da Spaceship House",
+    "task": "Oeste de Ambrosia, a poucos metros a oeste da Spaceship House: entra pela porta lateral. Maleta preta no balcão da cozinha com munição ao lado e colete no quarto. Como nas outras, o rifle só está lá com o dono em casa — Focus na porta antes de arrombar.",
+    "altGroup": "casa",
+    "verified": true
+   }
+  ],
   "kl-portal": [
    {
     "area": "key-lento",

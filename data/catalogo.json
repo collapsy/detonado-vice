@@ -2886,9 +2886,12 @@
    "layer": "armas-unicas",
    "title": "Gun Nut SMS-01",
    "group": "Escondidas no mundo",
-   "where": "Caixa de arma na cozinha de um entusiasta ⚠️ (detalhe fraco)",
-   "detail": "O que fazer: Pegue esta arma única escondida neste local. É grátis.\nRecompensa: Arma única permanente (nome amarelo), não dá para modificar.\n100%: Não conta para as 50 armas padrão do 100% — é coleção opcional.",
-   "meta": "Táticos/snipers · escondida, grátis"
+   "where": "Maleta preta no balcão da cozinha de uma das quatro casas Gun Nut (costa SE de Key Lento, Gambit Bay, Watson Bay ou Ambrosia oeste)",
+   "detail": "O que fazer: O rifle pode estar em qualquer uma das quatro casas (sub-pins no mapa) e só aparece com o dono armado em casa — confere com o Focus na porta antes de arrombar (porta vermelha = dono fora e maleta vazia). Sobe a escada externa (em Ambrosia, porta lateral), arromba e pega na maleta do balcão. Desde o capítulo 1. Marcar a casa onde pegou fecha o item.\nRecompensa: Arma única permanente (nome amarelo), não dá para modificar.\n100%: Não conta para as 50 armas padrão do 100% — é coleção opcional.",
+   "meta": "Táticos/snipers · escondida, grátis",
+   "area": "key-lento",
+   "x": 66.9,
+   "y": 72.37
   },
   {
    "id": "unica-hunter-s-laird-350",

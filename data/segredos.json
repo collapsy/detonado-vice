@@ -204,11 +204,11 @@
    "title": "Gun Nut House",
    "category": "Recompensa",
    "status": "disponivel",
-   "where": "Casa no sul da ilha",
-   "how": "O rifle único fica no balcão da cozinha — mas o dono está armado e atira. Entra pronto pra briga ou pega e sai correndo.",
-   "reward": "Rifle único Shrewsbury Gun Nut SMS-01",
-   "x": 66.81,
-   "y": 72.33,
+   "where": "Quatro casas Gun Nut possíveis (sub-pins 12a a 12d): costa sudeste de Key Lento, Gambit Bay ao sul do Rusty Anchor, Watson Bay e oeste de Ambrosia",
+   "how": "O rifle único pode estar em qualquer uma das quatro casas — mesma maleta preta no balcão da cozinha em todas, e ele só aparece com o dono armado em casa. Antes de arrombar, confere com o Focus na porta (porta vermelha = dono fora, maleta vazia e alarme; barco na garagem também indica dono em casa) e volta depois se estiver vazia. Sobe a escada externa, arromba a porta e pega o rifle na maleta — o dono atira, e pode render 2 estrelas. Dá pra pegar desde o capítulo 1, assim que o free roam abre. Marcar a casa onde pegou fecha o item; as outras não viram pendência.",
+   "reward": "Rifle único Shrewsbury Gun Nut SMS-01 (+ loot da casa)",
+   "x": 66.9,
+   "y": 72.37,
    "verified": true
   },
   {

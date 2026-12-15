@@ -62,7 +62,7 @@ const MISSING_PERSONS: ItemLocation[] = [
     "Escaneia o pôster Missing Persons no Starlet Motel para começar a investigação dos turistas desaparecidos (alternativa: o pôster reserva do Local 2 — marcar um dos dois basta).", true, "inicio"),
   L("port-gellhorn", 42.5, 44.9, "Pôster reserva — 24/7 ao sul do Delights",
     "Pôster reserva na parede externa do 24/7 ao sul do Delights: mesmo começo, se o do Starlet Motel já não estiver acessível — marcar um dos dois pôsteres basta. Pin aproximado no Delights — procura o 24/7 logo ao sul.", true, "inicio"),
-  L("port-gellhorn", 39.8, 45.8, "Armazém perto da loja do Moses",
+  L("port-gellhorn", 39.5, 46.9, "Armazém perto da loja do Moses",
     "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. A reunião final do capítulo 3 (Return to the Trophy Room) é aqui mesmo — salva manualmente antes, há relato de travamento na troca de personagem."),
 ];
 

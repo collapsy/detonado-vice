@@ -244,7 +244,7 @@ export const ITEMS: Item[] = [
   pg(4, "pg-creepy", "Creepy Photos (Missing Persons)", "Easter egg",
     "Armazém abandonado perto da loja do Moses",
     "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. O pôster reserva fica na parede externa do 24/7 ao sul do Delights. Salva manualmente antes da reunião final no capítulo 3 — há relato de travamento na troca de personagem.",
-    "Linha do serial killer de Port Gellhorn", 39.8, 45.8),
+    "Linha do serial killer de Port Gellhorn", 39.5, 46.9),
   pg(5, "pg-cofres", "Cofres dos Kolts", "Recompensa",
     "La Cascara Motel, Brooks Boatworks e Kingpin Bowling",
     "La Cascara Motel: 6969 (US$ 3–7 mil, quarto do tenente no último andar). Brooks Boatworks: 6823 — o mapa na parede do escritório de segurança lista os códigos. Kingpin Bowling: 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás.",

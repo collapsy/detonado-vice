@@ -12,6 +12,7 @@ import { AREAS, ITEMS, MAP_AREAS, STATUS_LABEL } from "../src/data.ts";
 import { CHAPTERS, COLLECTIBLES, COMPLETION, ENDINGS, MONEY } from "../src/guide.ts";
 import { CATALOG_ITEMS } from "../src/catalog.ts";
 import { EXPANSION_ITEMS } from "../src/expansion.ts";
+import { CAR_ITEMS } from "../src/cars.ts";
 import { COLLECTIBLE_ITEMS } from "../src/collectibles.ts";
 import { PLACE_LABELS } from "../src/places.ts";
 import { ITEM_LOCATIONS } from "../src/locations.ts";
@@ -22,7 +23,7 @@ const files = {
   "segredos.json": { areas: AREAS, mapAreas: MAP_AREAS, statusLabel: STATUS_LABEL, items: ITEMS },
   "capitulos.json": { chapters: CHAPTERS, endings: ENDINGS },
   "cem-por-cento.json": { completion: COMPLETION, collectibles: COLLECTIBLES, money: MONEY },
-  "catalogo.json": { items: [...CATALOG_ITEMS, ...EXPANSION_ITEMS] },
+  "catalogo.json": { items: [...CATALOG_ITEMS, ...EXPANSION_ITEMS, ...CAR_ITEMS] },
   "colecionaveis.json": { items: COLLECTIBLE_ITEMS },
   "lugares.json": { placeLabels: PLACE_LABELS },
   "locais-por-item.json": { itemLocations: ITEM_LOCATIONS },

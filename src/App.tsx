@@ -18,6 +18,7 @@ Flag,
 Heart,
 Home,
 Layers,
+KeyRound,
 Landmark,
 Link2,
 LayoutGrid,
@@ -66,6 +67,16 @@ type Status,
 import { CHAPTERS, COLLECTIBLES, COMPLETION, ENDINGS, MONEY } from "./guide";
 import { CATALOG_ITEMS, type CatalogItem, type CatalogLayer } from "./catalog";
 import { EXPANSION_ITEMS } from "./expansion";
+import { CAR_ITEMS } from "./cars";
+
+// Catálogo completo: expansão 1 (catalog.ts) + expansão 2
+// (expansion.ts) + carros raros (cars.ts). Busca global, camada Tudo
+// do mapa, contadores e fichas cruzadas leem daqui.
+const ALL_CATALOG_ITEMS: CatalogItem[] = [
+  ...CATALOG_ITEMS,
+  ...EXPANSION_ITEMS,
+  ...CAR_ITEMS,
+];
 import {
 COLLECTIBLE_ITEMS,
 type Collectible,
@@ -94,7 +105,7 @@ type ItemLocation,
 } from "./locations";
 
 
-type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
+type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "carros" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
 type ItemState = "pendente" | "feito" | "perdi";
 type StateFilter = "todos" | ItemState | Status;
 
@@ -2641,6 +2652,7 @@ const TABS: Array<{ key: Tab; label: string; icon: typeof Home }> = [
   { key: "operacoes", label: "Operações", icon: Landmark },
   { key: "armas", label: "Armas", icon: Crosshair },
   { key: "garagem", label: "Garagem", icon: Car },
+  { key: "carros", label: "Carros raros", icon: KeyRound },
   { key: "dinheiro", label: "Dinheiro", icon: Wallet },
   { key: "atividades", label: "Atividades", icon: Dumbbell },
   { key: "animais", label: "Animais", icon: PawPrint },
@@ -2655,7 +2667,7 @@ const NAV_GROUPS: Array<{ label: string; tabs: Tab[] }> = [
   { label: "Principal", tabs: ["geral", "mapa", "colecionaveis", "capitulos"] },
   { label: "Jogar", tabs: ["final", "atividades", "eventos"] },
   { label: "Colecionar", tabs: ["animais", "armas"] },
-  { label: "Economia", tabs: ["operacoes", "dinheiro", "garagem"] },
+  { label: "Economia", tabs: ["operacoes", "dinheiro", "garagem", "carros"] },
   { label: "Progresso", tabs: ["cem", "trofeus", "personagem"] },
 ];
 
@@ -2673,7 +2685,9 @@ const LAYER_TAB: Record<CatalogLayer, Tab> = {
   "armas-padrao": "armas",
   "armas-unicas": "armas",
   "lojas-armas": "armas",
-  standouts: "garagem",
+  standouts: "carros",
+  randy: "carros",
+  album: "carros",
   garagens: "garagem",
   corridas: "atividades",
   "race-challenges": "atividades",
@@ -2733,7 +2747,7 @@ const PERSISTED_LAYER_KEYS = new Set<string>([
   "lojas-armas", "standouts", "garagens", "corridas", "race-challenges",
   "tiro", "sinuca", "campos", "fliperamas", "academias", "pesca",
   "challenges", "animais", "snapmatic", "trofeus", "cheats", "bonus",
-  "strangers", "styles",
+  "strangers", "styles", "randy", "album",
 ]);
 const PERSISTED_CATEGORY_KEYS = new Set<string>([
   "todas", "Easter egg", "Curiosidade", "Recompensa", "Colecionável", "Carro",
@@ -3283,7 +3297,10 @@ function parsePlaceKey(key: string | null, itemId: string): number | null {
 // pin único atual como lugar 1.
 function itemLocations(
   itemId: string,
-  fallback: { area: MapArea; x: number; y: number; name: string; task: string } | null,
+  fallback: {
+    area: MapArea; x: number; y: number; name: string; task: string;
+    exact?: boolean; approx?: boolean;
+  } | null,
 ): ItemLocation[] {
   const registered = ITEM_LOCATIONS[itemId];
   if (registered) return registered;
@@ -3328,6 +3345,7 @@ type TudoGroup =
   | "armas"
   | "animais"
   | "atividades"
+  | "carros"
   | "outros";
 
 const TUDO_GROUPS: Array<{
@@ -3342,6 +3360,7 @@ const TUDO_GROUPS: Array<{
   { key: "armas", label: "Armas", color: "#7ac7ff", icon: "arma-unica" },
   { key: "animais", label: "Animais", color: "#a3e635", icon: "animal" },
   { key: "atividades", label: "Atividades", color: "#c792ff", icon: "atividade" },
+  { key: "carros", label: "Carros raros", color: "#fb923c", icon: "standout" },
   { key: "outros", label: "Outros", color: "#f472b6", icon: "pin" },
 ];
 
@@ -3362,6 +3381,9 @@ function tudoGroupOfLayer(layer: CatalogLayer): TudoGroup {
     case "animais":
     case "snapmatic":
       return "animais";
+    case "randy":
+    case "standouts":
+      return "carros";
     case "corridas":
     case "race-challenges":
     case "tiro":
@@ -3402,6 +3424,8 @@ const CATALOG_LAYER_LABEL: Record<CatalogLayer, string> = {
   bonus: "Bônus permanentes",
   trofeus: "Troféus",
   cheats: "Cheats",
+  randy: "Lista do Randy",
+  album: "Álbum WAiNK",
 };
 
 interface TudoEntry {
@@ -4568,6 +4592,7 @@ function SpoilerPanel({
 const FICHA_LABELS = [
   "O que fazer", "Onde", "Recompensa", "Prazo", "100%", "Preço", "Custo",
   "Registro", "Venda", "Vagas", "Segurança", "Quando abre", "Código",
+  "Spawn", "Registrar ou entregar", "Visual", "Nota",
   "Para desbloquear", "Efeito", "Grau", "Dica", "Atenção",
 ];
 
@@ -4918,7 +4943,12 @@ function CatalogSection({
     itemLocations(
       item.id,
       item.area && item.x != null && item.y != null
-        ? { area: item.area, x: item.x, y: item.y, name: item.where, task: item.detail }
+        ? {
+            area: item.area, x: item.x, y: item.y, name: item.where,
+            task: item.detail,
+            ...(item.exact ? { exact: true } : {}),
+            ...(item.approx ? { approx: true } : {}),
+          }
         : null,
     );
   const cached = catalogStateCache.get(title);
@@ -5954,7 +5984,7 @@ function CatalogSection({
                 <button
                   type="button"
                   onClick={() => {
-                    const target = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+                    const target = ALL_CATALOG_ITEMS.find(
                       (i) => i.id === selected.linkItemId,
                     );
                     if (!target) return;
@@ -7410,7 +7440,7 @@ export function App() {
     }
     const catCounters = new Map<string, number>();
     const catBase = new Map<string, number>();
-    for (const item of [...CATALOG_ITEMS, ...EXPANSION_ITEMS]) {
+    for (const item of ALL_CATALOG_ITEMS) {
       if (item.spoiler && !spoilers.has(item.spoiler)) continue;
       const locations = itemLocations(
         item.id,
@@ -7421,6 +7451,8 @@ export function App() {
               y: item.y,
               name: item.where,
               task: item.detail,
+              ...(item.exact ? { exact: true } : {}),
+              ...(item.approx ? { approx: true } : {}),
             }
           : null,
       );
@@ -7702,7 +7734,7 @@ export function App() {
     };
     const byLayers = (layers: string[]) =>
       count(
-        [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter((i) =>
+        ALL_CATALOG_ITEMS.filter((i) =>
           layers.includes(i.layer),
         ),
       );
@@ -7720,7 +7752,8 @@ export function App() {
       colecionaveis: `${colDone}/${colTotal}`,
       operacoes: byLayers(["operacoes", "bancos", "vaults"]),
       armas: byLayers(["armas-padrao", "armas-unicas"]),
-      garagem: byLayers(["standouts", "garagens"]),
+      garagem: byLayers(["garagens"]),
+      carros: byLayers(["randy", "standouts", "album"]),
       atividades: byLayers([
         "corridas", "race-challenges", "tiro", "sinuca", "campos",
         "fliperamas", "academias", "pesca", "challenges",
@@ -8731,6 +8764,7 @@ export function App() {
       return "colecionaveis";
     if (/corrida|tiro|sinuca|videogame|fliperama|challenge|atividade/.test(l))
       return "atividades";
+    if (/200.*veiculo|veiculo.*200|modelos base|album/.test(l)) return "carros";
     if (/arma/.test(l)) return "armas";
     if (/animal|pesca/.test(l)) return "animais";
     if (/estilo|style|tatuagem|relogio/.test(l)) return "eventos";
@@ -8838,7 +8872,7 @@ export function App() {
         });
       }
     }
-    for (const item of [...CATALOG_ITEMS, ...EXPANSION_ITEMS]) {
+    for (const item of ALL_CATALOG_ITEMS) {
       // Item atrás de spoiler fechado não aparece nem na busca.
       if (item.spoiler && !spoilers.has(item.spoiler)) continue;
       const target = LAYER_TAB[item.layer];
@@ -9320,7 +9354,7 @@ export function App() {
         const item = COLLECTIBLE_ITEMS.find((i) => i.id === entry.id);
         if (item) openCollectibleFromSearch(item);
       } else if (entry.kind === "catalogo") {
-        const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+        const item = ALL_CATALOG_ITEMS.find(
           (i) => i.id === entry.id,
         );
         if (item) openCatalogFromSearch(item);
@@ -9330,7 +9364,7 @@ export function App() {
       entry.kind === "colecionavel"
         ? "Colecionáveis"
         : (() => {
-            const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+            const item = ALL_CATALOG_ITEMS.find(
               (i) => i.id === entry.id,
             );
             return item ? tabInfo(LAYER_TAB[item.layer]).label : "aba de origem";
@@ -9413,7 +9447,7 @@ export function App() {
                 pickTudo(target, { keepZoom: false });
                 return;
               }
-              const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+              const item = ALL_CATALOG_ITEMS.find(
                 (i) => i.id === entry.linkItemId,
               );
               if (item) openCatalogFromSearch(item);
@@ -9621,7 +9655,7 @@ export function App() {
       return;
     }
     if (c.catalogItemId) {
-      const item = [...CATALOG_ITEMS, ...EXPANSION_ITEMS].find(
+      const item = ALL_CATALOG_ITEMS.find(
         (i) => i.id === c.catalogItemId,
       );
       if (item && !(item.spoiler && !spoilers.has(item.spoiler))) {
@@ -9659,11 +9693,11 @@ export function App() {
 
   // Progresso do Início, derivado dos mesmos checklists das seções.
   const layerDone = (layer: string) =>
-    [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
+    ALL_CATALOG_ITEMS.filter(
       (i) => i.layer === layer && i.countsForGoal !== false && stateOf(i.id) === "feito",
     ).length;
   const layerTotal = (layer: string) =>
-    [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
+    ALL_CATALOG_ITEMS.filter(
       (i) => i.layer === layer && i.countsForGoal !== false,
     ).length;
   const setsCompleteOf = (type: CollectibleType) => {
@@ -9735,6 +9769,7 @@ export function App() {
           : "min-h-screen"
       }`}
     >
+      
       <main
         className={`mx-auto w-full ${
           tab === "mapa"
@@ -10250,6 +10285,7 @@ export function App() {
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
                   { label: "Garagem", sub: "teu plano de carros", icon: Car, open: () => goTab("garagem") },
+                  { label: "Carros raros", sub: tabCounters.carros ? `${tabCounters.carros} marcados` : "Randy · Standouts · álbum", icon: KeyRound, open: () => goTab("carros") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
                 ].map(({ label, sub, icon: Icon, open }) => (
                   <button
@@ -10633,6 +10669,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Seção Carros raros:</strong> nova seção (menu Mais &gt; Economia) com a <strong className="text-[var(--text)]">Lista do Randy</strong> completa — 19 entregáveis confirmados com onde achar, spawn, valor-base + bônus de condição (US$ 5.000/7.500/10.000) e a regra registrar × entregar, mais os 3 disputados riscados no quadro (Neon, Carbonizzare, Cypher) marcados ⚠️ sem valor inventado; os <strong className="text-[var(--text)]">281 Standouts</strong> em 25 conjuntos com local, registro/venda quando publicados (⚠️ onde falta), Ultimate Edition e GTA+ sinalizados; e o <strong className="text-[var(--text)]">álbum WAiNK dos 277 modelos base</strong> por categoria, com a meta de 200 scans do 100% e os 8 slots sem nome publicado ⚠️. Pins no mapa: coordenada dos arquivos do jogo = selo exato, coordenada convertida do mapa comunitário = selo tracejado de aproximado com a referência na ficha; recompensa sem spawn fica sem pin. Os Standouts saíram da aba Garagem para cá com os mesmos ids — checks e fotos preservados — e a camada Tudo do mapa ganhou o grupo Carros raros. A recompensa final do Randy (Delivery Day) fica atrás do spoiler do capítulo 4.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Ícone próprio por tipo e foto ao clicar:</strong> cada tipo de coisa ganhou um <strong className="text-[var(--text)]">ícone próprio desenhado para o detonado</strong> — carta, flamingo, revista, revista de tatuagem, salto, voo sob ponte, knife flight, base jump, drone, meditação, tesouro do Kenton, WAiNK, cartão do Bret, descoberta subaquática, caixa amarela, segredo, operação, banco, cofre, receptador, arma única, loja de armas, animal, corrida, atividade, stranger, garagem, Standout, bônus e missão. O mesmo ícone aparece no <strong className="text-[var(--text)]">selo do pin</strong> ao aproximar o zoom (com o número pequeno ao lado), no grupo homogêneo, nos chips de filtro e legenda, na lista, na busca e no cabeçalho da ficha. Clicar num pin ou item abre o painel já no meio, com a <strong className="text-[var(--text)]">foto em destaque no topo</strong> (toque amplia), nome e ações — sem precisar expandir; item sem foto publicada mostra o ícone grande do tipo como capa, e a miniatura da lista usa o ícone quando não há foto. Cores por grupo, selos de precisão, foco um-a-um, zoom/camada ao voltar, spoilers e checklist intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Migração final de pins: pontes, stunts, knife e base fechados:</strong> a auditoria nome + coordenada achou o estrago da migração por proximidade: nas categorias sem nome no ponto, os pins estavam <strong className="text-[var(--text)]">trocados entre si</strong> — 187 pontes, 108 stunt jumps, 34 knife flights e 21 base jumps estavam no ponto de outro item. Agora <strong className="text-[var(--text)]">pontes 202/202, stunts 130/130, knife 40/40 e base 25/25</strong> têm pin exato dos arquivos do jogo, conferido no satélite (o stunt do portão do VCIA saiu de Key Lento para Vice City; o The Hog House ganhou o ponto publicado e a ficha parou de dizer que ninguém tinha publicado). Junto: <strong className="text-[var(--text)]">34 cartas</strong> aproximadas viraram exatas (475/480; só restam as cópias do Starlet verificadas e as 3 Ed Comics sem local), as <strong className="text-[var(--text)]">15 tags No Flusher</strong> foram reatribuídas pelo prédio da ficha (WAiNK 108/108), <strong className="text-[var(--text)]">tattoo 17/17 e meditações 18/18</strong> fecharam, as <strong className="text-[var(--text)]">40 caixas amarelas de Kalaga</strong> tiveram o bug de conversão do y corrigido, revistas Orca/Remote Strike foram para cima do Chicky&apos;s Tiki Bar e a Off the Hook para o expositor do 247 (selo verificado — sem coordenada de arquivo nesses lugares), e <strong className="text-[var(--text)]">45 pins do catálogo</strong> (garagens, lojas de armas, operações, academias, vaults de Downtown, strangers Randy/Tyrone/Yasmani e as armas únicas Redneck W-22 e Smuggler Gorse 425) foram para a coordenada do jogo. Flamingos: 120 exatos + 5 verificados — os guias contam 125 e a base tem 123 pontos, divergência registrada nas fichas. Restam aproximados só decks do Bret, 11 relíquias Kenton e a revista Outback. Detalhes em &quot;Precisão dos pins&quot;. Checklist, ids, checks por lugar, spoilers e fotos preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Gun Nut House são quatro casas:</strong> o segredo <strong className="text-[var(--text)]">Gun Nut House</strong> (Key Lento, pin 12) tratava o rifle como se ficasse numa casa só no sul da ilha — na verdade a <strong className="text-[var(--text)]">Gun Nut SMS-01</strong> pode estar em <strong className="text-[var(--text)]">quatro casas Gun Nut</strong> com a mesma maleta preta no balcão da cozinha: a casa de palafita creme da costa sudeste de Key Lento (sudeste do Wonder Whale, carport embaixo, parabólica na parede, placa Beware of the Dog), a casa de Gambit Bay logo ao sul do Rusty Anchor, a casa da rua em loop no nordeste de Watson Bay e a casa no oeste de Ambrosia, perto da Spaceship House (entrada pela porta lateral). Agora são <strong className="text-[var(--text)]">sub-pins 12a a 12d</strong>, cada um sobre o telhado da casa no satélite com selo &quot;Pin verificado no marco&quot; — e os mesmos lugares na arma única, na aba Armas. O rifle só aparece com o dono armado em casa: a ficha explica conferir com o Focus na porta (vermelha = dono fora, maleta vazia) antes de arrombar, o loot extra da casa sudeste (cofre, colete, espingarda, LMG 6 no quarto, H-AT na banheira) e que dá pra pegar desde o capítulo 1. Marcar a casa onde pegou fecha o item — as outras não viram pendência, e quem já tinha marcado mantém o check.</li>
@@ -12568,18 +12605,22 @@ export function App() {
                 <li>Carro sem chave ou com segurança avançada exige o <strong>Key Cloner</strong> (capítulo 3). O Slim Jim abre os comuns desde o capítulo 2.</li>
                 <li>Ao registrar um Standout, o nome único vira o nome comum do modelo — escaneia antes (coleção WAiNK) e pensa antes de tunar.</li>
               </ul>
-              <h3 className="mt-4 font-extrabold">Os 25 conjuntos de Standouts</h3>
+              <h3 className="mt-4 font-extrabold">Carros raros têm seção própria</h3>
               <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
-                All-Terrain 17 · Blinged Up 15 · Chopper 7 · Clout Chaser 8 · Demolition Derby 6 ·
-                Donks 5 · DriveShaft Famous 8 · Fine Art 17 · Girlypop 16 · Hot Rods 10 · Law &amp;
-                Order 4 ⚠️ · Leonida Man 29 ⚠️ · Lowriders 5 · Mudder 6 · Patriot 12 · Pedal Power
-                6 · Race Bikes 11 · Retro 17 · Ripped &amp; Shredded 13 · Stock Car 7 · Street Racer
-                16 · Swamp Style 10 · Throwback 5 · Topper 6 · Ultra-Luxe 19. Total de 280 (mais 1 do GTA+) ⚠️ — guias divergem na contagem de alguns conjuntos, e os mapas mais completos cobrem no máximo 275 dos 280. A lista abaixo traz os Standouts já detalhados, com local, registro e venda.
+                A <strong className="text-[var(--text)]">Lista do Randy</strong> (19 entregáveis + 3
+                disputados), os <strong className="text-[var(--text)]">281 Standouts</strong> em 25
+                conjuntos e o <strong className="text-[var(--text)]">álbum WAiNK dos 277 modelos
+                base</strong> (meta de 200 scans para o 100%) estão na seção{" "}
+                <button type="button" onClick={() => goTab("carros", { top: true })} className="font-extrabold text-[var(--accent)]">
+                  Carros raros
+                </button>
+                , com pins, fichas e checklist. Os teus checks de Standout foram junto — nada se perdeu.
               </p>
             </section>
 
             <CatalogSection
-              title="Standouts e garagens"
+              title="Garagens e casas"
+              items={ALL_CATALOG_ITEMS}
               focusRequest={catalogFocus?.tab === "garagem" ? catalogFocus : null}
               onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "garagem")}
               onExitFocus={() => consumeFocusNav("catalogo", "garagem")}
@@ -12587,13 +12628,8 @@ export function App() {
               visitTab="garagem"
               onVisit={recordCatalogVisit}
               onOpenItem={openCatalogFromSearch}
-              intro="Standouts não contam para o 100%, mas contam para as coleções do WAiNK e rendem os carros mais fortes e baratos de registrar. As garagens compráveis são as únicas propriedades à venda (app Vice City Real Estate, depois de Daily Driver); as casas da história vêm de graça com as missões — as dos capítulos 4 e 5 ficam atrás do spoiler."
+              intro="As garagens compráveis são as únicas propriedades à venda (app Vice City Real Estate, depois de Daily Driver); as casas da história vêm de graça com as missões — as dos capítulos 4 e 5 ficam atrás do spoiler. Os carros para encher as vagas estão em Carros raros."
               layers={[
-                {
-                  key: "standouts", label: "Standouts detalhados", color: "#c792ff",
-                  goal: "coleção (280 em 25 conjuntos)",
-                  how: "Versões únicas em ponto fixo (nunca no trânsito), incluindo os seus: Windsor, Nightlight, Sultan do Moses, Firebug, Kamacho, Chino, Tulip, Cheetah 1010 e Growler. Muitos são itens-chave de operações e reaparecem no ponto fixo depois de um tempo ⚠️ (o tempo exato ainda não foi publicado). Atenção: o Infernus da delegacia de Crosstown (código 5270) é o modelo comum, não um Standout — o Standout equivalente é o Gold Rope Infernus, em Ambrosia.",
-                },
                 {
                   key: "garagens", label: "Garagens e casas", color: "#8be9a8",
                   goal: "8 compráveis (Little Boxes)", goalCount: 8,
@@ -12611,6 +12647,90 @@ export function App() {
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
             />
+          </div>
+        )}
+
+        {tab === "carros" && (
+          <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Carros raros: visão geral">
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <KeyRound className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Carros raros
+              </h2>
+              <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
+                Três coleções num lugar só: a <strong className="text-[var(--text)]">Lista do Randy</strong>{" "}
+                (roubar e entregar por dinheiro), os <strong className="text-[var(--text)]">Standouts</strong>{" "}
+                (versões únicas nomeadas, em ponto fixo) e o{" "}
+                <strong className="text-[var(--text)]">álbum WAiNK</strong> dos 277 modelos base — é
+                dele que sai a meta de <strong className="text-[var(--text)]">200 scans do 100%</strong>.
+                Pin sólido = coordenada dos arquivos do jogo; pin tracejado = coordenada convertida do
+                mapa comunitário ⚠️ (pode errar por 70–130 m — a ficha traz a referência do lugar).
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed">
+                <li>Escaneia antes de roubar: o WAiNK mostra modelo, ferramenta de acesso, tracker, valor de venda e custo de registro.</li>
+                <li><strong>Nunca entregue um Standout ao Randy</strong> — entrega uma cópia comum do mesmo modelo e guarda a versão única.</li>
+                <li>Standout não conta para os 200 do álbum; modelo comum do mesmo carro, sim.</li>
+              </ul>
+            </section>
+
+            <CatalogSection
+              title="Carros raros"
+              items={ALL_CATALOG_ITEMS}
+              focusRequest={catalogFocus?.tab === "carros" ? catalogFocus : null}
+              onEnterFocus={(itemId) => enterFocusNav({ surface: "catalogo", itemId }, "carros")}
+              onExitFocus={() => consumeFocusNav("catalogo", "carros")}
+              onClearFocus={() => consumeFocusNav("catalogo", "carros")}
+              visitTab="carros"
+              onVisit={recordCatalogVisit}
+              onOpenItem={openCatalogFromSearch}
+              intro="Lista do Randy para entregar, Standouts para colecionar e o álbum de modelos base para escanear. Marca cada carro quando entregar, descobrir ou escanear — o progresso fica salvo."
+              layers={[
+                {
+                  key: "randy", label: "Lista do Randy", color: "#fb923c",
+                  goal: "entregar os 19 confirmados", goalCount: 19,
+                  pinNoun: "carros da lista",
+                  how: "Como funciona: a lista abre na missão Clonin' Keys, Makin' Gs (capítulo 3), que instala o Key Cloner no celular (Settings > Third-Party Plugins, dentro da garagem dos Hathaway Apartments, em Ocean Beach). A lista fica em Mapa > Robberies > Randy's Wish List e no quadro da Leonida Auto World, em Balsero — é lá que entrega (o Thrax vai para a garagem da missão). Qualquer cópia comum do modelo conta, em qualquer ordem, com Jason ou Lucia; fale com o Randy após cada entrega para receber a próxima dica (carro de dica só spawna depois da dica). Pagamento = valor do WAiNK da cópia menos o dano, mais bônus de condição se chegar impecável: US$ 5.000, US$ 7.500 ou US$ 10.000 conforme o carro — repara no posto em frente à loja antes de entregar e clone a chave em vez de quebrar o vidro. Tracker avançado (ícone vermelho) chama a polícia se dirigir devagar: mantém a velocidade em vias largas. Registrar ou entregar: antes do job do Mamba GT, carro com tracker avançado NÃO registra (Pay 'n' Spray recusa; só o Randy compra, e só modelo da lista); depois de entregar o Mamba GT e receber a ligação do Randy, qualquer Pay 'n' Spray registra pagando a taxa do WAiNK + vaga livre — e registrar uma cópia NÃO risca a lista, só entregar risca. Nunca entregue a versão Standout (única) de um modelo. Contagem ⚠️: os guias falam em 15, 16, 17, 19, 20, 21 ou 22 conforme onde param de contar, e os '20' têm composições diferentes entre guias — aqui vão os 19 entregáveis confirmados (núcleo de 16 + Coquette D10, Mamba GT e Thrax) e os 3 disputados riscados no quadro (Neon, Carbonizzare, Cypher), sem inventar um 20º carro. A recompensa final da questline fica atrás do spoiler do capítulo 4, no fim desta seção.",
+                },
+                {
+                  key: "standouts", label: "Standouts (281)", color: "#c792ff",
+                  goal: "coleção: 280 no Progress + 1 GTA+ (sem meta de 100%)",
+                  pinNoun: "Standouts",
+                  how: "Como funciona: Standout é a versão única e nomeada de um modelo base, em spawn fixo (garagem, container, telhado, doca) ou como recompensa — nunca aparece no trânsito. São 280 no menu Progress (Map > Progress > Vehicles > Standout) em 25 conjuntos, mais 1 do GTA+ (Venturas BLVD Elegy); 9 são da Ultimate Edition e vêm sinalizados na ficha. Escanear com o WAiNK ou dirigir uma vez já registra na coleção — não precisa ficar com o carro. Para ficar: repinte (respray obrigatório), pague a taxa e tenha vaga livre (máximo de 18 registrados); ao registrar, o nome único some e vira o nome do dono, e a pintura original se perde no respray (restauração ⚠️ incerta entre guias). Barcos e helicópteros não registram; recompensa sem spawn não volta se vender/destruir sem registrar. Não contam para o 100% (a IGN afirma o contrário, sem corroboração ⚠️) nem têm troféu próprio — mas descobrir os 16 Girlypop libera o cheat Neon Jungle. Registro/venda na ficha são os valores publicados; onde falta, está marcado ⚠️ e o scan do WAiNK decide. Dois itens antigos ficam fora dos conjuntos ⚠️: o '97 Penumbra FF (homenagem, não é Standout) e o Hauners Ridgway (candidato a modelo base militar).",
+                },
+                {
+                  key: "album", label: "Álbum WAiNK (277)", color: "#8be9a8",
+                  goal: "escanear 200 de 277 modelos base (100%)", goalCount: 200,
+                  how: "Como funciona: o 100% pede 200 dos 277 modelos base escaneados com o WAiNK (a pé: D-pad ↑, mire e segure R1/RB, de perto). Só escanear basta — não precisa roubar, dirigir, registrar nem vender — e cada modelo conta uma vez, em Progress > Vehicles. Standouts NÃO contam: escaneie a versão comum. Como só há 157 carros base, pelo menos 43 não-carros são obrigatórios (motos, barcos, aeronaves e serviço contam igual). Nada é perdível: o progresso durante a história conta retroativamente e dá para fechar em free-roam depois dos créditos. Método rápido: rua movimentada escaneando o fluxo e trocando de região quando repetir (supercarros em Ocean Beach, vans/caminhões em Port Gellhorn, básicos em Key Lento, helicópteros nos telhados com H, barcos nas marinas). São 269 nomes confirmados por categoria e 8 slots ⚠️ sem nome publicado — nenhum nome inventado aqui; confere no teu Progress. Troféu Whip It Good aos 100 veículos descobertos. A meta de US$ 200 mil em veículos vendidos a fences é linha separada do 100%: escanear não vende nada.",
+                },
+              ]}
+              stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
+              onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
+              isSaving={isSaving}
+              spoilers={spoilers}
+              onRevealSpoiler={(k) => toggleSpoiler(k)}
+            />
+
+            {spoilers.has("cap-4") ? (
+              <section className={card} aria-label="Recompensa final da lista do Randy">
+                <h2 className="text-xl font-black">Fim da lista do Randy — Delivery Day</h2>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base leading-relaxed text-[var(--dim)]">
+                  <li><strong className="text-[var(--text)]">Delivery Day</strong> (missão final, Jason e Lucia): escolha dirigir o Mamba GT ou o Thrax, siga o Randy até o porto/ferry em Millport e defenda o comboio. Paga <strong className="text-[var(--text)]">US$ 25.000</strong> e desbloqueia o troféu <strong className="text-[var(--text)]">Supply &amp; Demand</strong>.</li>
+                  <li>Cerca de um dia depois, o Randy liga (Collect the Tempesta): você recebe a <strong className="text-[var(--text)]">Tempesta customizada do Raul</strong> e a garagem <strong className="text-[var(--text)]">Domestic Timbers</strong> em Balsero (1 vaga, grátis). ⚠️ Guias divergem se a Tempesta vem já registrada ou custa US$ 11.600 para registrar. É carro único: se vender, não volta.</li>
+                  <li>No caminho: roubar a Banshee do showroom dá o troféu Capital/Capitol Offense ⚠️ (grafia diverge).</li>
+                </ul>
+              </section>
+            ) : (
+              <SpoilerPanel
+                title="Recompensa final da lista do Randy — capítulo 4"
+                description="O Delivery Day e o que o Randy entrega no fim da questline ficam atrás do spoiler do capítulo 4."
+                revealLabel="Revelar spoilers do capítulo 4"
+                onReveal={() => toggleSpoiler("cap-4")}
+              />
+            )}
           </div>
         )}
 
@@ -12843,7 +12963,7 @@ export function App() {
               <h2 className="text-2xl font-black">Extras</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-[var(--dim)]">
                 <li><strong className="text-[var(--text)]">Meteoritos:</strong> fragmentos com brilho roxo ⚠️ (um guia diz vermelho), mais visíveis à noite; Focus e detector de metais ajudam. <strong className="text-[var(--text)]">O total oficial é desconhecido</strong> ⚠️ — contagens publicadas vão de 36 a 319 e nenhuma é oficial. Ficam fora do 100%; vendem por US$ 50 em penhor ou para o Kenton. Cratera inicial: acampamento a leste do Mount Kalaga.</li>
-                <li><strong className="text-[var(--text)]">Leonida Man:</strong> não é NPC — é um conjunto de 30 veículos Standout. Ver em <button type="button" onClick={() => goTab("garagem", { top: true })} className="font-extrabold text-[var(--accent)]">Garagem &gt; Standouts</button>.</li>
+                <li><strong className="text-[var(--text)]">Leonida Man:</strong> não é NPC — é um conjunto de 30 veículos Standout. Ver em <button type="button" onClick={() => goTab("carros", { top: true })} className="font-extrabold text-[var(--accent)]">Carros raros &gt; Standouts</button>.</li>
                 <li><strong className="text-[var(--text)]">SOS Island:</strong> ⚠️ sem detalhe confirmado nos guias (há um meteorito relatado numa ilha SOS em Leonida Bay). Não trate como colecionável fechado.</li>
               </ul>
             </section>

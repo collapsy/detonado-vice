@@ -541,6 +541,8 @@ const LAYER_ICON: Record<CatalogLayer, TypeIconKind> = {
   bonus: "bonus",
   trofeus: "trofeu",
   cheats: "cheat",
+  randy: "carro",
+  album: "waink",
 };
 
 export function iconForLayer(layer: CatalogLayer): TypeIconKind {

@@ -30,7 +30,10 @@ export type CatalogLayer =
   | "cheats"
   | "bonus"
   | "strangers"
-  | "styles";
+  | "styles"
+  // Carros raros (client/src/cars.ts)
+  | "randy"
+  | "album";
 
 export interface CatalogSubItem {
   id: string;
@@ -53,6 +56,10 @@ export interface CatalogItem {
   // "marco" = local específico da fonte; "zona" = habitat genérico
   // (pin de área, selo na ficha, foco mais afastado).
   pinKind?: "marco" | "zona";
+  // Precisão do pin: exact = coordenada dos arquivos do jogo;
+  // approx = coordenada convertida do mapa comunitário (selo tracejado).
+  exact?: boolean;
+  approx?: boolean;
   spoiler?: "cap-4" | "cap-5";
   // Atalho opcional na ficha para outra aba do detonado (ex.: troféu →
   // aba que ajuda a pegar). linkTab é a chave da aba no App.
@@ -3797,13 +3804,14 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "id": "standout-maibatsu-97-penumbra-ff",
   "layer": "standouts",
   "title": "Maibatsu '97 Penumbra FF",
-  "group": "Street Racer",
+  "group": "Fora dos conjuntos ⚠️",
   "area": "vice-city",
   "x": 66.74,
   "y": 26.2,
   "where": "Garagem de vila em Vespucci Island (Eclipse verde do Paul Walker)",
-  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: registra com o Moses, sem Key Cloner.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
-  "meta": "Conjunto Street Racer · registro registra com o Moses, sem Key Cloner · venda —"
+  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ as guias atuais dizem que este carro (homenagem ao Paul Walker) NÃO é Standout e não entra na aba Standout do Progress — fica aqui pelo pin e pela foto. Depois decida: registrar para ficar com ele ou vender.\nRegistro: registra com o Moses, sem Key Cloner.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
+  "meta": "⚠️ Não é Standout (homenagem) · registra com o Moses, sem Key Cloner",
+  "countsForGoal": false
  },
  {
   "id": "standout-grotti-preziosa-cheetah",
@@ -3822,34 +3830,36 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "id": "standout-pegassi-raul-s-tempesta",
   "layer": "standouts",
   "title": "Pegassi Raul's Tempesta",
-  "group": "Recompensa",
+  "group": "Ultra-Luxe",
   "area": "vice-city",
   "x": 22.81,
   "y": 42.55,
   "where": "Garagem Domestic Timbers, Balsero — recompensa final da cadeia do Randy",
-  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Recompensa. Depois decida: registrar para ficar com ele ou vender.\nRegistro: —.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
-  "meta": "Conjunto Recompensa · registro — · venda —"
+  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 11.600 ⚠️ (guias divergem: já registrada sem taxa × US$ 11.600 para registrar).\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
+  "meta": "Standout · Ultra-Luxe · recompensa do Randy (Delivery Day)",
+  "spoiler": "cap-4"
  },
  {
   "id": "standout-karin-bret-s-rebel",
   "layer": "standouts",
   "title": "Karin Bret's Rebel",
-  "group": "Recompensa",
+  "group": "All-Terrain",
   "where": "Recompensa da questline do Bret Vogel (caça)",
-  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Recompensa. Depois decida: registrar para ficar com ele ou vender.\nRegistro: —.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
-  "meta": "Conjunto Recompensa · registro — · venda —"
+  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto All-Terrain. Depois decida: registrar para ficar com ele ou vender.\nRegistro: —.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
+  "meta": "Standout · All-Terrain · recompensa dos decks de caça do Bret"
  },
  {
   "id": "standout-hauners-ridgway",
   "layer": "standouts",
   "title": "Hauners Ridgway",
-  "group": "Militar",
+  "group": "Fora dos conjuntos ⚠️",
   "area": "grassrivers",
   "x": 49.5,
   "y": 62.0,
   "where": "Bunker IAA, Grassrivers — ⚠️ não registrável, nunca vira carro pessoal",
-  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Militar. Depois decida: registrar para ficar com ele ou vender.\nRegistro: não registrável ⚠️.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
-  "meta": "Conjunto Militar · registro não registrável ⚠️ · venda —"
+  "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ não consta nos 281 Standouts catalogados — é candidato a um dos modelos base militares sem nome publicado (ver Álbum WAiNK). Depois decida: registrar para ficar com ele ou vender.\nRegistro: não registrável ⚠️.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
+  "meta": "⚠️ Fora dos 281 Standouts · candidato a modelo base militar · não registrável",
+  "countsForGoal": false
  },
  {
   "id": "standout-pegassi-gold-rope-infernus",

@@ -33,6 +33,10 @@ export interface ItemLocation {
   approx?: boolean;
   // Pin exato: coordenada dos arquivos do jogo (selo na ficha).
   exact?: boolean;
+  // Pin verificado no marco: ponto conferido sobre o prédio/marco da
+  // ficha (ou confirmado no jogo nesse marco), sem coordenada dos
+  // arquivos do jogo — selo "Pin verificado no marco", borda sólida.
+  verified?: boolean;
   // Chave de progresso estável quando lugares novos entram no meio da
   // cadeia (a posição muda, o check salvo não pode remapar).
   progressKey?: string;
@@ -318,6 +322,18 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
      relatada pelos guias. São cópias do mesmo colecionável: o check é
      por lugar, mas marcar qualquer cópia fecha o item (grupo
      alternativo "copia") — a outra cópia não vira pendência. */
+  // Axel Hughes: os arquivos do jogo (g6h) só registram a cópia do
+  // trailer em Ambrosia (-3071,4028). A cópia do topo da torre Badger
+  // R&D foi confirmada no jogo pelo jogador (pegou a carta lá, sem
+  // nunca ter ido ao trailer) — entra como cópia alternativa no mesmo
+  // ponto da torre/Thelma, com selo "verificado no marco" (não há
+  // coordenada de arquivo para ela).
+  "carta-backyard-wrestling-1": [
+    { ...L("ambrosia", 47.73, 42.12, "Trailer em West Ambrosia — cópia dos arquivos do jogo",
+      "Trailer verde e branco em West Ambrosia: no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite). É a cópia registrada nos arquivos do jogo. Pin exato (coordenadas do jogo).", false, "copia"), exact: true },
+    { ...L("key-lento", 68.43, 62.92, "Cópia alternativa — topo da torre Badger R&D, Key Lento",
+      "Cópia alternativa no topo da torre Badger R&D (Key Lento) — confirmada no jogo; os arquivos do jogo só registram a cópia de Ambrosia. Pin verificado no marco (a torre), sem coordenada de arquivo.", false, "copia"), verified: true },
+  ],
   "carta-backyard-wrestling-7": [
     L("grassrivers", 66.3, 56.8, "Barracão ao sul de Hamlet",
       "Sul de Hamlet, fora da Aminita Rd, nordeste do Manatee Motel: dentro de um barracão, na boca de um jacaré decapitado.", false, "copia"),

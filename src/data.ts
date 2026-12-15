@@ -135,7 +135,7 @@ export const ITEMS: Item[] = [
     "Camisa havaiana do Tommy Vercetti + a moto dele", 68.4, 62.9),
   kl(2, "kl-torre-topo", "Topo da torre Badger R&D", "Recompensa",
     "Topo da torre de rádio Badger R&D, lado oeste do centro de Key Lento (ruazinha sem saída, píeres a noroeste)",
-    "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa; na cabine telefônica amarela, a carta “Danny McLean”.",
+    "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa; no topo também fica uma cópia alternativa da carta “Axel Hughes”, confirmada no jogo (os arquivos do jogo só registram a cópia do trailer em Ambrosia — pegar qualquer uma conta). Guias antigos chamavam a carta do topo de “Danny McLean”, mas o Danny fica em Watson Bay, Grassrivers (pin na camada Colecionáveis).",
     "Rifle SM-69 grátis + paraquedas + 2 cartas", 68.4, 62.9),
   kl(3, "kl-coquette", "Spiderweb Coquette", "Recompensa",
     "Garagem da Party House, Dolphin Drive",

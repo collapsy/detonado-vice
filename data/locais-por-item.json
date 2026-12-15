@@ -948,6 +948,26 @@
     "approx": true
    }
   ],
+  "carta-backyard-wrestling-1": [
+   {
+    "area": "ambrosia",
+    "x": 47.73,
+    "y": 42.12,
+    "name": "Trailer em West Ambrosia — cópia dos arquivos do jogo",
+    "task": "Trailer verde e branco em West Ambrosia: no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite). É a cópia registrada nos arquivos do jogo. Pin exato (coordenadas do jogo).",
+    "altGroup": "copia",
+    "exact": true
+   },
+   {
+    "area": "key-lento",
+    "x": 68.43,
+    "y": 62.92,
+    "name": "Cópia alternativa — topo da torre Badger R&D, Key Lento",
+    "task": "Cópia alternativa no topo da torre Badger R&D (Key Lento) — confirmada no jogo; os arquivos do jogo só registram a cópia de Ambrosia. Pin verificado no marco (a torre), sem coordenada de arquivo.",
+    "altGroup": "copia",
+    "verified": true
+   }
+  ],
   "carta-backyard-wrestling-7": [
    {
     "area": "grassrivers",

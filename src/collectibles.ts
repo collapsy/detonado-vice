@@ -48,12 +48,12 @@ export interface Collectible {
 // [id, tipo, grupo, título, área do mapa, referência exata, x%, y%, pinExato?]
 type Row = [string, CollectibleType, string, string, MapArea, string, number, number, (1 | undefined)?];
 const ROWS: Row[] = [
-  ["carta-backyard-wrestling-1", "cartas", "Backyard Wrestling", "Axel Hughes", "ambrosia", "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite)", 47.73, 42.12, 1],
+  ["carta-backyard-wrestling-1", "cartas", "Backyard Wrestling", "Axel Hughes", "ambrosia", "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite). Cópia alternativa confirmada no jogo no topo da torre Badger R&D, em Key Lento (sub-pin no mapa de Key Lento) — os arquivos do jogo só registram esta cópia de Ambrosia; pegar qualquer uma conta", 47.73, 42.12, 1],
   ["carta-backyard-wrestling-2", "cartas", "Backyard Wrestling", "Blood Smith", "port-gellhorn", "Port Gellhorn — Manifest Canyon, logo ao sul do rio estreito: casa na árvore sob lona vermelha; no chão, ao lado de uma pilha de revistas", 59.98, 31.78, 1],
   ["carta-backyard-wrestling-3", "cartas", "Backyard Wrestling", "Cherry O'Glade", "grassrivers", "Grassrivers — Breakwater Quarry, norte de Mariana County: vagão de trem amarelo abandonado nos trilhos no canto sul da pedreira; dentro", 51.59, 36.42, 1],
   ["carta-backyard-wrestling-4", "cartas", "Backyard Wrestling", "Chico Bonez", "grassrivers", "Vice City (Hamlet) — Hamlet: atrás da casa branca e verde na Grisette Ave com ringue de luta no quintal; nas arquibancadas de madeira ao lado do ringue", 74.12, 55.14, 1],
   ["carta-backyard-wrestling-5", "cartas", "Backyard Wrestling", "Chrissy Deangelo", "kalaga", "Kalaga/Lummox — Boulder Cabin, Mount Kalaga National Park: na varanda da frente, ao lado da porta e de uma mochila", 65.82, 66.23, 1],
-  ["carta-backyard-wrestling-6", "cartas", "Backyard Wrestling", "Danny McLean", "grassrivers", "Grassrivers — Watson Bay, lado leste da ilha norte: casa vermelha solitária sobre uma academia caseira; embaixo, ao lado do saco de pancadas", 42.63, 51.06, 1],
+  ["carta-backyard-wrestling-6", "cartas", "Backyard Wrestling", "Danny McLean", "grassrivers", "Grassrivers — Watson Bay, lado leste da ilha norte: casa vermelha solitária sobre uma academia caseira; embaixo, ao lado do saco de pancadas (⚠️ guias antigos diziam topo da torre Badger — ver a nota na ficha)", 42.63, 51.06, 1],
   ["carta-backyard-wrestling-7", "cartas", "Backyard Wrestling", "J.D. Wild (#11)", "grassrivers", "Grassrivers — Sul de Hamlet, fora da Aminita Rd, nordeste do Manatee Motel: dentro de um barracão, na boca de um jacaré decapitado (alternativa relatada: caixa amarela no deck dos fundos de uma casa ao norte do Pay 'n' Spray de Grayson)", 71.31, 66.35, 1],
   ["carta-backyard-wrestling-8", "cartas", "Backyard Wrestling", "Judas Sterling", "vice-city", "Vice City — Gloriana Key, lado sul: estádio abandonado na baía; suba a escada até a passarela sobre as arquibancadas, na borda ao lado dos gnomos de jardim", 67.62, 85.78, 1],
   ["carta-backyard-wrestling-9", "cartas", "Backyard Wrestling", "Katie K", "vice-city", "Vice City — Rockridge: telhado da Harper Simmons Legal Services, bem acima da porta da frente; no canto da borda", 29.18, 34.18, 1],
@@ -1376,6 +1376,14 @@ const STARLET_SECOND_COPIES: Record<string, CollectibleAltPin[]> = {
   ],
 };
 
+// Notas de ficha fora do padrão Starlet (divergência fonte × jogo).
+const COLLECTIBLE_NOTES: Record<string, string> = {
+  "carta-backyard-wrestling-1":
+    "Duas cópias, um checklist só: a cópia alternativa no topo da torre Badger R&D (Key Lento) foi confirmada no jogo — os arquivos do jogo só registram a cópia do trailer em Ambrosia. Marcar qualquer uma fecha o item; o sub-pin da torre tem selo \u201cPin verificado no marco\u201d, sem coordenada de arquivo.",
+  "carta-backyard-wrestling-6":
+    "⚠️ Divergência: guias antigos situavam o Danny McLean no topo da torre Badger R&D, em Key Lento, mas os arquivos do jogo colocam a carta aqui, em Watson Bay — e a carta confirmada no topo da torre é o Axel Hughes (cópia alternativa). Sem confirmação de cópia do Danny na torre, o pin fica só aqui.",
+};
+
 const STARLET_NOTE =
   "Duas cópias, um checklist só: a do Starlet Motel some após Checking Out (cap. 2), mas a segunda cópia é recuperável depois, no capítulo 3. Marcar feito vale para qualquer uma. ⚠️ Guias divergem: um confirma os segundos locais; outro tratava o Victor Maravilla como perdível no capítulo 2.";
 
@@ -1420,6 +1428,6 @@ export const COLLECTIBLE_ITEMS: Collectible[] = ROWS.map(
     verified: VERIFIED_PIN_IDS.has(id) || undefined,
     altPins: STARLET_SECOND_COPIES[id],
     noLocation: NO_LOCATION_IDS.has(id) || undefined,
-    note: STARLET_SECOND_COPIES[id] ? STARLET_NOTE : undefined,
+    note: COLLECTIBLE_NOTES[id] ?? (STARLET_SECOND_COPIES[id] ? STARLET_NOTE : undefined),
   }),
 );

@@ -6,10 +6,11 @@
    "group": "Backyard Wrestling",
    "title": "Axel Hughes",
    "area": "ambrosia",
-   "where": "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite)",
+   "where": "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite). Cópia alternativa confirmada no jogo no topo da torre Badger R&D, em Key Lento (sub-pin no mapa de Key Lento) — os arquivos do jogo só registram esta cópia de Ambrosia; pegar qualquer uma conta",
    "x": 47.73,
    "y": 42.12,
-   "exact": true
+   "exact": true,
+   "note": "Duas cópias, um checklist só: a cópia alternativa no topo da torre Badger R&D (Key Lento) foi confirmada no jogo — os arquivos do jogo só registram a cópia do trailer em Ambrosia. Marcar qualquer uma fecha o item; o sub-pin da torre tem selo “Pin verificado no marco”, sem coordenada de arquivo."
   },
   {
    "id": "carta-backyard-wrestling-2",
@@ -61,10 +62,11 @@
    "group": "Backyard Wrestling",
    "title": "Danny McLean",
    "area": "grassrivers",
-   "where": "Grassrivers — Watson Bay, lado leste da ilha norte: casa vermelha solitária sobre uma academia caseira; embaixo, ao lado do saco de pancadas",
+   "where": "Grassrivers — Watson Bay, lado leste da ilha norte: casa vermelha solitária sobre uma academia caseira; embaixo, ao lado do saco de pancadas (⚠️ guias antigos diziam topo da torre Badger — ver a nota na ficha)",
    "x": 42.63,
    "y": 51.06,
-   "exact": true
+   "exact": true,
+   "note": "⚠️ Divergência: guias antigos situavam o Danny McLean no topo da torre Badger R&D, em Key Lento, mas os arquivos do jogo colocam a carta aqui, em Watson Bay — e a carta confirmada no topo da torre é o Axel Hughes (cópia alternativa). Sem confirmação de cópia do Danny na torre, o pin fica só aqui."
   },
   {
    "id": "carta-backyard-wrestling-7",

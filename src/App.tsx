@@ -21,6 +21,7 @@ Heart,
 Home,
 Layers,
 Landmark,
+Link2,
 LayoutGrid,
 LocateFixed,
 Lock,
@@ -1116,17 +1117,41 @@ function GameMap({
       view && view.s > 10 ? 16 : view && view.s > 6 ? 20 : smallPins ? 34 : 44;
     const clusterPool = (pool: PinEntry[], offCrop: boolean) => {
       const out: Array<Omit<Cluster, "spread">> = [];
+      // Grade espacial com célula = raio: cada pin só compara com os
+      // clusters das 9 células vizinhas (O(n)), em vez de varrer todos
+      // os clusters a cada pin — no Tudo são centenas de pins e o
+      // agrupamento roda a cada nível de zoom da pinça.
+      const grid = new Map<string, Array<Omit<Cluster, "spread">>>();
+      const cellKey = (x: number, y: number) =>
+        `${Math.floor(x / radius)},${Math.floor(y / radius)}`;
       for (const e of pool) {
         const ax = (e.x / 100) * planeW;
         const ay = (e.y / 100) * planeH;
-        const found = out.find((c) => Math.hypot(c.cx - ax, c.cy - ay) <= radius);
+        let found: Omit<Cluster, "spread"> | undefined;
+        const gx = Math.floor(ax / radius);
+        const gy = Math.floor(ay / radius);
+        for (let dx = -1; dx <= 1 && !found; dx++) {
+          for (let dy = -1; dy <= 1 && !found; dy++) {
+            for (const c of grid.get(`${gx + dx},${gy + dy}`) ?? []) {
+              if (Math.hypot(c.cx - ax, c.cy - ay) <= radius) {
+                found = c;
+                break;
+              }
+            }
+          }
+        }
         if (found) {
           found.entries.push(e);
           const n = found.entries.length;
           found.cx += (ax - found.cx) / n;
           found.cy += (ay - found.cy) / n;
         } else {
-          out.push({ key: e.key, entries: [e], cx: ax, cy: ay, offCrop });
+          const cluster = { key: e.key, entries: [e], cx: ax, cy: ay, offCrop };
+          out.push(cluster);
+          const key = cellKey(ax, ay);
+          const bucket = grid.get(key);
+          if (bucket) bucket.push(cluster);
+          else grid.set(key, [cluster]);
         }
       }
       return out.map(finish);
@@ -1200,26 +1225,44 @@ function GameMap({
     // forma) e o zoom não engasga recalculando separação.
     const iterations = pos.length > 220 ? 8 : pos.length > 120 ? 24 : 60;
     for (let iter = 0; iter < iterations; iter++) {
+      // Grade espacial por iteração: só pares a menos de MIN_DIST se
+      // repelem, então comparar todos contra todos (O(n²) × iterações)
+      // era o gargalo do zoom no Tudo. Vizinhos vêm das 9 células.
+      const grid = new Map<string, number[]>();
+      pos.forEach((p, i) => {
+        const key = `${Math.floor(p.x / MIN_DIST)},${Math.floor(p.y / MIN_DIST)}`;
+        const bucket = grid.get(key);
+        if (bucket) bucket.push(i);
+        else grid.set(key, [i]);
+      });
       for (let i = 0; i < pos.length; i++) {
-        for (let j = i + 1; j < pos.length; j++) {
-          const a = pos[i];
-          const b = pos[j];
-          if (!a || !b) continue;
-          let dx = b.x - a.x;
-          let dy = b.y - a.y;
-          if (Math.abs(dx) > MIN_DIST || Math.abs(dy) > MIN_DIST) continue;
-          let dist = Math.hypot(dx, dy);
-          if (dist < 0.01) {
-            dx = Math.cos(i * 2.4 + j);
-            dy = Math.sin(i * 2.4 + j);
-            dist = 1;
-          }
-          if (dist < MIN_DIST) {
-            const push = ((MIN_DIST - dist) / dist) * 0.5;
-            a.x -= dx * push;
-            a.y -= dy * push;
-            b.x += dx * push;
-            b.y += dy * push;
+        const a = pos[i];
+        if (!a) continue;
+        const gx = Math.floor(a.x / MIN_DIST);
+        const gy = Math.floor(a.y / MIN_DIST);
+        for (let cx = -1; cx <= 1; cx++) {
+          for (let cy = -1; cy <= 1; cy++) {
+            for (const j of grid.get(`${gx + cx},${gy + cy}`) ?? []) {
+              if (j <= i) continue;
+              const b = pos[j];
+              if (!b) continue;
+              let dx = b.x - a.x;
+              let dy = b.y - a.y;
+              if (Math.abs(dx) > MIN_DIST || Math.abs(dy) > MIN_DIST) continue;
+              let dist = Math.hypot(dx, dy);
+              if (dist < 0.01) {
+                dx = Math.cos(i * 2.4 + j);
+                dy = Math.sin(i * 2.4 + j);
+                dist = 1;
+              }
+              if (dist < MIN_DIST) {
+                const push = ((MIN_DIST - dist) / dist) * 0.5;
+                a.x -= dx * push;
+                a.y -= dy * push;
+                b.x += dx * push;
+                b.y += dy * push;
+              }
+            }
           }
         }
       }
@@ -1756,7 +1799,10 @@ function GameMap({
             ? // No foco o mapa ganha a tela: topo logo abaixo do cabeçalho
               // fixo e base logo acima da barra recolhida do painel.
               "h-[calc(100svh-262px)] min-h-[340px] sm:h-[68svh] sm:max-h-[720px]"
-            : "h-[64svh] max-h-[720px] min-h-[400px]"
+            : // Fora do foco o mapa é a superfície principal da aba:
+              // ocupa quase toda a altura útil (cabeçalho + seletores
+              // compactos acima, lista/filtros abaixo da dobra).
+              "h-[calc(100svh-268px)] max-h-[800px] min-h-[440px] sm:h-[74svh]"
         }`}
       >
         {view && size && (
@@ -1960,11 +2006,15 @@ function GameMap({
                 (rawX >= 0 && rawX <= size.w && rawY >= 0 && rawY <= size.h)
                   ? clampBadgePos(rawX, rawY)
                   : { x: rawX, y: rawY };
+              // Posição por transform (compositor/GPU), não left/top:
+              // no pan, dezenas de selos se movem sem relayout a cada
+              // frame — é o que mantém o arrasto liso com centenas de pins.
               const badgeStyle: React.CSSProperties = {
                 minHeight: 0,
-                left: screenX,
-                top: screenY,
-                transform: "translate(-50%, -50%)",
+                left: 0,
+                top: 0,
+                transform: `translate3d(${screenX}px, ${screenY}px, 0) translate(-50%, -50%)`,
+                willChange: "transform",
               };
               if (cluster.entries.length > 1) {
                 const allDone = cluster.entries.every((e) => e.state === "feito");
@@ -3293,6 +3343,50 @@ function MiniBar({
 
 const FOCUS_PANEL_KEY = "detonado-vice-foco-painel";
 
+// Filtro de estado de um toque, sempre visível logo acima do mapa
+// (antes morava abaixo do mapa, junto da lista: filtrar "só o que
+// falta" exigia rolar a tela inteira). Sincroniza com os chips de
+// estado da lista — é o mesmo filtro, só que ao alcance do polegar.
+function StateSegmented({
+  value,
+  onChange,
+  label,
+}: {
+  value: string;
+  onChange: (next: "todos" | ItemState) => void;
+  label: string;
+}) {
+  const options: Array<{ key: "todos" | ItemState; text: string }> = [
+    { key: "todos", text: "Tudo" },
+    { key: "pendente", text: "Só o que falta" },
+    { key: "feito", text: "Só o que já fiz" },
+  ];
+  return (
+    <div
+      className="flex overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)]"
+      role="group"
+      aria-label={label}
+    >
+      {options.map((opt) => (
+        <button
+          key={opt.key}
+          type="button"
+          aria-pressed={value === opt.key}
+          aria-label={`${label}: ${opt.text}`}
+          onClick={() => onChange(opt.key)}
+          className={`min-h-10 flex-1 whitespace-nowrap px-2 py-2 text-[13px] font-extrabold ${
+            value === opt.key
+              ? "bg-[var(--accent)] text-[var(--on-accent)]"
+              : "text-[var(--dim)]"
+          }`}
+        >
+          {opt.text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // Painel do modo foco: recolhido é uma barra fina fixa sobre o mapa
 // (nome, contador, Anterior/Próximo, Feito); expandido mostra avanço,
 // próximo pendente e ficha resumida. A preferência fica no aparelho.
@@ -3318,6 +3412,7 @@ function FocusBar({
   crossPrompt,
   placeNav,
   layerToggle,
+  shareId,
 }: {
   title?: string;
   summary?: string;
@@ -3364,31 +3459,71 @@ function FocusBar({
     onPrev?: () => void;
     onNext?: () => void;
   };
+  // Deep link do pin em foco (#item=<id>): botão "Copiar link" na
+  // ficha/painel abre direto neste item para quem recebe.
+  shareId?: string;
 }) {
-  const [expanded, setExpanded] = useState(() => {
+  // Bottom sheet de três estados: recolhido (barra fina, mapa livre),
+  // meio (onde + navegação + feito) e expandido (rota, ajuda, tudo).
+  // Arrastar a alça sobe/desce um estado; tocar cicla. Preferência
+  // guardada; valores antigos ("expandido"/"recolhido") migram direto.
+  type SheetState = "recolhido" | "meio" | "expandido";
+  const [sheet, setSheet] = useState<SheetState>(() => {
     try {
-      return window.localStorage.getItem(FOCUS_PANEL_KEY) === "expandido";
+      const saved = window.localStorage.getItem(FOCUS_PANEL_KEY);
+      return saved === "expandido" || saved === "meio" ? saved : "recolhido";
     } catch {
-      return false;
+      return "recolhido";
     }
   });
+  const expanded = sheet !== "recolhido";
   const [helpOpen, setHelpOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const dragRef = useRef<{ y: number; dragged: boolean } | null>(null);
   const hasCross = Boolean(crossPrompt);
   useEffect(() => {
-    if (hasCross) setExpanded(true);
+    if (hasCross) setSheet("expandido");
   }, [hasCross]);
-  function setPanel(next: boolean) {
-    setExpanded(next);
+  function setPanel(next: SheetState) {
+    setSheet(next);
     try {
-      window.localStorage.setItem(
-        FOCUS_PANEL_KEY,
-        next ? "expandido" : "recolhido",
-      );
+      window.localStorage.setItem(FOCUS_PANEL_KEY, next);
     } catch {
       // preferência é conveniência
     }
   }
+  function stepPanel(dir: 1 | -1) {
+    const order: SheetState[] = ["recolhido", "meio", "expandido"];
+    const idx = Math.min(2, Math.max(0, order.indexOf(sheet) + dir));
+    setPanel(order[idx] ?? "recolhido");
+  }
+  async function copyShareLink() {
+    if (!shareId) return;
+    const url = `${window.location.href.split("#")[0]}#item=${encodeURIComponent(shareId)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Sem clipboard (permissão): o hash já está na barra pelo foco.
+      setCopied(false);
+    }
+  }
+  const copyLinkBtn = shareId ? (
+    <button
+      type="button"
+      onClick={copyShareLink}
+      aria-label={`Copiar link direto para ${title ?? "este pin"}`}
+      className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[13px] font-extrabold"
+    >
+      {copied ? (
+        <Check className="h-4 w-4 text-[var(--accent)]" aria-hidden />
+      ) : (
+        <Link2 className="h-4 w-4" aria-hidden />
+      )}
+      {copied ? "Link copiado" : "Copiar link"}
+    </button>
+  ) : null;
   const position = index >= 0 ? `${index + 1} de ${total}` : "Modo foco";
   const placeNavBlock = placeNav ? (
     <div
@@ -3464,23 +3599,31 @@ function FocusBar({
   return (
     <>
       <div
-        className="fixed inset-x-3 bottom-[76px] z-40 max-h-[56svh] overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] px-3 pb-2.5 shadow-2xl sm:static sm:mt-3 sm:max-h-none sm:overflow-visible sm:shadow-none"
+        className={`fixed inset-x-3 bottom-[76px] z-40 overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] px-3 pb-2.5 shadow-2xl sm:static sm:mt-3 sm:max-h-none sm:overflow-visible sm:shadow-none ${sheet === "expandido" ? "max-h-[72svh]" : "max-h-[56svh]"}`}
         aria-label="Modo foco: navegação entre itens"
       >
         <button
           type="button"
           aria-expanded={expanded}
           aria-label={
-            expanded
-              ? "Recolher painel do foco"
-              : "Expandir painel do foco: avanço, próximo pendente e ficha resumida"
+            sheet === "recolhido"
+              ? "Expandir painel do foco: onde fica, navegação e feito"
+              : sheet === "meio"
+                ? "Expandir painel do foco por completo: rota e ajuda"
+                : "Recolher painel do foco"
           }
           onClick={() => {
             if (dragRef.current?.dragged) {
               dragRef.current = null;
               return;
             }
-            setPanel(!expanded);
+            setPanel(
+              sheet === "recolhido"
+                ? "meio"
+                : sheet === "meio"
+                  ? "expandido"
+                  : "recolhido",
+            );
           }}
           onPointerDown={(e) => {
             dragRef.current = { y: e.clientY, dragged: false };
@@ -3492,7 +3635,7 @@ function FocusBar({
             const dy = e.clientY - drag.y;
             if (Math.abs(dy) > 24) {
               drag.dragged = true;
-              setPanel(dy < 0);
+              stepPanel(dy < 0 ? 1 : -1);
             }
           }}
           onPointerUp={() => {
@@ -3506,9 +3649,13 @@ function FocusBar({
         >
           <span aria-hidden className="h-1 w-10 rounded-full bg-[var(--border)]" />
           <span className="flex items-center gap-0.5">
-            {expanded ? (
+            {sheet === "expandido" ? (
               <>
                 Recolher <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+              </>
+            ) : sheet === "meio" ? (
+              <>
+                Mais detalhes <ChevronUp className="h-3.5 w-3.5" aria-hidden />
               </>
             ) : (
               <>
@@ -3772,6 +3919,7 @@ function FocusBar({
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden /> Voltar à lista
               </button>
+              {copyLinkBtn}
               {onDone && doneLabel ? (
                 <button
                   type="button"
@@ -3802,7 +3950,7 @@ function FocusBar({
       </div>
       <div
         aria-hidden
-        className={`${layerToggle ? (expanded ? (placeNav ? "h-[348px]" : "h-[288px]") : placeNav ? "h-[244px]" : "h-[184px]") : expanded ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
+        className={`${layerToggle ? (sheet === "expandido" ? (placeNav ? "h-[348px]" : "h-[288px]") : sheet === "meio" ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[244px]" : "h-[184px]") : sheet === "expandido" ? (placeNav ? "h-[300px]" : "h-[240px]") : sheet === "meio" ? (placeNav ? "h-[252px]" : "h-[192px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
       />
     </>
   );
@@ -5086,9 +5234,20 @@ function CatalogSection({
                   );
                 })}
               </nav>
+              <div className="mt-3">
+                <StateSegmented
+                  label={`Filtrar ${layer.label} por estado`}
+                  value={stateFilter}
+                  onChange={(next) => {
+                    setStateFilter(next);
+                    clearFocusLocal();
+                    resetRoute();
+                  }}
+                />
+              </div>
               <section
                 aria-label={`Mapa de ${layer.label} em ${AREAS[area].label}`}
-                className="mt-4 scroll-mt-[76px]"
+                className="mt-3 scroll-mt-[76px]"
                 ref={mapRef}
               >
                 <GameMap
@@ -5143,6 +5302,7 @@ function CatalogSection({
 
           {selected && selectedPinned && (
             <FocusBar
+              shareId={selected.id}
               title={selected.title}
               summary={
                 selectedLocations.length > 1 && selectedLoc
@@ -6001,9 +6161,13 @@ export function App() {
   }
   function writeHistory(entry: NavEntry, mode: "push" | "replace") {
     try {
+      // Preserva o hash (#item=<id> do deep link): pushState com URL
+      // vazia apaga o fragmento, e a entrada inicial apagava o deep
+      // link antes de ele ser lido.
+      const url = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       if (mode === "push")
-        window.history.pushState({ detonadoEntry: entry }, "");
-      else window.history.replaceState({ detonadoEntry: entry }, "");
+        window.history.pushState({ detonadoEntry: entry }, "", url);
+      else window.history.replaceState({ detonadoEntry: entry }, "", url);
     } catch {
       // histórico indisponível: a navegação na tela continua funcionando
     }
@@ -7851,6 +8015,15 @@ export function App() {
       return next;
     });
   }
+  function isolateTudoGroup(group: TudoGroup) {
+    clearTudoFocus();
+    setTudoListLimit(80);
+    setTudoGroups((prev) =>
+      prev.size === 1 && prev.has(group)
+        ? new Set(TUDO_GROUPS.map((g) => g.key))
+        : new Set([group]),
+    );
+  }
   function toggleSpoiler(key: string) {
     setSpoilers((prev) => {
       const next = new Set(prev);
@@ -7887,6 +8060,85 @@ export function App() {
     prepareDestination(target);
     setTab(target);
     setCatalogFocus({ tab: target, itemId: item.id, nonce: Date.now() });
+  }
+
+  /* ---- Deep link por pin (#item=<id>) ----
+     Link compartilhável que abre direto no foco do item: segredo abre
+     na camada Segredos, colecionável na aba dele, item de catálogo na
+     camada Tudo. Item atrás de spoiler fechado NÃO abre pelo link
+     (spoiler continua fechado). O hash acompanha o foco atual, então
+     copiar a URL a qualquer momento leva ao pin que está na tela. */
+  const deepLinkHandled = useRef(false);
+  useEffect(() => {
+    if (deepLinkHandled.current) return;
+    deepLinkHandled.current = true;
+    const match = window.location.hash.match(/#item=([a-z0-9-]+)/i);
+    if (!match?.[1]) return;
+    const id = decodeURIComponent(match[1]);
+    const secret = ITEMS.find((i) => i.id === id && i.pin > 0);
+    if (secret) {
+      prepareDestination("mapa");
+      setTab("mapa");
+      setMapMode("segredos");
+      pick(secret, { keepZoom: false });
+      return;
+    }
+    const collectible = COLLECTIBLE_ITEMS.find((i) => i.id === id);
+    if (collectible) {
+      openCollectibleFromSearch(collectible);
+      return;
+    }
+    const entry = allTudoEntries.find((e) => e.id === id);
+    if (entry) {
+      prepareDestination("mapa");
+      setTab("mapa");
+      pickTudo(entry, { keepZoom: false });
+    }
+    // Só na abertura: o hash depois é saída (foco atual), não entrada.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const focusedShareId =
+    tab === "mapa"
+      ? mapMode === "tudo"
+        ? tudoSelectedId
+        : selectedId
+      : tab === "colecionaveis"
+        ? colSelectedId
+        : null;
+  useEffect(() => {
+    if (!deepLinkHandled.current) return;
+    try {
+      const base = window.location.href.split("#")[0];
+      const url = focusedShareId
+        ? `${base}#item=${encodeURIComponent(focusedShareId)}`
+        : base;
+      if (url !== window.location.href) {
+        window.history.replaceState(window.history.state, "", url);
+      }
+    } catch {
+      // hash é conveniência; navegação continua sem ele
+    }
+  }, [focusedShareId]);
+
+  /* ---- Tour guiado da primeira visita ao Mapa ----
+     Quatro passos curtos sobre o mapa, dispensável a qualquer
+     momento e nunca repetido (preferência no aparelho). */
+  const [tourStep, setTourStep] = useState<number | null>(() => {
+    try {
+      return window.localStorage.getItem("detonado-vice-tour-mapa") === "visto"
+        ? null
+        : 0;
+    } catch {
+      return null;
+    }
+  });
+  function endTour() {
+    setTourStep(null);
+    try {
+      window.localStorage.setItem("detonado-vice-tour-mapa", "visto");
+    } catch {
+      // sem localStorage: o tour pode voltar; nada quebra
+    }
   }
 
   interface SearchHit {
@@ -8945,6 +9197,56 @@ export function App() {
           </p>
         )}
 
+        {tab === "mapa" && tourStep !== null && (
+          <div
+            role="dialog"
+            aria-label={`Tour do mapa, passo ${tourStep + 1} de 4`}
+            className="fixed inset-x-3 bottom-safe-offset-24 z-50 mx-auto max-w-md rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4 shadow-2xl sm:bottom-6"
+          >
+            <p className="text-xs font-black text-[var(--accent)]">
+              Tour do mapa · {tourStep + 1}/4
+            </p>
+            <p className="mt-1 text-base font-extrabold leading-snug">
+              {
+                [
+                  "O mapa é a tela principal: arrasta, pinça e toca num pin para focar só nele, com satélite no zoom fundo.",
+                  "Acima do mapa, “Só o que falta” filtra num toque. No Tudo, o botão “Só” de um grupo isola aquele tipo.",
+                  "No foco, arrasta a alça do painel: recolhido, meio e expandido. “Ver todos os segredos/pins” volta sem mexer no zoom.",
+                  "A busca abre direto no pin, e “Copiar link” no painel compartilha o item exato. Bom jogo!",
+                ][tourStep]
+              }
+            </p>
+            <div className="mt-3 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={endTour}
+                className="min-h-10 rounded-[var(--radius)] border border-[var(--border)] px-3.5 py-2 text-sm font-extrabold"
+              >
+                Pular tour
+              </button>
+              <span className="flex-1" aria-hidden />
+              {tourStep > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setTourStep(tourStep - 1)}
+                  className="min-h-10 rounded-[var(--radius)] border border-[var(--border)] px-3.5 py-2 text-sm font-extrabold"
+                >
+                  Voltar
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  tourStep >= 3 ? endTour() : setTourStep(tourStep + 1)
+                }
+                className="min-h-10 rounded-[var(--radius)] bg-[var(--accent)] px-4 py-2 text-sm font-extrabold text-[var(--on-accent)]"
+              >
+                {tourStep >= 3 ? "Entendi" : "Próximo"}
+              </button>
+            </div>
+          </div>
+        )}
+
         {tab === "geral" && (
           <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-6">
             {/* 1. Continuar de onde parou */}
@@ -9693,6 +9995,7 @@ export function App() {
                 <li><strong className="text-[var(--text)]">15/12/2026 — Gun Nut House são quatro casas:</strong> o segredo <strong className="text-[var(--text)]">Gun Nut House</strong> (Key Lento, pin 12) tratava o rifle como se ficasse numa casa só no sul da ilha — na verdade a <strong className="text-[var(--text)]">Gun Nut SMS-01</strong> pode estar em <strong className="text-[var(--text)]">quatro casas Gun Nut</strong> com a mesma maleta preta no balcão da cozinha: a casa de palafita creme da costa sudeste de Key Lento (sudeste do Wonder Whale, carport embaixo, parabólica na parede, placa Beware of the Dog), a casa de Gambit Bay logo ao sul do Rusty Anchor, a casa da rua em loop no nordeste de Watson Bay e a casa no oeste de Ambrosia, perto da Spaceship House (entrada pela porta lateral). Agora são <strong className="text-[var(--text)]">sub-pins 12a a 12d</strong>, cada um sobre o telhado da casa no satélite com selo &quot;Pin verificado no marco&quot; — e os mesmos lugares na arma única, na aba Armas. O rifle só aparece com o dono armado em casa: a ficha explica conferir com o Focus na porta (vermelha = dono fora, maleta vazia) antes de arrombar, o loot extra da casa sudeste (cofre, colete, espingarda, LMG 6 no quarto, H-AT na banheira) e que dá pra pegar desde o capítulo 1. Marcar a casa onde pegou fecha o item — as outras não viram pendência, e quem já tinha marcado mantém o check.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins de 39 cartas corrigidos com as coordenadas do jogo:</strong> a conferência por foto tinha posto vários pins no prédio errado — a <strong className="text-[var(--text)]">Brianna Blue</strong>, por exemplo, estava num complexo industrial a ~360 m da ilha certa em Pelican Valley (o galpão da caçada do Mr. Mangrove). Agora <strong className="text-[var(--text)]">39 cartas têm pin exato</strong> dos arquivos do jogo, conferido no satélite. A <strong className="text-[var(--text)]">Chastity</strong> separou os dois lugares possíveis — fora do Lusting Sensations, em East Salton, e o galpão de robôs no Decor District, que só abre à noite — e as segundas cópias da <strong className="text-[var(--text)]">Vicki</strong> (Southside) e do <strong className="text-[var(--text)]">Bryson Powers</strong> (Ocean Beach) foram ajustadas para o ponto exato. Checklist preservado.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Casa da Mandy corrigida e auditoria de todos os segredos:</strong> o pin do <strong className="text-[var(--text)]">jardim da Mandy</strong> (Key Lento, pin 9) caía num estacionamento perto da marina — agora cai na casa dela, na Peach Palm Drive, com selo &quot;Pin verificado no marco&quot;. Como os segredos não tinham passado pela migração de coordenadas, os <strong className="text-[var(--text)]">126 segredos foram auditados</strong> contra as fontes gratuitas e o satélite: <strong className="text-[var(--text)]">84 pins movidos</strong> (mediana de ~460 m; maior destino coordenado: caps do Mario/Luigi, 1,9 km — a âncora de zona da La Llorona mudou 3,1 km e segue aproximada), 5 ganharam pin novo (Ecto-1, ritual do pentagrama, The Gentrifier, casa do San Andreas e Arthur Morgan miniatura) e os sub-pins das cadeias foram reauditados junto — inclusive os 3 códigos da ilha, que viraram sub-pins com check próprio. Cada segredo agora mostra o selo de precisão na ficha: 66 pin exato (coordenadas do jogo), 46 verificado no marco e 6 aproximado (zona, encontro aleatório ou sem coordenada publicada — motivos em &quot;Precisão dos pins&quot;). Checklist e checks por lugar preservados.</li>
+                <li><strong className="text-[var(--text)]">15/12/2026 — Navegação do mapa otimizada:</strong> o mapa virou a superfície principal da aba (mais alto, filtros compactos acima dele). <strong className="text-[var(--text)]">Tudo / Só o que falta / Só o que já fiz</strong> fica sempre visível logo acima do mapa — no Mapa, em Colecionáveis e nos catálogos — sem rolar até a lista. No Tudo, cada grupo ganhou o botão <strong className="text-[var(--text)]">Só</strong>: isola aquele tipo num toque (e "Todos" volta). O painel do foco virou bottom sheet de três estados (recolhido / meio / expandido, arrastando a alça), com <strong className="text-[var(--text)]">Copiar link</strong>: o link abre direto no pin (<strong className="text-[var(--text)]">#item=…</strong>) e o endereço acompanha o item em foco. Primeira visita ao Mapa ganha um tour curto de 4 passos, dispensável e sem repetir. Por baixo: clusters e separação de selos por grade espacial e selos movidos por transform (GPU), para o pan/zoom seguir liso com centenas de pins. Foco, satélite, selos de precisão, "Ver todos os segredos/pins" mantendo zoom/centro/camada, spoilers e progresso intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Sair do foco volta para todos os pins da camada:</strong> clicou num pin de segredo e entrou no foco? O botão grande no canto do mapa, <strong className="text-[var(--text)]">Ver todos os segredos</strong> (no Tudo, <strong className="text-[var(--text)]">Ver todos os pins</strong>), sai do foco e mostra de novo todos os pins da camada atual na região — só segredos em Segredos, sem trocar de camada e sem cair na lista. O zoom e o centro ficam exatamente como estavam no foco — só os pins da camada voltam a aparecer ao redor, mesmo no zoom fundo; o voltar do navegador faz o mesmo caminho. Vale em todas as camadas com foco: Colecionáveis e os catálogos com mapa (Operações, Armas, Animais, Atividades etc.) saem do foco pelo botão ou pelo voltar mantendo zoom/centro e redesenhando os pins da camada/tipo.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Caixas amarelas: conteúdo aleatório, camada nova e correções:</strong> triangulação com fontes gratuitas mostrou que caixa amarela (caixa telefônica amarela) tem <strong className="text-[var(--text)]">conteúdo aleatório por visita</strong> — carta, dinheiro ou joia — e relato de carta numa caixa não é garantia. O <strong className="text-[var(--text)]">Axel Hughes</strong> da torre Badger saiu dessa caixa (outros jogadores tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e dinheiro da mesma): o Local 2 virou &quot;Caixa telefônica amarela — topo da torre Badger (conteúdo aleatório)&quot;, mantendo pin, grupo alternativo e o check de quem já marcou; o spawn garantido continua o trailer de West Ambrosia. Os lugares alternativos que citam caixa (J.D. Wild em Grayson, Juan Carlos Garcia, Garth Buxton, D&apos;Angelou Miles, Dimitri Petrov na torre, Kalvyn em Crosstown) ganharam selo &quot;Caixa amarela — conteúdo aleatório (relato)&quot;, com o spawn garantido na coordenada dos arquivos do jogo. A <strong className="text-[var(--text)]">Amber</strong> foi corrigida: os dois lugares dos guias são caixas, e a coordenada do jogo (-1858, 1566) cai perto de Balsero, Vice City — novo Local 1 exato, checks antigos de Draper/Ocean Beach preservados. Nova camada <strong className="text-[var(--text)]">Caixas amarelas</strong> em Colecionáveis: 240 caixas mapeadas (dataset aberto GTA6Help/openmap, CC BY 4.0), pin, foco, check &quot;aberta&quot; e ficha com relatos rotulados como relato (só 11 das 240 têm relato de carta); as contagens das fontes divergem (240/257/378/585), então é cobertura mapeada, sem meta de 100%. &quot;Como funciona&quot; das Cartas explica spawn fixo × caixa aleatória, duplicada vendável e o farm do Fleeca de Peacock Bay (caixa da sala de depósito respawna todo dia, testado pela GameRant; dormir custa massa muscular, patch pode fechar) — a nota também entrou na ficha do banco. Checklist, ids, spoilers e selos de precisão preservados; as cópias fixas do Starlet (Vicki, Bryson, Victor) não mudaram.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Voltar do Tudo para Segredos sem reiniciar:</strong> o seletor Segredos|Tudo agora fica visível também durante o foco — dentro do painel de foco (recolhido e expandido, botões &quot;Só Segredos&quot; e &quot;Tudo · todos os pins&quot;) e fixo no topo da aba Mapa ao rolar. Trocar para Segredos a partir do Tudo mantém região, centro e zoom: se o item focado é um segredo, o foco permanece nele; se não é, sai do foco direto para o mapa só de segredos no mesmo enquadramento (não para a lista, e sem restaurar a vista antiga). O caminho inverso também mantém o enquadramento, e &quot;Voltar à lista&quot; continua levando à lista da camada atual, com o seletor visível no topo.</li>
@@ -9990,30 +10293,55 @@ export function App() {
               >
                 {TUDO_GROUPS.map((g) => {
                   const on = tudoGroups.has(g.key);
+                  const isolated = on && tudoGroups.size === 1;
                   return (
-                    <button
+                    <span
                       key={g.key}
-                      type="button"
-                      aria-pressed={on}
-                      aria-label={`${on ? "Esconder" : "Mostrar"} ${g.label} no mapa Tudo (${tudoGroupCounts[g.key]} pins em ${AREAS[area].label})`}
-                      onClick={() => toggleTudoGroup(g.key)}
-                      className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-extrabold ${
+                      className={`flex min-h-10 shrink-0 items-center overflow-hidden rounded-full border text-[13px] font-extrabold ${
                         on
                           ? "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
                           : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] opacity-55"
                       }`}
                     >
-                      <span
-                        aria-hidden
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{
-                          background: on ? g.color : "transparent",
-                          border: `2px solid ${g.color}`,
-                        }}
-                      />
-                      {g.label}
-                      <span className="font-semibold text-[var(--dim)]">{tudoGroupCounts[g.key]}</span>
-                    </button>
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        aria-label={`${on ? "Esconder" : "Mostrar"} ${g.label} no mapa Tudo (${tudoGroupCounts[g.key]} pins em ${AREAS[area].label})`}
+                        onClick={() => toggleTudoGroup(g.key)}
+                        className="flex min-h-10 items-center gap-1.5 py-1.5 pl-3 pr-1.5"
+                      >
+                        <span
+                          aria-hidden
+                          className="h-2.5 w-2.5 shrink-0 rounded-full"
+                          style={{
+                            background: on ? g.color : "transparent",
+                            border: `2px solid ${g.color}`,
+                          }}
+                        />
+                        {g.label}
+                        <span className="font-semibold text-[var(--dim)]">{tudoGroupCounts[g.key]}</span>
+                      </button>
+                      {/* Isolar um tipo com um toque (antes: desligar
+                          todos os outros grupos um a um). Isolado, o
+                          mesmo botão volta a mostrar todos. */}
+                      <button
+                        type="button"
+                        aria-pressed={isolated}
+                        aria-label={
+                          isolated
+                            ? `Mostrar todos os grupos de novo (hoje só ${g.label})`
+                            : `Mostrar só ${g.label} no mapa Tudo`
+                        }
+                        onClick={() => isolateTudoGroup(g.key)}
+                        className={`min-h-10 shrink-0 border-l border-[var(--border)] px-2.5 py-1.5 text-[12px] font-black ${
+                          isolated
+                            ? "bg-[var(--accent)] text-[var(--on-accent)]"
+                            : "text-[var(--accent)]"
+                        }`}
+                      >
+                        {isolated ? "Todos" : "Só"}
+                      </button>
+                    </span>
                   );
                 })}
               </div>
@@ -10029,9 +10357,47 @@ export function App() {
               // Segredos|Tudo fixo (69 + ~74 px): com 76 px o topo do
               // mapa — e o botão "Ver todos os segredos/pins" — ficava
               // escondido atrás do seletor ao entrar no foco.
-              className="mt-2 scroll-mt-[148px]"
+              className="relative mt-2 scroll-mt-[148px]"
               ref={mapRef}
             >
+              {!(mapMode === "tudo" ? tudoSelectedId : selectedId) && (
+                <>
+              {/* Estado de um toque + busca global sobrepostos ao mapa
+                  (controles sobre o mapa, mapa em tela cheia útil):
+                  "só o que falta" sem rolar até os filtros da lista.
+                  Some no foco, onde o painel e "Ver todos" mandam. */}
+              <div className="absolute inset-x-2 bottom-[72px] z-20 flex items-center gap-2 sm:inset-x-auto sm:left-1/2 sm:w-[min(560px,80%)] sm:-translate-x-1/2">
+                <div className="min-w-0 flex-1 opacity-95 shadow-lg">
+                  <StateSegmented
+                    label={
+                      mapMode === "tudo"
+                        ? "Filtrar pins do Tudo por estado"
+                        : "Filtrar segredos por estado"
+                    }
+                    value={mapMode === "tudo" ? tudoState : stateFilter}
+                    onChange={(next) => {
+                      if (mapMode === "tudo") {
+                        setTudoState(next);
+                        clearTudoFocus();
+                        setTudoListLimit(80);
+                      } else {
+                        setStateFilter(next);
+                        clearMapFocus();
+                      }
+                    }}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={openSearch}
+                  aria-label="Buscar item em todo o detonado e abrir direto no pin"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] opacity-95 shadow-lg"
+                >
+                  <Search className="h-5 w-5" aria-hidden />
+                </button>
+              </div>
+                </>
+              )}
               <GameMap
                 // Chave fixa: trocar de região OU de camada
                 // (Segredos|Tudo) no foco mantém centro, zoom e
@@ -10090,6 +10456,7 @@ export function App() {
             {mapMode === "tudo" && tudoSelected && (
               <>
                 <FocusBar
+                  shareId={tudoSelected.id}
                   title={tudoSelected.title}
                   summary={
                     tudoSelected.subCount && tudoSelected.subCount > 1
@@ -10244,6 +10611,7 @@ export function App() {
                 return (
               <>
                 <FocusBar
+                  shareId={selected.id}
                   title={selected.title}
                   summary={
                     locations.length > 1 && loc
@@ -10695,7 +11063,18 @@ export function App() {
               })}
             </nav>
 
-            <section aria-label={`Mapa de ${colTypeInfo.label} em ${AREAS[colArea].label}`} className="mt-4 scroll-mt-[76px]" ref={colMapRef}>
+            <div className="mt-3">
+              <StateSegmented
+                label={`Filtrar ${colTypeInfo.label} por estado`}
+                value={colState}
+                onChange={(next) => {
+                  setColState(next);
+                  clearColFocus();
+                }}
+              />
+            </div>
+
+            <section aria-label={`Mapa de ${colTypeInfo.label} em ${AREAS[colArea].label}`} className="mt-3 scroll-mt-[76px]" ref={colMapRef}>
               <GameMap
                 key={colType}
                 area={colArea}
@@ -10736,6 +11115,7 @@ export function App() {
 
             {colSelected && (
               <FocusBar
+                shareId={colSelected.id}
                 title={colSelected.title}
                 summary={
                   colSelectedLocations.length > 1 && colSelectedLoc

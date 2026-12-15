@@ -3004,7 +3004,16 @@ function secretLocations(item: Item): ItemLocation[] {
   return itemLocations(
     item.id,
     item.pin > 0 && item.area !== "capitulo-3"
-      ? { area: item.area, x: item.x, y: item.y, name: item.where, task: item.how }
+      ? {
+          area: item.area,
+          x: item.x,
+          y: item.y,
+          name: item.where,
+          task: item.how,
+          ...(item.exact ? { exact: true } : {}),
+          ...(item.verified ? { verified: true } : {}),
+          ...(item.approx ? { approx: true } : {}),
+        }
       : null,
   );
 }
@@ -8233,6 +8242,16 @@ export function App() {
             {STATUS_LABEL[item.status]}
           </span>
         </div>
+        {item.pin > 0 && locationCount(item.id) <= 1 && (item.exact || item.verified || item.approx) && (
+          <p className="mt-2 text-sm font-bold text-[var(--dim)]">
+            <MapPin className="mr-1 inline h-4 w-4 align-[-2px]" aria-hidden />
+            {item.approx
+              ? "Pin aproximado — a referência da ficha é o guia"
+              : item.exact
+                ? "Pin exato (coordenadas do jogo)"
+                : "Pin verificado no marco"}
+          </p>
+        )}
         {POST_1010_WARNING_IDS.has(item.id) && (
           <p
             role="note"
@@ -9566,6 +9585,44 @@ export function App() {
                       não entra: onde o prédio não dá para identificar, o selo de
                       aproximado fica.
                     </p>
+                    <p>
+                      <strong className="text-[var(--text)]">Auditoria dos segredos 15/12/2026 (casa da Mandy):</strong>{" "}
+                      o pin do jardim da Mandy caía num estacionamento perto da
+                      marina — os segredos não tinham passado pela migração de
+                      coordenadas dos colecionáveis. Todos os 126 segredos foram
+                      conferidos contra as fontes gratuitas (GTA6Help/GTAVIMap,
+                      GTADB e o dataset fb) e o satélite: 118 com pin e 8 alertas
+                      do capítulo 3, que seguem sem pin de propósito. Resultado:
+                      84 pins principais movidos (mediana de ~460 m; o maior
+                      destino coordenado foi os caps do Mario/Luigi, 1,9 km,
+                      para a Lawton Paper Mill — fora dessa conta, a âncora de
+                      zona da La Llorona mudou 3,1 km para a Killtelligence,
+                      segue aproximada, e o pin principal do No Flushers foi
+                      alinhado ao Frank's Waffles, 2,9 km, porque os lugares da
+                      cadeia já mandavam no mapa;
+                      a Mandy andou 519 m até a casa dela na Peach Palm Drive,
+                      selo &quot;Pin verificado no marco&quot;) e 5 segredos que
+                      não tinham pin ganharam um (Ecto-1/Halloween House, ritual
+                      do pentagrama e The Gentrifier em Grassrivers; casa do San
+                      Andreas e Arthur Morgan miniatura em Ambrosia — pins novos
+                      no fim da região, sem renumerar nada). Os sub-pins das
+                      cadeias (Missing Persons, Russo, Radio Sniper, atiradores,
+                      Peewees, gato preto, Martha &amp; Lyle, torres, Millport,
+                      farol, Shirley, Final Flush, OVNI, Skunk Ape, Karkinos e
+                      os 3 códigos da ilha, que viraram sub-pins 15a/15b/15c)
+                      foram reauditados junto. Hoje: 66 segredos com pin exato
+                      (coordenadas do jogo), 46 verificados no marco e 6
+                      aproximados, por motivo: Cool Dog e Family Savings são de
+                      zona/qualquer ATM (sem ponto fixo); La Llorona e White Lady
+                      são encontros aleatórios de estrada (o pin da Llorona marca
+                      a Killtelligence como referência); Ambulance Chaser e o
+                      túnel pintado não têm coordenada publicada que feche com o
+                      marco — a referência da ficha é o guia. Nos sub-pins seguem
+                      aproximados o pôster reserva do 24/7 e o corpo do Donald
+                      Miller (Missing Persons), a câmara de Hamlet (Final Flush),
+                      a torre divergente do ovo, a van de Belville, o cemitério
+                      de animais e o bueiro de Millport.
+                    </p>
                   </div>
                 </HomeAccordion>
 
@@ -9574,6 +9631,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Casa da Mandy corrigida e auditoria de todos os segredos:</strong> o pin do <strong className="text-[var(--text)]">jardim da Mandy</strong> (Key Lento, pin 9) caía num estacionamento perto da marina — agora cai na casa dela, na Peach Palm Drive, com selo &quot;Pin verificado no marco&quot;. Como os segredos não tinham passado pela migração de coordenadas, os <strong className="text-[var(--text)]">126 segredos foram auditados</strong> contra as fontes gratuitas e o satélite: <strong className="text-[var(--text)]">84 pins movidos</strong> (mediana de ~460 m; maior destino coordenado: caps do Mario/Luigi, 1,9 km — a âncora de zona da La Llorona mudou 3,1 km e segue aproximada), 5 ganharam pin novo (Ecto-1, ritual do pentagrama, The Gentrifier, casa do San Andreas e Arthur Morgan miniatura) e os sub-pins das cadeias foram reauditados junto — inclusive os 3 códigos da ilha, que viraram sub-pins com check próprio. Cada segredo agora mostra o selo de precisão na ficha: 66 pin exato (coordenadas do jogo), 46 verificado no marco e 6 aproximado (zona, encontro aleatório ou sem coordenada publicada — motivos em &quot;Precisão dos pins&quot;). Checklist e checks por lugar preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Sair do foco volta para todos os pins da camada:</strong> clicou num pin de segredo e entrou no foco? O botão grande no canto do mapa, <strong className="text-[var(--text)]">Ver todos os segredos</strong> (no Tudo, <strong className="text-[var(--text)]">Ver todos os pins</strong>), sai do foco e mostra de novo todos os pins da camada atual na região — só segredos em Segredos, sem trocar de camada e sem cair na lista. O zoom e o centro ficam exatamente como estavam no foco — só os pins da camada voltam a aparecer ao redor, mesmo no zoom fundo; o voltar do navegador faz o mesmo caminho. Vale em todas as camadas com foco: Colecionáveis e os catálogos com mapa (Operações, Armas, Animais, Atividades etc.) saem do foco pelo botão ou pelo voltar mantendo zoom/centro e redesenhando os pins da camada/tipo.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Caixas amarelas: conteúdo aleatório, camada nova e correções:</strong> triangulação com fontes gratuitas mostrou que caixa amarela (caixa telefônica amarela) tem <strong className="text-[var(--text)]">conteúdo aleatório por visita</strong> — carta, dinheiro ou joia — e relato de carta numa caixa não é garantia. O <strong className="text-[var(--text)]">Axel Hughes</strong> da torre Badger saiu dessa caixa (outros jogadores tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e dinheiro da mesma): o Local 2 virou &quot;Caixa telefônica amarela — topo da torre Badger (conteúdo aleatório)&quot;, mantendo pin, grupo alternativo e o check de quem já marcou; o spawn garantido continua o trailer de West Ambrosia. Os lugares alternativos que citam caixa (J.D. Wild em Grayson, Juan Carlos Garcia, Garth Buxton, D&apos;Angelou Miles, Dimitri Petrov na torre, Kalvyn em Crosstown) ganharam selo &quot;Caixa amarela — conteúdo aleatório (relato)&quot;, com o spawn garantido na coordenada dos arquivos do jogo. A <strong className="text-[var(--text)]">Amber</strong> foi corrigida: os dois lugares dos guias são caixas, e a coordenada do jogo (-1858, 1566) cai perto de Balsero, Vice City — novo Local 1 exato, checks antigos de Draper/Ocean Beach preservados. Nova camada <strong className="text-[var(--text)]">Caixas amarelas</strong> em Colecionáveis: 240 caixas mapeadas (dataset aberto GTA6Help/openmap, CC BY 4.0), pin, foco, check &quot;aberta&quot; e ficha com relatos rotulados como relato (só 11 das 240 têm relato de carta); as contagens das fontes divergem (240/257/378/585), então é cobertura mapeada, sem meta de 100%. &quot;Como funciona&quot; das Cartas explica spawn fixo × caixa aleatória, duplicada vendável e o farm do Fleeca de Peacock Bay (caixa da sala de depósito respawna todo dia, testado pela GameRant; dormir custa massa muscular, patch pode fechar) — a nota também entrou na ficha do banco. Checklist, ids, spoilers e selos de precisão preservados; as cópias fixas do Starlet (Vicki, Bryson, Victor) não mudaram.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Voltar do Tudo para Segredos sem reiniciar:</strong> o seletor Segredos|Tudo agora fica visível também durante o foco — dentro do painel de foco (recolhido e expandido, botões &quot;Só Segredos&quot; e &quot;Tudo · todos os pins&quot;) e fixo no topo da aba Mapa ao rolar. Trocar para Segredos a partir do Tudo mantém região, centro e zoom: se o item focado é um segredo, o foco permanece nele; se não é, sai do foco direto para o mapa só de segredos no mesmo enquadramento (não para a lista, e sem restaurar a vista antiga). O caminho inverso também mantém o enquadramento, e &quot;Voltar à lista&quot; continua levando à lista da camada atual, com o seletor visível no topo.</li>

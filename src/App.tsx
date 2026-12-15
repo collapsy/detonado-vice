@@ -441,6 +441,8 @@ function GameMap({
   onPick,
   onExitFocus,
   onShowAll,
+  showAllLabel = "Ver todos os pins",
+  showAllSignal = 0,
   keepViewSignal = 0,
   showAllWhenFocused = false,
   smallPins = false,
@@ -460,10 +462,16 @@ function GameMap({
   focusZoom?: boolean;
   onPick: (id: string, key: string) => void;
   onExitFocus?: () => void;
-  // Botão "Todos" sobre o mapa: alterna para a vista com todos os pins
-  // SEM sair do mapa (preserva região, centro, zoom e foco quando a
-  // superfície suporta) — nunca rola para a lista nem troca de aba.
+  // Botão sobre o mapa durante o foco ("Ver todos os segredos" na
+  // camada Segredos, "Ver todos os pins" no Tudo): sai do foco e volta
+  // a desenhar todos os pins DA CAMADA ATUAL, na mesma região — sair
+  // do foco nunca troca de camada, nunca rola para a lista.
   onShowAll?: () => void;
+  showAllLabel?: string;
+  // Incrementa quando o pai sai do foco para a vista de todos os pins
+  // sem passar pelo botão (voltar do navegador): o enquadramento é o
+  // mesmo do botão, não o da lista.
+  showAllSignal?: number;
   // Incrementa quando o pai sai do foco mantendo o enquadramento
   // (troca de camada Segredos|Tudo com item não-segredo em foco):
   // sem isso, sair do foco restaurava a vista de antes do foco.
@@ -496,6 +504,11 @@ function GameMap({
   // restaurar a vista de antes do foco.
   const keepViewOnExit = useRef(false);
   const keepViewSignalSeen = useRef(keepViewSignal);
+  // Saída para "todos os pins da camada" (botão sobre o mapa ou voltar
+  // do navegador): preserva centro/zoom se a vista já tem contexto;
+  // se o zoom está fundo demais (foco ~200 m), enquadra a região.
+  const allPinsOnExit = useRef(false);
+  const showAllSignalSeen = useRef(showAllSignal);
   const [areaNotice, setAreaNotice] = useState<string | null>(null);
   // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
   // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
@@ -1560,27 +1573,55 @@ function GameMap({
     return () => clearTimeout(t);
   }, [area, selectedId, size]);
 
+  // Enquadramento ao sair do foco para todos os pins da camada:
+  // centro/zoom atuais ficam se a vista já mostra contexto suficiente
+  // (metade da largura da região ou mais); zoom fundo demais (o foco
+  // abre a ~200 m) enquadra a região inteira — todos os pins da
+  // camada voltam a aparecer, sem metade da tela de oceano quando o
+  // pin focado estava na borda.
+  function allPinsView(v: View): View {
+    if (!size) return v;
+    const widthM = MAP_WIDTH_M[area] / v.s;
+    if (widthM >= Math.max(1500, MAP_WIDTH_M[area] / 2))
+      return clampView(v, size, area);
+    return fitView(size, area);
+  }
+
   // Modo foco: ao selecionar, centra no pin aproximando (ou mantendo o
-  // zoom ao navegar entre itens); ao sair ("Mostrar todos"), volta para a
-  // visão da região com a camada completa. O guard por nonce evita que
-  // arrastar/zoom manual dentro do foco seja desfeito a cada render.
+  // zoom ao navegar entre itens); ao sair, volta para a camada completa
+  // na mesma região. O guard por nonce evita que arrastar/zoom manual
+  // dentro do foco seja desfeito a cada render.
   useEffect(() => {
     if (!selectedId) {
+      const signalExit = showAllSignal !== showAllSignalSeen.current;
+      if (signalExit) showAllSignalSeen.current = showAllSignal;
       if (keepViewSignal !== keepViewSignalSeen.current) {
         keepViewSignalSeen.current = keepViewSignal;
         keepViewOnExit.current = true;
       }
-      if (prevSelected.current && size && !keepViewOnExit.current) {
-        const saved = preFocusView.current;
-        setView(
-          saved && saved.area === area
-            ? clampView(saved.view, size, area)
-            : fitView(size, area),
-        );
+      if (prevSelected.current && size) {
+        if (allPinsOnExit.current || signalExit) {
+          // "Ver todos os segredos/pins" ou voltar do navegador:
+          // todos os pins da camada, sem trocar de camada nem ir
+          // para a lista.
+          if (view) setView(allPinsView(view));
+        } else if (!keepViewOnExit.current) {
+          const saved = preFocusView.current;
+          setView(
+            saved && saved.area === area
+              ? clampView(saved.view, size, area)
+              : fitView(size, area),
+          );
+        }
       }
-      if (!prevSelected.current || keepViewOnExit.current) {
-        // "Todos" no lugar (ou troca de camada): enquadramento fica.
+      if (
+        !prevSelected.current ||
+        keepViewOnExit.current ||
+        allPinsOnExit.current ||
+        signalExit
+      ) {
         keepViewOnExit.current = false;
+        allPinsOnExit.current = false;
         preFocusView.current = null;
       }
       prevSelected.current = null;
@@ -1633,7 +1674,7 @@ function GameMap({
       ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area, panelInset, keepViewSignal]);
+  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area, panelInset, keepViewSignal, showAllSignal]);
 
   function onPointerDown(e: React.PointerEvent) {
     if ((e.target as HTMLElement).closest("[data-map-control]")) return;
@@ -1678,7 +1719,7 @@ function GameMap({
         role="application"
         aria-label={
           focused
-            ? `Mapa do jogo de ${AREAS[area].label} em modo foco, mostrando só o item selecionado aproximado. Arrasta para mover, pinça ou usa os botões para zoom, ou toca em Mostrar todos para ver a camada completa.`
+            ? `Mapa do jogo de ${AREAS[area].label} em modo foco, mostrando só o item selecionado aproximado. Arrasta para mover, pinça ou usa os botões para zoom, ou toca em ${showAllLabel} para voltar a ver todos os pins da camada.`
             : `Mapa do jogo de ${AREAS[area].label}. Arrasta para mover, pinça ou usa os botões para zoom, toca num pin numerado para focar só nele.`
         }
         tabIndex={0}
@@ -2124,15 +2165,15 @@ function GameMap({
           <button
             type="button"
             data-map-control
-            aria-label="Mostrar todos os pins sem sair do mapa"
+            aria-label={`${showAllLabel} da camada atual, saindo do foco sem sair do mapa`}
             onClick={() => {
-              keepViewOnExit.current = true;
+              allPinsOnExit.current = true;
               (onShowAll ?? onExitFocus)?.();
             }}
-            className="absolute left-2.5 top-2.5 z-10 flex h-10 min-h-10 items-center gap-1 rounded-full border border-white/25 bg-black/65 px-2.5 text-[11px] font-extrabold text-white backdrop-blur-sm"
+            className="absolute left-2.5 top-2.5 z-10 flex h-11 min-h-11 items-center gap-1.5 rounded-full border border-white/35 bg-black/70 px-3.5 text-sm font-extrabold text-white shadow-lg backdrop-blur-sm"
           >
-            <Layers className="h-4 w-4" aria-hidden />
-            Todos
+            <Layers className="h-5 w-5 shrink-0" aria-hidden />
+            {showAllLabel}
           </button>
         )}
         <div className="absolute right-2.5 top-2.5 z-10 flex flex-col items-end gap-1.5" data-map-control>
@@ -2336,7 +2377,7 @@ function GameMap({
             : "Mapa: tiles GTADB · map.gtadb.org"}
         </span>
         {view && size && pxPerM > 0 && (
-          <span aria-hidden className={`absolute left-2.5 z-10 flex flex-col items-start gap-0.5 text-[9px] font-bold text-white/95 ${focused ? "top-[52px]" : "top-2.5"}`}>
+          <span aria-hidden className={`absolute left-2.5 z-10 flex flex-col items-start gap-0.5 text-[9px] font-bold text-white/95 ${focused ? "top-[58px]" : "top-2.5"}`}>
             <span className="rounded bg-black/55 px-1.5 py-px">{scaleBarM >= 1000 ? `${scaleBarM / 1000} km` : `${scaleBarM} m`}</span>
             <span className="block h-[5px] rounded-sm border border-white/90 bg-black/40" style={{ width: Math.max(18, scaleBarM * pxPerM) }} />
           </span>
@@ -3565,10 +3606,14 @@ function FocusBar({
                 casas ao redor. Item com mais de um lugar mostra os sub-pins
                 (4a, 4b…) esmaecidos e navega entre eles em "Local 1 de 3", com
                 check por lugar. A referência exata (rua, prédio, andar) está em
-                Onde, aqui e na ficha abaixo.{" "}
-                <strong className="text-[var(--text)]">Todos</strong>, no mapa,
-                volta à camada completa; Anterior/Próximo seguem o avanço
-                escolhido e Feito avança ao próximo pendente.
+                Onde, aqui e na ficha abaixo. O botão{" "}
+                <strong className="text-[var(--text)]">
+                  Ver todos os segredos/pins
+                </strong>
+                , no canto do mapa, sai do foco e volta a mostrar todos os
+                pins da camada atual (só segredos em Segredos), sem trocar de
+                camada; Anterior/Próximo seguem o avanço escolhido e Feito
+                avança ao próximo pendente.
               </p>
             )}
             <div className="mt-1.5 flex items-center justify-between gap-2">
@@ -5725,6 +5770,9 @@ export function App() {
   // Sinal para o GameMap manter centro/zoom ao sair do foco pela
   // troca de camada (item focado não é segredo).
   const [keepViewSignal, setKeepViewSignal] = useState(0);
+  // Sinal para o GameMap enquadrar todos os pins da camada ao sair do
+  // foco pelo voltar do navegador (mesma vista do botão sobre o mapa).
+  const [showAllSignal, setShowAllSignal] = useState(0);
   const [playerChapter, setPlayerChapter] = useState<number>(
     PERSISTED.playerChapter ?? PERSISTED.currentMission?.chapter ?? 3,
   );
@@ -6145,15 +6193,23 @@ export function App() {
           mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
         );
       } else if (entry.tab === "mapa" && tudoSelectedIdRef.current) {
-        const rowId = `row-tudo-${tudoSelectedIdRef.current}`;
+        // Voltar do navegador sai do foco para todos os pins da camada
+        // atual no mapa — não para a lista.
         setTudoSelectedId(null);
+        setTudoSelectedKey(null);
         setTudoPendingCross(null);
         setTudoRouteHistory([]);
-        scrollToAnchor(rowId);
+        setShowAllSignal((n) => n + 1);
+        requestAnimationFrame(() =>
+          mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
       } else if (entry.tab === "mapa" && selectedIdRef.current) {
-        const rowId = `row-mapa-${selectedIdRef.current}`;
         setSelectedId(null);
-        scrollToAnchor(rowId);
+        setMapPinKey(null);
+        setShowAllSignal((n) => n + 1);
+        requestAnimationFrame(() =>
+          mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
+        );
       }
       if (focus?.surface === "colecionaveis") {
         if (focus.colType) setColType(focus.colType);
@@ -7598,15 +7654,17 @@ export function App() {
     setMapMode(mode);
     setTudoListLimit(80);
   }
-  // Botão "Todos" sobre o mapa (camada Tudo): sai do foco no lugar,
-  // mostrando todos os pins no mesmo enquadramento — sem rolar para
-  // a lista. (O "Voltar à lista" do painel mantém o comportamento.)
+  // Botão sobre o mapa durante o foco ("Ver todos os segredos" em
+  // Segredos, "Ver todos os pins" no Tudo): sai do foco mantendo a
+  // camada atual — só segredos continuam desenhados em Segredos.
+  // Sair do foco nunca troca de camada nem rola para a lista; o
+  // enquadramento (preservar centro/zoom ou enquadrar a região) é do
+  // GameMap. Trocar de camada é só pelo seletor Segredos|Tudo.
   function showAllInPlace() {
     if (mapMode === "segredos") {
-      changeMapMode("tudo");
+      clearMapFocus();
       return;
     }
-    setKeepViewSignal((n) => n + 1);
     clearTudoFocus();
   }
   function pickTudo(entry: TudoEntry, opts?: { keepZoom?: boolean }) {
@@ -9199,7 +9257,7 @@ export function App() {
                 {[
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
-                  { label: "Garagem", sub: "plano de carros", icon: Car, open: () => goTab("garagem") },
+                  { label: "Garagem", sub: "teu plano de carros", icon: Car, open: () => goTab("garagem") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
                 ].map(({ label, sub, icon: Icon, open }) => (
                   <button
@@ -9487,6 +9545,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Sair do foco volta para todos os pins da camada:</strong> clicou num pin de segredo e entrou no foco? O botão grande no canto do mapa, <strong className="text-[var(--text)]">Ver todos os segredos</strong> (no Tudo, <strong className="text-[var(--text)]">Ver todos os pins</strong>), sai do foco e mostra de novo todos os pins da camada atual na região — só segredos em Segredos, sem trocar de camada e sem cair na lista. Se o zoom estava fundo demais, o mapa enquadra a região inteira; o voltar do navegador faz o mesmo caminho.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Caixas amarelas: conteúdo aleatório, camada nova e correções:</strong> triangulação com fontes gratuitas mostrou que caixa amarela (caixa telefônica amarela) tem <strong className="text-[var(--text)]">conteúdo aleatório por visita</strong> — carta, dinheiro ou joia — e relato de carta numa caixa não é garantia. O <strong className="text-[var(--text)]">Axel Hughes</strong> da torre Badger saiu dessa caixa (outros jogadores tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e dinheiro da mesma): o Local 2 virou &quot;Caixa telefônica amarela — topo da torre Badger (conteúdo aleatório)&quot;, mantendo pin, grupo alternativo e o check de quem já marcou; o spawn garantido continua o trailer de West Ambrosia. Os lugares alternativos que citam caixa (J.D. Wild em Grayson, Juan Carlos Garcia, Garth Buxton, D&apos;Angelou Miles, Dimitri Petrov na torre, Kalvyn em Crosstown) ganharam selo &quot;Caixa amarela — conteúdo aleatório (relato)&quot;, com o spawn garantido na coordenada dos arquivos do jogo. A <strong className="text-[var(--text)]">Amber</strong> foi corrigida: os dois lugares dos guias são caixas, e a coordenada do jogo (-1858, 1566) cai perto de Balsero, Vice City — novo Local 1 exato, checks antigos de Draper/Ocean Beach preservados. Nova camada <strong className="text-[var(--text)]">Caixas amarelas</strong> em Colecionáveis: 240 caixas mapeadas (dataset aberto GTA6Help/openmap, CC BY 4.0), pin, foco, check &quot;aberta&quot; e ficha com relatos rotulados como relato (só 11 das 240 têm relato de carta); as contagens das fontes divergem (240/257/378/585), então é cobertura mapeada, sem meta de 100%. &quot;Como funciona&quot; das Cartas explica spawn fixo × caixa aleatória, duplicada vendável e o farm do Fleeca de Peacock Bay (caixa da sala de depósito respawna todo dia, testado pela GameRant; dormir custa massa muscular, patch pode fechar) — a nota também entrou na ficha do banco. Checklist, ids, spoilers e selos de precisão preservados; as cópias fixas do Starlet (Vicki, Bryson, Victor) não mudaram.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Voltar do Tudo para Segredos sem reiniciar:</strong> o seletor Segredos|Tudo agora fica visível também durante o foco — dentro do painel de foco (recolhido e expandido, botões &quot;Só Segredos&quot; e &quot;Tudo · todos os pins&quot;) e fixo no topo da aba Mapa ao rolar. Trocar para Segredos a partir do Tudo mantém região, centro e zoom: se o item focado é um segredo, o foco permanece nele; se não é, sai do foco direto para o mapa só de segredos no mesmo enquadramento (não para a lista, e sem restaurar a vista antiga). O caminho inverso também mantém o enquadramento, e &quot;Voltar à lista&quot; continua levando à lista da camada atual, com o seletor visível no topo.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Axel Hughes tem cópia no topo da torre:</strong> conferido no jogo — a carta <strong className="text-[var(--text)]">Axel Hughes</strong> também fica no <strong className="text-[var(--text)]">topo da torre Badger R&amp;D, em Key Lento</strong>, uma cópia alternativa que os arquivos do jogo não registram (eles só têm a do trailer em West Ambrosia, que continua como pin principal exato). O Axel ganhou sub-pin de cópia alternativa na torre, com selo &quot;Pin verificado no marco&quot; (sem coordenada de arquivo) — marcar qualquer cópia fecha o item, e quem já tinha a carta marcada mantém o check. De quebra, a divergência do <strong className="text-[var(--text)]">Danny McLean</strong> ficou registrada: guias antigos o situavam no topo da torre, mas os arquivos do jogo colocam a carta em Watson Bay, Grassrivers (pin exato, onde já estava) — sem confirmação de cópia do Danny na torre, nada de pin inventado; a ficha do topo da torre foi corrigida (Thelma + Axel Hughes).</li>
@@ -9818,7 +9877,11 @@ export function App() {
                   ? `Mapa Tudo de ${AREAS[area].label}: todos os pins da região`
                   : `Mapa do jogo de ${AREAS[area].label}`
               }
-              className="mt-2 scroll-mt-[76px]"
+              // scroll-mt desconta o cabeçalho fixo E o seletor
+              // Segredos|Tudo fixo (69 + ~74 px): com 76 px o topo do
+              // mapa — e o botão "Ver todos os segredos/pins" — ficava
+              // escondido atrás do seletor ao entrar no foco.
+              className="mt-2 scroll-mt-[148px]"
               ref={mapRef}
             >
               <GameMap
@@ -9834,6 +9897,12 @@ export function App() {
                 focusZoom={mapMode === "tudo" ? tudoFocus.zoom : mapFocus.zoom}
                 onExitFocus={mapMode === "tudo" ? exitTudoFocus : exitMapFocus}
                 onShowAll={showAllInPlace}
+                showAllLabel={
+                  mapMode === "segredos"
+                    ? "Ver todos os segredos"
+                    : "Ver todos os pins"
+                }
+                showAllSignal={showAllSignal}
                 keepViewSignal={keepViewSignal}
                 showAllWhenFocused={mapMode === "tudo"}
                 smallPins={mapMode === "tudo"}

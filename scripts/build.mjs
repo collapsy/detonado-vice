@@ -7,7 +7,8 @@
 //
 // Uso: bun install && bun run build
 import tailwind from "bun-plugin-tailwind";
-import { rename, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { rename, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const assetUrlPlugin = {
   name: "asset-urls",
@@ -55,7 +56,35 @@ for (const output of result.outputs) {
   }
 }
 
+// Cache-busting derivado do conteúdo: a versão no index.html é
+// "20261215-5-<hash>" do js/app.js + css/app.css recém-gerados. Qualquer
+// mudança no bundle muda a URL, então o navegador nunca serve o app.js
+// antigo em cache depois de uma publicação (foi o que aconteceu quando
+// dois commits seguidos mantiveram o mesmo ?v= e o bundle nem foi
+// regerado). Não edite o ?v= à mão: rode o build.
+const [jsBytes, cssBytes] = await Promise.all([
+  readFile("js/app.js"),
+  readFile("css/app.css"),
+]);
+const bundleHash = createHash("sha256")
+  .update(jsBytes)
+  .update(cssBytes)
+  .digest("hex")
+  .slice(0, 8);
+const version = `20261215-5-${bundleHash}`;
+const indexHtml = await readFile("index.html", "utf8");
+const stamped = indexHtml.replace(
+  /(css\/app\.css|js\/app\.js)\?v=[^"']+/g,
+  `$1?v=${version}`,
+);
+if (stamped === indexHtml && !indexHtml.includes(`?v=${version}`)) {
+  console.error("build: não achei css/app.css?v=… nem js/app.js?v=… no index.html");
+  process.exit(1);
+}
+await writeFile("index.html", stamped);
+
 console.log(
   "build ok:",
   result.outputs.map((o) => `${o.path} (${(o.size / 1024).toFixed(0)} KB)`).join(", "),
+  `· versão ${version}`,
 );

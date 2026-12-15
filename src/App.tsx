@@ -510,12 +510,11 @@ function GameMap({
   // desenhados ao redor, sem reenquadrar a região nem recentralizar.
   const allPinsOnExit = useRef(false);
   const showAllSignalSeen = useRef(showAllSignal);
-  // Sair do foco muda a altura da caixa do mapa; o clamp do resize não
-  // pode deslocar a vista preservada (pin na borda/fora do recorte
-  // ficaria fora dos limites normais e o clamp puxaria o centro).
-  // Janela curta logo após a saída: o resize dessa transição é ignorado
-  // pelo clamp; pan/zoom seguintes clampam normalmente.
-  const preserveViewUntil = useRef(0);
+  // Último tamanho medido da caixa: o resize (entrar/sair do foco muda
+  // a altura; recolher/expandir o painel, girar a tela e a barra do
+  // Safari também) preserva a escala em m/px e a posição do mapa na
+  // tela — nunca reenquadra a região nem puxa o centro via clamp.
+  const prevSize = useRef<{ w: number; h: number } | null>(null);
   const [areaNotice, setAreaNotice] = useState<string | null>(null);
   // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
   // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
@@ -629,11 +628,20 @@ function GameMap({
   }, [size, view, area]);
   useEffect(() => {
     if (!size) return;
-    // Resize da saída do foco preservando a vista: não clampar, senão
-    // a mudança de altura da caixa mexe no centro/zoom que o jogador
-    // pediu para manter.
-    if (Date.now() < preserveViewUntil.current) return;
-    setView((v) => (v ? clampHere(v) : v));
+    const prev = prevSize.current;
+    prevSize.current = size;
+    if (!prev || prev.w === size.w) return;
+    // Só a largura mexe na escala: s é relativo à largura da caixa
+    // (px/m = largura × s ÷ largura do recorte), então converter s na
+    // razão inversa mantém m/px, ox/oy e cada pin exatamente onde
+    // estavam. Mudança só de altura (entrar/sair do foco, painel
+    // recolhido/expandido) não toca na vista. Nada de clamp/fit aqui:
+    // reenquadrar é só pelo botão "Mostrar todos" ou troca de região;
+    // pan/zoom seguintes clampam normalmente.
+    setView((v) =>
+      v ? { ...v, s: Math.min(maxScale(area), (v.s * prev.w) / size.w) } : v,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
   // Altura do painel de foco sobreposta ao mapa (no celular ele é fixo
@@ -1606,7 +1614,8 @@ function GameMap({
           // redor (clusters conforme o zoom), sem trocar de camada,
           // sem ir para a lista e sem reenquadrar a região. Quem quer
           // a região inteira usa o botão "Mostrar todos" (Maximize).
-          preserveViewUntil.current = Date.now() + 1000;
+          // O resize da transição (altura da caixa) também não toca
+          // na vista: ver o efeito de resize do GameMap.
         } else {
           const saved = preFocusView.current;
           setView(

@@ -100,7 +100,11 @@ bun run export-data  # src/*.ts -> data/*.json
 ```
 
 Depois de editar `src/`, rode os dois e commite junto o resultado
-(`js/`, `css/`, `data/`) — é isso que o Pages/Vercel servem.
+(`js/`, `css/`, `data/`) — é isso que o Pages/Vercel servem. O build
+também carimba no `index.html` a versão de cache-busting
+(`?v=20261215-5-<hash do bundle>`): qualquer mudança no `app.js`/`app.css`
+muda a URL, então o navegador não serve o bundle antigo em cache.
+Nunca edite o `?v=` à mão nem publique `src/` sem regerar `js/`/`css/`.
 
 ### Corrigir um pin (pull request)
 

@@ -620,7 +620,7 @@ const ROWS: Row[] = [
   ["flamingo-45", "flamingos", "Vice-Dale County", "Flamingo #45 — Southside", "vice-city", "Pilha de lixo no lote de esquina vazio ao norte do Reggie's Family Soul Food", 20.41, 88.21, 1],
   ["flamingo-46", "flamingos", "Vice-Dale County", "Flamingo #46 — Southside", "vice-city", "Em frente a uma casa logo ao norte do Kamar Devon Community Center", 24.82, 87.41, 1],
   ["flamingo-47", "flamingos", "Vice-Dale County", "Flamingo #47 — Peacock Bay", "vice-city", "Em frente à casa oposta ao ponto WAiNK Colossus, sudeste de Los Bollos", 35.66, 87.13, 1],
-  ["flamingo-48", "flamingos", "Vice-Dale County", "Flamingo #48 — Catalan Key", "vice-city", "Junto a um carrinho verde no lado norte da lagoa de flamingos do Oceanarium", 52.3, 97.8],
+  ["flamingo-48", "flamingos", "Vice-Dale County", "Flamingo #48 — Catalan Key", "vice-city", "Junto a um carrinho verde no lado norte da lagoa de flamingos do Oceanarium", 54.35, 93.71],
   ["flamingo-49", "flamingos", "Vice-Dale County", "Flamingo #49 — Catalan Key", "vice-city", "Junto ao carrinho verde no lado norte da lagoa de flamingos do Oceanarium — há dois aqui (48 e 49)", 57.11, 82.28, 1],
   ["flamingo-50", "flamingos", "Vice-Dale County", "Flamingo #50 — Gloriana Key", "vice-city", "Entre flamingos de plástico na praia ao sul da estação de tratamento de água", 71.88, 79.45, 1],
   ["flamingo-51", "flamingos", "Vice-Dale County", "Flamingo #51 — Tequesta", "vice-city", "Na fonte de pedra em frente ao prédio quadrado a leste do Fleeca", 43.22, 73.17, 1],
@@ -1341,17 +1341,17 @@ const ROWS: Row[] = [
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-2", "waink", "No Flusher Tags", "No Flusher Tag #2", "vice-city", "Calçada junto ao cul-de-sac da Harborside Ave, em frente ao Maritime Court Luxury Apartments, noroeste de Ocean Beach.", 92.98, 41.77, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-3", "waink", "No Flusher Tags", "No Flusher Tag #3", "vice-city", "Portside Ln, na curva em torno do conjunto azul e branco, oeste de Ocean Beach.", 89.48, 38.52, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-4", "waink", "No Flusher Tags", "No Flusher Tag #4", "vice-city", "Calçada na esquina da Shore Dr com Huevo St, em frente ao bar Banana Hole, leste de Ocean Beach.", 87.41, 41.46, 1],
-  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-5", "waink", "No Flusher Tags", "No Flusher Tag #5", "vice-city", "Calçada em D St com Atlantic Ave, em frente ao restaurante Fuji Kitchen, norte de Ocean Beach.", 96.9, 44.1],
+  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-5", "waink", "No Flusher Tags", "No Flusher Tag #5", "vice-city", "Calçada em D St com Atlantic Ave, em frente ao restaurante Fuji Kitchen, norte de Ocean Beach.", 93.27, 44.67],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-6", "waink", "No Flusher Tags", "No Flusher Tag #6", "vice-city", "Calçada na Mariposa Ave, em frente ao conjunto bege e verde-azulado, norte de Washington Beach.", 86.93, 16.83, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-7", "waink", "No Flusher Tags", "No Flusher Tag #7", "vice-city", "Calçada ao longo da Shore Dr, em frente às Positano Towers, sul de Ocean Beach.", 84.97, 48.21, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-8", "waink", "No Flusher Tags", "No Flusher Tag #8", "vice-city", "Calçada em Oleander Blvd com SW 4th St, em frente ao Hotel Sapphire, Oldby Island.", 81.68, 26.69, 1],
-  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-9", "waink", "No Flusher Tags", "No Flusher Tag #9", "vice-city", "Calçada em Koko Blvd com Admiral Cswy, em frente ao Luxx Artemis Heights Building, sudoeste de Ocean Beach.", 96, 44.9],
+  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-9", "waink", "No Flusher Tags", "No Flusher Tag #9", "vice-city", "Calçada em Koko Blvd com Admiral Cswy, em frente ao Luxx Artemis Heights Building, sudoeste de Ocean Beach.", 93.39, 43.95],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-10", "waink", "No Flusher Tags", "No Flusher Tag #10", "vice-city", "Calçada em Seaview Blvd com Shore Dr, em frente aos Hathaway Apartments, Ocean Beach.", 93.5, 44.6],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-11", "waink", "No Flusher Tags", "No Flusher Tag #11", "vice-city", "Calçada na lateral da Grape St, em frente ao Jollies, Ocean Beach.", 93, 43.2],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-12", "waink", "No Flusher Tags", "No Flusher Tag #12", "vice-city", "Calçada na lateral da Cabega St, em frente ao Tootsie Katz Shrimp House, norte de Ocean Beach.", 92.09, 55.97, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-13", "waink", "No Flusher Tags", "No Flusher Tag #13", "vice-city", "Calçada na lateral da Barlow St perto da costa, em frente ao Sea Scoop Cafe, sudeste de Washington Beach.", 87.9, 7.6, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-14", "waink", "No Flusher Tags", "No Flusher Tag #14", "vice-city", "Calçada perto da Northside Ave, em frente ao Wash Haus, Washington Beach.", 96.4, 11.8],
-  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15", "waink", "No Flusher Tags", "No Flusher Tag #15", "vice-city", "Calçada na lateral da Huevo St, em frente ao prédio Bean Machine Coffee, Ocean Beach.", 96.6, 45.4],
+  ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15", "waink", "No Flusher Tags", "No Flusher Tag #15", "vice-city", "Calçada na lateral da Huevo St, em frente ao prédio Bean Machine Coffee, Ocean Beach.", 92.97, 44.07],
 ];
 
 // Segundas cópias das cartas do Starlet Motel: a cópia original some após
@@ -1384,6 +1384,10 @@ const NO_LOCATION_IDS = new Set([
 /** Cartas sem coordenada de arquivo cujo pin foi conferido no marco visual
  * (auditoria satélite × foto do local, 15/12/2026). */
 const VERIFIED_IDS = new Set<string>([
+  "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-9",
+  "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-5",
+  "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15",
+  "flamingo-48",
   "carta-america-s-next-top-hooker-2",
   "carta-delights-dancers-1",
   "carta-delights-dancers-2",

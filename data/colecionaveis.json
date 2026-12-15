@@ -6454,9 +6454,10 @@
    "title": "Flamingo #48 — Catalan Key",
    "area": "vice-city",
    "where": "Junto a um carrinho verde no lado norte da lagoa de flamingos do Oceanarium",
-   "x": 52.3,
-   "y": 97.8,
-   "exact": false
+   "x": 54.35,
+   "y": 93.71,
+   "exact": false,
+   "verified": true
   },
   {
    "id": "flamingo-49",
@@ -14385,9 +14386,10 @@
    "title": "No Flusher Tag #5",
    "area": "vice-city",
    "where": "Calçada em D St com Atlantic Ave, em frente ao restaurante Fuji Kitchen, norte de Ocean Beach.",
-   "x": 96.9,
-   "y": 44.1,
-   "exact": false
+   "x": 93.27,
+   "y": 44.67,
+   "exact": false,
+   "verified": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-6",
@@ -14429,9 +14431,10 @@
    "title": "No Flusher Tag #9",
    "area": "vice-city",
    "where": "Calçada em Koko Blvd com Admiral Cswy, em frente ao Luxx Artemis Heights Building, sudoeste de Ocean Beach.",
-   "x": 96,
-   "y": 44.9,
-   "exact": false
+   "x": 93.39,
+   "y": 43.95,
+   "exact": false,
+   "verified": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-10",
@@ -14495,9 +14498,10 @@
    "title": "No Flusher Tag #15",
    "area": "vice-city",
    "where": "Calçada na lateral da Huevo St, em frente ao prédio Bean Machine Coffee, Ocean Beach.",
-   "x": 96.6,
-   "y": 45.4,
-   "exact": false
+   "x": 92.97,
+   "y": 44.07,
+   "exact": false,
+   "verified": true
   }
  ]
 }

@@ -226,8 +226,8 @@
    "title": "Harley (#3)",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — Delights: no assento de um camarote pequeno junto à parede leste; se perder no Cap. 2, o clube reabre depois",
-   "x": 41.7,
-   "y": 44.9,
+   "x": 43.6,
+   "y": 44.2,
    "exact": false
   },
   {
@@ -237,8 +237,8 @@
    "title": "Jason",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — Delights: no balcão do banheiro",
-   "x": 41.5,
-   "y": 45.4,
+   "x": 43.5,
+   "y": 44.3,
    "exact": false
   },
   {
@@ -314,8 +314,8 @@
    "title": "Perla",
    "area": "vice-city",
    "where": "Vice City — North Balsero: prédio de controle sobre o pátio ferroviário; sobre uma caixa elétrica no prédio",
-   "x": 14,
-   "y": 37.6,
+   "x": 14.3,
+   "y": 36.9,
    "exact": false
   },
   {
@@ -326,7 +326,7 @@
    "area": "key-lento",
    "where": "Key Lento — lado oeste do centro de Key Lento, fim da ruazinha sem saída (píeres a noroeste): torre alta Badger R&D; na mesa ao lado da TV na sala de controle no topo",
    "x": 68.1,
-   "y": 62.2,
+   "y": 63.1,
    "exact": false
   },
   {
@@ -336,8 +336,8 @@
    "title": "Tracy (#8)",
    "area": "vice-city",
    "where": "Vice City — Salton: Vice-Dale Water Dept na Westbrook Dr; suba a escada atrás do prédio leste junto ao rio até a sala no telhado; no chão ao lado de uma cadeira dobrável",
-   "x": 21.9,
-   "y": 51,
+   "x": 21.4,
+   "y": 50.4,
    "exact": false
   },
   {

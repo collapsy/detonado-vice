@@ -42,6 +42,7 @@ import {
   Users,
   Wallet,
   X,
+  Undo2,
 } from "lucide-react";
 import { api } from "./api";
 import keyLentoMapImg from "./assets/key-lento-map.webp";
@@ -66,6 +67,8 @@ import {
 import { CHAPTERS, COLLECTIBLES, COMPLETION, ENDINGS, MONEY } from "./guide";
 import { CATALOG_ITEMS, type CatalogItem, type CatalogLayer } from "./catalog";
 import { EXPANSION_ITEMS } from "./expansion";
+import type { Actions } from "../../server/src/actions";
+
 import {
   COLLECTIBLE_ITEMS,
   type Collectible,
@@ -76,6 +79,15 @@ import {
   ITEM_PHOTOS,
   type ItemPhoto,
 } from "./photos";
+import {
+  ITEM_LOCATIONS,
+  locationCount,
+  placeLetter,
+  placeProgressId,
+  placeStillNeeded,
+  placesComplete,
+  type ItemLocation,
+} from "./locations";
 
 type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
 type ItemState = "pendente" | "feito" | "perdi";
@@ -139,18 +151,8 @@ const INITIAL_REGION: Record<MapArea, { x1: number; x2: number; y1: number; y2: 
   kalaga: { x1: 0, x2: 97, y1: 2, y2: 98 },
 };
 
-const EXTRA_PINS: Record<string, Array<{ x: number; y: number; label: string; place: string }>> = {
-  "pg-cofres": [
-    { x: 40.5, y: 38.5, label: "5b", place: "Brooks Boatworks" },
-    { x: 42.8, y: 59.5, label: "5c", place: "Kingpin Bowling" },
-  ],
-  "vc-ovo": [{ x: 43.1, y: 46, label: "3b", place: "Torre em Vice City (divergência)" }],
-};
-const MAIN_PIN_LABEL: Record<string, string> = { "pg-cofres": "5a", "vc-ovo": "3a" };
-const MAIN_PIN_PLACE: Record<string, string> = {
-  "pg-cofres": "La Cascara Motel",
-  "vc-ovo": "Bluegrass Antenna Mast",
-};
+// Itens com mais de um lugar (sub-pins 4a/4b/4c…) vivem em
+// locations.ts: cada lugar tem pin, nome, tarefa e check próprios.
 
 interface PinEntry {
   key: string;
@@ -166,6 +168,14 @@ interface PinEntry {
   // Pin de zona (habitat de animal): a fonte dá a área, não um ponto —
   // o foco abre mais afastado para não fingir precisão.
   zone?: boolean;
+  // Sub-pin de item multi-lugar: posição global do lugar no item
+  // (0-based) e total de lugares. O selo mostra número+letra.
+  subIndex?: number;
+  subCount?: number;
+  placeName?: string;
+  // Lugar com referência de área/prédio vizinho, sem ponto exato
+  // publicado: selo tracejado de aproximado.
+  approx?: boolean;
   // Grupo da camada "Tudo" (segredos, colecionáveis, operações…): a cor
   // do pin é a do grupo e o cluster de um grupo só herda essa cor;
   // cluster misto fica neutro. Sem grupo, comportamento de sempre.
@@ -708,8 +718,14 @@ function GameMap({
           ctx.stroke();
           ctx.setLineDash([]);
         }
+        // No foco de item multi-lugar, os outros sub-pins ficam
+        // esmaecidos/menores: contexto sem competir com o lugar atual.
+        const dimmed =
+          focused && entry.id === selectedId && !isSelectedPin(entry);
+        ctx.save();
+        if (dimmed) ctx.globalAlpha = 0.45;
         ctx.beginPath();
-        ctx.arc(sx, sy, isSelectedPin(entry) ? 5.5 : 4, 0, Math.PI * 2);
+        ctx.arc(sx, sy, isSelectedPin(entry) ? 5.5 : dimmed ? 3 : 4, 0, Math.PI * 2);
         ctx.fillStyle =
           entry.state === "feito"
             ? "#2ee6a8"
@@ -721,10 +737,11 @@ function GameMap({
         ctx.lineWidth = 1.8;
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(sx, sy, isSelectedPin(entry) ? 6.4 : 4.9, 0, Math.PI * 2);
+        ctx.arc(sx, sy, isSelectedPin(entry) ? 6.4 : dimmed ? 3.9 : 4.9, 0, Math.PI * 2);
         ctx.strokeStyle = "rgba(0,0,0,0.65)";
         ctx.lineWidth = 1.2;
         ctx.stroke();
+        ctx.restore();
       }
     }
   });
@@ -835,7 +852,40 @@ function GameMap({
     const offsets = new Map<string, { dx: number; dy: number }>();
     if (focused) {
       // Selo encostado no ponto: metade do selo (19px) + raio do ponto.
-      for (const c of clusters) offsets.set(c.key, { dx: 0, dy: -27 });
+      // Item multi-lugar: os outros sub-pins aparecem esmaecidos para
+      // contexto; se estiverem perto do lugar atual, o selo deles
+      // desvia um pouco (com linha guia) em vez de cobrir o principal.
+      const pos = clusters.map((c) => {
+        const entry = c.entries[0];
+        const sel = entry ? isSelectedPin(entry) : false;
+        return { key: c.key, ax: c.cx, ay: c.cy, x: c.cx, y: c.cy - (sel ? 27 : 22), sel };
+      });
+      for (let iter = 0; iter < 40; iter++) {
+        for (let i = 0; i < pos.length; i++) {
+          for (let j = i + 1; j < pos.length; j++) {
+            const a = pos[i];
+            const b = pos[j];
+            if (!a || !b) continue;
+            let dx = b.x - a.x;
+            let dy = b.y - a.y;
+            let dist = Math.hypot(dx, dy);
+            if (dist >= 40) continue;
+            if (dist < 0.01) { dx = 1; dy = 0.4; dist = Math.hypot(dx, dy); }
+            const push = ((40 - dist) / dist) * 0.5;
+            if (!a.sel) { a.x -= dx * push; a.y -= dy * push; }
+            if (!b.sel) { b.x += dx * push; b.y += dy * push; }
+            if (a.sel && !b.sel) { b.x += dx * push; b.y += dy * push; }
+            if (b.sel && !a.sel) { a.x -= dx * push; a.y -= dy * push; }
+          }
+        }
+      }
+      for (const q of pos) {
+        let dx = q.x - q.ax;
+        let dy = q.y - q.ay;
+        const mag = Math.hypot(dx, dy);
+        if (mag > 76) { dx = (dx / mag) * 76; dy = (dy / mag) * 76; }
+        offsets.set(q.key, { dx, dy });
+      }
       return offsets;
     }
     const pos = clusters.map((c) => ({
@@ -1420,10 +1470,11 @@ function GameMap({
               const screenY = view.oy + (entry.y / 100) * planeH;
               if (screenX < -16 || screenX > size.w + 16 || screenY < -16 || screenY > size.h + 16) return null;
               const isSel = isSelectedPin(entry);
+              const dimmed = focused && entry.id === selectedId && !isSel;
               // Denso: ponto exato já está no canvas; DOM só para o
               // destaque do pin em foco (ping, anel de zona, contorno).
               if (dense && !isSel) return null;
-              const dot = isSel ? 11 : 8;
+              const dot = isSel ? 11 : dimmed ? 6 : 8;
               // Contorno de ~15 m ao redor do ponto no zoom fundo:
               // mostra a pegada de uma casa sem esconder o ponto.
               const contour = Math.min(46, Math.max(20, 15 * pxPerM));
@@ -1457,7 +1508,7 @@ function GameMap({
                       }}
                     />
                   )}
-                  {(isSel || visibleWidthM < 450) && (
+                  {(isSel || (visibleWidthM < 450 && !dimmed)) && (
                     <span
                       aria-hidden
                       className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -1478,7 +1529,7 @@ function GameMap({
                       if (Date.now() < suppressClickUntil.current) return;
                       onPick(entry.id, entry.key);
                     }}
-                    aria-label={`Ponto exato do pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}`}
+                    aria-label={`Ponto exato do pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}`}
                     className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
                     style={{
                       left: screenX,
@@ -1503,6 +1554,7 @@ function GameMap({
                               ? "#8a8a8a"
                               : entry.color,
                         border: "2px solid #ffffff",
+                        opacity: dimmed ? 0.5 : 1,
                         boxShadow: "0 0 0 1.5px rgba(0,0,0,0.65), 0 1px 4px rgba(0,0,0,0.6)",
                       }}
                     />
@@ -1603,8 +1655,9 @@ function GameMap({
               const done = entry.state === "feito";
               const lost = entry.state === "perdi";
               const isSel = isSelectedPin(entry);
+              const dimmed = focused && entry.id === selectedId && !isSel;
               const arrow = entry.arrow ?? "";
-              const badgeSize = isSel ? 34 : 26;
+              const badgeSize = isSel ? 34 : dimmed ? 21 : 26;
               return (
                 <button
                   key={cluster.key}
@@ -1613,7 +1666,7 @@ function GameMap({
                     if (Date.now() < suppressClickUntil.current) return;
                     onPick(entry.id, entry.key);
                   }}
-                  aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${arrow ? ` (fora do recorte, direção ${arrow})` : ""}${done ? " (feito)" : lost ? " (perdido)" : ""}`}
+                  aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}${arrow ? ` (fora do recorte, direção ${arrow})` : ""}${done ? " (feito)" : lost ? " (perdido)" : ""}`}
                   aria-pressed={isSel}
                   className="absolute flex items-center justify-center gap-0.5 rounded-full border-2 px-1 font-black shadow-lg"
                   style={{
@@ -1622,10 +1675,11 @@ function GameMap({
                     // carta 171) não vaza do círculo.
                     height: badgeSize,
                     minWidth: badgeSize,
-                    fontSize: isSel ? 13 : smallPins ? 10 : 11,
+                    fontSize: isSel ? 13 : dimmed ? 9 : smallPins ? 10 : 11,
+                    opacity: dimmed ? 0.55 : 1,
                     background: done ? "var(--surface)" : lost ? "#3a3a3a" : entry.color,
                     borderColor: isSel ? "#ffffff" : "rgba(0,0,0,0.5)",
-                    borderStyle: entry.zone ? "dashed" : "solid",
+                    borderStyle: entry.zone || entry.approx ? "dashed" : "solid",
                     color: done ? "var(--accent)" : lost ? "#bbb" : "#04231a",
                     zIndex: isSel ? 5 : 2,
                   }}
@@ -1690,7 +1744,7 @@ function GameMap({
                               ? "#3a3a3a"
                               : entry.color,
                         borderColor: "rgba(0,0,0,0.5)",
-                        borderStyle: entry.zone ? "dashed" : "solid",
+                        borderStyle: entry.zone || entry.approx ? "dashed" : "solid",
                         color:
                           entry.state === "feito"
                             ? "var(--accent)"
@@ -1715,7 +1769,11 @@ function GameMap({
                       {entry.place && (
                         <span className="block truncate text-xs font-semibold text-white/70">
                           {entry.place}
+                          {entry.subCount && entry.subCount > 1
+                            ? ` · local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}`
+                            : ""}
                           {entry.zone ? " · área" : ""}
+                          {entry.approx ? " · aproximado" : ""}
                         </span>
                       )}
                     </span>
@@ -1816,6 +1874,15 @@ function GameMap({
               <strong>pílula escura com ícone de camadas</strong> é um grupo de
               pins: o número é a contagem — toca para aproximar e separar, ou,
               quando os pins estão no mesmo ponto, para escolher um da lista.
+            </p>
+            <p className="mt-1.5">
+              Selo com <strong>número e letra</strong> (4a, 4b, 4c) = item com
+              mais de um lugar: cada letra é um lugar da cadeia/cópia, com check
+              próprio — o item só fecha com todos os lugares obrigatórios
+              marcados (cópia alternativa basta uma). No foco,
+              os outros lugares aparecem esmaecidos e o painel navega entre eles
+              ("Local 1 de 3"). Selo tracejado pequeno também marca lugar
+              aproximado (a fonte dá a referência, não o ponto exato).
             </p>
             <p className="mt-1.5">
               <strong>Anel tracejado</strong> = pin de área (habitat de animal ou
@@ -2266,7 +2333,6 @@ const ALERT_IDS = [
   "c3-snapmatic", "c3-laptop", "c3-revistas-bayside", "c3-yago", "c3-shayna",
   "c3-monty", "c3-gil", "c3-halifax", "c3-cartel",
 ];
-// Versão pública: ninguém começa com item pré-marcado.
 const DEFAULT_DONE_IDS: string[] = [];
 const DEFAULT_LOST_IDS: string[] = [];
 const POST_1010_WARNING_IDS = new Set([
@@ -2352,7 +2418,7 @@ const ORDEM_CAP3: Array<{
   },
   {
     id: "ordem-cap3-4",
-    text: "Pegar o Cheetah na Southside Storage (código 1010) e decidir: registrar ou vender sem registrar.",
+    text: "Pegar o Cheetah na Southside Storage (código 1010); não registrar nem vender ainda (decisão pendente tua).",
     links: [{ itemId: "vc-southside", label: "Southside no mapa" }],
   },
   {
@@ -2426,35 +2492,97 @@ const COLLECTIBLE_FICHA: Record<CollectibleType, { fazer: string; cem: string }>
 
 const STUNT_TYPES: CollectibleType[] = ["stunt-jumps", "pontes", "knife", "base"];
 
-interface CollectibleLocation {
-  area: MapArea;
-  x: number;
-  y: number;
+interface CollectibleLocation extends ItemLocation {
+  // Posição global do lugar no item (0-based) e se é cópia alternativa.
+  index: number;
+  alt: boolean;
   label: string;
   place: string;
-  alt: boolean;
 }
 
+// Lugares de um colecionável: registro multi-lugar (locations.ts)
+// quando existe — inclui as 2ªs cópias do Starlet e as cópias
+// alternativas relatadas — senão o pin principal (+ altPins legados).
 function collectibleLocations(item: Collectible): CollectibleLocation[] {
   if (item.noLocation) return [];
+  const registered = ITEM_LOCATIONS[item.id];
+  if (registered) {
+    return registered.map((loc, index) => ({
+      ...loc,
+      index,
+      alt: index > 0,
+      label: index === 0 ? "pin principal" : "cópia alternativa",
+      place: loc.name,
+    }));
+  }
   return [
     {
       area: item.area,
       x: item.x,
       y: item.y,
+      name: AREAS[item.area].label,
+      task: item.where,
+      index: 0,
       label: "pin principal",
       place: AREAS[item.area].label,
       alt: false,
     },
-    ...(item.altPins ?? []).map((pin) => ({ ...pin, alt: true })),
+    ...(item.altPins ?? []).map((pin, i) => ({
+      area: pin.area,
+      x: pin.x,
+      y: pin.y,
+      name: pin.place,
+      task: item.where,
+      index: i + 1,
+      label: pin.label,
+      place: pin.place,
+      alt: true,
+    })),
   ];
+}
+
+function locationsInArea(
+  item: Collectible,
+  area: MapArea,
+): CollectibleLocation[] {
+  return collectibleLocations(item).filter((loc) => loc.area === area);
 }
 
 function locationInArea(
   item: Collectible,
   area: MapArea,
 ): CollectibleLocation | undefined {
-  return collectibleLocations(item).find((loc) => loc.area === area);
+  return locationsInArea(item, area)[0];
+}
+
+// Lugares de um segredo: registro multi-lugar ou o pin único atual.
+function secretLocations(item: Item): ItemLocation[] {
+  return itemLocations(
+    item.id,
+    item.pin > 0 && item.area !== "capitulo-3"
+      ? { area: item.area, x: item.x, y: item.y, name: item.where, task: item.how }
+      : null,
+  );
+}
+
+// Índice do lugar a partir da chave do sub-pin ("item--loc-2" -> 1).
+function parsePlaceKey(key: string | null, itemId: string): number | null {
+  if (!key) return null;
+  const prefix = `${itemId}--loc-`;
+  if (!key.startsWith(prefix)) return null;
+  const n = Number(key.slice(prefix.length));
+  return Number.isInteger(n) && n >= 1 ? n - 1 : null;
+}
+
+// Lugares de um item de catálogo/segredo: registro multi-lugar ou o
+// pin único atual como lugar 1.
+function itemLocations(
+  itemId: string,
+  fallback: { area: MapArea; x: number; y: number; name: string; task: string } | null,
+): ItemLocation[] {
+  const registered = ITEM_LOCATIONS[itemId];
+  if (registered) return registered;
+  return fallback ? [fallback] : [];
 }
 
 function pinDistancePct(
@@ -2582,6 +2710,13 @@ interface TudoEntry {
   // item na lista da camada na região).
   label: string;
   zone?: boolean;
+  // Sub-pin de item multi-lugar (posição global + total) e tarefa do
+  // lugar, para foco/ficha/lista mostrarem "Local 1 de 3".
+  subIndex?: number;
+  subCount?: number;
+  placeName?: string;
+  placeTask?: string;
+  approx?: boolean;
   // Referência sem checklist (loja de armas): só mapa e ficha.
   reference?: boolean;
   genericKey?: string;
@@ -2711,12 +2846,15 @@ function FocusBar({
   doneLabel,
   onDone,
   doneDisabled,
+  onUnmark,
+  unmarkLabel,
   statusText,
   positionSub,
   routeMode,
   onRouteMode,
   routeInfo,
   crossPrompt,
+  placeNav,
 }: {
   title?: string;
   summary?: string;
@@ -2731,6 +2869,10 @@ function FocusBar({
   doneLabel?: string;
   onDone?: () => void;
   doneDisabled?: boolean;
+  // Item/lugar em foco já feito: botão para desmarcar (nenhuma
+  // marcação é irreversível pela interface).
+  onUnmark?: () => void;
+  unmarkLabel?: string;
   statusText?: string;
   positionSub?: string;
   routeMode?: RouteMode;
@@ -2741,6 +2883,16 @@ function FocusBar({
     confirmLabel: string;
     onConfirm: () => void;
     onCancel: () => void;
+  };
+  // Item multi-lugar: navegação entre os lugares do mesmo item
+  // ("Local 1 de 3 — nome"), voando ao sub-pin mantendo o zoom.
+  placeNav?: {
+    index: number;
+    total: number;
+    name: string;
+    doneCount: number;
+    onPrev?: () => void;
+    onNext?: () => void;
   };
 }) {
   const [expanded, setExpanded] = useState(() => {
@@ -2768,6 +2920,40 @@ function FocusBar({
     }
   }
   const position = index >= 0 ? `${index + 1} de ${total}` : "Modo foco";
+  const placeNavBlock = placeNav ? (
+    <div
+      className="mt-2 flex items-center gap-2 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1.5"
+      role="group"
+      aria-label={`Lugares deste item: local ${placeNav.index + 1} de ${placeNav.total}, ${placeNav.name}. ${placeNav.doneCount} de ${placeNav.total} lugares feitos.`}
+    >
+      <button
+        type="button"
+        aria-label="Lugar anterior deste item"
+        disabled={!placeNav.onPrev}
+        onClick={placeNav.onPrev}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] disabled:opacity-35"
+      >
+        <ChevronLeft className="h-5 w-5" aria-hidden />
+      </button>
+      <span className="min-w-0 flex-1 text-center">
+        <span className="block truncate text-[13px] font-extrabold leading-tight" title={placeNav.name}>
+          Local {placeNav.index + 1} de {placeNav.total} — {placeNav.name}
+        </span>
+        <span className="block text-[11px] font-bold leading-tight text-[var(--dim)]">
+          {placeNav.doneCount} de {placeNav.total} lugares feitos · check por lugar
+        </span>
+      </span>
+      <button
+        type="button"
+        aria-label="Próximo lugar deste item"
+        disabled={!placeNav.onNext}
+        onClick={placeNav.onNext}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] disabled:opacity-35"
+      >
+        <ChevronRight className="h-5 w-5" aria-hidden />
+      </button>
+    </div>
+  ) : null;
   const navBtn =
     "flex min-h-10 items-center gap-1 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-sm font-extrabold disabled:opacity-35";
   const iconBtn =
@@ -2829,6 +3015,7 @@ function FocusBar({
           </span>
         </button>
         {!expanded ? (
+          <>
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -2877,6 +3064,16 @@ function FocusBar({
               >
                 <Check className="h-4 w-4" aria-hidden /> Feito
               </button>
+            ) : onUnmark ? (
+              <button
+                type="button"
+                disabled={doneDisabled}
+                onClick={onUnmark}
+                aria-label={unmarkLabel ?? "Desmarcar como feito"}
+                className="flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius)] border border-[var(--accent)] px-3.5 text-sm font-extrabold text-[var(--accent)] disabled:opacity-50"
+              >
+                <Undo2 className="h-4 w-4" aria-hidden /> Desmarcar
+              </button>
             ) : statusText ? (
               <span
                 className="flex h-11 shrink-0 items-center gap-1 px-1 text-xs font-extrabold text-[var(--dim)]"
@@ -2891,6 +3088,8 @@ function FocusBar({
               </span>
             ) : null}
           </div>
+          {placeNavBlock}
+          </>
         ) : (
           <>
             <div className="flex items-center gap-2">
@@ -2915,8 +3114,10 @@ function FocusBar({
             </div>
             {helpOpen && (
               <p className="mt-1 text-[13px] leading-snug text-[var(--dim)]">
-                Foco: só este pin no mapa, aproximado — pinça ou Zoom chega nas
-                casas ao redor. A referência exata (rua, prédio, andar) está em
+                Foco: só este item no mapa, aproximado — pinça ou Zoom chega nas
+                casas ao redor. Item com mais de um lugar mostra os sub-pins
+                (4a, 4b…) esmaecidos e navega entre eles em "Local 1 de 3", com
+                check por lugar. A referência exata (rua, prédio, andar) está em
                 Onde, aqui e na ficha abaixo.{" "}
                 <strong className="text-[var(--text)]">Todos</strong>, no mapa,
                 volta à camada completa; Anterior/Próximo seguem o avanço
@@ -2976,6 +3177,7 @@ function FocusBar({
                 </span>
               </p>
             )}
+            {placeNavBlock}
             {routeMode && onRouteMode && (
               <div
                 className="mt-2 flex flex-wrap items-center gap-1.5"
@@ -3066,6 +3268,16 @@ function FocusBar({
                 >
                   <Check className="h-4 w-4" aria-hidden /> {doneLabel}
                 </button>
+              ) : onUnmark ? (
+                <button
+                  type="button"
+                  disabled={doneDisabled}
+                  onClick={onUnmark}
+                  className="flex min-h-10 flex-1 items-center justify-center gap-2 rounded-[var(--radius)] border border-[var(--accent)] px-3.5 py-2 text-sm font-extrabold text-[var(--accent)] disabled:opacity-50"
+                >
+                  <Undo2 className="h-4 w-4" aria-hidden />{" "}
+                  {unmarkLabel ?? "Desmarcar como feito"}
+                </button>
               ) : statusText ? (
                 <span className="flex flex-1 items-center justify-center text-sm font-bold text-[var(--dim)]">
                   {statusText}
@@ -3077,9 +3289,176 @@ function FocusBar({
       </div>
       <div
         aria-hidden
-        className={`${expanded ? "h-[240px]" : "h-[136px]"} sm:hidden`}
+        className={`${expanded ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
       />
     </>
+  );
+}
+
+// Toast de desfazer após "Feito — próximo pendente": reverte a
+// marcação e volta o foco ao item/lugar anterior.
+function UndoToast({
+  label,
+  onUndo,
+  onClose,
+}: {
+  label: string;
+  onUndo: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-3 bottom-safe-offset-24 z-50 mx-auto flex max-w-md items-center gap-2 rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] px-3 py-2.5 shadow-lg sm:bottom-6"
+    >
+      <Check className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+      <span className="min-w-0 flex-1 truncate text-sm font-bold" title={label}>
+        {label}
+      </span>
+      <button
+        type="button"
+        onClick={onUndo}
+        className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-[var(--radius)] bg-[var(--accent)] px-3.5 py-2 text-sm font-extrabold text-[var(--on-accent)]"
+      >
+        <Undo2 className="h-4 w-4" aria-hidden /> Desfazer
+      </button>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Fechar aviso de desfazer"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border)]"
+      >
+        <X className="h-4 w-4" aria-hidden />
+      </button>
+    </div>
+  );
+}
+
+// Selo de item multi-lugar na lista: "3 locais" ou, com progresso
+// parcial, "1 de 3 lugares".
+function PlacesBadge({
+  done,
+  total,
+  complete = false,
+}: {
+  done: number;
+  total: number;
+  complete?: boolean;
+}) {
+  if (total <= 1) return null;
+  return (
+    <span className="ml-1.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--accent)] px-2 py-0.5 align-middle text-[11px] font-extrabold text-[var(--accent)]">
+      <MapPin className="h-3 w-3" aria-hidden />
+      {complete
+        ? `${total} locais`
+        : done > 0
+          ? `${done} de ${total} lugares`
+          : `${total} locais`}
+    </span>
+  );
+}
+
+// Lista de lugares na ficha do item multi-lugar: cada lugar tocável
+// para focar no mapa e com checkbox próprio (check por lugar; o item
+// só fecha com todos marcados).
+function PlacesList({
+  locations,
+  currentIndex,
+  stateOfPlace,
+  onPick,
+  onTogglePlace,
+  isSavingPlace,
+}: {
+  locations: ItemLocation[];
+  currentIndex: number;
+  stateOfPlace: (index: number) => ItemState;
+  onPick: (index: number) => void;
+  onTogglePlace: (index: number, checked: boolean) => void;
+  isSavingPlace?: (index: number) => boolean;
+}) {
+  if (locations.length <= 1) return null;
+  const doneCount = locations.filter((_, i) => stateOfPlace(i) === "feito").length;
+  const hasAlternative = locations.some((l) => l.altGroup);
+  const allAlternative = locations.every((l) => l.altGroup);
+  return (
+    <fieldset className="mt-4">
+      <legend className="text-sm font-extrabold">
+        Lugares deste item ({doneCount} de {locations.length} feitos) — toca num
+        lugar para focar no mapa; o check é por lugar
+        {allAlternative
+          ? ". São cópias alternativas: marcar qualquer uma fecha o item"
+          : hasAlternative
+            ? ". Lugares alternativos (cópia/começo equivalente): marcar um deles basta para aquele passo"
+            : ""}
+      </legend>
+      <ol className="mt-2 space-y-1.5">
+        {locations.map((loc, i) => {
+          const st = stateOfPlace(i);
+          const current = i === currentIndex;
+          return (
+            <li
+              key={`${loc.area}-${i}`}
+              className={`flex items-stretch gap-2 rounded-[var(--radius)] border px-2.5 py-2 ${
+                current
+                  ? "border-[var(--accent)] bg-[var(--surface-2)]"
+                  : "border-[var(--border)] bg-[var(--surface-2)]"
+              }`}
+            >
+              <label
+                className="flex cursor-pointer items-center px-1"
+                aria-label={
+                  st === "feito"
+                    ? `Desmarcar lugar ${i + 1} (${loc.name})`
+                    : `Marcar lugar ${i + 1} (${loc.name}) como feito`
+                }
+              >
+                <input
+                  type="checkbox"
+                  checked={st === "feito"}
+                  disabled={isSavingPlace?.(i)}
+                  onChange={(e) => onTogglePlace(i, e.target.checked)}
+                  className="h-6 w-6 shrink-0 accent-[#2ee6a8]"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => onPick(i)}
+                aria-pressed={current}
+                aria-label={`Focar no mapa: local ${i + 1} de ${locations.length}, ${loc.name}, em ${AREAS[loc.area].label}${loc.approx ? " (pin aproximado)" : ""}${st === "feito" ? " (feito)" : ""}`}
+                className="min-w-0 flex-1 text-left"
+              >
+                <span className="flex flex-wrap items-baseline gap-x-2">
+                  <span
+                    aria-hidden
+                    className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[11px] font-black text-[var(--on-accent)]"
+                    style={loc.approx ? { border: "2px dashed rgba(0,0,0,0.55)" } : undefined}
+                  >
+                    {placeLetter(i)}
+                  </span>
+                  <span
+                    className={`text-base font-extrabold leading-snug ${
+                      st === "feito" ? "text-[var(--dim)] line-through" : ""
+                    }`}
+                  >
+                    Local {i + 1} — {loc.name}
+                  </span>
+                  <span className="text-xs font-bold text-[var(--dim)]">
+                    {AREAS[loc.area].label}
+                    {loc.approx ? " · pin aproximado" : ""}
+                    {current ? " · você está aqui" : ""}
+                  </span>
+                </span>
+                <span className="mt-0.5 block text-sm leading-snug text-[var(--dim)]">
+                  {loc.task}
+                </span>
+              </button>
+              <ChevronRight className="mt-1 h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
+            </li>
+          );
+        })}
+      </ol>
+    </fieldset>
   );
 }
 
@@ -3273,7 +3652,9 @@ function FichaFoto({
 
 // Miniatura da lista (foto do item; na falta, a do local). Caixa de
 // tamanho fixo: se a imagem falhar, a caixa fica vazia sem deslocar a
-// linha. Item sem foto não ganha caixa nenhuma.
+// linha. Item sem foto não ganha caixa nenhuma. object-contain (não
+// cover): a arte da carta é retrato e o cover cortava nome e rosto,
+// fazendo a miniatura parecer outra carta.
 function PhotoThumb({ itemId }: { itemId: string }) {
   const entry = ITEM_PHOTOS[itemId];
   const photo = entry?.item ?? entry?.place;
@@ -3282,7 +3663,7 @@ function PhotoThumb({ itemId }: { itemId: string }) {
   return (
     <span
       aria-hidden
-      className="block h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-2)]"
+      className="block h-14 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-black/40"
     >
       {!failed && (
         <img
@@ -3291,7 +3672,7 @@ function PhotoThumb({ itemId }: { itemId: string }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       )}
     </span>
@@ -3341,7 +3722,12 @@ function CatalogSection({
   layers,
   items: catalogItems,
   stateOf,
+  placeStateOf,
+  placesDoneOf,
+  placeNeeded,
+  nextNeededPlace,
   onSetState,
+  onSetPlaceState,
   isSaving,
   spoilers,
   onRevealSpoiler,
@@ -3359,7 +3745,17 @@ function CatalogSection({
   layers: CatalogLayerInfo[];
   items?: CatalogItem[];
   stateOf: (id: string) => ItemState;
+  placeStateOf: (id: string, index: number) => ItemState;
+  placesDoneOf: (id: string) => number;
+  placeNeeded: (id: string, index: number) => boolean;
+  nextNeededPlace: (id: string, current: number) => number;
   onSetState: (itemId: string, state: ItemState, onSuccess?: () => void) => void;
+  onSetPlaceState: (
+    itemId: string,
+    placeIndex: number,
+    state: ItemState,
+    onSuccess?: () => void,
+  ) => void;
   isSaving: (id: string) => boolean;
   spoilers: Set<string>;
   onRevealSpoiler: (key: string) => void;
@@ -3381,6 +3777,13 @@ function CatalogSection({
   ) => void;
 }) {
   const allCatalog = catalogItems ?? CATALOG_ITEMS;
+  const locationsOf = (item: CatalogItem): ItemLocation[] =>
+    itemLocations(
+      item.id,
+      item.area && item.x != null && item.y != null
+        ? { area: item.area, x: item.x, y: item.y, name: item.where, task: item.detail }
+        : null,
+    );
   const cached = catalogStateCache.get(title);
   const [layerKey, setLayerKey] = useState<CatalogLayer>(() => {
     // Armas abria na camada Padrão (sem mapa); quem tinha essa camada
@@ -3422,10 +3825,21 @@ function CatalogSection({
   const [selectedId, setSelectedId] = useState<string | null>(
     cached?.selectedId ?? null,
   );
+  const [selectedPlace, setSelectedPlace] = useState<number | null>(null);
   const [focus, setFocus] = useState({ nonce: 0, zoom: true });
   const [routeMode, setRouteMode] = useState<RouteMode>(
     cached?.routeMode ?? "proximidade",
   );
+  const [undoToast, setUndoToast] = useState<{
+    id: number;
+    label: string;
+    undo: () => void;
+  } | null>(null);
+  useEffect(() => {
+    if (!undoToast) return;
+    const timer = window.setTimeout(() => setUndoToast(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [undoToast]);
 
   const prevSelectedRef = useRef(selectedId);
   useEffect(() => {
@@ -3440,6 +3854,7 @@ function CatalogSection({
   function clearFocusLocal() {
     if (selectedId !== null) onClearFocus?.();
     setSelectedId(null);
+    setSelectedPlace(null);
   }
 
   // Botão voltar do navegador com ficha em foco: sai para a lista
@@ -3449,6 +3864,7 @@ function CatalogSection({
       const detail = (e as CustomEvent<{ tab?: Tab }>).detail;
       if (detail?.tab && visitTab && detail.tab !== visitTab) return;
       setSelectedId(null);
+      setSelectedPlace(null);
       setPendingCross(null);
       setHistory([]);
       requestAnimationFrame(() =>
@@ -3498,6 +3914,7 @@ function CatalogSection({
     setStateFilter("todos");
     if (item.area) setArea(item.area);
     setSelectedId(item.id);
+    setSelectedPlace(null);
     setFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
     setPendingCross(null);
     setHistory([]);
@@ -3506,8 +3923,12 @@ function CatalogSection({
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusRequest]);
-  const [pendingCross, setPendingCross] = useState<PendingCrossRegion | null>(null);
-  const [history, setHistory] = useState<Array<{ id: string; area: MapArea }>>([]);
+  const [pendingCross, setPendingCross] = useState<
+    (PendingCrossRegion & { placeIndex?: number }) | null
+  >(null);
+  const [history, setHistory] = useState<
+    Array<{ id: string; area: MapArea; placeIndex?: number }>
+  >([]);
   const mapRef = useRef<HTMLDivElement>(null);
 
   const layer = layers.find((l) => l.key === layerKey) ?? layers[0]!;
@@ -3565,7 +3986,9 @@ function CatalogSection({
   })();
 
   const matchesSearch = (i: CatalogItem, q: string) =>
-    `${i.title} ${i.group} ${i.where} ${i.detail} ${i.area ? AREAS[i.area].label : ""}`
+    `${i.title} ${i.group} ${i.where} ${i.detail} ${locationsOf(i)
+      .map((l) => `${l.name} ${AREAS[l.area].label}`)
+      .join(" ")}`
       .toLowerCase()
       .includes(q);
 
@@ -3576,12 +3999,15 @@ function CatalogSection({
     for (const a of MAP_AREAS) out[a] = { done: 0, total: 0 };
     const q = query.trim().toLowerCase();
     for (const i of unlocked) {
-      if (!i.area) continue;
       if (q.length >= 2 && !matchesSearch(i, q)) continue;
       if (group !== "todos" && i.group !== group) continue;
       if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) continue;
-      out[i.area].total += 1;
-      if (stateOf(i.id) === "feito") out[i.area].done += 1;
+      // Contagem por lugar: item multi-lugar conta em cada região onde
+      // tem sub-pin, e o feito é o do lugar.
+      locationsOf(i).forEach((loc, index) => {
+        out[loc.area].total += 1;
+        if (placeStateOf(i.id, index) === "feito") out[loc.area].done += 1;
+      });
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -3594,10 +4020,12 @@ function CatalogSection({
       if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) return false;
       if (q.length >= 2) return matchesSearch(i, q);
       if (!hasPins) return true;
+      const locations = locationsOf(i);
       // Sem pin (slot ⚠️): só aparece filtrando pelo grupo dele — na
       // lista da região ele inflava a contagem sem pin no mapa.
-      if (!i.area) return group === i.group && group !== "todos";
-      return i.area === area;
+      if (locations.length === 0) return group === i.group && group !== "todos";
+      // Item multi-lugar aparece na lista de cada região onde tem lugar.
+      return locations.some((l) => l.area === area);
     });
     // Item em foco sempre tem linha na lista (voltar pousa nela).
     if (selectedId && !list.some((i) => i.id === selectedId)) {
@@ -3611,22 +4039,60 @@ function CatalogSection({
   const pins = useMemo<PinEntry[]>(() => {
     const out: PinEntry[] = [];
     visible
-      .filter((i) => i.area === area && i.x != null && i.y != null)
+      .filter((i) => locationsOf(i).some((l) => l.area === area))
       .forEach((item, idx) => {
-        out.push({
-          key: item.id, id: item.id, x: item.x!, y: item.y!,
-          label: String(idx + 1), title: item.title, place: item.group,
-          color: layer.color, state: stateOf(item.id),
-          zone: item.pinKind === "zona",
+        const locations = locationsOf(item);
+        locations.forEach((loc, index) => {
+          if (loc.area !== area) return;
+          out.push({
+            key:
+              locations.length > 1
+                ? placeProgressId(item.id, index)
+                : item.id,
+            id: item.id, x: loc.x, y: loc.y,
+            label:
+              locations.length > 1
+                ? `${idx + 1}${placeLetter(index)}`
+                : String(idx + 1),
+            title: item.title,
+            place: locations.length > 1 ? `${item.group} · ${loc.name}` : item.group,
+            color: layer.color,
+            state:
+              stateOf(item.id) === "perdi"
+                ? "perdi"
+                : placeStateOf(item.id, index),
+            zone: item.pinKind === "zona",
+            subIndex: index,
+            subCount: locations.length,
+            placeName: loc.name,
+            approx: loc.approx,
+          });
         });
       });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, area, layer, stateOf]);
-  const pinLabel = useMemo(() => new Map(pins.map((p) => [p.id, p.label])), [pins]);
+  }, [visible, area, layer, stateOf, placeStateOf]);
+  const pinLabel = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const pin of pins) {
+      if (!map.has(pin.id)) map.set(pin.id, pin.label);
+    }
+    return map;
+  }, [pins]);
 
   const selected = unlocked.find((i) => i.id === selectedId) ?? null;
-  const selectedPinned = Boolean(selected?.area && selected.x != null);
+  const selectedLocations = selected ? locationsOf(selected) : [];
+  const selectedPlaceIndex = selected
+    ? (selectedPlace != null &&
+      selectedPlace < selectedLocations.length
+        ? selectedPlace
+        : Math.max(
+            0,
+            selectedLocations.findIndex((l) => l.area === area),
+          ))
+    : 0;
+  const selectedLoc = selectedLocations[selectedPlaceIndex];
+  const selectedPinned = selectedLocations.some((l) => l.area === area);
   const focusIndex = visible.findIndex((i) => i.id === selectedId);
   const guidePrev = focusIndex > 0 ? visible[focusIndex - 1] : undefined;
   const guideNext =
@@ -3640,7 +4106,7 @@ function CatalogSection({
   const routePool = useMemo(() => {
     const q = query.trim().toLowerCase();
     return unlocked.filter((i) => {
-      if (!i.area || i.x == null || stateOf(i.id) !== "pendente") return false;
+      if (locationsOf(i).length === 0 || stateOf(i.id) !== "pendente") return false;
       if (group !== "todos" && i.group !== group) return false;
       if (stateFilter === "feito" || stateFilter === "perdi") return false;
       if (q.length >= 2) return matchesSearch(i, q);
@@ -3650,21 +4116,42 @@ function CatalogSection({
   }, [unlocked, query, group, stateFilter, stateOf]);
 
   const nearest = useMemo(() => {
-    if (!selected?.area || selected.x == null || selected.y == null) return null;
-    const here = { x: selected.x, y: selected.y };
+    if (!selected || !selectedLoc || selectedLoc.area !== area) return null;
+    const here = { x: selectedLoc.x, y: selectedLoc.y };
     const candidates = routePool.filter((i) => i.id !== selected.id);
-    let best: { item: CatalogItem; dist: number } | null = null;
+    let best: {
+      item: CatalogItem;
+      placeIndex: number;
+      dist: number;
+    } | null = null;
     for (const item of candidates) {
-      if (item.area !== area || item.x == null || item.y == null) continue;
-      const dist = pinDistancePct(area, here, { x: item.x, y: item.y });
-      if (!best || dist < best.dist) best = { item, dist };
+      // Rota mira o sub-pin pendente mais próximo do lugar atual.
+      locationsOf(item).forEach((loc, index) => {
+        if (loc.area !== area) return;
+        if (!placeNeeded(item.id, index)) return;
+        const dist = pinDistancePct(area, here, loc);
+        if (!best || dist < best.dist) best = { item, placeIndex: index, dist };
+      });
     }
-    if (best) return { ...best, cross: false as const };
-    const cross = candidates.filter((i) => i.area !== area);
+    const bestFound = best as {
+      item: CatalogItem;
+      placeIndex: number;
+      dist: number;
+    } | null;
+    if (bestFound) return { ...bestFound, cross: false as const };
+    const cross = candidates.filter((i) =>
+      locationsOf(i).some(
+        (loc, index) => loc.area !== area && placeNeeded(i.id, index),
+      ),
+    );
     if (cross.length === 0) return null;
     const counts = new Map<MapArea, number>();
     for (const item of cross) {
-      if (item.area) counts.set(item.area, (counts.get(item.area) ?? 0) + 1);
+      locationsOf(item).forEach((loc, index) => {
+        if (loc.area !== area && placeNeeded(item.id, index)) {
+          counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
+        }
+      });
     }
     let targetArea: MapArea | null = null;
     let targetCount = -1;
@@ -3673,10 +4160,20 @@ function CatalogSection({
       if (c > targetCount) { targetArea = a; targetCount = c; }
     }
     if (!targetArea) return null;
-    const item = cross.find((i) => i.area === targetArea);
-    if (!item) return null;
-    return { item, dist: null, cross: true as const, pendingThere: targetCount };
-  }, [selected, area, routePool]);
+    let found: { item: CatalogItem; placeIndex: number } | null = null;
+    for (const item of cross) {
+      const index = locationsOf(item).findIndex(
+        (loc, i) => loc.area === targetArea && placeNeeded(item.id, i),
+      );
+      if (index >= 0) {
+        found = { item, placeIndex: index };
+        break;
+      }
+    }
+    if (!found) return null;
+    return { ...found, dist: null, cross: true as const, pendingThere: targetCount };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, selectedLoc, area, routePool, placeStateOf]);
 
   function resetRoute() {
     setPendingCross(null);
@@ -3690,26 +4187,54 @@ function CatalogSection({
     // Volta para a LINHA tocada na lista, não para o topo do mapa.
     if (itemId) scrollToAnchor(`row-cat-${itemId}`);
   }
-  function pick(item: CatalogItem, opts?: { keepZoom?: boolean }) {
+  function pick(
+    item: CatalogItem,
+    opts?: { keepZoom?: boolean; placeIndex?: number },
+  ) {
     const keepZoom = opts?.keepZoom ?? (selectedId !== null && selectedId !== item.id);
+    const locations = locationsOf(item);
+    const placeIndex =
+      opts?.placeIndex ??
+      Math.max(0, locations.findIndex((l) => l.area === area));
+    const loc = locations[placeIndex];
     setFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
     setSelectedId(item.id);
-    if (item.area && item.area !== area) setArea(item.area);
-    if (item.area) {
+    setSelectedPlace(locations.length > 1 ? placeIndex : null);
+    if (loc && loc.area !== area) setArea(loc.area);
+    if (loc) {
       requestAnimationFrame(() =>
         mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
       );
     }
   }
-  function navigate(item: CatalogItem, kind: PendingCrossRegion["kind"]) {
-    if (item.area && item.area !== area) {
-      setPendingCross({ itemId: item.id, targetArea: item.area, place: item.where, kind });
+  function navigate(
+    item: CatalogItem,
+    kind: PendingCrossRegion["kind"],
+    placeIndex?: number,
+  ) {
+    const locations = locationsOf(item);
+    const idx =
+      placeIndex ??
+      Math.max(0, locations.findIndex((l) => l.area === area));
+    const loc = locations[idx];
+    if (loc && loc.area !== area) {
+      setPendingCross({
+        itemId: item.id,
+        targetArea: loc.area,
+        place: loc.name,
+        kind,
+        placeIndex: idx,
+      });
       return;
     }
     setPendingCross(null);
     if (kind === "prev") setHistory((h) => h.slice(0, -1));
-    else if (selected) setHistory((h) => [...h, { id: selected.id, area }]);
-    pick(item, { keepZoom: true });
+    else if (selected)
+      setHistory((h) => [
+        ...h,
+        { id: selected.id, area, placeIndex: selectedPlaceIndex },
+      ]);
+    pick(item, { keepZoom: true, placeIndex: idx });
   }
   function confirmCross() {
     const pending = pendingCross;
@@ -3718,36 +4243,87 @@ function CatalogSection({
     setPendingCross(null);
     if (!item) return;
     if (pending.kind === "prev") setHistory((h) => h.slice(0, -1));
-    else if (selected) setHistory((h) => [...h, { id: selected.id, area }]);
-    pick(item, { keepZoom: true });
+    else if (selected)
+      setHistory((h) => [
+        ...h,
+        { id: selected.id, area, placeIndex: selectedPlaceIndex },
+      ]);
+    pick(item, { keepZoom: true, placeIndex: pending.placeIndex });
   }
   const historyPrev = history[history.length - 1];
   const hasPrev = routeMode === "proximidade" ? Boolean(historyPrev) : Boolean(guidePrev);
   const hasNext = routeMode === "proximidade" ? Boolean(nearest) : Boolean(guideNext);
   const advanceTarget =
-    routeMode === "proximidade" ? nearest?.item : guideNextPending;
+    routeMode === "proximidade"
+      ? nearest
+        ? { item: nearest.item, placeIndex: nearest.placeIndex }
+        : undefined
+      : guideNextPending
+        ? {
+            item: guideNextPending,
+            placeIndex: (() => {
+              const locations = locationsOf(guideNextPending);
+              const inArea = locations.findIndex(
+                (loc, i) =>
+                  loc.area === area && placeNeeded(guideNextPending.id, i),
+              );
+              if (inArea >= 0) return inArea;
+              const any = locations.findIndex((_loc, i) =>
+                placeNeeded(guideNextPending.id, i),
+              );
+              return any >= 0 ? any : 0;
+            })(),
+          }
+        : undefined;
 
   function prevAction() {
     if (routeMode === "proximidade") {
       if (!historyPrev) return;
       const item = unlocked.find((i) => i.id === historyPrev.id);
-      if (item) navigate(item, "prev");
+      if (item) navigate(item, "prev", historyPrev.placeIndex);
       return;
     }
     if (guidePrev) navigate(guidePrev, "prev");
   }
   function nextAction() {
     if (routeMode === "proximidade") {
-      if (nearest) navigate(nearest.item, "next");
+      if (nearest) navigate(nearest.item, "next", nearest.placeIndex);
       return;
     }
     if (guideNext) navigate(guideNext, "next");
   }
   function doneAndAdvance(item: CatalogItem) {
     const target = advanceTarget;
-    onSetState(item.id, "feito", () => {
-      if (target) navigate(target, "done-next");
-    });
+    const locations = locationsOf(item);
+    const current = selectedPlaceIndex;
+    const nextPlace = nextNeededPlace(item.id, current);
+    const advance = () => {
+      setUndoToast({
+        id: Date.now(),
+        label:
+          locations.length > 1
+            ? `Feito: ${item.title} — local ${current + 1} de ${locations.length}`
+            : `Feito: ${item.title}`,
+        undo: () => {
+          if (locations.length > 1) {
+            onSetPlaceState(item.id, current, "pendente");
+          } else {
+            onSetState(item.id, "pendente");
+          }
+          pick(item, { keepZoom: true, placeIndex: current });
+        },
+      });
+      if (nextPlace >= 0) {
+        pick(item, { keepZoom: true, placeIndex: nextPlace });
+      } else if (target) {
+        navigate(target.item, "done-next", target.placeIndex);
+      }
+    };
+    if (locations.length > 1) {
+      onSetPlaceState(item.id, current, "feito", advance);
+    } else {
+      onSetState(item.id, "feito", advance);
+    }
   }
   function changeLayer(key: CatalogLayer) {
     setLayerKey(key);
@@ -3772,11 +4348,25 @@ function CatalogSection({
   }
 
   const st = selected ? stateOf(selected.id) : "pendente";
+  const totalPlaces = selectedLocations.length;
+  const donePlaces = selected ? placesDoneOf(selected.id) : 0;
   // Item de referência (loja de armas): sem checklist, só mapa e ficha.
   const selectedIsReference = selected?.countsForGoal === false;
 
   return (
     <div>
+      {undoToast && (
+        <UndoToast
+          key={undoToast.id}
+          label={undoToast.label}
+          onUndo={() => {
+            const undo = undoToast.undo;
+            setUndoToast(null);
+            undo();
+          }}
+          onClose={() => setUndoToast(null)}
+        />
+      )}
       <section aria-label={title}>
         <h2 className="text-2xl font-black">{title}</h2>
         <MobileFold label="Sobre esta seção" className="mt-1">
@@ -3975,13 +4565,23 @@ function CatalogSection({
                   area={area}
                   pins={pins}
                   selectedId={selectedPinned ? selectedId : null}
+                  selectedKey={
+                    selected && selectedLocations.length > 1
+                      ? placeProgressId(selected.id, selectedPlaceIndex)
+                      : null
+                  }
                   focusNonce={focus.nonce}
                   focusZoom={focus.zoom}
                   onExitFocus={exitFocus}
                   smallPins
-                  onPick={(id) => {
+                  onPick={(id, key) => {
                     const item = unlocked.find((i) => i.id === id);
-                    if (item) { resetRoute(); pick(item); }
+                    if (!item) return;
+                    resetRoute();
+                    const placeIndex = parsePlaceKey(key ?? null, id);
+                    pick(item, {
+                      placeIndex: placeIndex ?? undefined,
+                    });
                   }}
                 />
                 {!selectedPinned && (
@@ -4008,10 +4608,45 @@ function CatalogSection({
           {selected && selectedPinned && (
             <FocusBar
               title={selected.title}
-              summary={selected.where}
+              summary={
+                selectedLocations.length > 1 && selectedLoc
+                  ? `Local ${selectedPlaceIndex + 1} de ${selectedLocations.length} — ${selectedLoc.name}: ${selectedLoc.task}`
+                  : selected.where
+              }
               context={
-                selected.area && selected.x != null && selected.y != null
-                  ? placeContext(selected.area, selected.x, selected.y, selected.title)
+                selectedLoc
+                  ? placeContext(
+                      selectedLoc.area,
+                      selectedLoc.x,
+                      selectedLoc.y,
+                      selectedLoc.name,
+                    )
+                  : undefined
+              }
+              placeNav={
+                selectedLocations.length > 1 && selectedLoc
+                  ? {
+                      index: selectedPlaceIndex,
+                      total: selectedLocations.length,
+                      name: selectedLoc.name,
+                      doneCount: donePlaces,
+                      onPrev:
+                        selectedPlaceIndex > 0
+                          ? () =>
+                              pick(selected, {
+                                keepZoom: true,
+                                placeIndex: selectedPlaceIndex - 1,
+                              })
+                          : undefined,
+                      onNext:
+                        selectedPlaceIndex < selectedLocations.length - 1
+                          ? () =>
+                              pick(selected, {
+                                keepZoom: true,
+                                placeIndex: selectedPlaceIndex + 1,
+                              })
+                          : undefined,
+                    }
                   : undefined
               }
               index={focusIndex}
@@ -4026,8 +4661,8 @@ function CatalogSection({
                 routeMode === "proximidade"
                   ? nearest
                     ? nearest.cross
-                      ? `Sem pendentes deste filtro em ${AREAS[area].label}. Próximo destino sugerido: ${nearest.item.title} em ${nearest.item.area ? AREAS[nearest.item.area].label : ""} (${nearest.pendingThere} pendentes do filtro lá) — trocar de mapa só com a sua confirmação.`
-                      : `Próximo pendente mais perto: ${nearest.item.title} · ${formatPinDistance(nearest.dist)} (aproximado, entre pins).`
+                      ? `Sem pendentes deste filtro em ${AREAS[area].label}. Próximo destino sugerido: ${nearest.item.title} em ${AREAS[locationsOf(nearest.item)[nearest.placeIndex]?.area ?? area].label} (${nearest.pendingThere} lugares pendentes do filtro lá) — trocar de mapa só com a tua confirmação.`
+                      : `Próximo pendente mais perto: ${nearest.item.title}${locationsOf(nearest.item).length > 1 ? ` · local ${nearest.placeIndex + 1} (${locationsOf(nearest.item)[nearest.placeIndex]?.name ?? ""})` : ""} · ${formatPinDistance(nearest.dist)} (aproximado, entre pins).`
                     : "Sem outro pendente neste filtro — rota esgotada."
                   : "Avanço pela ordem da lista filtrada (ordem do guia)."
               }
@@ -4042,16 +4677,38 @@ function CatalogSection({
                   : undefined
               }
               doneLabel={
-                !selectedIsReference && st === "pendente"
+                !selectedIsReference &&
+                st === "pendente" &&
+                placeStateOf(selected.id, selectedPlaceIndex) !== "feito"
                   ? advanceTarget
                     ? "Feito — próximo pendente"
                     : "Marcar como feito"
                   : undefined
               }
               onDone={
-                !selectedIsReference && st === "pendente"
+                !selectedIsReference &&
+                st === "pendente" &&
+                placeStateOf(selected.id, selectedPlaceIndex) !== "feito"
                   ? () => doneAndAdvance(selected)
                   : undefined
+              }
+              onUnmark={
+                !selectedIsReference &&
+                placeStateOf(selected.id, selectedPlaceIndex) === "feito"
+                  ? () =>
+                      selectedLocations.length > 1
+                        ? onSetPlaceState(
+                            selected.id,
+                            selectedPlaceIndex,
+                            "pendente",
+                          )
+                        : onSetState(selected.id, "pendente")
+                  : undefined
+              }
+              unmarkLabel={
+                selectedLocations.length > 1
+                  ? "Desmarcar este lugar"
+                  : "Desmarcar como feito"
               }
               doneDisabled={isSaving(selected.id)}
               statusText={
@@ -4061,7 +4718,9 @@ function CatalogSection({
                     ? "Já marcado como feito"
                     : st === "perdi"
                       ? "Marcado como perdido"
-                      : undefined
+                      : totalPlaces > 1 && donePlaces > 0
+                        ? `${donePlaces} de ${totalPlaces} lugares feitos`
+                        : undefined
               }
             />
           )}
@@ -4138,6 +4797,23 @@ function CatalogSection({
                     {selected.linkLabel} →
                   </button>
                 )}
+              <PlacesList
+                locations={selectedLocations}
+                currentIndex={selectedPlaceIndex}
+                stateOfPlace={(i) => placeStateOf(selected.id, i)}
+                onPick={(i) => {
+                  resetRoute();
+                  pick(selected, { keepZoom: true, placeIndex: i });
+                }}
+                onTogglePlace={(i, checked) =>
+                  onSetPlaceState(
+                    selected.id,
+                    i,
+                    checked ? "feito" : "pendente",
+                  )
+                }
+                isSavingPlace={() => isSaving(selected.id)}
+              />
               {selected.subitems && selected.subitems.length > 0 && (
                 <fieldset className="mt-4">
                   <legend className="text-sm font-extrabold">
@@ -4180,7 +4856,15 @@ function CatalogSection({
                   }`}
                 >
                   <Check className="h-4 w-4" aria-hidden />
-                  {st === "feito" ? "Feito — desmarcar" : "Marcar como feito"}
+                  {st === "feito"
+            ? totalPlaces > 1
+              ? "Todos os lugares feitos — desmarcar"
+              : "Feito — desmarcar"
+            : totalPlaces > 1
+              ? donePlaces > 0
+                ? `Marcar todos os lugares (${donePlaces}/${totalPlaces})`
+                : `Marcar todos os ${totalPlaces} lugares`
+              : "Marcar como feito"}
                 </button>
                 <button
                   type="button"
@@ -4219,10 +4903,12 @@ function CatalogSection({
                   if (q.length >= 2 && hasPins) {
                     const counts = new Map<MapArea, number>();
                     for (const i of unlocked) {
-                      if (!i.area || !matchesSearch(i, q)) continue;
+                      if (!matchesSearch(i, q)) continue;
                       if (group !== "todos" && i.group !== group) continue;
                       if (stateFilter !== "todos" && stateOf(i.id) !== stateFilter) continue;
-                      counts.set(i.area, (counts.get(i.area) ?? 0) + 1);
+                      for (const loc of locationsOf(i)) {
+                        counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
+                      }
                     }
                     if ((counts.get(area) ?? 0) === 0 && counts.size > 0) {
                       let best: MapArea = area;
@@ -4309,7 +4995,11 @@ function CatalogSection({
                       {item.countsForGoal !== false && (
                       <label
                         className="flex cursor-pointer items-center px-3"
-                        aria-label={`Marcar ${item.title} como feito`}
+                        aria-label={
+                          itemState === "feito"
+                            ? `Desmarcar ${item.title}`
+                            : `Marcar ${item.title} como feito`
+                        }
                       >
                         <input
                           type="checkbox"
@@ -4361,6 +5051,11 @@ function CatalogSection({
                             }`}
                           >
                             {item.title}
+                            <PlacesBadge
+                              done={placesDoneOf(item.id)}
+                              total={locationsOf(item).length}
+                              complete={itemState === "feito"}
+                            />
                           </span>
                           <span className="block break-words text-sm leading-snug text-[var(--dim)]">
                             {item.group}
@@ -4465,9 +5160,7 @@ function SavingsTracker({ onNavigateTab }: { onNavigateTab: (tab: Tab) => void }
         <label className="flex min-w-52 flex-1 flex-col gap-1 text-sm font-bold text-[var(--dim)]">
           Atualizar saldo (US$)
           <input
-            min={0}
-            max={100000000}
-            step={1}
+            min={0} max={100000000} step={1}
             type="number"
             inputMode="numeric"
             value={draft}
@@ -4563,11 +5256,11 @@ export function App() {
   const [tudoPendingCross, setTudoPendingCross] =
     useState<PendingCrossRegion | null>(null);
   const [tudoRouteHistory, setTudoRouteHistory] = useState<
-    Array<{ id: string; area: MapArea }>
+    Array<{ id: string; area: MapArea; key?: string }>
   >([]);
   const [tudoListLimit, setTudoListLimit] = useState(80);
   const [playerChapter, setPlayerChapter] = useState<number>(
-    PERSISTED.playerChapter ?? PERSISTED.currentMission?.chapter ?? 1,
+    PERSISTED.playerChapter ?? PERSISTED.currentMission?.chapter ?? 3,
   );
   const [currentMission, setCurrentMission] = useState<{
     chapter: number;
@@ -4626,6 +5319,19 @@ export function App() {
     return null;
   });
   const [notice, setNotice] = useState("");
+  // Desfazer imediato após marcar feito e avançar (8 segundos).
+  const [undoToast, setUndoToast] = useState<{
+    id: number;
+    label: string;
+    undo: () => void;
+  } | null>(null);
+  useEffect(() => {
+    if (!undoToast) return;
+    const timer = window.setTimeout(() => setUndoToast(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [undoToast]);
+  const showUndo = (label: string, undo: () => void) =>
+    setUndoToast({ id: Date.now(), label, undo });
   const [spoilers, setSpoilers] = useState<Set<string>>(new Set());
   const [colType, setColType] = useState<CollectibleType>(
     PERSISTED.colType &&
@@ -4646,6 +5352,8 @@ export function App() {
   const [colSelectedId, setColSelectedId] = useState<string | null>(
     PERSISTED.colSelectedId ?? null,
   );
+  // Sub-pin em foco do colecionável multi-lugar (chave item+lugar).
+  const [colPinKey, setColPinKey] = useState<string | null>(null);
   // Modo foco: nonce recentraliza a cada seleção; zoom=false mantém o
   // nível atual ao navegar anterior/próximo ou avançar após marcar feito.
   const [mapFocus, setMapFocus] = useState({ nonce: 0, zoom: true });
@@ -4655,7 +5363,9 @@ export function App() {
   // de região na navegação automática nunca é silenciosa: vira confirmação.
   const [colRouteMode, setColRouteMode] = useState<RouteMode>(PERSISTED.colRouteMode ?? "proximidade");
   const [colPendingCross, setColPendingCross] = useState<PendingCrossRegion | null>(null);
-  const [colRouteHistory, setColRouteHistory] = useState<Array<{ id: string; area: MapArea }>>([]);
+  const [colRouteHistory, setColRouteHistory] = useState<
+    Array<{ id: string; area: MapArea; placeIndex?: number }>
+  >([]);
   const colMapRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   // Navegação mobile: menu "Mais", busca global em tela cheia e pilha de
@@ -5064,15 +5774,121 @@ export function App() {
     return ids;
   }, [progress.data, doneIds]);
 
+  // Check por lugar (item multi-lugar): cada lugar tem estado próprio
+  // salvo na chave item+lugar (placeProgressId); o item só conta como
+  // concluído com TODOS os lugares marcados — denominadores não mudam.
+  // Migração: item marcado como feito antes dos sub-pins (só a linha do
+  // item existe) mantém todos os lugares marcados; ao desmarcar um
+  // lugar, os outros são materializados como feitos para não perder
+  // progresso. Item de um lugar só continua exatamente como antes.
+  const touchedIds = useMemo(
+    () => new Set(progress.data?.touchedIds ?? []),
+    [progress.data],
+  );
+  const placeStateOf = (id: string, index: number): ItemState => {
+    if (locationCount(id) <= 1) {
+      return doneIds.has(id) ? "feito" : lostIds.has(id) ? "perdi" : "pendente";
+    }
+    const key = placeProgressId(id, index);
+    if (doneIds.has(key)) return "feito";
+    if (lostIds.has(key)) return "perdi";
+    if (touchedIds.has(key)) return "pendente";
+    // Sem linha própria: herda o estado do item (migração).
+    return doneIds.has(id) ? "feito" : "pendente";
+  };
+  const placesDoneOf = (id: string): number => {
+    const total = locationCount(id);
+    let n = 0;
+    for (let i = 0; i < total; i++) {
+      if (placeStateOf(id, i) === "feito") n += 1;
+    }
+    return n;
+  };
+  const placeDoneArray = (id: string): boolean[] =>
+    Array.from({ length: locationCount(id) }, (_, i) =>
+      placeStateOf(id, i) === "feito",
+    );
+  // Lugar que ainda falta de verdade (cópia alternativa já satisfeita
+  // por outra cópia não é pendência nem destino de rota).
+  const placeNeeded = (id: string, index: number): boolean =>
+    placeStateOf(id, index) === "pendente" &&
+    placeStillNeeded(id, index, placeDoneArray(id));
+  // Próximo lugar pendente do item depois de marcar o atual (cópia
+  // alternativa satisfeita não avança para a outra cópia).
+  const nextNeededPlace = (id: string, current: number): number => {
+    const done = placeDoneArray(id);
+    done[current] = true;
+    if (placesComplete(id, done)) return -1;
+    return done.findIndex(
+      (d, i) => i !== current && !d && placeStillNeeded(id, i, done),
+    );
+  };
+  const stateOf = (id: string): ItemState => {
+    const total = locationCount(id);
+    if (total > 1) {
+      if (placesComplete(id, placeDoneArray(id))) return "feito";
+      if (lostIds.has(id)) return "perdi";
+      return "pendente";
+    }
+    return doneIds.has(id) ? "feito" : lostIds.has(id) ? "perdi" : "pendente";
+  };
+
   const setState = useMutation({
-    mutationFn: async (args: { itemId: string; state: ItemState }) => {
-      // Cadeia 1010 grava item + passo da ordem juntos (ver chain1010Writes).
-      let last = await api.setState(args);
-      for (const write of chain1010Writes(args.itemId, args.state, doneIds)) {
-        if (write.itemId === args.itemId && write.state === args.state) continue;
+    mutationFn: async (args: {
+      itemId: string;
+      state: ItemState;
+      // Escrita de um lugar específico do item multi-lugar.
+      placeIndex?: number;
+    }) => {
+      const total = locationCount(args.itemId);
+      const writes: Array<{ itemId: string; state: ItemState }> = [];
+      if (total > 1 && args.placeIndex != null) {
+        const idx = args.placeIndex;
+        // Materializa os outros lugares herdados do item feito antes
+        // de mexer neste, para o progresso antigo não se perder.
+        for (let i = 0; i < total; i++) {
+          if (i === idx) continue;
+          const key = placeProgressId(args.itemId, i);
+          if (!touchedIds.has(key) && doneIds.has(args.itemId)) {
+            writes.push({ itemId: key, state: "feito" });
+          }
+        }
+        writes.push({
+          itemId: placeProgressId(args.itemId, idx),
+          state: args.state,
+        });
+        const doneAfter = placeDoneArray(args.itemId);
+        doneAfter[idx] = args.state === "feito";
+        if (placesComplete(args.itemId, doneAfter)) {
+          writes.push({ itemId: args.itemId, state: "feito" });
+        } else if (doneIds.has(args.itemId) || lostIds.has(args.itemId)) {
+          // Sai do feito/perdi do item: vira parcial pendente.
+          writes.push({ itemId: args.itemId, state: "pendente" });
+        }
+      } else if (total > 1 && args.state !== "perdi") {
+        // Checkbox do item inteiro: marca/desmarca todos os lugares.
+        writes.push({ itemId: args.itemId, state: args.state });
+        for (let i = 0; i < total; i++) {
+          writes.push({
+            itemId: placeProgressId(args.itemId, i),
+            state: args.state,
+          });
+        }
+      } else {
+        writes.push({ itemId: args.itemId, state: args.state });
+      }
+      let last: { itemId: string; state: ItemState } | undefined;
+      for (const write of writes) {
         last = await api.setState(write);
       }
-      return last;
+      // Cadeia 1010 grava item + passo da ordem juntos (ver chain1010Writes).
+      if (args.placeIndex == null) {
+        for (const write of chain1010Writes(args.itemId, args.state, doneIds)) {
+          if (write.itemId === args.itemId && write.state === args.state) continue;
+          last = await api.setState(write);
+        }
+      }
+      return last ?? { itemId: args.itemId, state: args.state };
     },
     onSuccess: () => setNotice(""),
     onError: () => setNotice("Não consegui salvar agora. Tenta de novo."),
@@ -5084,9 +5900,12 @@ export function App() {
     state: ItemState,
     onSuccess?: () => void,
   ) => setState.mutate({ itemId, state }, { onSuccess });
-
-  const stateOf = (id: string): ItemState =>
-    doneIds.has(id) ? "feito" : lostIds.has(id) ? "perdi" : "pendente";
+  const catalogSetPlaceState = (
+    itemId: string,
+    placeIndex: number,
+    state: ItemState,
+    onSuccess?: () => void,
+  ) => setState.mutate({ itemId, state, placeIndex }, { onSuccess });
 
   // Só o controle do item sendo salvo fica desabilitado; o resto do
   // checklist continua clicável durante a gravação.
@@ -5094,8 +5913,8 @@ export function App() {
     setState.isPending && setState.variables?.itemId === id;
 
   const totals = useMemo(() => {
-    const done = ITEMS.filter((i) => doneIds.has(i.id)).length;
-    const lost = ITEMS.filter((i) => lostIds.has(i.id)).length;
+    const done = ITEMS.filter((i) => stateOf(i.id) === "feito").length;
+    const lost = ITEMS.filter((i) => stateOf(i.id) === "perdi").length;
     const base = ITEMS.length - lost;
     return { done, lost, total: ITEMS.length, pct: base ? Math.round((done / base) * 100) : 0 };
   }, [doneIds, lostIds]);
@@ -5105,8 +5924,8 @@ export function App() {
     for (const a of MAP_AREAS) {
       const items = ITEMS.filter((i) => i.area === a);
       out[a] = {
-        done: items.filter((i) => doneIds.has(i.id)).length,
-        lost: items.filter((i) => lostIds.has(i.id)).length,
+        done: items.filter((i) => stateOf(i.id) === "feito").length,
+        lost: items.filter((i) => stateOf(i.id) === "perdi").length,
         total: items.length,
       };
     }
@@ -5117,9 +5936,9 @@ export function App() {
   const visible = useMemo(
     () =>
       areaItems.filter((i) => {
-        if (stateFilter === "feito" && !doneIds.has(i.id)) return false;
-        if (stateFilter === "perdi" && !lostIds.has(i.id)) return false;
-        if (stateFilter === "pendente" && (doneIds.has(i.id) || lostIds.has(i.id))) return false;
+        if (stateFilter === "feito" && stateOf(i.id) !== "feito") return false;
+        if (stateFilter === "perdi" && stateOf(i.id) !== "perdi") return false;
+        if (stateFilter === "pendente" && stateOf(i.id) !== "pendente") return false;
         if (
           stateFilter !== "todos" &&
           stateFilter !== "feito" &&
@@ -5142,30 +5961,96 @@ export function App() {
   );
 
 
+  // Pins da camada Segredos na região: todos os lugares (sub-pins) dos
+  // itens que casam com os filtros, inclusive lugares de itens cuja
+  // região "de casa" é outra (ex.: bunker do Russo em Sharktooth
+  // aparece no mapa de Key Lento). Estado do selo = estado do lugar.
   const secretPins = useMemo<PinEntry[]>(() => {
     const out: PinEntry[] = [];
-    for (const item of visible) {
-      if (item.pin <= 0) continue;
-      out.push({
-        key: item.id, id: item.id, x: item.x, y: item.y,
-        label: MAIN_PIN_LABEL[item.id] ?? String(item.pin),
-        title: item.title, place: MAIN_PIN_PLACE[item.id] ?? "",
-        color: STATUS_COLOR[item.status], state: stateOf(item.id),
-      });
-      for (const extra of EXTRA_PINS[item.id] ?? []) {
+    const mq = normalizeText(mapQuery.trim());
+    for (const item of ITEMS) {
+      if (item.area === "capitulo-3") continue;
+      if (stateFilter === "feito" && stateOf(item.id) !== "feito") continue;
+      if (stateFilter === "perdi" && stateOf(item.id) !== "perdi") continue;
+      if (stateFilter === "pendente" && stateOf(item.id) !== "pendente") continue;
+      if (
+        stateFilter !== "todos" &&
+        stateFilter !== "feito" &&
+        stateFilter !== "perdi" &&
+        stateFilter !== "pendente" &&
+        item.status !== stateFilter
+      )
+        continue;
+      if (category !== "todas" && item.category !== category) continue;
+      if (mq.length >= 2) {
+        const hay = normalizeText(
+          `${item.title} ${item.where} ${item.category} ${item.reward}`,
+        );
+        if (!mq.split(/\s+/).every((w) => hay.includes(w))) continue;
+      }
+      const locations = secretLocations(item);
+      locations.forEach((loc, index) => {
+        if (loc.area !== area) return;
         out.push({
-          key: `${item.id}-${extra.label}`, id: item.id, x: extra.x, y: extra.y,
-          label: extra.label, title: item.title, place: extra.place,
-          color: STATUS_COLOR[item.status], state: stateOf(item.id),
+          key: locations.length > 1 ? placeProgressId(item.id, index) : item.id,
+          id: item.id, x: loc.x, y: loc.y,
+          label:
+            locations.length > 1
+              ? `${item.pin}${placeLetter(index)}`
+              : String(item.pin),
+          title: item.title, place: loc.name,
+          color: STATUS_COLOR[item.status],
+          state: placeStateOf(item.id, index),
+          subIndex: index,
+          subCount: locations.length,
+          placeName: loc.name,
+          approx: loc.approx,
+        });
+      });
+    }
+    // Item em foco sempre tem os sub-pins da região, mesmo se marcar
+    // feito o tirar do filtro de pendentes no meio da navegação.
+    if (selectedId && !out.some((pin) => pin.id === selectedId)) {
+      const item = ITEMS.find((i) => i.id === selectedId);
+      if (item) {
+        const locations = secretLocations(item);
+        locations.forEach((loc, index) => {
+          if (loc.area !== area) return;
+          out.push({
+            key: locations.length > 1 ? placeProgressId(item.id, index) : item.id,
+            id: item.id, x: loc.x, y: loc.y,
+            label:
+              locations.length > 1
+                ? `${item.pin}${placeLetter(index)}`
+                : String(item.pin),
+            title: item.title, place: loc.name,
+            color: STATUS_COLOR[item.status],
+            state: placeStateOf(item.id, index),
+            subIndex: index,
+            subCount: locations.length,
+            placeName: loc.name,
+            approx: loc.approx,
+          });
         });
       }
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, doneIds, lostIds]);
+  }, [area, stateFilter, category, mapQuery, selectedId, doneIds, lostIds, touchedIds]);
 
-  // Navegação do modo foco (segredos): ordem da lista filtrada atual.
-  const secretFocusList = useMemo(() => visible.filter((i) => i.pin > 0), [visible]);
+  // Navegação do modo foco (segredos): itens com pin na região atual,
+  // na ordem do catálogo de segredos.
+  const secretFocusList = useMemo(() => {
+    const seen = new Set<string>();
+    const list: Item[] = [];
+    for (const pin of secretPins) {
+      if (seen.has(pin.id)) continue;
+      seen.add(pin.id);
+      const item = ITEMS.find((i) => i.id === pin.id);
+      if (item) list.push(item);
+    }
+    return list;
+  }, [secretPins]);
   const secretFocusIndex = secretFocusList.findIndex((i) => i.id === selectedId);
   const secretPrev = secretFocusIndex > 0 ? secretFocusList[secretFocusIndex - 1] : undefined;
   const secretNext =
@@ -5186,97 +6071,149 @@ export function App() {
      que a aba de origem mostra sem filtros. ---- */
   const allTudoEntries = useMemo<TudoEntry[]>(() => {
     const out: TudoEntry[] = [];
+    // Item multi-lugar: uma entrada por lugar (sub-pin com letra), em
+    // todas as fontes. Número-base = posição do item na camada/região;
+    // a letra é a posição global do lugar no item.
     for (const item of ITEMS) {
       if (item.pin <= 0 || item.area === "capitulo-3") continue;
-      out.push({
-        key: `seg-${item.id}`,
-        id: item.id,
-        kind: "segredo",
-        group: "segredos",
-        title: item.title,
-        where: item.where,
-        sub: `Segredos · ${item.category}`,
-        area: item.area,
-        x: item.x,
-        y: item.y,
-        label: MAIN_PIN_LABEL[item.id] ?? String(item.pin),
-        detail: `O que fazer: ${item.how}\nRecompensa: ${item.reward}`,
-      });
-      for (const extra of EXTRA_PINS[item.id] ?? []) {
+      const locations = secretLocations(item);
+      locations.forEach((loc, index) => {
         out.push({
-          key: `seg-${item.id}-${extra.label}`,
+          key: `seg-${item.id}-loc-${index + 1}`,
           id: item.id,
           kind: "segredo",
           group: "segredos",
           title: item.title,
-          where: `${extra.place} — ${item.where}`,
-          sub: `Segredos · ${item.category} · pin alternativo`,
-          area: item.area,
-          x: extra.x,
-          y: extra.y,
-          label: extra.label,
+          where:
+            locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
+          sub: `Segredos · ${item.category}`,
+          area: loc.area,
+          x: loc.x,
+          y: loc.y,
+          label:
+            locations.length > 1
+              ? `${item.pin}${placeLetter(index)}`
+              : String(item.pin),
           detail: `O que fazer: ${item.how}\nRecompensa: ${item.reward}`,
+          subIndex: index,
+          subCount: locations.length,
+          placeName: loc.name,
+          placeTask: loc.task,
+          approx: loc.approx,
         });
-      }
+      });
     }
     const colCounters = new Map<string, number>();
+    const colBase = new Map<string, number>();
     for (const item of COLLECTIBLE_ITEMS) {
       if (item.noLocation) continue;
       const typeLabel =
         COLLECTIBLE_TYPES.find((t) => t.key === item.type)?.label ?? item.type;
-      for (const loc of collectibleLocations(item)) {
-        const counterKey = `${item.type}:${loc.area}`;
-        const n = (colCounters.get(counterKey) ?? 0) + 1;
-        colCounters.set(counterKey, n);
+      const locations = collectibleLocations(item);
+      for (const loc of locations) {
+        const baseKey = `${item.id}:${loc.area}`;
+        let n = colBase.get(baseKey);
+        if (n == null) {
+          const counterKey = `${item.type}:${loc.area}`;
+          n = (colCounters.get(counterKey) ?? 0) + 1;
+          colCounters.set(counterKey, n);
+          colBase.set(baseKey, n);
+        }
         out.push({
-          key: `col-${item.id}-${loc.area}${loc.alt ? "-alt" : ""}`,
+          key: `col-${item.id}-loc-${loc.index + 1}`,
           id: item.id,
           kind: "colecionavel",
           group: "colecionaveis",
           title: item.title,
-          where: item.where,
-          sub: `${typeLabel} · ${item.group}${loc.alt ? " · 2ª cópia" : ""}`,
+          where:
+            locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
+          sub: `${typeLabel} · ${item.group}`,
           area: loc.area,
           x: loc.x,
           y: loc.y,
-          label: loc.alt ? `${n}b` : String(n),
+          label:
+            locations.length > 1 ? `${n}${placeLetter(loc.index)}` : String(n),
           genericKey: item.type,
           detail: `O que fazer: ${COLLECTIBLE_FICHA[item.type].fazer}\n100%: ${COLLECTIBLE_FICHA[item.type].cem}`,
           note: item.note,
+          subIndex: loc.index,
+          subCount: locations.length,
+          placeName: loc.name,
+          placeTask: loc.task,
+          approx: loc.approx,
         });
       }
     }
     const catCounters = new Map<string, number>();
+    const catBase = new Map<string, number>();
     for (const item of [...CATALOG_ITEMS, ...EXPANSION_ITEMS]) {
-      if (!item.area || item.x == null || item.y == null) continue;
       if (item.spoiler && !spoilers.has(item.spoiler)) continue;
-      const counterKey = `${item.layer}:${item.area}`;
-      const n = (catCounters.get(counterKey) ?? 0) + 1;
-      catCounters.set(counterKey, n);
-      out.push({
-        key: `cat-${item.id}`,
-        id: item.id,
-        kind: "catalogo",
-        group: tudoGroupOfLayer(item.layer),
-        title: item.title,
-        where: item.where,
-        sub: `${CATALOG_LAYER_LABEL[item.layer]} · ${item.group}`,
-        area: item.area,
-        x: item.x,
-        y: item.y,
-        label: String(n),
-        zone: item.pinKind === "zona",
-        reference: item.countsForGoal === false,
-        genericKey: item.layer,
-        detail: item.detail,
-        meta: item.meta,
-        subitems: item.subitems,
-        linkItemId: item.linkItemId,
-        linkLabel: item.linkLabel,
+      const locations = itemLocations(
+        item.id,
+        item.area && item.x != null && item.y != null
+          ? {
+              area: item.area,
+              x: item.x,
+              y: item.y,
+              name: item.where,
+              task: item.detail,
+            }
+          : null,
+      );
+      locations.forEach((loc, index) => {
+        const baseKey = `${item.id}:${loc.area}`;
+        let n = catBase.get(baseKey);
+        if (n == null) {
+          const counterKey = `${item.layer}:${loc.area}`;
+          n = (catCounters.get(counterKey) ?? 0) + 1;
+          catCounters.set(counterKey, n);
+          catBase.set(baseKey, n);
+        }
+        out.push({
+          key: `cat-${item.id}-loc-${index + 1}`,
+          id: item.id,
+          kind: "catalogo",
+          group: tudoGroupOfLayer(item.layer),
+          title: item.title,
+          where:
+            locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
+          sub: `${CATALOG_LAYER_LABEL[item.layer]} · ${item.group}`,
+          area: loc.area,
+          x: loc.x,
+          y: loc.y,
+          label:
+            locations.length > 1
+              ? `${n}${placeLetter(index)}`
+              : String(n),
+          zone: item.pinKind === "zona",
+          reference: item.countsForGoal === false,
+          genericKey: item.layer,
+          detail: item.detail,
+          meta: item.meta,
+          subitems: item.subitems,
+          linkItemId: item.linkItemId,
+          linkLabel: item.linkLabel,
+          subIndex: index,
+          subCount: locations.length,
+          placeName: loc.name,
+          placeTask: loc.task,
+          approx: loc.approx,
+        });
       });
     }
     return out;
   }, [spoilers]);
+
+  // Estado de uma entrada do Tudo = estado do lugar dela (item perdido
+  // conta como perdido em todos os lugares).
+  const tudoEntryState = (entry: TudoEntry): ItemState =>
+    stateOf(entry.id) === "perdi"
+      ? "perdi"
+      : placeStateOf(entry.id, entry.subIndex ?? 0);
+  const tudoEntryNeeded = (entry: TudoEntry): boolean =>
+    !entry.reference &&
+    tudoEntryState(entry) === "pendente" &&
+    placeNeeded(entry.id, entry.subIndex ?? 0);
 
   const tudoMatchesQuery = (entry: TudoEntry, q: string) => {
     if (q.length < 2) return true;
@@ -5291,7 +6228,12 @@ export function App() {
     const q = normalizeText(tudoQuery.trim());
     return allTudoEntries.filter((entry) => {
       if (!tudoGroups.has(entry.group)) return false;
-      if (tudoState !== "todos" && stateOf(entry.id) !== tudoState) return false;
+      if (
+        tudoState === "pendente"
+          ? !tudoEntryNeeded(entry)
+          : tudoState !== "todos" && tudoEntryState(entry) !== tudoState
+      )
+        return false;
       return tudoMatchesQuery(entry, q);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -5302,7 +6244,7 @@ export function App() {
     for (const a of MAP_AREAS) out[a] = { done: 0, total: 0 };
     for (const entry of tudoFiltered) {
       out[entry.area].total += 1;
-      if (stateOf(entry.id) === "feito") out[entry.area].done += 1;
+      if (tudoEntryState(entry) === "feito") out[entry.area].done += 1;
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -5314,7 +6256,12 @@ export function App() {
     for (const g of TUDO_GROUPS) out[g.key] = 0;
     for (const entry of allTudoEntries) {
       if (entry.area !== area) continue;
-      if (tudoState !== "todos" && stateOf(entry.id) !== tudoState) continue;
+      if (
+        tudoState === "pendente"
+          ? !tudoEntryNeeded(entry)
+          : tudoState !== "todos" && tudoEntryState(entry) !== tudoState
+      )
+        continue;
       if (!tudoMatchesQuery(entry, q)) continue;
       out[entry.group] += 1;
     }
@@ -5330,16 +6277,18 @@ export function App() {
     const entries = [...tudoVisible];
     // Item em foco sempre tem pin, mesmo se marcar feito o tirar do
     // filtro de pendentes no meio da rota.
-    if (
-      tudoSelectedId &&
-      !entries.some((e) => e.id === tudoSelectedId)
-    ) {
-      const sel =
-        allTudoEntries.find((e) => e.key === tudoSelectedKey) ??
-        allTudoEntries.find(
-          (e) => e.id === tudoSelectedId && e.area === area,
-        );
-      if (sel) entries.push(sel);
+    if (tudoSelectedId) {
+      // Todos os sub-pins do item em foco na região aparecem (os outros
+      // lugares esmaecidos), mesmo fora do filtro de estado.
+      for (const entry of allTudoEntries) {
+        if (
+          entry.id === tudoSelectedId &&
+          entry.area === area &&
+          !entries.some((e) => e.key === entry.key)
+        ) {
+          entries.push(entry);
+        }
+      }
     }
     return entries.map((entry) => ({
       key: entry.key,
@@ -5348,11 +6297,18 @@ export function App() {
       y: entry.y,
       label: entry.label,
       title: entry.title,
-      place: entry.sub,
+      place:
+        entry.subCount && entry.subCount > 1
+          ? `${entry.sub} · ${entry.placeName ?? ""}`
+          : entry.sub,
       color: TUDO_GROUP_COLOR[entry.group],
-      state: stateOf(entry.id),
+      state: tudoEntryState(entry),
       zone: entry.zone,
       group: entry.group,
+      subIndex: entry.subIndex,
+      subCount: entry.subCount,
+      placeName: entry.placeName,
+      approx: entry.approx,
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tudoVisible, tudoSelectedId, tudoSelectedKey, allTudoEntries, area, doneIds, lostIds]);
@@ -5392,7 +6348,7 @@ export function App() {
     tudoFocusIndex >= 0 && tudoFocusIndex < tudoList.length - 1
       ? tudoList[tudoFocusIndex + 1]
       : undefined;
-  const tudoGuideNextPending =
+  const tudoGuideNextPendingItem =
     tudoFocusIndex < 0
       ? undefined
       : (tudoList
@@ -5401,14 +6357,29 @@ export function App() {
         tudoList
           .slice(0, tudoFocusIndex)
           .find((e) => !e.reference && stateOf(e.id) === "pendente"));
+  // Destino do avanço = lugar pendente desse item (na região, se houver).
+  const tudoGuideNextPending = tudoGuideNextPendingItem
+    ? (allTudoEntries.find(
+        (e) =>
+          e.kind === tudoGuideNextPendingItem.kind &&
+          e.id === tudoGuideNextPendingItem.id &&
+          e.area === area &&
+          tudoEntryNeeded(e),
+      ) ??
+      allTudoEntries.find(
+        (e) =>
+          e.kind === tudoGuideNextPendingItem.kind &&
+          e.id === tudoGuideNextPendingItem.id &&
+          tudoEntryNeeded(e),
+      ) ??
+      tudoGuideNextPendingItem)
+    : undefined;
   // Pool da rota: pendentes visíveis pelos filtros ligados (grupo,
   // estado e busca), em qualquer região — trocar de região pede
   // confirmação, como nas outras camadas.
   const tudoRoutePool = useMemo(
     () =>
-      tudoFiltered.filter(
-        (entry) => !entry.reference && stateOf(entry.id) === "pendente",
-      ),
+      tudoFiltered.filter((entry) => tudoEntryNeeded(entry)),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tudoFiltered, doneIds, lostIds],
   );
@@ -5454,14 +6425,14 @@ export function App() {
     for (const i of COLLECTIBLE_ITEMS) {
       if (i.noLocation) continue;
       out[i.type].total += 1;
-      if (doneIds.has(i.id)) out[i.type].done += 1;
+      if (stateOf(i.id) === "feito") out[i.type].done += 1;
     }
     return out;
   }, [doneIds]);
   const tabCounters = useMemo<Partial<Record<Tab, string>>>(() => {
     const count = (items: Array<{ id: string; countsForGoal?: boolean }>) => {
       const goal = items.filter((i) => i.countsForGoal !== false);
-      return `${goal.filter((i) => doneIds.has(i.id)).length}/${goal.length}`;
+      return `${goal.filter((i) => stateOf(i.id) === "feito").length}/${goal.length}`;
     };
     const byLayers = (layers: string[]) =>
       count(
@@ -5512,12 +6483,12 @@ export function App() {
       const g =
         groups.get(i.group) ?? { done: 0, total: 0, unknown: 0, doneAll: 0, totalAll: 0 };
       g.totalAll += 1;
-      if (doneIds.has(i.id)) g.doneAll += 1;
+      if (stateOf(i.id) === "feito") g.doneAll += 1;
       if (i.noLocation) {
         g.unknown += 1;
       } else {
         g.total += 1;
-        if (doneIds.has(i.id)) g.done += 1;
+        if (stateOf(i.id) === "feito") g.done += 1;
       }
       groups.set(i.group, g);
     }
@@ -5536,7 +6507,7 @@ export function App() {
     for (const i of colOfType) {
       for (const loc of collectibleLocations(i)) {
         out[loc.area].total += 1;
-        if (doneIds.has(i.id)) out[loc.area].done += 1;
+        if (placeStateOf(i.id, loc.index) === "feito") out[loc.area].done += 1;
       }
     }
     return out;
@@ -5564,28 +6535,56 @@ export function App() {
     const out: PinEntry[] = [];
     const inArea = colVisible.filter((i) => locationInArea(i, colArea));
     inArea.forEach((item, idx) => {
-      for (const loc of collectibleLocations(item)) {
+      const locations = collectibleLocations(item);
+      for (const loc of locations) {
         if (loc.area !== colArea) continue;
         out.push({
-          key: loc.alt ? `${item.id}-alt` : item.id,
+          key:
+            locations.length > 1
+              ? placeProgressId(item.id, loc.index)
+              : item.id,
           id: item.id, x: loc.x, y: loc.y,
-          label: loc.alt ? `${idx + 1}b` : String(idx + 1),
+          label:
+            locations.length > 1
+              ? `${idx + 1}${placeLetter(loc.index)}`
+              : String(idx + 1),
           title: item.title,
-          place: loc.alt ? `${item.group} · ${loc.label} — ${loc.place}` : item.group,
+          place:
+            locations.length > 1
+              ? `${item.group} · ${loc.name}`
+              : item.group,
           color: colTypeInfo.color,
-          state: stateOf(item.id),
+          state: placeStateOf(item.id, loc.index),
+          subIndex: loc.index,
+          subCount: locations.length,
+          placeName: loc.name,
+          approx: loc.approx,
         });
       }
     });
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [colVisible, colArea, colTypeInfo, doneIds, lostIds]);
-  const colPinLabel = useMemo(
-    () => new Map(colPins.map((p) => [p.id, p.label])),
-    [colPins],
-  );
+  }, [colVisible, colArea, colTypeInfo, doneIds, lostIds, touchedIds]);
+  const colPinLabel = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const pin of colPins) {
+      if (!map.has(pin.id)) map.set(pin.id, pin.label);
+    }
+    return map;
+  }, [colPins]);
   const colSelected =
     COLLECTIBLE_ITEMS.find((i) => i.id === colSelectedId && i.type === colType) ?? null;
+  const colSelectedLocations = colSelected
+    ? collectibleLocations(colSelected)
+    : [];
+  const colSelectedPlaceIndex = colSelected
+    ? (parsePlaceKey(colPinKey, colSelected.id) ??
+      Math.max(
+        0,
+        colSelectedLocations.findIndex((l) => l.area === colArea),
+      ))
+    : 0;
+  const colSelectedLoc = colSelectedLocations[colSelectedPlaceIndex];
   const colProgress = useMemo(() => {
     if (colType === "cartas" || colType === "kenton") {
       return {
@@ -5652,25 +6651,37 @@ export function App() {
 
   const colNearest = useMemo(() => {
     if (!colSelected) return null;
-    const here = locationInArea(colSelected, colArea);
+    const here =
+      colSelectedLoc && colSelectedLoc.area === colArea
+        ? colSelectedLoc
+        : locationInArea(colSelected, colArea);
     if (!here) return null;
     const candidates = colRoutePool.filter((i) => i.id !== colSelected.id);
     let best: { item: Collectible; loc: CollectibleLocation; dist: number } | null = null;
     for (const item of candidates) {
-      const loc = locationInArea(item, colArea);
-      if (!loc) continue;
-      const dist = pinDistancePct(colArea, here, loc);
-      if (!best || dist < best.dist) best = { item, loc, dist };
+      // Só lugares pendentes contam: a rota mira o sub-pin pendente
+      // mais próximo, não o lugar principal já marcado.
+      for (const loc of locationsInArea(item, colArea)) {
+        if (!placeNeeded(item.id, loc.index)) continue;
+        const dist = pinDistancePct(colArea, here, loc);
+        if (!best || dist < best.dist) best = { item, loc, dist };
+      }
     }
     if (best) return { ...best, cross: false as const };
-    // Região atual esgotada: destino = região com mais pendentes do
-    // filtro (distância entre mapas diferentes não é comparável).
-    const cross = candidates.filter((i) => !locationInArea(i, colArea));
+    // Região atual esgotada: destino = região com mais lugares
+    // pendentes do filtro (distância entre mapas não é comparável).
+    const cross = candidates.filter((i) =>
+      collectibleLocations(i).some(
+        (loc) =>
+          loc.area !== colArea && placeNeeded(i.id, loc.index),
+      ),
+    );
     if (cross.length === 0) return null;
     const counts = new Map<MapArea, number>();
     for (const item of cross) {
       for (const loc of collectibleLocations(item)) {
-        if (loc.area !== colArea) counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
+        if (loc.area !== colArea && placeNeeded(item.id, loc.index))
+          counts.set(loc.area, (counts.get(loc.area) ?? 0) + 1);
       }
     }
     let targetArea: MapArea | null = null;
@@ -5680,11 +6691,20 @@ export function App() {
       if (c > targetCount) { targetArea = a; targetCount = c; }
     }
     if (!targetArea) return null;
-    const item = cross.find((i) => locationInArea(i, targetArea!));
-    const loc = item ? locationInArea(item, targetArea) : undefined;
+    const item = cross.find((i) =>
+      locationsInArea(i, targetArea!).some((loc) =>
+        placeNeeded(i.id, loc.index),
+      ),
+    );
+    const loc = item
+      ? locationsInArea(item, targetArea).find((l) =>
+          placeNeeded(item.id, l.index),
+        )
+      : undefined;
     if (!item || !loc) return null;
     return { item, loc, dist: null, cross: true as const, pendingThere: targetCount };
-  }, [colSelected, colArea, colRoutePool]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [colSelected, colSelectedLoc, colArea, colRoutePool, doneIds, lostIds, touchedIds]);
 
   function bestAreaForType(type: CollectibleType): MapArea {
     const counts = new Map<MapArea, number>();
@@ -5725,6 +6745,11 @@ export function App() {
     );
     setColFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
     setColSelectedId(item.id);
+    setColPinKey(
+      collectibleLocations(item).length > 1
+        ? placeProgressId(item.id, loc.index)
+        : null,
+    );
     if (loc.area !== colArea) setColArea(loc.area);
     requestAnimationFrame(() =>
       colMapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -5741,6 +6766,7 @@ export function App() {
     if (colSelectedIdRef.current)
       consumeFocusNav("colecionaveis", "colecionaveis");
     setColSelectedId(null);
+    setColPinKey(null);
     resetColRoute();
   }
   function exitColFocus() {
@@ -5751,6 +6777,7 @@ export function App() {
   function clearMapFocus() {
     if (selectedIdRef.current) consumeFocusNav("mapa", "mapa");
     setSelectedId(null);
+    setMapPinKey(null);
   }
 
   // Navegação automática (anterior/próximo/feito): dentro da região vai
@@ -5768,7 +6795,10 @@ export function App() {
     if (kind === "prev") {
       setColRouteHistory((h) => h.slice(0, -1));
     } else if (colSelected) {
-      setColRouteHistory((h) => [...h, { id: colSelected.id, area: colArea }]);
+      setColRouteHistory((h) => [
+        ...h,
+        { id: colSelected.id, area: colArea, placeIndex: colSelectedPlaceIndex },
+      ]);
     }
     pickCollectibleAt(item, loc, { keepZoom: true });
   }
@@ -5782,7 +6812,10 @@ export function App() {
     if (pending.kind === "prev") {
       setColRouteHistory((h) => h.slice(0, -1));
     } else if (colSelected) {
-      setColRouteHistory((h) => [...h, { id: colSelected.id, area: colArea }]);
+      setColRouteHistory((h) => [
+        ...h,
+        { id: colSelected.id, area: colArea, placeIndex: colSelectedPlaceIndex },
+      ]);
     }
     pickCollectibleAt(item, loc, { keepZoom: true });
   }
@@ -5792,7 +6825,10 @@ export function App() {
     if (colRouteMode === "proximidade") {
       if (!colHistoryPrev) return;
       const item = COLLECTIBLE_ITEMS.find((i) => i.id === colHistoryPrev.id);
-      const loc = item ? locationInArea(item, colHistoryPrev.area) : undefined;
+      const loc = item
+        ? (collectibleLocations(item)[colHistoryPrev.placeIndex ?? -1] ??
+          locationInArea(item, colHistoryPrev.area))
+        : undefined;
       if (item && loc) navigateCollectible(item, loc, "prev");
       return;
     }
@@ -5824,7 +6860,12 @@ export function App() {
         ? {
             item: colGuideNextPending,
             loc:
-              locationInArea(colGuideNextPending, colArea) ??
+              locationsInArea(colGuideNextPending, colArea).find((l) =>
+                placeNeeded(colGuideNextPending.id, l.index),
+              ) ??
+              collectibleLocations(colGuideNextPending).find((l) =>
+                placeNeeded(colGuideNextPending.id, l.index),
+              ) ??
               collectibleLocations(colGuideNextPending)[0],
           }
         : undefined;
@@ -5835,11 +6876,38 @@ export function App() {
   // marcar. Sem forçar: os botões da ficha marcam no lugar.
   function doneAndAdvanceCollectible(item: Collectible) {
     const target = colAdvanceTarget;
+    const locations = collectibleLocations(item);
+    const current = colSelectedPlaceIndex;
+    const nextPlaceIndex = nextNeededPlace(item.id, current);
+    const nextPlace =
+      nextPlaceIndex >= 0 ? locations[nextPlaceIndex] : undefined;
+    const currentLoc = locations[current];
     setState.mutate(
-      { itemId: item.id, state: "feito" },
+      locations.length > 1
+        ? { itemId: item.id, state: "feito", placeIndex: current }
+        : { itemId: item.id, state: "feito" },
       {
         onSuccess: () => {
-          if (target?.loc) navigateCollectible(target.item, target.loc, "done-next");
+          showUndo(
+            locations.length > 1
+              ? `Feito: ${item.title} — local ${current + 1} de ${locations.length}`
+              : `Feito: ${item.title}`,
+            () => {
+              setState.mutate(
+                locations.length > 1
+                  ? { itemId: item.id, state: "pendente", placeIndex: current }
+                  : { itemId: item.id, state: "pendente" },
+              );
+              if (currentLoc) {
+                pickCollectibleAt(item, currentLoc, { keepZoom: true });
+              }
+            },
+          );
+          if (nextPlace) {
+            pickCollectibleAt(item, nextPlace, { keepZoom: true });
+          } else if (target?.loc) {
+            navigateCollectible(target.item, target.loc, "done-next");
+          }
         },
       },
     );
@@ -5882,6 +6950,7 @@ export function App() {
     setCategory("todas");
     setMapQuery("");
     setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
+    setMapPinKey(null);
     setSelectedId(item.id);
     setModalId(null);
     setQuery("");
@@ -5902,15 +6971,32 @@ export function App() {
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalId, maisOpen, searchOpen]);
-  function pick(item: Item, opts?: { keepZoom?: boolean; pinKey?: string }) {
+  function pick(
+    item: Item,
+    opts?: { keepZoom?: boolean; pinKey?: string; placeIndex?: number },
+  ) {
     const keepZoom =
       opts?.keepZoom ?? (selectedId !== null && selectedId !== item.id);
+    const locations = secretLocations(item);
+    const placeIndex =
+      opts?.placeIndex ?? parsePlaceKey(opts?.pinKey ?? null, item.id);
+    const loc =
+      placeIndex != null
+        ? locations[placeIndex]
+        : locations.find((l) => l.area === area) ?? locations[0];
+    const targetArea =
+      loc?.area ?? (item.area === "capitulo-3" ? area : item.area);
+    if (targetArea !== area) setArea(targetArea);
     enterFocusNav(
-      { surface: "mapa", itemId: item.id, area: item.area === "capitulo-3" ? area : item.area },
+      { surface: "mapa", itemId: item.id, area: targetArea },
       "mapa",
     );
     setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
-    setMapPinKey(opts?.pinKey ?? null);
+    setMapPinKey(
+      locations.length > 1 && loc
+        ? placeProgressId(item.id, locations.indexOf(loc))
+        : (opts?.pinKey ?? null),
+    );
     setSelectedId(item.id);
     requestAnimationFrame(() =>
       mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -5922,12 +7008,36 @@ export function App() {
     if (itemId) scrollToAnchor(`row-mapa-${itemId}`);
   }
   function doneAndAdvanceSecret(item: Item) {
+    const locations = secretLocations(item);
+    const current =
+      parsePlaceKey(mapPinKey, item.id) ??
+      Math.max(0, locations.findIndex((l) => l.area === area));
+    const nextPlace = nextNeededPlace(item.id, current);
     const next = secretNextPending;
     setState.mutate(
-      { itemId: item.id, state: "feito" },
+      locations.length > 1
+        ? { itemId: item.id, state: "feito", placeIndex: current }
+        : { itemId: item.id, state: "feito" },
       {
         onSuccess: () => {
-          if (next) pick(next, { keepZoom: true });
+          showUndo(
+            locations.length > 1
+              ? `Feito: ${item.title} — local ${current + 1} de ${locations.length}`
+              : `Feito: ${item.title}`,
+            () => {
+              setState.mutate(
+                locations.length > 1
+                  ? { itemId: item.id, state: "pendente", placeIndex: current }
+                  : { itemId: item.id, state: "pendente" },
+              );
+              pick(item, { keepZoom: true, placeIndex: current });
+            },
+          );
+          if (nextPlace >= 0) {
+            pick(item, { keepZoom: true, placeIndex: nextPlace });
+          } else if (next) {
+            pick(next, { keepZoom: true });
+          }
         },
       },
     );
@@ -5937,6 +7047,7 @@ export function App() {
   function clearTudoFocus() {
     if (tudoSelectedIdRef.current) consumeFocusNav("mapa", "mapa");
     setTudoSelectedId(null);
+    setTudoSelectedKey(null);
     setTudoPendingCross(null);
     setTudoRouteHistory([]);
   }
@@ -5992,7 +7103,10 @@ export function App() {
     if (kind === "prev") {
       setTudoRouteHistory((h) => h.slice(0, -1));
     } else if (tudoSelected) {
-      setTudoRouteHistory((h) => [...h, { id: tudoSelected.id, area }]);
+      setTudoRouteHistory((h) => [
+        ...h,
+        { id: tudoSelected.id, area, key: tudoSelected.key },
+      ]);
     }
     pickTudo(entry, { keepZoom: true });
   }
@@ -6007,7 +7121,10 @@ export function App() {
     if (pending.kind === "prev") {
       setTudoRouteHistory((h) => h.slice(0, -1));
     } else if (tudoSelected) {
-      setTudoRouteHistory((h) => [...h, { id: tudoSelected.id, area }]);
+      setTudoRouteHistory((h) => [
+        ...h,
+        { id: tudoSelected.id, area, key: tudoSelected.key },
+      ]);
     }
     pickTudo(entry, { keepZoom: true });
   }
@@ -6015,9 +7132,11 @@ export function App() {
   function tudoPrevAction() {
     if (tudoRouteMode === "proximidade") {
       if (!tudoHistoryPrev) return;
-      const entry = allTudoEntries.find(
-        (e) => e.id === tudoHistoryPrev.id && e.area === tudoHistoryPrev.area,
-      );
+      const entry =
+        allTudoEntries.find((e) => e.key === tudoHistoryPrev.key) ??
+        allTudoEntries.find(
+          (e) => e.id === tudoHistoryPrev.id && e.area === tudoHistoryPrev.area,
+        );
       if (entry) navigateTudo(entry, "prev");
       return;
     }
@@ -6038,11 +7157,41 @@ export function App() {
     tudoRouteMode === "proximidade" ? tudoNearest?.entry : tudoGuideNextPending;
   function doneAndAdvanceTudo(entry: TudoEntry) {
     const target = tudoAdvanceTarget;
+    const nextPlaceIndex = nextNeededPlace(entry.id, entry.subIndex ?? 0);
+    const nextPlace =
+      nextPlaceIndex >= 0
+        ? allTudoEntries.find(
+            (e) =>
+              e.kind === entry.kind &&
+              e.id === entry.id &&
+              e.subIndex === nextPlaceIndex,
+          )
+        : undefined;
     setState.mutate(
-      { itemId: entry.id, state: "feito" },
+      entry.subCount && entry.subCount > 1
+        ? { itemId: entry.id, state: "feito", placeIndex: entry.subIndex ?? 0 }
+        : { itemId: entry.id, state: "feito" },
       {
         onSuccess: () => {
-          if (target) navigateTudo(target, "done-next");
+          showUndo(
+            entry.subCount && entry.subCount > 1
+              ? `Feito: ${entry.title} — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}`
+              : `Feito: ${entry.title}`,
+            () => {
+              setState.mutate(
+                entry.subCount && entry.subCount > 1
+                  ? {
+                      itemId: entry.id,
+                      state: "pendente",
+                      placeIndex: entry.subIndex ?? 0,
+                    }
+                  : { itemId: entry.id, state: "pendente" },
+              );
+              pickTudo(entry, { keepZoom: true });
+            },
+          );
+          if (nextPlace) pickTudo(nextPlace, { keepZoom: true });
+          else if (target) navigateTudo(target, "done-next");
         },
       },
     );
@@ -6299,6 +7448,8 @@ export function App() {
 
   function StateButtons({ item }: { item: { id: string } }) {
     const st = stateOf(item.id);
+    const totalPlaces = locationCount(item.id);
+    const donePlaces = placesDoneOf(item.id);
     return (
       <div className="flex flex-wrap gap-2">
         <button
@@ -6313,7 +7464,15 @@ export function App() {
           }`}
         >
           <Check className="h-4 w-4" aria-hidden />
-          {st === "feito" ? "Feito — desmarcar" : "Marcar como feito"}
+          {st === "feito"
+            ? totalPlaces > 1
+              ? "Todos os lugares feitos — desmarcar"
+              : "Feito — desmarcar"
+            : totalPlaces > 1
+              ? donePlaces > 0
+                ? `Marcar todos os lugares (${donePlaces}/${totalPlaces})`
+                : `Marcar todos os ${totalPlaces} lugares`
+              : "Marcar como feito"}
         </button>
         <button
           type="button"
@@ -6345,7 +7504,11 @@ export function App() {
     const st = stateOf(item.id);
     return (
       <li data-anchor={`row-mapa-${item.id}`} className="flex scroll-mt-24 items-stretch">
-        <label className="flex cursor-pointer items-center px-3" aria-label={`Marcar ${item.title} como feito`}>
+        <label className="flex cursor-pointer items-center px-3" aria-label={
+                          st === "feito"
+                            ? `Desmarcar ${item.title}`
+                            : `Marcar ${item.title} como feito`
+                        }>
           <input
             type="checkbox"
             checked={st === "feito"}
@@ -6377,6 +7540,11 @@ export function App() {
           <span className="min-w-0 flex-1">
             <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
               {item.title}
+              <PlacesBadge
+                done={placesDoneOf(item.id)}
+                total={locationCount(item.id)}
+                complete={st === "feito"}
+              />
             </span>
             <span className="block break-words text-sm leading-snug text-[var(--dim)]">
               {showArea ? `${AREAS[item.area].label} · ` : ""}{item.where}
@@ -6392,7 +7560,17 @@ export function App() {
     );
   }
 
-  function ItemDetail({ item, className = "" }: { item: Item; className?: string }) {
+  function ItemDetail({
+    item,
+    className = "",
+    onPickPlace,
+    currentPlaceIndex,
+  }: {
+    item: Item;
+    className?: string;
+    onPickPlace?: (item: Item, index: number) => void;
+    currentPlaceIndex?: number;
+  }) {
     const st = stateOf(item.id);
     return (
       <article className={`${card} ${className}`}>
@@ -6424,7 +7602,8 @@ export function App() {
             className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--accent)] bg-[var(--surface-2)] px-3 py-2.5 text-sm font-bold text-[var(--accent)]"
           >
             <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-            Item de referência: marque como feito quando concluir no seu jogo.
+            Marcado como feito por padrão neste guia{st === "feito" ? " — marcado como feito por padrão" : ""}. As
+            instruções abaixo ficam para referência; dá para desmarcar nos botões.
           </p>
         )}
         <FichaFoto itemId={item.id} title={item.title} />
@@ -6432,6 +7611,34 @@ export function App() {
           className="mt-3"
           text={`O que fazer: ${item.how}\nRecompensa: ${item.reward}`}
           onde={item.where}
+        />
+        <PlacesList
+          locations={secretLocations(item)}
+          currentIndex={
+            currentPlaceIndex ??
+            (selectedId === item.id
+              ? (parsePlaceKey(mapPinKey, item.id) ?? 0)
+              : -1)
+          }
+          stateOfPlace={(i) => placeStateOf(item.id, i)}
+          onPick={(i) => {
+            if (onPickPlace) {
+              onPickPlace(item, i);
+              return;
+            }
+            setModalId(null);
+            setMapMode("segredos");
+            setTab("mapa");
+            pick(item, { keepZoom: true, placeIndex: i });
+          }}
+          onTogglePlace={(i, checked) =>
+            setState.mutate({
+              itemId: item.id,
+              state: checked ? "feito" : "pendente",
+              placeIndex: i,
+            })
+          }
+          isSavingPlace={() => isSaving(item.id)}
         />
         {item.id === "c3-snapmatic" && (
           <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
@@ -6501,7 +7708,14 @@ export function App() {
     return (
       <li data-anchor={`row-tudo-${entry.id}`} className="flex scroll-mt-24 items-stretch">
         {!entry.reference ? (
-          <label className="flex cursor-pointer items-center px-3" aria-label={`Marcar ${entry.title} como feito`}>
+          <label
+            className="flex cursor-pointer items-center px-3"
+            aria-label={
+              st === "feito"
+                ? `Desmarcar ${entry.title}`
+                : `Marcar ${entry.title} como feito`
+            }
+          >
             <input
               type="checkbox"
               checked={st === "feito"}
@@ -6535,6 +7749,11 @@ export function App() {
           <span className="min-w-0 flex-1">
             <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
               {entry.title}
+              <PlacesBadge
+                done={placesDoneOf(entry.id)}
+                total={entry.subCount ?? 1}
+                complete={st === "feito"}
+              />
             </span>
             <span className="block break-words text-sm leading-snug text-[var(--dim)]">
               {entry.where}
@@ -6561,8 +7780,27 @@ export function App() {
       TUDO_GROUPS.find((g) => g.key === entry.group)?.label ?? entry.group;
     if (entry.kind === "segredo") {
       const item = ITEMS.find((i) => i.id === entry.id);
-      if (item) return <ItemDetail item={item} className="mt-4" />;
+      if (item)
+        return (
+          <ItemDetail
+            item={item}
+            className="mt-4"
+            currentPlaceIndex={entry.subIndex ?? 0}
+            onPickPlace={(_item, index) => {
+              const target = allTudoEntries.find(
+                (e) =>
+                  e.kind === entry.kind &&
+                  e.id === entry.id &&
+                  e.subIndex === index,
+              );
+              if (target) pickTudo(target, { keepZoom: true });
+            }}
+          />
+        );
     }
+    const placeEntries = allTudoEntries
+      .filter((e) => e.kind === entry.kind && e.id === entry.id)
+      .sort((a, b) => (a.subIndex ?? 0) - (b.subIndex ?? 0));
     const openInOrigin = () => {
       if (entry.kind === "colecionavel") {
         const item = COLLECTIBLE_ITEMS.find((i) => i.id === entry.id);
@@ -6607,6 +7845,30 @@ export function App() {
           </p>
         )}
         <FichaTexto className="mt-3" text={entry.detail} onde={entry.where} />
+        <PlacesList
+          locations={placeEntries.map((e) => ({
+            area: e.area,
+            x: e.x,
+            y: e.y,
+            name: e.placeName ?? e.where,
+            task: e.placeTask ?? e.detail,
+            approx: e.approx,
+          }))}
+          currentIndex={entry.subIndex ?? 0}
+          stateOfPlace={(i) => placeStateOf(entry.id, i)}
+          onPick={(i) => {
+            const target = placeEntries[i];
+            if (target) pickTudo(target, { keepZoom: true });
+          }}
+          onTogglePlace={(i, checked) =>
+            setState.mutate({
+              itemId: entry.id,
+              state: checked ? "feito" : "pendente",
+              placeIndex: i,
+            })
+          }
+          isSavingPlace={() => isSaving(entry.id)}
+        />
         {entry.note && (
           <div className="mt-3 rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface-2)] p-3">
             <p className="flex items-start gap-2 text-sm font-semibold leading-relaxed">
@@ -6872,7 +8134,7 @@ export function App() {
   // Progresso do Início, derivado dos mesmos checklists das seções.
   const layerDone = (layer: string) =>
     [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
-      (i) => i.layer === layer && i.countsForGoal !== false && doneIds.has(i.id),
+      (i) => i.layer === layer && i.countsForGoal !== false && stateOf(i.id) === "feito",
     ).length;
   const layerTotal = (layer: string) =>
     [...CATALOG_ITEMS, ...EXPANSION_ITEMS].filter(
@@ -6884,7 +8146,7 @@ export function App() {
       if (i.type !== type) continue;
       const g = groups.get(i.group) ?? { done: 0, total: 0 };
       g.total += 1;
-      if (doneIds.has(i.id)) g.done += 1;
+      if (stateOf(i.id) === "feito") g.done += 1;
       groups.set(i.group, g);
     }
     return [...groups.values()].filter((g) => g.done === g.total).length;
@@ -6956,7 +8218,7 @@ export function App() {
                 )}
               </span>
               <span className="block truncate text-xs font-semibold text-[var(--dim)]">
-                <span className="hidden sm:inline">Detonado Vice · </span>capítulo {playerChapter}
+                <span className="hidden sm:inline">Detonado GTA 6 · </span>capítulo {playerChapter}
                 {currentMission ? ` · ${currentMission.name}` : ""}
                 {tabCounters[tab] ? ` · ${tabCounters[tab]} feitos` : ""}
               </span>
@@ -6999,9 +8261,21 @@ export function App() {
         {notice && (
           <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">{notice}</p>
         )}
+        {undoToast && (
+          <UndoToast
+            key={undoToast.id}
+            label={undoToast.label}
+            onUndo={() => {
+              const undo = undoToast.undo;
+              setUndoToast(null);
+              undo();
+            }}
+            onClose={() => setUndoToast(null)}
+          />
+        )}
         {progress.isError && (
           <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">
-            Não consegui carregar seu checklist salvo. O detonado continua utilizável; recarrega para tentar de novo.
+            Não consegui carregar teu checklist salvo. O detonado continua utilizável; recarrega para tentar de novo.
           </p>
         )}
 
@@ -7365,7 +8639,7 @@ export function App() {
                 {[
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
-                  { label: "Garagem", sub: "Standouts e garagens", icon: Car, open: () => goTab("garagem") },
+                  { label: "Garagem", sub: "carros, garagens e plano", icon: Car, open: () => goTab("garagem") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
                 ].map(({ label, sub, icon: Icon, open }) => (
                   <button
@@ -7589,6 +8863,25 @@ export function App() {
                       Itens de água (subaquáticas com coordenada exata, pontes, knife
                       flights, Kraken, naufrágios) ficam na água de propósito.
                     </p>
+                    <p>
+                      <strong className="text-[var(--text)]">Reauditoria 15/12/2026 (foto de local como verdade de campo):</strong>{" "}
+                      comparando com o jogo, os pins de carta ainda pareciam ruins — e a
+                      conferência no satélite confirmou o motivo: boa parte das cartas
+                      está ancorada no bairro/marco provável, não sobre o prédio exato
+                      da foto do local, com desvios típicos de 50–300 m (alguns caem em
+                      rua, praia ou rodovia vizinha). Nesta passada foram reauditadas
+                      visualmente no satélite as 18 cartas Delights Dancers (5 pins
+                      movidos para cima do prédio: Perla, Harley, Jason, Thelma e
+                      Tracy) e uma amostra de 144 cartas dos demais conjuntos, que
+                      confirmou o padrão. Não declaramos precisão que não foi
+                      verificada item a item: as cartas fora dessa amostra e os demais
+                      colecionáveis/segredos com foto de local seguem com selo de
+                      aproximado e a referência exata na ficha até a reauditá completa
+                      conjunto a conjunto, movendo cada pin para o prédio da screenshot
+                      onde ele for identificável. Pin inventado ou chutado não entra:
+                      onde o prédio não dá para identificar com segurança, o selo de
+                      aproximado fica.
+                    </p>
                   </div>
                 </HomeAccordion>
 
@@ -7597,13 +8890,44 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
-                    <li><strong className="text-[var(--text)]">Versão inicial pública:</strong> detonado completo em pt-BR — 5 capítulos (4–5 e final atrás de spoiler), mapa das 6 regiões com pins, clusters, modo foco, camada Tudo, satélite/mapa do jogo e nomes de lugares (botão Aa), 1.311 colecionáveis mapeados, operações, armas, Standouts e garagens, atividades, animais, eventos, personagem com tracker do Family Savings, troféus, cheats e checklist de 100%. O progresso fica salvo no seu navegador.</li>
-                  </ul>
-                  <p className="mt-2 text-xs text-[var(--dim)]">
-                    Os guias ainda divergem em vários pontos (⚠️ nas fichas) e vão se consolidar —
-                    revisões futuras entram aqui com data. Achou um pin fora do lugar?
-                    Correções são bem-vindas via pull request no repositório do projeto.
-                  </p>
+                <li><strong className="text-[var(--text)]">15/12/2026 — Pins com múltiplos lugares:</strong> item que acontece em mais de um lugar não tem mais um pin só com o resto escondido no texto. <strong className="text-[var(--text)]">65 itens ganharam sub-pins, 161 lugares no total</strong>, em todas as camadas e no Tudo: selo com número e letra (4a, 4b, 4c), cada lugar com nome e o que fazer ali. Missing Persons (pin 4 de Port Gellhorn) virou 4a pôster no Starlet Motel, 4b pôster reserva no 24/7 ao sul do Delights e 4c armazém perto do Moses (a reunião final é lá mesmo); cofres dos Kolts 5a/5b/5c; Portal com torre Badger + Reator 2 (as 12 subestações LPL seguem sem pin individual — os guias ainda não publicaram os locais, e pin inventado não entra); 4 pôsteres do Radio Sniper, cadeia do Russo/Project Rumba em 4 lugares, 4 outdoors Peewees + resgate em Belville, Karkinos, Shirley, OVNI, atiradores, gato preto, Kyle, Martha &amp; Lyle, torres de vigia, Millport e farol St. Lucia (esses quatro últimos ganharam pin novo no fim da região, sem renumerar nada). Cartas e revistas com cópia alternativa/da história entraram no mesmo mecanismo — como são cópias do mesmo colecionável, marcar qualquer uma fecha o item (idem pôster inicial/reserva do Missing Persons e folheto do Skunk Ape). <strong className="text-[var(--text)]">O check agora é por lugar:</strong> marcar o cofre da La Cascara não marca os outros dois; a lista mostra &quot;3 locais&quot; ou &quot;1 de 3 lugares&quot;, a ficha lista os lugares em ordem com checkbox próprio e tocável para focar, o foco navega &quot;Local 1 de 3&quot; mantendo o zoom com os outros sub-pins esmaecidos, &quot;Feito — próximo pendente&quot; marca o lugar atual e vai ao próximo lugar pendente do item (depois, à rota, que mira o sub-pin pendente mais perto). O item só conta como concluído nos contadores e no 100% com todos os lugares obrigatórios marcados (cópia alternativa basta uma) — denominadores intactos — e quem já tinha um item multi-lugar marcado como feito mantém todos os lugares marcados. Lugar cuja fonte só dá bairro/referência mantém selo tracejado de aproximado com a referência exata na ficha. Tags No Flusher, murais 1010, relíquias Kenton e meditações continuam itens próprios nas camadas deles, agora linkados das fichas. E nenhuma marcação é irreversível: todo check alterna nos dois sentidos, o foco de item/lugar feito mostra botão &quot;Desmarcar&quot;, e depois de &quot;Feito — próximo pendente&quot; aparece &quot;Desfazer&quot; por alguns segundos, que reverte a marcação e volta o foco ao item/lugar anterior. Spoilers, satélite e nomes de lugares intactos. <strong className="text-[var(--text)]">Auditoria das fotos das cartas:</strong> as 480 cartas foram conferidas contra a fonte (MapPulse), foto a foto — hash exato (nenhuma foto de item repetida entre cartas) e comparação perceptual de cada foto nossa contra todas as artes e fotos de local da fonte. Resultado: 444 artes casam exatamente com a carta da ficha, 24 são a carta certa sob slug com erro de digitação da fonte (ex.: &quot;Back R. Heffer&quot;) e 3 cópias do Starlet (Vicki, Victor Maravilla, Chastity) conferem pelo nome na arte. Trocas reais encontradas: 2 fotos de local — a da Right Wing ouro (Ed Comics #36) era a foto compartilhada do Park Apartments da carta do Cyrus e ganhou a foto própria do apartamento; a do Bryson Powers mostrava a segunda cópia (Ocean Beach) e voltou para a cópia original do Starlet Motel. Nenhuma foto precisou ser removida. Bônus: 6 cartas Right Wing que estavam sem foto (Burning Desire e Red White &amp; Boom, que a fonte lista como cartas em dupla Flamer &amp; Right Wing e Great Uncle Sam &amp; President Blunt) ganharam arte e foto do local, e as Right Wing bronze/prata do Ed Comics ganharam foto do local — agora são 477 das 480 cartas com arte (só as 3 do Ed Comics sem local publicado seguem sem foto). E o &quot;parece foto repetida/errada&quot; tinha causa na miniatura da lista: ela cortava a arte retrato da carta numa caixa paisagem, escondendo nome e rosto (a Perla era o caso visível) — a miniatura agora mostra a carta inteira. O mesmo hash-check em armas únicas, animais e Standouts só achou repetições legítimas: a mesma entidade em duas camadas (carro de segredo = Standout, animal = Snapmatic) e foto de local compartilhada apenas entre itens do mesmo lugar nomeado. E a localização da Perla também não batia: o pin caía na rua entre o galpão e o prédio de controle do pátio ferroviário de North Balsero — movido para cima do prédio de controle (14,0/37,6 → 14,3/36,9). Reauditados os pins das 18 cartas Delights Dancers no satélite contra o prédio da ficha: 5 estavam fora do marco e foram movidos (Perla; Harley e Jason, do campo do drive-in para o prédio do Delights; Thelma, da rua para a torre Badger; Tracy, do estacionamento para o prédio do Vice-Dale Water Dept). As demais já estavam sobre o prédio ou mantêm o selo de aproximado onde a fonte só dá o bairro/referência, com a referência exata na ficha.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Nomes de lugares corrigidos:</strong> no zoom afastado os selos de pin/cluster cobriam os nomes e a leitura saía errada ("CATALAN ISLAND" virando "ATALAN ISLAND", "West Mall Drive" virando "West 18 Drive", "KEY LENTO" cortado sob o crédito no foco). Agora selos, pontos exatos e controles são obstáculos na colocação: o nome desloca para caber inteiro ou some naquela vista — nunca mutila. A faixa do crédito e da alternância Satélite/Mapa fica reservada na borda, o painel recolhido mostra o contexto ("região · bairro · perto de marco") em linha própria sem truncar, e a base de nomes foi limpa ("Prison Tower (1)–(6)" virou um nome único, "Bruiser? Skate Shop" perdeu o "?", "Mid" saiu, duplicatas próximas deduplicadas, Cedar Street/Maple Lane com âncoras distintas). Pins, checklist, spoilers e a preferência do Aa intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Nomes de lugares no mapa:</strong> o foco não mostrava nome de nada (satélite é foto pura e os nomes impressos no mapa do jogo somem no zoom fundo), então o mapa ganhou camada de nomes sobre as duas camadas: cidades e bairros no zoom afastado (Southside, Salton, Ocean Beach, Key Lento…), ruas nomeadas nas fichas (Catalan Boulevard, Dolphin Drive, Peach Palm Drive…), marcos e lojas ao aproximar (arena, marina, mercado da esquina), com halo para ler sobre o satélite e sem cobrir o pin focado. O botão <strong className="text-[var(--text)]">Aa</strong> no mapa liga/desliga (padrão ligado, preferência guardada). O painel do foco mostra o contexto do lugar (&quot;Vice City · Southside · perto de Mami&apos;s Grocery Market&quot;). De quebra, selo de pin de borda não sai mais do mapa: os prensados no canto eram empurrados para fora da tela e ficavam cortados/inalcançáveis — agora o selo fica preso dentro da vista, com a linha guia até o ponto. Pins, clusters, satélite e checklist intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Pins da camada Tudo corrigidos:</strong> alguns selos pareciam quebrados no Tudo — principalmente no mar ao sul de Key Lento. Diagnóstico: os naufrágios juntam 7–8 pins no mesmo ponto (o naufrágio + os tesouros Kenton dentro dele), então o grupo nunca se dissolvia por zoom e o pin ficava intocável; pins fora do recorte eram prensados na borda e agrupados com pins de dentro, perdendo a seta; e selo de grupo e selo de item eram parecidos demais (o 22 dourado era um item, o 7 escuro era contagem). Agora o selo de item é o círculo preenchido na cor do grupo com o número dele, e o grupo é uma pílula escura larga com ícone de camadas + contagem (borda branca = mistura de grupos, colorida = um grupo só). Grupo que o zoom dissolve aproxima ao tocar; grupo no mesmo ponto abre a lista dos pins para escolher um. Pin fora do recorte nunca agrupa: cada um fica individual na borda, com seta e cor do grupo (os prensados no mesmo canto abrem em leque com linha guia, para continuar tocáveis). Tocar num pin alternativo/2ª cópia foca nele (antes focava o pin principal do mesmo item), rótulo de 3 dígitos não vaza mais do selo, e o contador diz o filtro (&quot;171 de 260 · só Colecionáveis&quot;). Coordenadas, checklist, satélite e fichas intactos — nenhum pin mudou de lugar.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Camada &quot;Tudo&quot; no Mapa:</strong> a aba Mapa ganhou o seletor Segredos | Tudo. No Tudo, a região mostra todos os pins de uma vez — segredos, os 14 tipos de colecionável, operações/bancos/vaults, armas únicas e lojas, animais, atividades com local, strangers, garagens/Standouts e bônus (Vice City 684 pins, Port Gellhorn 312, Grassrivers 296, Key Lento 260, Ambrosia 242, Kalaga/Lummox 222; itens de capítulo 4/5 seguem atrás do spoiler). A cor do pin é o grupo (chips acima do mapa são legenda e filtro: toca para ligar/desligar Segredos, Colecionáveis, Operações, Armas, Animais, Atividades e Outros) e o número do selo continua sendo o número do item na camada dele. No zoom da região os pins viram selos de contagem (branco = mistura de grupos, colorido = um grupo só) que se desfazem ao aproximar; tocar num pin foca só ele, com painel recolhível, satélite no zoom fundo, ficha com fotos e rota por proximidade entre pendentes de qualquer categoria, respeitando os filtros ligados. Filtro de estado (pendentes/feitos/perdi), busca na região, contadores por região com os filtros atuais e lista paginada embaixo do mapa. Trocar de região mantém camada e filtros, e a última camada escolhida fica guardada. Pins, coordenadas, checklist e fichas intactos — é só uma vista nova sobre os mesmos dados.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Foto do local compartilhada por lugar:</strong> itens no mesmo marco agora exibem a mesma foto do local — ela é do lugar, não do item. O Portal para a Vice City de 2002 (pin 1 de Key Lento) ganhou a foto da torre Badger R&amp;D que já estava no Topo da torre (pin 2), na miniatura da lista e no &quot;O local&quot; da ficha. No total, 93 itens ganharam foto do local por compartilhamento em 58 lugares: 30 armas únicas (25 itens-chave de operação com a foto da operação, Assassin Nipper no barco espião, Stoner K17 no quarto 115 do Big Day Motel...), 11 Standouts e 6 segredos de carro nas operações/garagens onde ficam (Tulip na JanJak&apos;s, Nightlight na Casa Guardia, Kamacho no Leonida Carrier, Chino no Saber Shipping, Windsor no Sound4Sound, Royal Ruby na Vespucci Mansion, Coquette na Party House), casa do Jason (Dolores, revistas, Tenebrae Lux, pesos, meditação), Starlet Motel, Delights, Skeeter&apos;s, apartamento Bayside 201 (laptop, revistas, Halifax e alerta do Cartel Heist), Pegassi Residences, academias com carta dentro (Ajax, Zenith, Venus, Dynamix, Vice Seven, Grand Majestic), King Gator e Dino Golf, revistas de tatuagem nos marcos (Spaceship House, Oceanarium, Neptune Rises, hovercraft, ringue da Grisette), meditações em pares Jason/Lucia no mesmo ponto e a van de drones de Buckskin. A regra continua: foto do item é única por item e foto de um lugar nunca aparece em item de outro lugar — proximidade de pin sozinha não compartilhou nada (pins de bairro coincidem em lugares diferentes; lojas de armas, por exemplo, seguem sem foto porque as cartas próximas são da casa ao lado, não da loja). Item sem foto continua sem reservar espaço. Checklist, pins e satélite intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Fotos dos locais ampliadas + aba Mapa enxuta:</strong> a foto do local (o ponto exato/entrada, como você vê chegando) agora cobre cartas 465/480, flamingos 105/125, WAiNK 108/108, pontes 198/202, stunt jumps 127/130, knife flights 38/40, base jumps 25/25, drones 38/42 (a van da prova), operações 29/40, bancos 12/14, vaults 6/8, meditações 3/18 e 24 segredos — ficha com item + local mostra as duas lado a lado, rotuladas “O item”/“O local”, toque amplia. Auditoria de qualidade: a foto da Goodwin LMG 6 era o logo do jogo e foi trocada pelo render real da arma; 14 fotos de local de revistas não batiam com o local da ficha (duas repetiam o mesmo arquivo) e foram removidas — restam 2/35 conferidas, sem foto errada; Holstein Cattle, Fleeca Peacock Bay, Charred Toros e Spiderweb Coquette foram confirmados na fonte e mantidos; o rótulo da ilustração de tatuagem foi corrigido. Lacunas honestas: 11 operações, 3 cartas Tusi Taufua e 3 Ed Comics sem screenshot publicado, Kenton/decks/subaquáticas/tattoo sem foto por item e garagens 7/26 (a fonte limitou o acesso). A aba Mapa ficou enxuta: regiões viraram chips compactos com feitos/total, o mapa ocupa a maior parte da tela ao abrir, controles e selos menores. Checklist, pins, satélite e painel recolhível intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Foto indicativa nas fichas:</strong> as fichas ganharam foto do item e, quando a fonte tem, foto do local — toque amplia. Cobertura: arte da carta em 471/480 cartas (faltam 6 do Right Wing sem arte publicada e as 3 Ed Comics não identificadas), render da arma em 65/66 padrão e 114/118 únicas, arte da espécie em 202/255 animais (39 slots sem nome nas fontes e 14 espécies sem arte) e 9/11 Snapmatic, foto do carro nos 29 Standouts, foto do local em 86/108 WAiNK, 29/125 flamingos, 16/35 revistas, 9/14 bancos, 5/8 vaults, 7/26 garagens/safehouses e 24 segredos; strangers com arte da missão (11/25) e styles com foto do estilo (13/79). Tipos sem foto exata por item (stunt jumps, pontes, knife/base jumps, drones, meditações, Kenton, decks, subaquáticas, tatuagem, operações, corridas e academias) mostram uma ilustração do tipo, rotulada como tal. Item sem foto não reserva espaço nenhum — a ficha começa direto nos campos — e foto que falha ao carregar some sem quebrar a ficha. As listas ganharam miniatura ao lado do nome. Fontes das imagens: mappulse.gg e gamemapa.com, com crédito em cada foto. Checklist, pins, satélite e painel recolhível intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Animais reancorados, Armas com mapa e revisão geral:</strong> o mapa de Animais estava bugado mesmo: os pins de zona eram distribuídos numa grade genérica por região, então pet caía na baía, ave costeira em água aberta e peixe de rio em terra. Os 198 pins de zona foram reancorados no habitat certo nas 6 regiões (pet na cidade, ave em praia/mangue/mata, peixe em costa/recife/rio/lago), com anel tracejado indicando área; Unique Panther do compêndio estava com a coordenada do Coyote e foi corrigido, e Wild Boar/Cobia saíram da água/praia. Controles do mapa compactos (Zoom/Centro/Todos), explicação só no botão &quot;?&quot;, escala fora dos pins e contagem limpa (&quot;32 animais com habitat em Key Lento&quot;). A aba Armas ganhou mapa: abre nas Únicas (93 de 118 com pin — 31 de operações com link para a ficha da operação, 18 de vitrine na loja, Cursed Knife fora do recorte com seta; 25 sem pin são recompensa de missão/Ultimate Edition ou sem local publicado ⚠️), camada Lojas de armas com 15 lojas pinadas e estoque padrão variável (sem inventar estoque; Duke 556 confirmada na Chuck&apos;s) e meta 50/66 das padrão visível. Na revisão geral: estande do Rodgers Ranch saiu da ilha urbana para o rancho, fliperamas da casa do Jason foram para a casa, armas de operação alinhadas às operações, busca global focando mesmo já estando na aba e contagens por região batendo com os pins desenhados. Checklist, satélite, spoilers e Family Savings intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Painel do foco recolhível:</strong> os parágrafos explicativos do modo foco saíram da tela (a explicação mora no botão &quot;?&quot; do painel). O painel virou bottom-sheet com alça: recolhido é uma barra fina com nome, contador, Anterior/Próximo e Feito, e o mapa ocupa quase toda a altura útil já ao entrar no foco, sem corte no topo; tocar ou arrastar a alça expande para avanço (rota por proximidade/ordem do guia), próximo pendente com distância, ficha resumida (Onde) e Voltar à lista. A preferência recolhido/expandido fica guardada no aparelho e vale para todas as camadas. Anterior/Próximo, Feito, Mostrar todos, satélite, rota, histórico e checklist intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Descrições reescritas em todas as fichas:</strong> auditoria completa das descrições do detonado. Cada ficha agora é curta e em campos rotulados — <strong className="text-[var(--text)]">O que fazer, Onde, Recompensa, Prazo e 100%</strong> — sem nota de pesquisa misturada: contagens divergentes entre guias, listas de outros perdíveis e comentários sobre fontes saíram das fichas e ficaram uma única vez na nota &quot;Como funciona&quot; de cada camada. O ⚠️ só aparece quando a divergência afeta aquele item, explicado em uma frase. Reescritas: Operações/bancos/cofres grandes 62, Armas 184, Garagem/Standouts 55, Atividades 207, Animais 266, Eventos &amp; Estilo 104, Personagem (bônus) 13 e Troféus &amp; Cheats 116 — 1.007 fichas de catálogo. As 1.311 fichas de colecionáveis ganharam a mesma estrutura (instrução e meta por tipo, referência exata preservada) e as 126 fichas de segredos e alertas foram limpas de jargão. Antes, a ficha do Yago trazia &quot;Contagem total diverge: 25 linhas vs 24/21/17/15 conforme o critério… Halifax NÃO é Stranger&quot;; agora traz as 4 corridas, onde o ícone aparece, o prêmio, o prazo da corrida cronometrada e o que conta para o 100%. Antes, cada operação repetia o método inteiro e &quot;conta para as 39/39&quot;; agora o método mora na nota da camada e a ficha mostra só segurança, saque e itens-chave daquela operação. Antes, cada animal repetia o método de estudo e &quot;pin de zona&quot; sem explicar; agora a ficha diz o habitat e que o pin marca a área. Pins, checklist, valores, códigos, prazos e spoilers intactos — só a redação mudou.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Mapa de habitats em Animais:</strong> a aba Animais ganhou mapa nas 6 regiões, no mesmo padrão das outras camadas (foco com satélite no zoom fundo, filtros por aba do compêndio e por estado, busca por nome, &quot;Feito — próximo pendente&quot; por proximidade entre habitats). Das 216 espécies nomeadas, 18 têm pin no marco (únicos do Bret, Karkinos, pontos de pesca do Cal, variantes com local publicado) e 198 têm pin de zona no habitat principal — pântanos de Grassrivers, matas do Mount Kalaga, cidades (pets), Lake Leonida e rios (peixes de água doce), mar aberto (peixes de água salgada e aquáticos) — com selo &quot;Pin de zona (habitat)&quot; e foco mais afastado, porque a fonte dá o habitat, não um ponto exato. As 39 entradas sem nome publicado seguem como slot ⚠️ sem pin. Contador 100/255 e checklist sincronizados entre mapa e lista.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Satélite sem faixa azul na costa:</strong> no modo satélite, a parte esquerda da vista (costa de Key Lento) mostrava uma faixa azul chapada com borda diagonal — eram os tiles de água, pulados no download original, deixando o mapa do jogo aparecer por baixo. Baixei os 13.358 tiles de água que faltavam e regenerei todas as fatias com cobertura completa e opaca nas 6 regiões: agora a água fotográfica vai contínua até a borda da tela, sem costura. Pins, checklist e alternância Satélite/Mapa do jogo intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Abas corrigidas:</strong> a versão anterior quebrou a troca de seção — ao tocar numa aba, o detonado tentava guardar a posição de rolagem e caía num erro antes de abrir a seção, então nada acontecia. Corrigido: as abas da barra inferior e os itens do menu Mais voltam a abrir, o Voltar continua previsível e um estado salvo em formato antigo/incompatível agora é descartado com segurança (abre no Início) em vez de travar a navegação. Checklist, pins, foco e camada satélite intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Navegação corrigida + camada satélite:</strong> o botão Voltar ficou previsível (menu Mais e Busca não reabrem ao voltar; sair do foco por filtro, região ou "Mostrar todos" não gera voltar morto; da ficha do post 1010, abrir um mural e voltar restaura a ficha), recarregar restaura seção, região, filtros e foco, e "Voltar à lista" pousa na linha tocada com o pan/zoom anterior restaurado. A barra de foco (Anterior/Próximo/Feito) fica fixa no celular, os controles do mapa ganharam rótulos e zoom ancorado no pin, a busca passou a indexar capítulos, missões, 100% e dinheiro com resultados agrupados ("Hidden Charges" acha a missão), e a barra inferior virou Início/Mapa/Colecionáveis/Capítulos/Mais. No zoom fundo, a camada satélite (telhados, quintais e entradas reais) entra por padrão a partir de ~430 m de largura de tela, com botão Satélite/Mapa do jogo para alternar — nenhum pin mudou de lugar. Checklist, rota e spoilers intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Casas mais legíveis no zoom fundo:</strong> as fatias do mapa em resolução nativa foram regeneradas em qualidade alta direto dos tiles originais (a compressão anterior comia a borda dos telhados) e o zoom fundo ganhou realce progressivo de contraste — no modo foco, telhado, lote e entrada de garagem de cada casa se destacam do fundo para identificar exatamente qual casa é a do pin. Posições dos pins, checklist, rota e spoilers intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Qualidade do foco corrigida:</strong> no celular o modo foco mostrava metade da tela nítida e metade borrada, com uma emenda vertical no meio — as fatias em resolução nativa eram imagens gigantes, quase todas fora da tela, e o Safari só desenhava parte delas. Agora o mapa é desenhado num canvas do tamanho da tela, na resolução do aparelho (retina), só com o pedaço visível de cada fatia: a vista inteira fica nítida de uma vez, sem emenda, e as fatias do pin atual e dos próximos da rota são pré-carregadas para o "Próximo" já abrir nítido. Posições dos pins, checklist, rota e spoilers intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Zoom até as casas:</strong> o mapa agora aproxima até ~90 m de largura de tela, com as casas individuais visíveis (telhado, lote, entrada de garagem) para identificar exatamente qual casa é a do pin. O modo foco já abre a ~200 m do pin e a pinça/botões aproximam mais; a resolução nativa dos tiles entra sob demanda conforme o zoom, sem borrar. Barra de escala no canto do mapa e anel ao redor do ponto exato no zoom fundo. Posições dos pins, checklist, rota e spoilers intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Pins verificados nas 4 regiões restantes:</strong> Vice City, Grassrivers, Ambrosia e Kalaga/Lummox receberam a mesma conferência pin a pin em zoom por marco visual que Key Lento/Port Gellhorn tiveram — 1.263 pins conferidos, 118 movidos (operações de Southside, ovo do Bluegrass na coordenada publicada, Leaf Links na ilha do golfe, Manatee Motel fora da água, pilhas de Waning Sands/Featherstone/Bonanza espalhadas, itens em mapa errado devolvidos à região certa). Relatório completo por região em "Precisão dos pins", aqui em Referência. Checklist, ids, spoilers e rota por proximidade preservados.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Portal e pins por marco visual:</strong> o pin do Portal para a Vice City de 2002 (torre Badger R&amp;D) estava na linha da costa — agora cai na torre, no interior da cidade, no fim da ruazinha sem saída com píeres a noroeste (mesmo ponto para SM-69, carta Thelma e WAiNK da torre). Todos os segredos de Key Lento e Port Gellhorn foram reconferidos em zoom sobre a imagem dos tiles: pins que caíam na água, na rodovia ou na praia foram movidos para o prédio/rua da ficha (Christmas House, Dexter, Tiki, sex dungeon, papagaio, OVNI de Port Gellhorn, Cuban Hermes nos docas do sul de Draper Island, Final Flush em Corsair Key, entre outros). Checklist, rota por proximidade e spoilers intactos. Na mesma passada, os 1.775 pins das 6 regiões e camadas (segredos, colecionáveis, operações, atividades, Standouts/garagens, Snapmatic) foram auditados sobre as imagens de tiles: 198 pins que caíam na água com ficha de prédio/rua foram movidos para a terra/marco mais próximo (mediana de 49 m), e itens de barco/naufrágio foram reconferidos um a um (Assassin Nipper alinhada ao barco do Spy Vessel), as 33 subaquáticas conferem com a coordenada publicada (erro ≤7 m) e os pins legitimamente na água (mergulhos, pontes, knife flights, Kenton, Cool Dog, Kraken) ficaram. Pins só com bairro na fonte seguem com selo de aproximado e a referência exata na ficha.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Murais, Início e mapa:</strong> segredos de Vice City reancorados no bairro da ficha (mural Ocean Beach na faixa de praia leste, mural New Quay no Catalan Boulevard em Downtown, Scarface/Pennywise em Ocean Beach, Dexter/atiradores em Washington Island/Beach, túnel pintado no Decor District, Infernus em Crosstown, Thrax em Starfish, Toros em Casanova). O Início mostra a cadeia Post 1010 → Murais x/5 → Cheetah sincronizada com a ordem segura — marcar post, mural ou Cheetah em qualquer tela avança os dois lados; com 5/5 murais, destaca a Southside Storage (código 1010). A ficha do post linka direto para os 5 murais em foco. No mapa, "Mostrar todos" enquadra a região inteira (inclui Ocean Beach) e "Recentralizar" no modo foco centra o pin selecionado.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Pins realinhados:</strong> conferência pin a pin contra as coordenadas do jogo. A origem dos recortes estava certa, mas 379 pins estavam fora do lugar: itens de Hamlet, Capri, Watson Bay, Belville e de bairros de Vice City (Southside, Tequesta, Salton, Balsero, La Perle, Bayside, Stockyard) estavam ancorados no centro da cidade/região em vez do bairro da ficha — agora caem no bairro certo (Hamlet no mapa de Grassrivers). Pins que nomeiam um prédio conhecido foram encaixados nele, e os de Waning Sands/Bonanza/Featherstone apontam na borda na direção e distância certas. A rota por proximidade recalcula com as posições novas. Checklist e fichas intactos.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Mapas em alta resolução:</strong> as seis regiões agora usam imagens de 3600px costuradas dos tiles do GTADB (antes 1600px), com recortes ampliados para não cortar bairros (Ocean Beach, norte e sul de Port Gellhorn). Todos os pins foram reposicionados pelas coordenadas do jogo — subaquáticas exatas — e o modo foco aproxima até ~750 m ao redor do pin, com ruas legíveis sem borrar. Pins fora do recorte ficam presos na borda com seta.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Início enxuto:</strong> a tela inicial deixou de ser um catadão — agora abre com Continuar de onde parou, o próximo passo da ordem segura do capítulo 3, progresso em mini-barras e atalhos; capítulos, alertas completos, regras de save, rota de revisita e este histórico ficam recolhidos em Referência, no fim da tela.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Navegação no celular, 2ª passada:</strong> tela inicial compacta (alertas do capítulo 3 já na primeira tela), seletor de tipo/camada em vez de fileiras de chips, textos longos atrás de "Como funciona", regiões em grade compacta para o mapa subir, nomes e locais completos nas listas (sem truncar), tabelas empilhadas sem rolagem lateral e barra inferior com o destino "100%" nomeado e a seção atual indicada no botão Mais.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Navegação no celular:</strong> barra inferior fixa (Início, Mapa, Colecionáveis, Progresso e Mais com todas as seções agrupadas e contadores), seção atual sempre no topo, busca global de qualquer tela (segredos, colecionáveis e catálogos), última seção lembrada ao reabrir e botão voltar previsível — ficha, menu e busca fecham voltando, e trocar de seção não perde posição, filtro nem modo foco.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Expansão leva 2:</strong> abas Atividades (corridas, trials, tiro, sinuca, campos, fliperamas, academias, pesca e os 80 Challenges), Animais (compêndio de 255 + Snapmatic Animals), Eventos &amp; Estilo (Strangers &amp; Freaks, encontros, Styles 79, lojas), Personagem (stats, bônus permanentes, Criminal Profile, Hot Together e tracker do Family Savings rumo aos US$ 2M) e Troféus &amp; Cheats (55 troféus com atalhos, 61 cheats com aviso). Checklist, pins e spoilers preservados.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Expansão leva 1:</strong> abas Operações (39 operações, bancos e vaults, fences) e Armas (66 padrão + únicas); Garagem ganhou Standouts, veículos e garagens/safehouses. Correção: o Infernus da delegacia é modelo-base, não Standout.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Rota e pins:</strong> rota por proximidade no modo foco (com confirmação antes de trocar de região), pins duplos das 3 cartas do Starlet Motel e cartas Ed Comics sem local fora do mapa e da conta do conjunto.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Modo foco:</strong> clicar num colecionável/segredo mostra só o pin dele, aproximado, com anterior/próximo e "Feito — próximo pendente".</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Colecionáveis mapeados:</strong> 1.311 itens em 14 tipos, uma camada por vez, progresso vs metas do 100%.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Correções:</strong> alertas do capítulo 3 abrindo a ficha, ordem segura numerada, Growler/Del Rio como resolvido e painéis de spoiler grandes para capítulos 4–5 e Final.</li>
+                <li><strong className="text-[var(--text)]">14/12/2026 — Detonado completo:</strong> o mapa de Easter eggs virou detonado dos 5 capítulos, 6 regiões no mapa real do jogo, plano de garagem, dinheiro e 100%.</li>
+              </ul>
+              <p className="mt-2 text-xs text-[var(--dim)]">
+                Os guias ainda divergem em vários pontos (⚠️ nas fichas) e vão se consolidar —
+                revisões futuras entram aqui com data.
+              </p>
                 </HomeAccordion>
               </div>
             </section>
@@ -7612,9 +8936,9 @@ export function App() {
 
         {tab === "capitulos" && (
           <div className="mt-6 space-y-6">
-            <section className={card} aria-label="Seu capítulo atual">
+            <section className={card} aria-label="Teu capítulo atual">
               <label className="flex flex-wrap items-center gap-3 text-base font-extrabold">
-                Seu capítulo atual
+                Teu capítulo atual
                 <select
                   value={playerChapter}
                   onChange={(e) => {
@@ -7624,7 +8948,7 @@ export function App() {
                       cur && cur.chapter !== n ? null : cur,
                     );
                   }}
-                  aria-label="Seu capítulo atual no jogo"
+                  aria-label="Teu capítulo atual no jogo"
                   className="min-h-11 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] px-3 text-base font-extrabold text-[var(--text)]"
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
@@ -7920,13 +9244,13 @@ export function App() {
               />
               {mapMode === "tudo" && !tudoSelected && (
                 <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]" aria-live="polite">
-                  {tudoPins.length} de {allTudoEntries.filter((e) => e.area === area).length} pins em {AREAS[area].label}
+                  {tudoPins.length} de {allTudoEntries.filter((e) => e.area === area).length} pins (sub-pins contam) em {AREAS[area].label}
                   {tudoGroups.size < TUDO_GROUPS.length
                     ? ` · só ${TUDO_GROUPS.filter((g) => tudoGroups.has(g.key)).map((g) => g.label).join(", ")}`
                     : ""}
                   {tudoState !== "todos"
                     ? ` · só ${tudoState === "pendente" ? "pendentes" : tudoState === "feito" ? "feitos" : "perdidos"}`
-                    : ` · ${tudoVisible.filter((e) => !e.reference && stateOf(e.id) === "pendente").length} pendentes`}
+                    : ` · ${tudoVisible.filter((e) => tudoEntryNeeded(e)).length} lugares pendentes`}
                   {tudoQuery.trim().length >= 2 ? " · busca ativa" : ""}
                   {" · selo colorido = item (número na camada dele); pílula escura com ícone = grupo de pins, toca para aproximar ou escolher"}
                 </p>
@@ -7937,13 +9261,56 @@ export function App() {
               <>
                 <FocusBar
                   title={tudoSelected.title}
-                  summary={`${tudoSelected.sub} · ${tudoSelected.where}`}
+                  summary={
+                    tudoSelected.subCount && tudoSelected.subCount > 1
+                      ? `Local ${(tudoSelected.subIndex ?? 0) + 1} de ${tudoSelected.subCount} — ${tudoSelected.placeName ?? ""}: ${tudoSelected.placeTask ?? tudoSelected.where}`
+                      : `${tudoSelected.sub} · ${tudoSelected.where}`
+                  }
                   context={placeContext(
                     tudoSelected.area,
                     tudoSelected.x,
                     tudoSelected.y,
-                    tudoSelected.title,
+                    tudoSelected.placeName ?? tudoSelected.title,
                   )}
+                  placeNav={
+                    tudoSelected.subCount && tudoSelected.subCount > 1
+                      ? {
+                          index: tudoSelected.subIndex ?? 0,
+                          total: tudoSelected.subCount,
+                          name: tudoSelected.placeName ?? "",
+                          doneCount: placesDoneOf(tudoSelected.id),
+                          onPrev:
+                            (tudoSelected.subIndex ?? 0) > 0
+                              ? () => {
+                                  const target = allTudoEntries.find(
+                                    (e) =>
+                                      e.kind === tudoSelected.kind &&
+                                      e.id === tudoSelected.id &&
+                                      e.subIndex ===
+                                        (tudoSelected.subIndex ?? 0) - 1,
+                                  );
+                                  if (target)
+                                    pickTudo(target, { keepZoom: true });
+                                }
+                              : undefined,
+                          onNext:
+                            (tudoSelected.subIndex ?? 0) <
+                            tudoSelected.subCount - 1
+                              ? () => {
+                                  const target = allTudoEntries.find(
+                                    (e) =>
+                                      e.kind === tudoSelected.kind &&
+                                      e.id === tudoSelected.id &&
+                                      e.subIndex ===
+                                        (tudoSelected.subIndex ?? 0) + 1,
+                                  );
+                                  if (target)
+                                    pickTudo(target, { keepZoom: true });
+                                }
+                              : undefined,
+                        }
+                      : undefined
+                  }
                   index={tudoFocusIndex}
                   total={tudoList.length}
                   positionSub={tudoRouteMode === "proximidade" ? "rota por proximidade" : "da lista filtrada"}
@@ -7960,7 +9327,7 @@ export function App() {
                     tudoRouteMode === "proximidade"
                       ? tudoNearest
                         ? tudoNearest.cross
-                          ? `Sem pendentes dos filtros ligados em ${AREAS[area].label}. Próximo destino sugerido: ${tudoNearest.entry.title} (${tudoNearest.entry.sub}) em ${AREAS[tudoNearest.entry.area].label} (${tudoNearest.pendingThere} pendentes lá) — trocar de mapa só com a sua confirmação.`
+                          ? `Sem pendentes dos filtros ligados em ${AREAS[area].label}. Próximo destino sugerido: ${tudoNearest.entry.title} (${tudoNearest.entry.sub}) em ${AREAS[tudoNearest.entry.area].label} (${tudoNearest.pendingThere} pendentes lá) — trocar de mapa só com a tua confirmação.`
                           : `Próximo pendente mais perto: ${tudoNearest.entry.title} · ${tudoNearest.entry.sub} · ${formatPinDistance(tudoNearest.dist)} (aproximado, entre pins).`
                         : "Sem outro pendente nos filtros ligados — rota esgotada."
                       : "Avanço pela ordem da lista filtrada (grupo, camada e número)."
@@ -7976,16 +9343,44 @@ export function App() {
                       : undefined
                   }
                   doneLabel={
-                    !tudoSelected.reference && stateOf(tudoSelected.id) === "pendente"
+                    !tudoSelected.reference &&
+                    stateOf(tudoSelected.id) === "pendente" &&
+                    tudoEntryState(tudoSelected) !== "feito"
                       ? tudoAdvanceTarget
                         ? "Feito — próximo pendente"
                         : "Marcar como feito"
                       : undefined
                   }
                   onDone={
-                    !tudoSelected.reference && stateOf(tudoSelected.id) === "pendente"
+                    !tudoSelected.reference &&
+                    stateOf(tudoSelected.id) === "pendente" &&
+                    tudoEntryState(tudoSelected) !== "feito"
                       ? () => doneAndAdvanceTudo(tudoSelected)
                       : undefined
+                  }
+                  onUnmark={
+                    !tudoSelected.reference &&
+                    tudoEntryState(tudoSelected) === "feito"
+                      ? () =>
+                          setState.mutate(
+                            tudoSelected.subCount &&
+                              tudoSelected.subCount > 1
+                              ? {
+                                  itemId: tudoSelected.id,
+                                  state: "pendente",
+                                  placeIndex: tudoSelected.subIndex ?? 0,
+                                }
+                              : {
+                                  itemId: tudoSelected.id,
+                                  state: "pendente",
+                                },
+                          )
+                      : undefined
+                  }
+                  unmarkLabel={
+                    tudoSelected.subCount && tudoSelected.subCount > 1
+                      ? "Desmarcar este lugar"
+                      : "Desmarcar como feito"
                   }
                   doneDisabled={isSaving(tudoSelected.id)}
                   statusText={
@@ -7995,40 +9390,108 @@ export function App() {
                         ? "Já marcado como feito"
                         : stateOf(tudoSelected.id) === "perdi"
                           ? "Marcado como perdido"
-                          : undefined
+                          : tudoSelected.subCount &&
+                              tudoSelected.subCount > 1 &&
+                              placesDoneOf(tudoSelected.id) > 0
+                            ? `${placesDoneOf(tudoSelected.id)} de ${tudoSelected.subCount} lugares feitos`
+                            : undefined
                   }
                 />
                 <TudoDetail entry={tudoSelected} />
               </>
             )}
 
-            {mapMode === "segredos" && selected && selected.area === area && (
+            {mapMode === "segredos" &&
+              selected &&
+              secretLocations(selected).some((l) => l.area === area) &&
+              (() => {
+                const locations = secretLocations(selected);
+                const placeIndex =
+                  parsePlaceKey(mapPinKey, selected.id) ??
+                  Math.max(0, locations.findIndex((l) => l.area === area));
+                const loc = locations[placeIndex];
+                return (
               <>
                 <FocusBar
                   title={selected.title}
-                  summary={selected.where}
-                  context={placeContext(
-                    selected.area,
-                    selected.x,
-                    selected.y,
-                    selected.title,
-                  )}
+                  summary={
+                    locations.length > 1 && loc
+                      ? `Local ${placeIndex + 1} de ${locations.length} — ${loc.name}: ${loc.task}`
+                      : selected.where
+                  }
+                  context={
+                    loc
+                      ? placeContext(loc.area, loc.x, loc.y, loc.name)
+                      : placeContext(
+                          selected.area === "capitulo-3" ? area : selected.area,
+                          selected.x,
+                          selected.y,
+                          selected.title,
+                        )
+                  }
+                  placeNav={
+                    locations.length > 1 && loc
+                      ? {
+                          index: placeIndex,
+                          total: locations.length,
+                          name: loc.name,
+                          doneCount: placesDoneOf(selected.id),
+                          onPrev:
+                            placeIndex > 0
+                              ? () =>
+                                  pick(selected, {
+                                    keepZoom: true,
+                                    placeIndex: placeIndex - 1,
+                                  })
+                              : undefined,
+                          onNext:
+                            placeIndex < locations.length - 1
+                              ? () =>
+                                  pick(selected, {
+                                    keepZoom: true,
+                                    placeIndex: placeIndex + 1,
+                                  })
+                              : undefined,
+                        }
+                      : undefined
+                  }
                   index={secretFocusIndex}
                   total={secretFocusList.length}
                   onPrev={secretPrev ? () => pick(secretPrev, { keepZoom: true }) : undefined}
                   onNext={secretNext ? () => pick(secretNext, { keepZoom: true }) : undefined}
                   onExit={exitMapFocus}
                   doneLabel={
-                    stateOf(selected.id) === "pendente"
+                    stateOf(selected.id) === "pendente" &&
+                    placeStateOf(selected.id, placeIndex) !== "feito"
                       ? secretNextPending
                         ? "Feito — próximo pendente"
                         : "Marcar como feito"
                       : undefined
                   }
                   onDone={
-                    stateOf(selected.id) === "pendente"
+                    stateOf(selected.id) === "pendente" &&
+                    placeStateOf(selected.id, placeIndex) !== "feito"
                       ? () => doneAndAdvanceSecret(selected)
                       : undefined
+                  }
+                  onUnmark={
+                    placeStateOf(selected.id, placeIndex) === "feito"
+                      ? () =>
+                          setState.mutate(
+                            locations.length > 1
+                              ? {
+                                  itemId: selected.id,
+                                  state: "pendente",
+                                  placeIndex,
+                                }
+                              : { itemId: selected.id, state: "pendente" },
+                          )
+                      : undefined
+                  }
+                  unmarkLabel={
+                    locations.length > 1
+                      ? "Desmarcar este lugar"
+                      : "Desmarcar como feito"
                   }
                   doneDisabled={isSaving(selected.id)}
                   statusText={
@@ -8036,12 +9499,16 @@ export function App() {
                       ? "Já marcado como feito"
                       : stateOf(selected.id) === "perdi"
                         ? "Marcado como perdido"
-                        : undefined
+                        : locations.length > 1 &&
+                            placesDoneOf(selected.id) > 0
+                          ? `${placesDoneOf(selected.id)} de ${locations.length} lugares feitos`
+                          : undefined
                   }
                 />
                 <ItemDetail item={selected} className="mt-4" />
               </>
-            )}
+                );
+              })()}
 
             {mapMode === "tudo" ? (
               <>
@@ -8399,13 +9866,25 @@ export function App() {
                 area={colArea}
                 pins={colPins}
                 selectedId={colSelectedId}
+                selectedKey={colPinKey}
                 focusNonce={colFocus.nonce}
                 focusZoom={colFocus.zoom}
                 onExitFocus={exitColFocus}
                 smallPins
-                onPick={(id) => {
+                onPick={(id, key) => {
                   const item = COLLECTIBLE_ITEMS.find((i) => i.id === id);
-                  if (item) pickCollectible(item);
+                  if (!item) return;
+                  const placeIndex = parsePlaceKey(key ?? null, id);
+                  const loc =
+                    placeIndex != null
+                      ? collectibleLocations(item)[placeIndex]
+                      : undefined;
+                  if (loc) {
+                    resetColRoute();
+                    pickCollectibleAt(item, loc);
+                  } else {
+                    pickCollectible(item);
+                  }
                 }}
               />
               {!colSelected && (
@@ -8421,15 +9900,58 @@ export function App() {
             {colSelected && (
               <FocusBar
                 title={colSelected.title}
-                summary={colSelected.where}
-                context={(() => {
-                  const loc =
-                    locationInArea(colSelected, colArea) ??
-                    collectibleLocations(colSelected)[0];
-                  return loc
-                    ? placeContext(loc.area, loc.x, loc.y, colSelected.title)
-                    : undefined;
-                })()}
+                summary={
+                  colSelectedLocations.length > 1 && colSelectedLoc
+                    ? `Local ${colSelectedPlaceIndex + 1} de ${colSelectedLocations.length} — ${colSelectedLoc.name}: ${colSelectedLoc.task}`
+                    : colSelected.where
+                }
+                context={
+                  colSelectedLoc
+                    ? placeContext(
+                        colSelectedLoc.area,
+                        colSelectedLoc.x,
+                        colSelectedLoc.y,
+                        colSelectedLoc.name,
+                      )
+                    : undefined
+                }
+                placeNav={
+                  colSelectedLocations.length > 1 && colSelectedLoc
+                    ? {
+                        index: colSelectedPlaceIndex,
+                        total: colSelectedLocations.length,
+                        name: colSelectedLoc.name,
+                        doneCount: placesDoneOf(colSelected.id),
+                        onPrev:
+                          colSelectedPlaceIndex > 0
+                            ? () => {
+                                const loc =
+                                  colSelectedLocations[
+                                    colSelectedPlaceIndex - 1
+                                  ];
+                                if (loc)
+                                  pickCollectibleAt(colSelected, loc, {
+                                    keepZoom: true,
+                                  });
+                              }
+                            : undefined,
+                        onNext:
+                          colSelectedPlaceIndex <
+                          colSelectedLocations.length - 1
+                            ? () => {
+                                const loc =
+                                  colSelectedLocations[
+                                    colSelectedPlaceIndex + 1
+                                  ];
+                                if (loc)
+                                  pickCollectibleAt(colSelected, loc, {
+                                    keepZoom: true,
+                                  });
+                              }
+                            : undefined,
+                      }
+                    : undefined
+                }
                 index={colFocusIndex}
                 total={colVisible.length}
                 positionSub={
@@ -8447,7 +9969,7 @@ export function App() {
                   colRouteMode === "proximidade"
                     ? colNearest
                       ? colNearest.cross
-                        ? `Sem pendentes deste filtro em ${AREAS[colArea].label}. Próximo destino sugerido: ${colNearest.item.title} em ${AREAS[colNearest.loc.area].label} (${colNearest.pendingThere} pendentes do filtro lá) — trocar de mapa só com a sua confirmação.`
+                        ? `Sem pendentes deste filtro em ${AREAS[colArea].label}. Próximo destino sugerido: ${colNearest.item.title} em ${AREAS[colNearest.loc.area].label} (${colNearest.pendingThere} pendentes do filtro lá) — trocar de mapa só com a tua confirmação.`
                         : `Próximo pendente mais perto: ${colNearest.item.title} · ${formatPinDistance(colNearest.dist)} (aproximado, entre pins).`
                       : "Sem outro pendente neste filtro — rota esgotada."
                     : "Avanço pela ordem da lista filtrada (ordem do guia)."
@@ -8463,16 +9985,40 @@ export function App() {
                     : undefined
                 }
                 doneLabel={
-                  stateOf(colSelected.id) === "pendente"
+                  stateOf(colSelected.id) === "pendente" &&
+                  placeStateOf(colSelected.id, colSelectedPlaceIndex) !==
+                    "feito"
                     ? colAdvanceTarget
                       ? "Feito — próximo pendente"
                       : "Marcar como feito"
                     : undefined
                 }
                 onDone={
-                  stateOf(colSelected.id) === "pendente"
+                  stateOf(colSelected.id) === "pendente" &&
+                  placeStateOf(colSelected.id, colSelectedPlaceIndex) !==
+                    "feito"
                     ? () => doneAndAdvanceCollectible(colSelected)
                     : undefined
+                }
+                onUnmark={
+                  placeStateOf(colSelected.id, colSelectedPlaceIndex) ===
+                  "feito"
+                    ? () =>
+                        setState.mutate(
+                          colSelectedLocations.length > 1
+                            ? {
+                                itemId: colSelected.id,
+                                state: "pendente",
+                                placeIndex: colSelectedPlaceIndex,
+                              }
+                            : { itemId: colSelected.id, state: "pendente" },
+                        )
+                    : undefined
+                }
+                unmarkLabel={
+                  colSelectedLocations.length > 1
+                    ? "Desmarcar este lugar"
+                    : "Desmarcar como feito"
                 }
                 doneDisabled={isSaving(colSelected.id)}
                 statusText={
@@ -8480,7 +10026,10 @@ export function App() {
                     ? "Já marcado como feito"
                     : stateOf(colSelected.id) === "perdi"
                       ? "Marcado como perdido"
-                      : undefined
+                      : colSelectedLocations.length > 1 &&
+                          placesDoneOf(colSelected.id) > 0
+                        ? `${placesDoneOf(colSelected.id)} de ${colSelectedLocations.length} lugares feitos`
+                        : undefined
                 }
               />
             )}
@@ -8530,26 +10079,37 @@ export function App() {
                         <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]" aria-hidden />
                         {colSelected.note}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {collectibleLocations(colSelected).map((loc) => (
-                          <button
-                            key={`${loc.area}-${loc.alt ? "alt" : "main"}`}
-                            type="button"
-                            aria-pressed={colArea === loc.area}
-                            onClick={() => {
-                              resetColRoute();
-                              pickCollectibleAt(colSelected, loc, { keepZoom: false });
-                            }}
-                            className={chipBtn(colArea === loc.area)}
-                          >
-                            {loc.alt
-                              ? `Ver pin da 2ª cópia — ${loc.place}`
-                              : `Ver pin do Starlet — ${AREAS[loc.area].label}`}
-                          </button>
-                        ))}
-                      </div>
+                      {colSelectedLocations.length > 1 && (
+                        <p className="mt-2 text-sm font-semibold text-[var(--dim)]">
+                          Este item tem {colSelectedLocations.length} lugares
+                          mapeados (sub-pins com letra) — a lista de lugares
+                          abaixo foca cada um e o check é por lugar.
+                        </p>
+                      )}
                     </div>
                   )}
+                  <PlacesList
+                    locations={colSelectedLocations}
+                    currentIndex={colSelectedPlaceIndex}
+                    stateOfPlace={(i) => placeStateOf(colSelected.id, i)}
+                    onPick={(i) => {
+                      const loc = colSelectedLocations[i];
+                      if (loc) {
+                        resetColRoute();
+                        pickCollectibleAt(colSelected, loc, {
+                          keepZoom: true,
+                        });
+                      }
+                    }}
+                    onTogglePlace={(i, checked) =>
+                      setState.mutate({
+                        itemId: colSelected.id,
+                        state: checked ? "feito" : "pendente",
+                        placeIndex: i,
+                      })
+                    }
+                    isSavingPlace={() => isSaving(colSelected.id)}
+                  />
                   <div className="mt-4">
                     <StateButtons item={colSelected} />
                   </div>
@@ -8633,8 +10193,7 @@ export function App() {
                     const locations = collectibleLocations(item);
                     const areaSummary = item.noLocation
                       ? "⚠️ local ainda não publicado pelos guias"
-                      : locations.map((l) => AREAS[l.area].label).join(" + ") +
-                        (locations.length > 1 ? " · 2 cópias" : "");
+                      : [...new Set(locations.map((l) => AREAS[l.area].label))].join(" + ");
                     const rowInner = (
                       <>
                         <span
@@ -8672,6 +10231,11 @@ export function App() {
                             }`}
                           >
                             {item.title}
+                            <PlacesBadge
+                              done={placesDoneOf(item.id)}
+                              total={locations.length}
+                              complete={st === "feito"}
+                            />
                           </span>
                           <span className="block break-words text-sm leading-snug text-[var(--dim)]">
                             {item.group} · {areaSummary} · {item.where}
@@ -8686,7 +10250,11 @@ export function App() {
                       <li key={item.id} data-anchor={`row-col-${item.id}`} className="flex scroll-mt-24 items-stretch">
                         <label
                           className="flex cursor-pointer items-center px-3"
-                          aria-label={`Marcar ${item.title} como feito`}
+                          aria-label={
+                          st === "feito"
+                            ? `Desmarcar ${item.title}`
+                            : `Marcar ${item.title} como feito`
+                        }
                         >
                           <input
                             type="checkbox"
@@ -8766,7 +10334,12 @@ export function App() {
                 },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -8848,7 +10421,12 @@ export function App() {
                 },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -8858,23 +10436,21 @@ export function App() {
 
         {tab === "garagem" && (
           <div className="mt-6 space-y-6">
-            <section className={card} aria-label="Garagem: registrar ou vender">
+            <section className={card} aria-label="Plano de garagem">
               <h2 className="flex items-center gap-2 text-2xl font-black">
-                <Car className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Registrar ou vender?
+                <Car className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Teu plano de garagem
               </h2>
               <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
-                Standout único não volta: vendido, some para sempre; registrado,
-                repinta e perde o nome especial. A decisão é sua — abaixo, os
-                valores dos Standouts mais disputados do capítulo 3 para você
-                montar o seu plano. Vagas grátis que adiam a compra de garagem:
-                a Del Rio (código 92665, após o Growler da Vanessa) e a Southside
-                Storage (código 1010, pelos murais) — a Mitchell Auto Center
+                Decidido em conversa: vende Chino + Tulip (após escanear com o
+                WAiNK) e registra Nightlight, Kamacho e Windsor. A garagem Del Rio
+                já te dá uma vaga grátis e o Cheetah 1010 dá outra (Southside
+                Storage, Salton, código 1010) — a Mitchell Auto Center
                 (US$ 5.000 / US$ 4.000 Gold) só entra se algum registro travar por
                 falta de vaga.
               </p>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <h3 className="font-extrabold text-[var(--accent)]">Custo de registrar</h3>
+                  <h3 className="font-extrabold text-[var(--accent)]">Manter / registrar</h3>
                   <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                     {[
                       ["vc-windsor", "Windsor Bourbon", "registrar US$ 9.500"],
@@ -8893,13 +10469,13 @@ export function App() {
                         </li>
                       );
                     })}
-                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Sultan do Moses</strong> · registrar US$ 1.600 — Standout único</li>
-                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Dominator Firebug (nitro)</strong> · registrar US$ 2.950 — único</li>
-                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Growler da Vanessa</strong> · libera a garagem Del Rio grátis</li>
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Sultan do Moses</strong> · registrar US$ 1.600 — Standout único, <strong>não vender</strong></li>
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Dominator Firebug (nitro)</strong> · registrar US$ 2.950 — único, <strong>não vender</strong></li>
+                    <li className="rounded-lg bg-[var(--surface-2)] px-3 py-2"><strong>Growler da Vanessa</strong> · já é teu; garagem Del Rio grátis liberada</li>
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-[var(--coral)]">Valor de venda (após escanear com WAiNK)</h3>
+                  <h3 className="font-extrabold text-[var(--coral)]">Vender (após escanear com WAiNK)</h3>
                   <ul className="mt-2 space-y-2 text-sm leading-relaxed">
                     {[
                       ["vc-chino", "Cherry Bomb Chino", "US$ 13.695"],
@@ -8919,33 +10495,31 @@ export function App() {
                     })}
                   </ul>
                   <div className="mt-4 rounded-lg border border-[var(--accent)] px-3 py-3 text-sm leading-relaxed">
-                    <p className="font-extrabold">Exemplo de conta:</p>
+                    <p className="font-extrabold">A conta fecha:</p>
                     <p className="mt-1">
-                      Vender Chino + Tulip rende US$ 20.020 — o bastante para
-                      registrar Nightlight (3.650) + Kamacho (6.700) + Windsor
-                      (9.500) e ainda sobrar US$ 170.
+                      US$ 20.020 (vendas) − 3.650 (Nightlight) − 6.700 (Kamacho) −
+                      9.500 (Windsor) = <strong className="text-[var(--accent)]">sobra US$ 170</strong>
                     </p>
                     <p className="mt-1 text-[var(--dim)]">
-                      Sultan (1.600) e Firebug (2.950) pediriam outra fonte de
-                      grana — joalherias da Yasmani pagam isso numa ida.
+                      Sultan (1.600) e Firebug (2.950) ficam para a próxima grana —
+                      joalherias da Yasmani pagam isso numa ida.
                     </p>
                   </div>
                 </div>
               </div>
             </section>
 
-            <section className="rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface)] p-4 sm:p-5" aria-label="Cheetah 1010: registrar ou vender">
-              <h2 className="text-xl font-black text-[var(--amber)]">Cheetah 1010 — registrar ou vender?</h2>
+            <section className="rounded-[var(--radius)] border border-[var(--amber)] bg-[var(--surface)] p-4 sm:p-5" aria-label="Decisão do Cheetah 1010">
+              <h2 className="text-xl font-black text-[var(--amber)]">Cheetah 1010 — decisão pendente (tua)</h2>
               <ol className="mt-2 list-decimal space-y-1 pl-5 text-base leading-relaxed">
-                <li>Lê o post 1010 logo após Dealer&apos;s Choice.</li>
+                <li>Lê o post 1010 logo após Dealer's Choice.</li>
                 <li>Fotografa os 5 murais (pins 20–24 de Vice City).</li>
                 <li>Pega o Cheetah na Southside Storage (código 1010, pin 25).</li>
                 <li>Decide: <strong>vender sem registrar</strong> por US$ 16.775–22.950 ⚠️ (guias divergem) ou <strong>registrar</strong> por até US$ 32.750 e ficar com ele.</li>
               </ol>
               <p className="mt-2 text-sm text-[var(--dim)]">
                 A vaga grátis da Southside fica de qualquer jeito. Vender o Cheetah
-                pagaria vários registros de uma vez — e ainda sobraria para a
-                Mitchell, se um dia precisar.
+                pagaria Sultan + Firebug e ainda sobraria para a Mitchell, se um dia precisar.
               </p>
             </section>
 
@@ -9004,7 +10578,7 @@ export function App() {
                 {
                   key: "standouts", label: "Standouts detalhados", color: "#c792ff",
                   goal: "coleção (280 em 25 conjuntos)",
-                  how: "Versões únicas em ponto fixo (nunca no trânsito), incluindo Windsor, Nightlight, Sultan do Moses, Firebug, Kamacho, Chino, Tulip, Cheetah 1010 e Growler. Muitos são itens-chave de operações e reaparecem no ponto fixo depois de um tempo ⚠️ (o tempo exato ainda não foi publicado). Atenção: o Infernus da delegacia de Crosstown (código 5270) é o modelo comum, não um Standout — o Standout equivalente é o Gold Rope Infernus, em Ambrosia.",
+                  how: "Versões únicas em ponto fixo (nunca no trânsito), incluindo os seus: Windsor, Nightlight, Sultan do Moses, Firebug, Kamacho, Chino, Tulip, Cheetah 1010 e Growler. Muitos são itens-chave de operações e reaparecem no ponto fixo depois de um tempo ⚠️ (o tempo exato ainda não foi publicado). Atenção: o Infernus da delegacia de Crosstown (código 5270) é o modelo comum, não um Standout — o Standout equivalente é o Gold Rope Infernus, em Ambrosia.",
                 },
                 {
                   key: "garagens", label: "Garagens e casas", color: "#8be9a8",
@@ -9013,7 +10587,12 @@ export function App() {
                 },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9100,7 +10679,12 @@ export function App() {
                   how: "80 desafios em 8 categorias de 10 (menu Progress > Challenges), abertos desde o início e dá para fazer depois da história. Completar 50 dá o troféu One Last Thing; 70 fecha a meta do 100%; os 80 liberam o cheat do jato Hauners P-996 Lazer. Cada categoria libera um cheat de veículo aos 5 e outro aos 10 desafios (só funcionam depois da história). Dá para pular os 10 piores." },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9173,7 +10757,12 @@ export function App() {
                   how: "As caçadas únicas do Bret: 8 no registro dele, mais o Golf Course Alligator e 2 secretos sem pista — 11 no total ⚠️ (guias divergem se os 3 extras entram na conta oficial). Pagamentos de até US$ 28.250 (o crocodilo). Sem a dica do Bret no Snapmatic, o animal não aparece — os secretos são a exceção. Troféu Fair Game no primeiro animal único." },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9202,7 +10791,12 @@ export function App() {
                   how: "13 estilos do Jason e 15 da Lucia (revistas escaneadas com o WAiNK), 17 revistas de tatuagem (mapeadas em Colecionáveis, mesmo checklist) e 34 relógios de luxo (pickups dourados, a maioria dentro das operações de gangue). Com 10 relógios libera o cheat de avançar o tempo; com 20, o de pausar a hora. Dá para pular 9 estilos e nada é perdível para sempre." },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9276,7 +10870,12 @@ export function App() {
                   how: "⚠️ Guias divergem se cada bônus vale para os dois personagens ou só para quem executa — confira a tela de atributos depois de cada um. Nenhum bônus bloqueia o 100% nem troféus. O item do capítulo 4 fica atrás do spoiler." },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9351,7 +10950,12 @@ export function App() {
                   how: "10 de jogador, 11 de combate, 21 de veículos, 3 de ambiente e 16 filtros de tela ⚠️ (um guia conta 62 no total). Para ativar: ↑ pega o celular, segure L1/LB, aperte R1/RB e digite a sequência no D-Pad. Marque aqui os que já desbloqueou — o requisito conta desde já, mas o uso só funciona depois de terminar a história." },
               ]}
               stateOf={stateOf}
+              placeStateOf={placeStateOf}
+              placesDoneOf={placesDoneOf}
+              placeNeeded={placeNeeded}
+              nextNeededPlace={nextNeededPlace}
               onSetState={catalogSetState}
+              onSetPlaceState={catalogSetPlaceState}
               isSaving={isSaving}
               spoilers={spoilers}
               onRevealSpoiler={(k) => toggleSpoiler(k)}
@@ -9617,13 +11221,6 @@ export function App() {
         )}
 
         <footer className="mt-10 text-xs leading-relaxed text-[var(--dim)]">
-          <p className="mb-2">
-            <strong className="text-[var(--text)]">Detonado Vice</strong> é um
-            guia de fã de GTA 6, feito por fãs e sem qualquer afiliação com a
-            Rockstar Games ou a Take-Two Interactive. Grand Theft Auto e GTA são
-            marcas de seus respectivos donos. O progresso fica salvo apenas no
-            seu navegador.
-          </p>
           <p>
             Fotos indicativas das fichas: arte/renders/screenshots de{" "}
             <a className="underline" href="https://mappulse.gg/gta-6/collectible-cards" target="_blank" rel="noopener">mappulse.gg</a>{" "}

@@ -2114,6 +2114,22 @@ import p_ff81baf8992ff249 from "./assets/photos/ff81baf8992ff249.webp";
 import p_ff8a3db43908d18c from "./assets/photos/ff8a3db43908d18c.webp";
 import p_ffbc52e85ea77e85 from "./assets/photos/ffbc52e85ea77e85.webp";
 import p_ffe5d7936e2ee8b5 from "./assets/photos/ffe5d7936e2ee8b5.webp";
+import p_55269e90e2ba8564 from "./assets/photos/55269e90e2ba8564.webp";
+import p_153bbb273d1c31cb from "./assets/photos/153bbb273d1c31cb.webp";
+import p_55dca00a59a96397 from "./assets/photos/55dca00a59a96397.webp";
+import p_ef4d7e1029ed66e2 from "./assets/photos/ef4d7e1029ed66e2.webp";
+import p_f7fe2eca4e18de82 from "./assets/photos/f7fe2eca4e18de82.webp";
+import p_0770f3892d776888 from "./assets/photos/0770f3892d776888.webp";
+import p_89f6cdaa27223abc from "./assets/photos/89f6cdaa27223abc.webp";
+import p_9052f4d613d80d61 from "./assets/photos/9052f4d613d80d61.webp";
+import p_4461266022406ae2 from "./assets/photos/4461266022406ae2.webp";
+import p_b357478f69175bc3 from "./assets/photos/b357478f69175bc3.webp";
+import p_6ec3fdd5267302f4 from "./assets/photos/6ec3fdd5267302f4.webp";
+import p_fed2cd0ad24a3bd3 from "./assets/photos/fed2cd0ad24a3bd3.webp";
+import p_0ac6fb6593d1aa56 from "./assets/photos/0ac6fb6593d1aa56.webp";
+import p_b1cec402790c2d3c from "./assets/photos/b1cec402790c2d3c.webp";
+import p_54fa427d9b847e77 from "./assets/photos/54fa427d9b847e77.webp";
+import p_971c53fd7674920c from "./assets/photos/971c53fd7674920c.webp";
 
 export const ITEM_PHOTOS: Record<string, { item?: ItemPhoto; place?: ItemPhoto }> = {
   "am-farol": { place: { src: p_b6c294e5fce0fc1b, label: "O local", credit: "Foto: mappulse.gg" } },
@@ -2501,9 +2517,9 @@ export const ITEM_PHOTOS: Record<string, { item?: ItemPhoto; place?: ItemPhoto }
   "carta-ed-comics-universe-29": { item: { src: p_9e04ac537dac80ef, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_0e8b4e5f2ca95f05, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-ed-comics-universe-3": { item: { src: p_408eef6fb8deef2c, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_4992bb10e651b1ec, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-ed-comics-universe-30": { item: { src: p_036781e5d6af0d05, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_6490f9c2cbc236d8, label: "O local", credit: "Foto: mappulse.gg" } },
-  "carta-ed-comics-universe-31": { item: { src: p_352ede87e64a6e99, label: "A carta", credit: "Foto: mappulse.gg" } },
-  "carta-ed-comics-universe-32": { item: { src: p_4d39680e13494863, label: "A carta", credit: "Foto: mappulse.gg" } },
-  "carta-ed-comics-universe-33": { item: { src: p_8c5283e22161e370, label: "A carta", credit: "Foto: mappulse.gg" } },
+  "carta-ed-comics-universe-31": { item: { src: p_352ede87e64a6e99, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_0ac6fb6593d1aa56, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-ed-comics-universe-32": { item: { src: p_4d39680e13494863, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_b1cec402790c2d3c, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-ed-comics-universe-33": { item: { src: p_8c5283e22161e370, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_54fa427d9b847e77, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-ed-comics-universe-4": { item: { src: p_e90b83df53c53d52, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_a08b9165e6233cd4, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-ed-comics-universe-5": { item: { src: p_a1dd080104ef957c, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_03d8bdf7e1148575, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-ed-comics-universe-6": { item: { src: p_932b5f023b0995a0, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_893c9a13ccc29c76, label: "O local", credit: "Foto: mappulse.gg" } },
@@ -2750,6 +2766,12 @@ export const ITEM_PHOTOS: Record<string, { item?: ItemPhoto; place?: ItemPhoto }
   "carta-right-wing-america-s-hero-29": { item: { src: p_da5755ca76527149, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_36486f3ceb0a23eb, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-right-wing-america-s-hero-3": { item: { src: p_11ae1e005bf5d5d3, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_b6c00417504acc98, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-right-wing-america-s-hero-30": { item: { src: p_8cb4376d4b30ae90, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_a7793c3a3051e724, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-31": { item: { src: p_55269e90e2ba8564, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_153bbb273d1c31cb, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-32": { item: { src: p_55dca00a59a96397, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_ef4d7e1029ed66e2, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-33": { item: { src: p_f7fe2eca4e18de82, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_0770f3892d776888, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-34": { item: { src: p_89f6cdaa27223abc, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_9052f4d613d80d61, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-35": { item: { src: p_4461266022406ae2, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_b357478f69175bc3, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-right-wing-america-s-hero-36": { item: { src: p_6ec3fdd5267302f4, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_fed2cd0ad24a3bd3, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-right-wing-america-s-hero-4": { item: { src: p_e3faf42b2a0a8511, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_ec988e4330115d22, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-right-wing-america-s-hero-5": { item: { src: p_76f43047992ac4cf, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_133d0bd9a722e02a, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-right-wing-america-s-hero-6": { item: { src: p_a64d8c76851aff39, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_0cde002a4689eea9, label: "O local", credit: "Foto: mappulse.gg" } },
@@ -2891,7 +2913,7 @@ export const ITEM_PHOTOS: Record<string, { item?: ItemPhoto; place?: ItemPhoto }
   "carta-vice-city-narcos-4": { item: { src: p_01c6a770b99d0666, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_d8a78743f2b93bac, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-vice-city-narcos-5": { item: { src: p_309df2b5f1a53ba6, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_5111a05a335ba460, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-vice-city-narcos-6": { item: { src: p_b2e4acdd5db34137, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_f9abeedc70efeabb, label: "O local", credit: "Foto: mappulse.gg" } },
-  "carta-vice-city-narcos-7": { item: { src: p_923e43e9f83b9e2e, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_eea78cdc296d6e66, label: "O local", credit: "Foto: mappulse.gg" } },
+  "carta-vice-city-narcos-7": { item: { src: p_923e43e9f83b9e2e, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_971c53fd7674920c, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-vice-city-narcos-8": { item: { src: p_a0faf3a63e5fd725, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_8c6474c714148feb, label: "O local", credit: "Foto: mappulse.gg" } },
   "carta-vice-city-narcos-9": { item: { src: p_e927dc41dabb3f76, label: "A carta", credit: "Foto: mappulse.gg" }, place: { src: p_a527990e46d2a78f, label: "O local", credit: "Foto: mappulse.gg" } },
   "drone-1-1": { place: { src: p_64ab06edde0e2c84, label: "O local", credit: "Foto: gta6arabi.com" } },
@@ -3920,8 +3942,6 @@ const SHARED_PLACE_PHOTOS: Record<string, ItemPhoto> = {
   // Grand Majestic Aparthotel — foto de knife-7
   "academia-grand-majestic-gym": { src: p_883b5898b91ae9aa, label: "O local", credit: "Foto: gta6arabi.com" },
   "carta-vice-city-manatees-9": { src: p_883b5898b91ae9aa, label: "O local", credit: "Foto: gta6arabi.com" },
-  // Park Apartments (VCIA) — foto de carta-delights-dancers-6
-  "carta-ed-comics-universe-33": { src: p_1ccc65ebe406d5dd, label: "O local", credit: "Foto: mappulse.gg" },
   // Spaceship House — foto de am-spaceship
   "tattoo-6": { src: p_12447ca2c33e18fc, label: "O local", credit: "Foto: gta6arabi.com" },
   // Depósito do Oceanarium — foto de waink-curiosities-10

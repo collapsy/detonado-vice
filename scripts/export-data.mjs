@@ -14,6 +14,7 @@ import { CATALOG_ITEMS } from "../src/catalog.ts";
 import { EXPANSION_ITEMS } from "../src/expansion.ts";
 import { COLLECTIBLE_ITEMS } from "../src/collectibles.ts";
 import { PLACE_LABELS } from "../src/places.ts";
+import { ITEM_LOCATIONS } from "../src/locations.ts";
 
 await mkdir(new URL("../data/", import.meta.url), { recursive: true });
 
@@ -24,6 +25,7 @@ const files = {
   "catalogo.json": { items: [...CATALOG_ITEMS, ...EXPANSION_ITEMS] },
   "colecionaveis.json": { items: COLLECTIBLE_ITEMS },
   "lugares.json": { placeLabels: PLACE_LABELS },
+  "locais-por-item.json": { itemLocations: ITEM_LOCATIONS },
 };
 
 for (const [name, data] of Object.entries(files)) {

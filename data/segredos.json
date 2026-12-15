@@ -233,7 +233,7 @@
    "category": "Recompensa",
    "status": "disponivel",
    "where": "Três fechaduras espalhadas por Key Lento",
-   "how": "Brian's Lockup: 7700. Escritório de canoas/caiaques: 8953. Depósito da Keyline Painters: 5035.",
+   "how": "Brian's Lockup: 7700. Escritório de canoas/caiaques: 8953. Depósito da Keyline Painters: 5035. Os três pontos ainda não têm pin individual mapeado nos guias — o pin marca a área sul da ilha; os códigos são estes.",
    "reward": "Acesso aos três locais e ao loot deles",
    "x": 61.4,
    "y": 74.3
@@ -246,7 +246,7 @@
    "category": "Colecionável",
    "status": "disponivel",
    "where": "7 sítios de mergulho nas Leonida Keys",
-   "how": "Depois de Island Dreams; os últimos sítios abrem no capítulo 3. Leva barco com equipamento de mergulho e detector de metais e vasculha cada naufrágio.",
+   "how": "Depois de Island Dreams; os últimos sítios abrem no capítulo 3. Leva barco com equipamento de mergulho e detector de metais e vasculha cada naufrágio. As 41 relíquias dos 7 conjuntos estão mapeadas uma a uma em Colecionáveis > Conjuntos do Kenton.",
    "reward": "Tesouros de mergulho para vender / coleção",
    "x": 69.2,
    "y": 57.8
@@ -1091,7 +1091,7 @@
    "category": "Carro",
    "status": "disponivel",
    "where": "Grafites por Vice Beach; carro na mansão de Andrew Node, Starfish Island",
-   "how": "Escaneia a série de grafites escondidos para abrir a missão secundária que termina na mansão; pega o carro na garagem. Relatado como o mais rápido do jogo — vale ficar com ele (registro de cerca de US$ 70.000).",
+   "how": "Escaneia 10 das 15 tags No Flusher (grafites de privada azul em Vice Beach, mapeadas em Colecionáveis > Escaneamentos WAiNK) para abrir a missão secundária que passa pelo esconderijo (código 8554013) e termina na mansão; pega o carro na garagem. Relatado como o mais rápido do jogo — vale ficar com ele (registro de cerca de US$ 70.000).",
    "reward": "Truffade Thrax customizado",
    "x": 71.5,
    "y": 40.5
@@ -1247,7 +1247,7 @@
    "category": "Colecionável",
    "status": "disponivel",
    "where": "Canteiro da rodovia a leste da Richardson Hunting Supplies, curva da US-82",
-   "how": "Escaneia pelo lado oeste com o WAiNK. É 1 dos 4 outdoors; as letras cobertas formam BELVILLE.",
+   "how": "Escaneia pelo lado oeste com o WAiNK. É 1 dos 4 outdoors; as letras cobertas formam BELVILLE. Os 4 outdoors + o resgate em Belville estão como sub-pins no pin 33 de Vice City (Outdoors Peewees) e um a um em Colecionáveis > Escaneamentos WAiNK.",
    "reward": "Parte do conjunto Mr Enigma x Peewees",
    "x": 37.8,
    "y": 18.6
@@ -1385,15 +1385,15 @@
   {
    "id": "am-farol",
    "area": "ambrosia",
-   "pin": 0,
+   "pin": 5,
    "title": "Navio fantasma + Cursed Knife (farol St. Lucia)",
    "category": "Easter egg",
    "status": "disponivel",
    "where": "St. Lucia Lighthouse, ponta norte de Little Hardin Island",
    "how": "À noite no deck da lanterna (⚠️ janela 22h–4h divergente): fantasmas brigam, pega a foto, lê o diário na casa do faroleiro, navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado. Volta ao topo antes do amanhecer e olha para nordeste com binóculos.",
    "reward": "Cursed Knife (arma única) + navio fantasma",
-   "x": 0,
-   "y": 0
+   "x": 193.9,
+   "y": -51.8
   },
   {
    "id": "ka-evergreen",
@@ -1554,41 +1554,41 @@
   {
    "id": "ka-martha",
    "area": "kalaga",
-   "pin": 0,
+   "pin": 13,
    "title": "Martha & Lyle (Bonnie & Clyde)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Galpão ao sul de Bonanza + cabana ao norte de Moreau",
    "how": "Ordem que não perde nada: abre o porta-malas do Vamos primeiro e pega o revólver do Lyle — registrar/vender antes pode apagar a arma para sempre ⚠️. Lê o scrapbook (mesa, banco ou porta-malas ⚠️). Na cabana, escotilha dos fundos: pistola da Martha na lareira.",
    "reward": "Martha's Vamos + Lyle's H&L .38 + Martha's 1922",
-   "x": 0,
-   "y": 0
+   "x": 38.6,
+   "y": 21.2
   },
   {
    "id": "ka-torres",
    "area": "kalaga",
-   "pin": 0,
+   "pin": 14,
    "title": "Torres de vigia — mistério Gliding Man",
    "category": "Curiosidade",
    "status": "disponivel",
    "where": "Quatro torres do Mount Kalaga National Park",
    "how": "Diários nas torres Switchback, Kalaga e Stone Hills contam o mistério não resolvido. Na Stone Hills, o bilhete no topo traz o código do galpão: ⚠️ 69185 ou 691865 conforme o guia.",
    "reward": "Dinheiro + carta (Kalaga Tower) + lore",
-   "x": 0,
-   "y": 0
+   "x": 42,
+   "y": 59.3
   },
   {
    "id": "ka-millport",
    "area": "kalaga",
-   "pin": 0,
+   "pin": 15,
    "title": "Millport: livro western + carro Jurassic Park",
    "category": "Curiosidade",
    "status": "disponivel",
    "where": "Jacob's Tavern e ruas de Millport",
    "how": "Na taverna, o romance The Cowboy's Prayer Is to Die Young (referência a RDR) conta como leitura colecionável. Na rua, o SUV amarelo-e-verde placa RAWWRR estilo Jurassic Park pode ser pego. Ao norte, bueiro com tartarugas e rato com pizzas.",
    "reward": "Leitura colecionável + SUV temático",
-   "x": 0,
-   "y": 0
+   "x": 98.5,
+   "y": 52
   },
   {
    "id": "kl-mile-zero",

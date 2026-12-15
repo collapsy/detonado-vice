@@ -37,6 +37,10 @@ export interface ItemLocation {
   // ficha (ou confirmado no jogo nesse marco), sem coordenada dos
   // arquivos do jogo — selo "Pin verificado no marco", borda sólida.
   verified?: boolean;
+  // Caixa amarela (loot box) de conteúdo aleatório: o relato de carta
+  // neste lugar não é garantia — outra visita pode dar outra carta,
+  // dinheiro ou joia. Selo próprio na ficha.
+  randomBox?: boolean;
   // Chave de progresso estável quando lugares novos entram no meio da
   // cadeia (a posição muda, o check salvo não pode remapar).
   progressKey?: string;
@@ -322,23 +326,25 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
      relatada pelos guias. São cópias do mesmo colecionável: o check é
      por lugar, mas marcar qualquer cópia fecha o item (grupo
      alternativo "copia") — a outra cópia não vira pendência. */
-  // Axel Hughes: os arquivos do jogo (g6h) só registram a cópia do
-  // trailer em Ambrosia (-3071,4028). A cópia do topo da torre Badger
-  // R&D foi confirmada no jogo pelo jogador (pegou a carta lá, sem
-  // nunca ter ido ao trailer) — entra como cópia alternativa no mesmo
-  // ponto da torre/Thelma, com selo "verificado no marco" (não há
-  // coordenada de arquivo para ela).
+  // Axel Hughes: spawn garantido é o trailer em Ambrosia
+  // (-3071,4028, arquivos do jogo). O Local 2 NÃO é spawn fixo
+  // alternativo: é a caixa telefônica amarela ao lado da SM-69 no
+  // topo da torre Badger, de conteúdo aleatório — o jogador tirou o
+  // Axel dela (sem nunca ter ido ao trailer), outros jogadores
+  // tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e
+  // dinheiro da mesma caixa. Pin e altGroup mantidos: quem já marcou
+  // continua marcado.
   "carta-backyard-wrestling-1": [
     { ...L("ambrosia", 47.73, 42.12, "Trailer em West Ambrosia — cópia dos arquivos do jogo",
       "Trailer verde e branco em West Ambrosia: no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite). É a cópia registrada nos arquivos do jogo. Pin exato (coordenadas do jogo).", false, "copia"), exact: true },
-    { ...L("key-lento", 68.43, 62.92, "Cópia alternativa — topo da torre Badger R&D, Key Lento",
-      "Cópia alternativa no topo da torre Badger R&D (Key Lento) — confirmada no jogo; os arquivos do jogo só registram a cópia de Ambrosia. Pin verificado no marco (a torre), sem coordenada de arquivo.", false, "copia"), verified: true },
+    { ...L("key-lento", 68.43, 62.92, "Caixa telefônica amarela — topo da torre Badger (conteúdo aleatório)",
+      "Caixa telefônica amarela ao lado da SM-69, no topo da torre Badger R&D (Key Lento). Conteúdo aleatório por visita: daqui já saiu o Axel Hughes (conferido no jogo), mas outros jogadores tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e dinheiro da mesma caixa — não é spawn fixo do Axel. O spawn garantido é o trailer de West Ambrosia (Local 1). Pin verificado no marco (a torre), sem coordenada de arquivo.", false, "copia"), verified: true, randomBox: true },
   ],
   "carta-backyard-wrestling-7": [
-    L("grassrivers", 66.3, 56.8, "Barracão ao sul de Hamlet",
-      "Sul de Hamlet, fora da Aminita Rd, nordeste do Manatee Motel: dentro de um barracão, na boca de um jacaré decapitado.", false, "copia"),
-    L("kalaga", 15.5, 29.8, "Alternativa — casa ao norte do Pay 'n' Spray de Grayson",
-      "Alternativa relatada: caixa amarela no deck dos fundos de uma casa ao norte do Pay 'n' Spray de Grayson. Pin aproximado em Grayson.", true, "copia"),
+    { ...L("grassrivers", 71.31, 66.35, "Barracão ao sul de Hamlet — spawn garantido",
+      "Sul de Hamlet, fora da Aminita Rd, nordeste do Manatee Motel: dentro de um barracão, na boca de um jacaré decapitado. Spawn garantido (coordenadas dos arquivos do jogo).", false, "copia"), exact: true },
+    { ...L("kalaga", 15.5, 29.8, "Caixa amarela (relato) — casa ao norte do Pay 'n' Spray de Grayson",
+      "Relato: caixa amarela no deck dos fundos de uma casa ao norte do Pay 'n' Spray de Grayson. Conteúdo aleatório — pode sair outra carta, dinheiro ou joia; o spawn garantido é o barracão ao sul de Hamlet (Local 1). Pin aproximado em Grayson.", true, "copia"), randomBox: true },
   ],
   "carta-delights-dancers-1": [
     L("port-gellhorn", 62.0, 53.5, "Starlet Motel — cópia original",
@@ -346,11 +352,18 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
     L("vice-city", 23.5, 89.5, "Southside — 2ª cópia recuperável",
       "Segunda cópia em Southside, Vice City, a leste do Reggie's Family Soul Food — recuperável depois do capítulo 2.", false, "copia"),
   ],
+  // Amber: os dois lugares citados pelos guias são caixas amarelas
+  // (conteúdo aleatório). A coordenada dos arquivos do jogo
+  // (-1858,1566) cai perto de Balsero, Vice City — é o spawn
+  // garantido e vira o Local 1. progressKey preserva os checks de
+  // quem já marcou Draper/Ocean Beach (loc-1/loc-2 antigos).
   "carta-delights-dancers-2": [
-    L("port-gellhorn", 45.2, 44.2, "Draper Island — caixa telefônica amarela",
-      "Borda sul de Draper Island: caixa telefônica amarela na parede norte do prédio junto aos postos de guarda da estrada (onde fica o Futo do Moses).", false, "copia"),
-    L("vice-city", 92, 46.5, "Alternativa — telhado a oeste do Cafe Orquidea, Ocean Beach",
-      "Também vista em caixa amarela no telhado a oeste do Cafe Orquidea, em Ocean Beach. Pin aproximado em Ocean Beach.", true, "copia"),
+    { ...L("vice-city", 22.2, 21.18, "Balsero, Vice City — spawn garantido (arquivos do jogo)",
+      "Spawn garantido: coordenada dos arquivos do jogo (-1858, 1566), perto de Balsero, Vice City. Os guias consultados não descrevem o marco deste ponto — quem te coloca na carta é o pin exato. Os lugares de Draper Island e Ocean Beach citados nos guias são caixas amarelas de conteúdo aleatório (Locais 2 e 3).", false, "copia"), exact: true, progressKey: "carta-delights-dancers-2--loc-balsero" },
+    { ...L("port-gellhorn", 45.2, 44.2, "Caixa amarela (relato) — Draper Island",
+      "Borda sul de Draper Island: caixa telefônica amarela na parede norte do prédio junto aos postos de guarda da estrada (onde fica o Futo do Moses). Conteúdo aleatório — a Amber já foi relatada aqui, mas outra visita pode dar outra carta, dinheiro ou joia. O spawn garantido é Balsero (Local 1).", false, "copia"), randomBox: true, progressKey: "carta-delights-dancers-2--loc-1" },
+    { ...L("vice-city", 92, 46.5, "Caixa amarela (relato) — telhado a oeste do Cafe Orquidea, Ocean Beach",
+      "Também relatada em caixa amarela no telhado a oeste do Cafe Orquidea, em Ocean Beach. Conteúdo aleatório, sem garantia da Amber. Pin aproximado em Ocean Beach.", true, "copia"), randomBox: true, progressKey: "carta-delights-dancers-2--loc-2" },
   ],
   "carta-vice-city-narcos-7": [
     L("port-gellhorn", 62.1, 53.6, "Starlet Motel — lavanderia (cópia original)",
@@ -373,34 +386,34 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: telhado do drive-in ao norte do Pay 'n' Spray de Port Gellhorn (Gellhorn Drive-In, junto à I-404 e Gellhorn Ave).", false, "copia"),
   ],
   "carta-liberty-city-swingers-1": [
-    L("vice-city", 40.6, 40.9, "Downtown — ponto de ônibus North Vice Ave A",
-      "No chão junto ao banco do ponto de ônibus North Vice Ave A, em Downtown.", false, "copia"),
-    L("key-lento", 68.5, 61, "Alternativa — garagem no meio de Key Lento",
-      "Alternativa: caixa numa garagem no meio de Key Lento. Pin aproximado no centro da cidade.", true, "copia"),
+    { ...L("vice-city", 44.23, 54.18, "Downtown — ponto de ônibus North Vice Ave A (spawn garantido)",
+      "No chão junto ao banco do ponto de ônibus North Vice Ave A, em Downtown. Spawn garantido (coordenadas dos arquivos do jogo).", false, "copia"), exact: true },
+    { ...L("key-lento", 68.5, 61, "Caixa amarela (relato) — garagem no meio de Key Lento",
+      "Relato: caixa amarela numa garagem no meio de Key Lento. Conteúdo aleatório — sem garantia desta carta. Pin aproximado no centro da cidade.", true, "copia"), randomBox: true },
   ],
   "carta-liberty-city-swingers-2": [
-    L("grassrivers", 32.7, 51.8, "Watson Bay — trailer sobre a água",
-      "Trailer vermelho e branco sobre a água perto da Seabell Ave, em Watson Bay: sob a cadeira da varanda.", false, "copia"),
-    L("ambrosia", 120.6, 89.5, "Alternativa — armazém Celerica, Belville",
-      "Alternativa: Belville, caixa telefônica na parede dos fundos do armazém Celerica grande, a leste da joalheria Brilliant Cuts. Pin aproximado em Belville (fora do recorte).", true, "copia"),
+    { ...L("grassrivers", 34.76, 55.11, "Watson Bay — trailer sobre a água (spawn garantido)",
+      "Trailer vermelho e branco sobre a água perto da Seabell Ave, em Watson Bay: sob a cadeira da varanda. Spawn garantido (coordenadas dos arquivos do jogo).", false, "copia"), exact: true },
+    { ...L("ambrosia", 120.6, 89.5, "Caixa amarela (relato) — armazém Celerica, Belville",
+      "Relato: Belville, caixa telefônica amarela na parede dos fundos do armazém Celerica grande, a leste da joalheria Brilliant Cuts. Conteúdo aleatório — sem garantia desta carta. Pin aproximado em Belville (fora do recorte).", true, "copia"), randomBox: true },
   ],
   "carta-liberty-city-penetrators-3": [
-    L("ambrosia", 170.4, 34.5, "Waning Sands — casa bege na Catalan Blvd",
-      "Casa bege à beira da água na Catalan Blvd, em Waning Sands: no sofá em L da varanda dos fundos do último andar (fora do recorte — pin na borda).", false, "copia"),
-    L("key-lento", 73.5, 49.3, "Alternativa — prédio ao sul do The Rusty Anchor",
-      "Alternativa: caixa no prédio retangular logo ao sul do The Rusty Anchor, em Key Lento.", false, "copia"),
+    { ...L("ambrosia", 182.39, 43.27, "Waning Sands — casa bege na Catalan Blvd (spawn garantido)",
+      "Casa bege à beira da água na Catalan Blvd, em Waning Sands: no sofá em L da varanda dos fundos do último andar (fora do recorte — pin na borda). Spawn garantido (coordenadas dos arquivos do jogo).", false, "copia"), exact: true },
+    { ...L("key-lento", 73.5, 49.3, "Caixa amarela (relato) — prédio ao sul do The Rusty Anchor",
+      "Relato: caixa amarela no prédio retangular logo ao sul do The Rusty Anchor, em Key Lento. Conteúdo aleatório — sem garantia desta carta.", false, "copia"), randomBox: true },
   ],
   "carta-liberty-city-penetrators-5": [
-    L("ambrosia", 117.4, 92.5, "North Belville — parque das quadras de basquete",
-      "Parque com duas quadras de basquete em North Belville: assento mais baixo das arquibancadas mais ao sul (fora do recorte — pin na borda).", false, "copia"),
-    L("key-lento", 68.1, 62.2, "Alternativa — torre Badger R&D, Key Lento",
-      "Alternativa: torre Badger R&D junto ao trailer do Donnie, armário pequeno na parede da varanda um andar abaixo do topo.", false, "copia"),
+    { ...L("ambrosia", 119.68, 80.58, "Belville — parque das quadras de basquete (spawn garantido)",
+      "Parque com duas quadras de basquete em Belville: assento mais baixo das arquibancadas mais ao sul (fora do recorte de Ambrosia — pin na borda). Spawn garantido: coordenada dos arquivos do jogo (-1294, 3159), perto de Belville.", false, "copia"), exact: true },
+    { ...L("key-lento", 68.1, 62.2, "Caixa amarela (relato) — torre Badger R&D, Key Lento",
+      "Relato: torre Badger R&D junto ao trailer do Donnie, armário pequeno na parede da varanda um andar abaixo do topo. Não está confirmado se é a caixa telefônica amarela do topo — trata como relato de conteúdo aleatório, sem garantia do Dimitri. O spawn garantido é Belville (Local 1).", false, "copia"), randomBox: true },
   ],
   "carta-america-s-next-top-hooker-1": [
-    L("vice-city", 92.9, 43.7, "South Ocean Beach — Harmony Plaza",
-      "Prédio Harmony Plaza na Atlantic Ave, South Ocean Beach: no telhado inferior do meio.", false, "copia"),
-    L("vice-city", 46.6, 32.8, "Alternativa — Big House Storage Inc., Crosstown",
-      "Alternativa: telhado do Big House Storage Inc. em Crosstown, dentro da caixinha telefônica junto à porta da escada. Pin aproximado em Crosstown.", true, "copia"),
+    { ...L("vice-city", 89.18, 51.62, "South Ocean Beach — Harmony Plaza (spawn garantido)",
+      "Prédio Harmony Plaza na Atlantic Ave, South Ocean Beach: no telhado inferior do meio. Spawn garantido (coordenadas dos arquivos do jogo).", false, "copia"), exact: true },
+    { ...L("vice-city", 46.6, 32.8, "Caixa amarela (relato) — Big House Storage Inc., Crosstown",
+      "Relato: telhado do Big House Storage Inc. em Crosstown, dentro da caixinha telefônica amarela junto à porta da escada. Conteúdo aleatório — sem garantia do Kalvyn. Pin aproximado em Crosstown.", true, "copia"), randomBox: true },
   ],
   "carta-america-s-next-top-hooker-2": [
     L("vice-city", 52.39, 15.32, "East Salton — fora do Lusting Sensations",

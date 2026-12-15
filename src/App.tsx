@@ -441,6 +441,7 @@ function GameMap({
   onPick,
   onExitFocus,
   onShowAll,
+  keepViewSignal = 0,
   showAllWhenFocused = false,
   smallPins = false,
   dense = false,
@@ -463,6 +464,10 @@ function GameMap({
   // SEM sair do mapa (preserva região, centro, zoom e foco quando a
   // superfície suporta) — nunca rola para a lista nem troca de aba.
   onShowAll?: () => void;
+  // Incrementa quando o pai sai do foco mantendo o enquadramento
+  // (troca de camada Segredos|Tudo com item não-segredo em foco):
+  // sem isso, sair do foco restaurava a vista de antes do foco.
+  keepViewSignal?: number;
   // Camada "Tudo": mesmo em foco, todos os pins da região continuam
   // visíveis ao redor do pin focado.
   showAllWhenFocused?: boolean;
@@ -490,6 +495,7 @@ function GameMap({
   // Saída pelo botão "Todos": mantém centro/zoom atuais em vez de
   // restaurar a vista de antes do foco.
   const keepViewOnExit = useRef(false);
+  const keepViewSignalSeen = useRef(keepViewSignal);
   const [areaNotice, setAreaNotice] = useState<string | null>(null);
   // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
   // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
@@ -1560,6 +1566,10 @@ function GameMap({
   // arrastar/zoom manual dentro do foco seja desfeito a cada render.
   useEffect(() => {
     if (!selectedId) {
+      if (keepViewSignal !== keepViewSignalSeen.current) {
+        keepViewSignalSeen.current = keepViewSignal;
+        keepViewOnExit.current = true;
+      }
       if (prevSelected.current && size && !keepViewOnExit.current) {
         const saved = preFocusView.current;
         setView(
@@ -1623,7 +1633,7 @@ function GameMap({
       ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area, panelInset]);
+  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area, panelInset, keepViewSignal]);
 
   function onPointerDown(e: React.PointerEvent) {
     if ((e.target as HTMLElement).closest("[data-map-control]")) return;
@@ -2435,6 +2445,7 @@ const PERSISTED_AREA_KEYS = new Set<string>(MAP_AREAS);
 const PERSISTED_COL_TYPE_KEYS = new Set<string>([
   "cartas", "flamingos", "stunt-jumps", "pontes", "knife", "base", "subaq",
   "drones", "meditacoes", "kenton", "waink", "tattoo", "revistas", "decks",
+  "caixas",
 ]);
 const PERSISTED_LAYER_KEYS = new Set<string>([
   "operacoes", "bancos", "vaults", "armas-padrao", "armas-unicas",
@@ -2829,7 +2840,7 @@ const COLLECTIBLE_TYPES: Array<{
   goalCount: number;
   how: string;
 }> = [
-  { key: "cartas", label: "Cartas", color: "#ffd166", goal: "15 de 18 conjuntos completos", goalCount: 15, how: "480 cartas em 18 conjuntos (477 com local publicado; as 3 Ed Comics sem local ficam sem pin e fora da conta). Para o 100% bastam 15 conjuntos — pulando três conjuntos de 36, fecha com 372 cartas. A carta conta ao pegar e continua contando depois de vender em penhor. Troféu Don't Touch My Deck: completar quaisquer 3 conjuntos (caminho curto: Backyard Wrestling, com 12, Delights, com 18, e um de 24). As 3 cartas do Starlet Motel (Vicki, Victor Maravilla e Bryson Powers) têm segunda cópia recuperável — cada uma mostra os dois pins. ⚠️ Guias divergem: um confirma os segundos locais; outro trata o Victor Maravilla como perdível no capítulo 2. Nenhum conjunto bloqueia o 100%." },
+  { key: "cartas", label: "Cartas", color: "#ffd166", goal: "15 de 18 conjuntos completos", goalCount: 15, how: "480 cartas em 18 conjuntos (477 com local publicado; as 3 Ed Comics sem local ficam sem pin e fora da conta). Para o 100% bastam 15 conjuntos — pulando três conjuntos de 36, fecha com 372 cartas. A carta conta ao pegar e continua contando depois de vender em penhor. Troféu Don't Touch My Deck: completar quaisquer 3 conjuntos (caminho curto: Backyard Wrestling, com 12, Delights, com 18, e um de 24). As 3 cartas do Starlet Motel (Vicki, Victor Maravilla e Bryson Powers) têm segunda cópia recuperável — cada uma mostra os dois pins. ⚠️ Guias divergem: um confirma os segundos locais; outro trata o Victor Maravilla como perdível no capítulo 2. Nenhum conjunto bloqueia o 100%. Como funciona: cada carta padrão tem um spawn fixo (o pin principal, em geral na coordenada dos arquivos do jogo) — esse é o lugar garantido. Caixas amarelas (caixas telefônicas amarelas) têm conteúdo aleatório por visita: carta, dinheiro ou joia; relato de carta numa caixa não é garantia, e dois jogadores abrindo a mesma caixa podem tirar itens diferentes. Carta duplicada não avança o conjunto e pode ser vendida em penhor. Farm relatado: a caixa amarela na sala de depósito do Fleeca Bank de Peacock Bay (entrada pelos fundos, ao lado da sala de segurança; pin do banco em Operações) respawna todo dia, testado pela GameRant — dormir custa massa muscular e um patch pode fechar o farm. As caixas mapeadas estão na camada Caixas amarelas." },
   { key: "flamingos", label: "Flamingos", color: "#ff7ab6", goal: "100 de 125", goalCount: 100, how: "Flamingos rosa de jardim com cocaína dentro: bico preto-e-branco quebra (bico preto-e-amarelo é decoração). Atire no corpo e pegue o pacote Half Brick (cerca de US$ 600; melhor preço relatado é com o Tyrone em La Perle, a partir do capítulo 3). O jogo não marca no mapa. Quebrar 50 libera o cheat Inflatable Flamingo. Dá para pular 25 — Mariana, Vice-Dale e Kelly somam 95. ⚠️ A numeração é convenção dos guias, não do jogo." },
   { key: "stunt-jumps", label: "Stunt Jumps", color: "#c792ff", goal: "Stunts: 300 de 397", goalCount: 300, how: "130 saltos de veículo nomeados. Os 397 stunts contam juntos, misturando os 4 tipos: quaisquer 300 fecham a meta do 100% e quaisquer 250 dão o troféu Cunning Stunts. Como os aéreos somam 267, o 100% exige no mínimo 33 saltos de veículo. O desafio opcional de cada salto não é necessário. ⚠️ The Hog House (nº 86) não tem local descrito nos guias; relatos dizem que o La Perle Parking Lot (nº 65) está bloqueado por obra." },
   { key: "pontes", label: "Voos sob pontes", color: "#7ac7ff", goal: "Stunts: 300 de 397", goalCount: 300, how: "202 voos sob pontes e viadutos — o tipo mais rápido de acumular stunts (300 para o 100%, 250 para o troféu Cunning Stunts). Voe de avião ou helicóptero por baixo da estrutura nomeada. Distribuição: Vice-Dale 67, Kelly 51, Mariana 35, Leonard 32 e Lummox 17." },
@@ -2842,6 +2853,7 @@ const COLLECTIBLE_TYPES: Array<{
   { key: "waink", label: "Escaneamentos WAiNK", color: "#8be9a8", goal: "100 de 108", goalCount: 100, how: "31 Landmarks, 35 Curiosities, 23 Sculptures, 4 Peewees e 15 No Flusher Tags: 108 no total. Escanear 100 dá o troféu You WAiNKer! e fecha a meta do 100%. Atalho: Landmarks, Curiosities, Sculptures e Peewees somam 93 — só 7 tags fecham os 100, então deixe as tags por último. ⚠️ Um guia lista 23 No Flusher Tags, então o total é disputado. A arte do Ahol e os murais 1010 não contam aqui." },
   { key: "tattoo", label: "Revistas de tatuagem", color: "#ff9e7a", goal: "Dentro dos 70 estilos de 79", goalCount: 17, how: "17 revistas para escanear com o WAiNK (D-pad ↑, mire e segure R1/RB); cada uma libera desenhos nos 11 estúdios e conta para os estilos descobertos (70 de 79 para o 100%). A ordem da lista é do sul para o norte: uma viagem coleta todas." },
   { key: "revistas", label: "Revistas e livros", color: "#f2e6a2", goal: "30 de 34", goalCount: 30, how: "27 publicações e 7 Book Swaps: 34 no total, e 30 bastam. Cada título só precisa ser lido uma vez e cópias contam — os locais listados são os permanentes. ⚠️ A Wizard Wang só tem a cópia do Starlet Motel (capítulo 2) detalhada nos guias; por isso a lista mostra 35 itens para uma meta de 30 de 34." },
+  { key: "caixas", label: "Caixas amarelas", color: "#facc15", goal: "sem meta de 100% — 240 mapeadas", goalCount: 240, how: "Caixas amarelas (yellow loot boxes / caixas telefônicas amarelas) de conteúdo aleatório por visita: carta colecionável, dinheiro ou joia. Relato de carta numa caixa é só relato — outra visita pode dar outra carta, dinheiro ou joia; carta duplicada não avança o conjunto e pode ser vendida. Cobertura mapeada: 240 caixas do dataset aberto GTA6Help/openmap (CC BY 4.0, coordenadas em metros do jogo) — as contagens das fontes divergem (240 aqui; 257, 378 e 585 em outros guias), então 240 é cobertura, não total do jogo. Só 11 das 240 têm relato de carta registrado; a maioria é só o ponto da caixa. Marca 'aberta' para registrar que já passou nela — sem meta de 100%. Farm relatado: a caixa da sala de depósito do Fleeca de Peacock Bay respawna todo dia (ver Cartas)." },
   { key: "decks", label: "Cartões do Bret", color: "#d7a86e", goal: "15 de 15 (sem folga)", goalCount: 15, how: "Cartões de caça do Bret Vogel (Target Decks — não são decks de skate): encomendas de animais, só com o Jason, a partir de Veteran Hunted no capítulo 2. O Bret manda um cartão por vez, por mensagem. Só aceita carcaças em bom estado (Good ou Pristine): use a arma certa do cartão e atire nos pontos vermelhos do Focus. Total de cerca de US$ 94 mil com carcaças perfeitas, mais o Bret's Rebel no cartão 15. Troféu Fair Game ao caçar o primeiro animal único." },
 ];
 
@@ -2859,6 +2871,7 @@ const COLLECTIBLE_FICHA: Record<CollectibleType, { fazer: string; cem: string }>
   waink: { fazer: "Escaneie com o WAiNK: D-pad ↑ para abrir, mire e segure R1/RB.", cem: "Conta para os 100 scans (de 108) que o 100% pede." },
   tattoo: { fazer: "Escaneie a revista com o WAiNK (D-pad ↑, mire e segure R1/RB) para liberar o desenho nos estúdios de tatuagem.", cem: "Conta para os 70 estilos descobertos (de 79) que o 100% pede." },
   revistas: { fazer: "Leia a publicação neste local. Cada título só precisa ser lido uma vez — cópias em outros lugares também contam.", cem: "Conta para as 30 publicações lidas (de 34) que o 100% pede." },
+  caixas: { fazer: "Abra a caixa amarela: o conteúdo é aleatório por visita (carta, dinheiro ou joia). Relato de carta nesta caixa não é garantia.", cem: "Não conta para o 100% — é fonte aleatória de cartas/dinheiro/joias. Carta duplicada não avança o conjunto e pode ser vendida." },
   decks: { fazer: "Cace os animais do cartão (só com o Jason) e entregue as carcaças em bom estado (Good/Pristine) na Killtelligence Provisions do Bret.", cem: "Conta para o 100% — precisa dos 15 cartões do Bret, sem folga." },
 };
 
@@ -2881,7 +2894,7 @@ function collectibleLocations(item: Collectible): CollectibleLocation[] {
   // dos arquivos do jogo (exact) ou conferido no marco (verified) =
   // borda sólida; sem nenhum dos dois = aproximado, borda tracejada.
   // Cópias alternativas mantêm a marcação de aproximado que já têm.
-  const mainApprox = !item.exact && !item.verified;
+  const mainApprox = !item.exact && !item.verified && !item.coordDataset;
   const registered = ITEM_LOCATIONS[item.id];
   if (registered) {
     return registered.map((loc, index) => ({
@@ -2952,7 +2965,7 @@ function parsePlaceKey(key: string | null, itemId: string): number | null {
   const locations = ITEM_LOCATIONS[itemId];
   if (locations) {
     const idx = locations.findIndex(
-      (loc, i) => placeProgressId(itemId, i) === key,
+      (_loc, i) => placeProgressId(itemId, i) === key,
     );
     if (idx >= 0) return idx;
   }
@@ -3243,6 +3256,7 @@ function FocusBar({
   routeInfo,
   crossPrompt,
   placeNav,
+  layerToggle,
 }: {
   title?: string;
   summary?: string;
@@ -3274,6 +3288,13 @@ function FocusBar({
   };
   // Item multi-lugar: navegação entre os lugares do mesmo item
   // ("Local 1 de 3 — nome"), voando ao sub-pin mantendo o zoom.
+  // Seletor de camada do Mapa (Segredos|Tudo) dentro do painel de
+  // foco: no celular o seletor do topo sai da tela quando o mapa
+  // entra em foco, e voltar para Segredos não pode exigir reiniciar.
+  layerToggle?: {
+    mode: "segredos" | "tudo";
+    onChange: (mode: "segredos" | "tudo") => void;
+  };
   placeNav?: {
     index: number;
     total: number;
@@ -3340,6 +3361,39 @@ function FocusBar({
       >
         <ChevronRight className="h-5 w-5" aria-hidden />
       </button>
+    </div>
+  ) : null;
+  const layerToggleBlock = layerToggle ? (
+    <div
+      className="mt-2 flex gap-1.5"
+      role="group"
+      aria-label="Camada do mapa: Segredos ou Tudo"
+    >
+      {(
+        [
+          { key: "segredos", label: "Só Segredos" },
+          { key: "tudo", label: "Tudo · todos os pins" },
+        ] as Array<{ key: "segredos" | "tudo"; label: string }>
+      ).map((opt) => (
+        <button
+          key={opt.key}
+          type="button"
+          aria-pressed={layerToggle.mode === opt.key}
+          aria-label={
+            opt.key === "segredos"
+              ? "Ver só os Segredos no mapa, mantendo região, centro e zoom"
+              : "Ver todos os pins no mapa (Tudo), mantendo região, centro e zoom"
+          }
+          onClick={() => layerToggle.onChange(opt.key)}
+          className={`min-h-10 flex-1 rounded-full border px-3 py-2 text-[13px] font-extrabold ${
+            layerToggle.mode === opt.key
+              ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
+              : "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
     </div>
   ) : null;
   const navBtn =
@@ -3450,7 +3504,11 @@ function FocusBar({
                 aria-label={doneLabel}
                 className="flex h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius)] bg-[var(--accent)] px-3.5 text-sm font-extrabold text-[var(--on-accent)] disabled:opacity-50"
               >
-                <Check className="h-4 w-4" aria-hidden /> Feito
+                <Check className="h-4 w-4" aria-hidden />{" "}
+                {doneLabel.startsWith("Aberta") ||
+                doneLabel.includes("como aberta")
+                  ? "Aberta"
+                  : "Feito"}
               </button>
             ) : onUnmark ? (
               <button
@@ -3477,6 +3535,7 @@ function FocusBar({
             ) : null}
           </div>
           {placeNavBlock}
+          {layerToggleBlock}
           </>
         ) : (
           <>
@@ -3638,6 +3697,7 @@ function FocusBar({
                 </div>
               </div>
             )}
+            {layerToggleBlock}
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -3677,7 +3737,7 @@ function FocusBar({
       </div>
       <div
         aria-hidden
-        className={`${expanded ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
+        className={`${layerToggle ? (expanded ? (placeNav ? "h-[348px]" : "h-[288px]") : placeNav ? "h-[244px]" : "h-[184px]") : expanded ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
       />
     </>
   );
@@ -3779,6 +3839,9 @@ function PlacesList({
           : hasAlternative
             ? ". Lugares alternativos (cópia/começo equivalente): marcar um deles basta para aquele passo"
             : ""}
+        {locations.some((l) => l.randomBox)
+          ? ". Lugar com selo de caixa amarela é relato de conteúdo aleatório, sem garantia da carta — o spawn garantido é o lugar da coordenada dos arquivos do jogo"
+          : ""}
       </legend>
       <ol className="mt-2 space-y-1.5">
         {locations.map((loc, i) => {
@@ -3813,7 +3876,7 @@ function PlacesList({
                 type="button"
                 onClick={() => onPick(i)}
                 aria-pressed={current}
-                aria-label={`Focar no mapa: local ${i + 1} de ${locations.length}, ${loc.name}, em ${AREAS[loc.area].label}${loc.approx ? " (pin aproximado)" : loc.exact ? " (pin exato, coordenadas do jogo)" : loc.verified ? " (pin verificado no marco)" : ""}${st === "feito" ? " (feito)" : ""}`}
+                aria-label={`Focar no mapa: local ${i + 1} de ${locations.length}, ${loc.name}, em ${AREAS[loc.area].label}${loc.randomBox ? " (caixa amarela, conteúdo aleatório, relato sem garantia)" : ""}${loc.approx ? " (pin aproximado)" : loc.exact ? " (pin exato, coordenadas do jogo)" : loc.verified ? " (pin verificado no marco)" : ""}${st === "feito" ? " (feito)" : ""}`}
                 className="min-w-0 flex-1 text-left"
               >
                 <span className="flex flex-wrap items-baseline gap-x-2">
@@ -3833,6 +3896,9 @@ function PlacesList({
                   </span>
                   <span className="text-xs font-bold text-[var(--dim)]">
                     {AREAS[loc.area].label}
+                    {loc.randomBox
+                      ? " · Caixa amarela — conteúdo aleatório (relato)"
+                      : ""}
                     {loc.approx
                       ? " · pin aproximado"
                       : loc.exact
@@ -5656,6 +5722,9 @@ export function App() {
     Array<{ id: string; area: MapArea; key?: string }>
   >([]);
   const [tudoListLimit, setTudoListLimit] = useState(80);
+  // Sinal para o GameMap manter centro/zoom ao sair do foco pela
+  // troca de camada (item focado não é segredo).
+  const [keepViewSignal, setKeepViewSignal] = useState(0);
   const [playerChapter, setPlayerChapter] = useState<number>(
     PERSISTED.playerChapter ?? PERSISTED.currentMission?.chapter ?? 3,
   );
@@ -6993,6 +7062,13 @@ export function App() {
             : `${colSetsComplete}/${colGroups.length} conjuntos completos · meta ${colTypeInfo.goalCount} · ${colDoneByType[colType].done}/${colDoneByType[colType].total} itens`,
       };
     }
+    if (colType === "caixas") {
+      return {
+        done: colDoneByType[colType].done,
+        goal: colTypeInfo.goalCount,
+        text: `${colDoneByType[colType].done}/${colDoneByType[colType].total} abertas · cobertura mapeada (contagens das fontes divergem: 240/257/378/585) · sem meta de 100%`,
+      };
+    }
     if (STUNT_TYPES.includes(colType)) {
       return {
         done: stuntPoolDone,
@@ -7491,6 +7567,7 @@ export function App() {
         setSelectedId(null);
         setMapPinKey(null);
       } else {
+        setKeepViewSignal((n) => n + 1);
         clearMapFocus();
       }
     } else if (mode === "segredos" && tudoSelected) {
@@ -7511,8 +7588,10 @@ export function App() {
         setTudoPendingCross(null);
         setTudoRouteHistory([]);
       } else {
-        // Item focado não é segredo: sai do foco, mas fica no mapa,
-        // no mesmo enquadramento.
+        // Item focado não é segredo: sai do foco de forma limpa para
+        // o mapa de Segredos na mesma região, centro e zoom — nunca
+        // para a lista.
+        setKeepViewSignal((n) => n + 1);
         clearTudoFocus();
       }
     }
@@ -7527,6 +7606,7 @@ export function App() {
       changeMapMode("tudo");
       return;
     }
+    setKeepViewSignal((n) => n + 1);
     clearTudoFocus();
   }
   function pickTudo(entry: TudoEntry, opts?: { keepZoom?: boolean }) {
@@ -7813,7 +7893,9 @@ export function App() {
               ? "descobertas subaquáticas mergulho"
               : item.type === "decks"
                 ? "decks de caça do bret"
-                : "";
+                : item.type === "caixas"
+                  ? "caixa amarela caixas amarelas yellow loot box caixa telefônica amarela conteúdo aleatório"
+                  : "";
       if (match(item.title, item.group, item.where, typeLabel, alias, "colecionável")) {
         hits.push({
           key: `col-${item.id}`,
@@ -7915,7 +7997,15 @@ export function App() {
   const card = "rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5";
   const chipBtn = chipBtnClass;
 
-  function StateButtons({ item }: { item: { id: string } }) {
+  function StateButtons({
+    item,
+    doneVerb,
+  }: {
+    item: { id: string };
+    // Rótulo do check quando "feito" não é a palavra certa
+    // (caixa amarela: "aberta").
+    doneVerb?: { mark: string; done: string };
+  }) {
     const st = stateOf(item.id);
     const totalPlaces = locationCount(item.id);
     const donePlaces = placesDoneOf(item.id);
@@ -7936,12 +8026,12 @@ export function App() {
           {st === "feito"
             ? totalPlaces > 1
               ? "Todos os lugares feitos — desmarcar"
-              : "Feito — desmarcar"
+              : (doneVerb?.done ?? "Feito — desmarcar")
             : totalPlaces > 1
               ? donePlaces > 0
                 ? `Marcar todos os lugares (${donePlaces}/${totalPlaces})`
                 : `Marcar todos os ${totalPlaces} lugares`
-              : "Marcar como feito"}
+              : (doneVerb?.mark ?? "Marcar como feito")}
         </button>
         <button
           type="button"
@@ -9397,6 +9487,8 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Caixas amarelas: conteúdo aleatório, camada nova e correções:</strong> triangulação com fontes gratuitas mostrou que caixa amarela (caixa telefônica amarela) tem <strong className="text-[var(--text)]">conteúdo aleatório por visita</strong> — carta, dinheiro ou joia — e relato de carta numa caixa não é garantia. O <strong className="text-[var(--text)]">Axel Hughes</strong> da torre Badger saiu dessa caixa (outros jogadores tiraram Tyson Brooks, Asher Rodriguez, Jacob Schneeman e dinheiro da mesma): o Local 2 virou &quot;Caixa telefônica amarela — topo da torre Badger (conteúdo aleatório)&quot;, mantendo pin, grupo alternativo e o check de quem já marcou; o spawn garantido continua o trailer de West Ambrosia. Os lugares alternativos que citam caixa (J.D. Wild em Grayson, Juan Carlos Garcia, Garth Buxton, D&apos;Angelou Miles, Dimitri Petrov na torre, Kalvyn em Crosstown) ganharam selo &quot;Caixa amarela — conteúdo aleatório (relato)&quot;, com o spawn garantido na coordenada dos arquivos do jogo. A <strong className="text-[var(--text)]">Amber</strong> foi corrigida: os dois lugares dos guias são caixas, e a coordenada do jogo (-1858, 1566) cai perto de Balsero, Vice City — novo Local 1 exato, checks antigos de Draper/Ocean Beach preservados. Nova camada <strong className="text-[var(--text)]">Caixas amarelas</strong> em Colecionáveis: 240 caixas mapeadas (dataset aberto GTA6Help/openmap, CC BY 4.0), pin, foco, check &quot;aberta&quot; e ficha com relatos rotulados como relato (só 11 das 240 têm relato de carta); as contagens das fontes divergem (240/257/378/585), então é cobertura mapeada, sem meta de 100%. &quot;Como funciona&quot; das Cartas explica spawn fixo × caixa aleatória, duplicada vendável e o farm do Fleeca de Peacock Bay (caixa da sala de depósito respawna todo dia, testado pela GameRant; dormir custa massa muscular, patch pode fechar) — a nota também entrou na ficha do banco. Checklist, ids, spoilers e selos de precisão preservados; as cópias fixas do Starlet (Vicki, Bryson, Victor) não mudaram.</li>
+                <li><strong className="text-[var(--text)]">15/12/2026 — Voltar do Tudo para Segredos sem reiniciar:</strong> o seletor Segredos|Tudo agora fica visível também durante o foco — dentro do painel de foco (recolhido e expandido, botões &quot;Só Segredos&quot; e &quot;Tudo · todos os pins&quot;) e fixo no topo da aba Mapa ao rolar. Trocar para Segredos a partir do Tudo mantém região, centro e zoom: se o item focado é um segredo, o foco permanece nele; se não é, sai do foco direto para o mapa só de segredos no mesmo enquadramento (não para a lista, e sem restaurar a vista antiga). O caminho inverso também mantém o enquadramento, e &quot;Voltar à lista&quot; continua levando à lista da camada atual, com o seletor visível no topo.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Axel Hughes tem cópia no topo da torre:</strong> conferido no jogo — a carta <strong className="text-[var(--text)]">Axel Hughes</strong> também fica no <strong className="text-[var(--text)]">topo da torre Badger R&amp;D, em Key Lento</strong>, uma cópia alternativa que os arquivos do jogo não registram (eles só têm a do trailer em West Ambrosia, que continua como pin principal exato). O Axel ganhou sub-pin de cópia alternativa na torre, com selo &quot;Pin verificado no marco&quot; (sem coordenada de arquivo) — marcar qualquer cópia fecha o item, e quem já tinha a carta marcada mantém o check. De quebra, a divergência do <strong className="text-[var(--text)]">Danny McLean</strong> ficou registrada: guias antigos o situavam no topo da torre, mas os arquivos do jogo colocam a carta em Watson Bay, Grassrivers (pin exato, onde já estava) — sem confirmação de cópia do Danny na torre, nada de pin inventado; a ficha do topo da torre foi corrigida (Thelma + Axel Hughes).</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — &quot;Todos&quot; não sai mais do mapa:</strong> alternar Segredos|Tudo (seletor ou botão &quot;Todos&quot; sobre o mapa) agora acontece no lugar — mesma região, centro e zoom, e o item/lugar em foco atravessa a troca: no Tudo o pin focado continua centrado com todos os pins da região ao redor, e voltar para Segredos restaura a camada no mesmo enquadramento. Nas outras camadas, &quot;Todos&quot; sai do foco mostrando todos os pins sem rolar para a lista (&quot;Voltar à lista&quot; do painel continua levando à linha do item).</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — As 12 subestações LPL ganharam pin:</strong> a cadeia do Portal 2002 agora tem 14 lugares com check próprio: torre Badger → <strong className="text-[var(--text)]">12 subestações LPL</strong> na ordem da frase LIFEISPASSINGMEBY (cada ficha diz a letra do interruptor — 01 L, 02 iF, 03 Ei, 04 S, 05 P, 06 A, 07 Ss, 08 iN, 09 G, 10 Me, 11 B, 12 Y — com selo &quot;Pin exato (coordenadas do jogo)&quot;, conferidas no satélite sobre a estrutura elétrica) → Reator 2, que também foi ajustado para a coordenada do jogo (~86 m). A navegação &quot;Local X de 14&quot; cruza regiões sozinha (Vice City, Key Lento, Port Gellhorn e Grassrivers). Quem já tinha torre/Reator marcados mantém os checks — as subestações entram pendentes, sem remapar nada.</li>
@@ -9611,7 +9703,7 @@ export function App() {
             {/* Camada do Mapa: Segredos (de sempre) ou Tudo (todos os
                 pins da região, de todas as categorias). A última
                 escolhida fica guardada. */}
-            <div className="flex gap-2" role="group" aria-label="Camada do mapa">
+            <div className="sticky top-[69px] z-30 -mx-4 flex gap-2 bg-[var(--bg)]/95 px-4 py-2 backdrop-blur" role="group" aria-label="Camada do mapa">
               <button
                 type="button"
                 aria-pressed={mapMode === "segredos"}
@@ -9742,6 +9834,7 @@ export function App() {
                 focusZoom={mapMode === "tudo" ? tudoFocus.zoom : mapFocus.zoom}
                 onExitFocus={mapMode === "tudo" ? exitTudoFocus : exitMapFocus}
                 onShowAll={showAllInPlace}
+                keepViewSignal={keepViewSignal}
                 showAllWhenFocused={mapMode === "tudo"}
                 smallPins={mapMode === "tudo"}
                 dense={mapMode === "tudo"}
@@ -9837,6 +9930,7 @@ export function App() {
                   onPrev={tudoHasPrev ? tudoPrevAction : undefined}
                   onNext={tudoHasNext ? tudoNextAction : undefined}
                   onExit={exitTudoFocus}
+                  layerToggle={{ mode: mapMode, onChange: changeMapMode }}
                   routeMode={tudoRouteMode}
                   onRouteMode={(mode) => {
                     setTudoRouteMode(mode);
@@ -9975,6 +10069,7 @@ export function App() {
                         }
                       : undefined
                   }
+                  layerToggle={{ mode: mapMode, onChange: changeMapMode }}
                   index={secretFocusIndex}
                   total={secretFocusList.length}
                   onPrev={secretPrev ? () => pick(secretPrev, { keepZoom: true }) : undefined}
@@ -10258,7 +10353,7 @@ export function App() {
                   className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                   style={{ background: colTypeInfo.color }}
                 >
-                  Meta 100%: {colTypeInfo.goal}
+                  {colType === "caixas" ? "Cobertura" : "Meta 100%"}: {colTypeInfo.goal}
                 </span>
               </div>
               <MobileFold label="Como funciona" className="mt-2">
@@ -10269,7 +10364,7 @@ export function App() {
                   <span>{colProgress.text}</span>
                   <span>
                     {Math.min(100, Math.round((colProgress.done / colProgress.goal) * 100))}%
-                    da meta
+                    {colType === "caixas" ? " da cobertura mapeada" : " da meta"}
                   </span>
                 </div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--border)]">
@@ -10283,7 +10378,10 @@ export function App() {
                 </div>
                 {colProgress.done >= colProgress.goal && (
                   <p className="mt-1.5 flex items-center gap-1 text-sm font-extrabold text-[var(--accent)]">
-                    <Check className="h-4 w-4" aria-hidden /> Meta do 100% atingida neste tipo.
+                    <Check className="h-4 w-4" aria-hidden />{" "}
+                    {colType === "caixas"
+                      ? "Todas as caixas mapeadas abertas."
+                      : "Meta do 100% atingida neste tipo."}
                   </p>
                 )}
               </div>
@@ -10510,8 +10608,12 @@ export function App() {
                   placeStateOf(colSelected.id, colSelectedPlaceIndex) !==
                     "feito"
                     ? colAdvanceTarget
-                      ? "Feito — próximo pendente"
-                      : "Marcar como feito"
+                      ? colSelected.type === "caixas"
+                        ? "Aberta — próxima pendente"
+                        : "Feito — próximo pendente"
+                      : colSelected.type === "caixas"
+                        ? "Marcar como aberta"
+                        : "Marcar como feito"
                     : undefined
                 }
                 onDone={
@@ -10539,12 +10641,16 @@ export function App() {
                 unmarkLabel={
                   colSelectedLocations.length > 1
                     ? "Desmarcar este lugar"
-                    : "Desmarcar como feito"
+                    : colSelected.type === "caixas"
+                      ? "Desmarcar como aberta"
+                      : "Desmarcar como feito"
                 }
                 doneDisabled={isSaving(colSelected.id)}
                 statusText={
                   stateOf(colSelected.id) === "feito"
-                    ? "Já marcado como feito"
+                    ? colSelected.type === "caixas"
+                      ? "Já marcada como aberta"
+                      : "Já marcado como feito"
                     : stateOf(colSelected.id) === "perdi"
                       ? "Marcado como perdido"
                       : colSelectedLocations.length > 1 &&
@@ -10577,9 +10683,11 @@ export function App() {
                     >
                       {colSelected.exact
                         ? "Pin exato (coordenadas do jogo)"
-                        : colSelected.verified
-                          ? "Pin verificado no marco"
-                          : "Pin aproximado"}
+                        : colSelected.coordDataset
+                          ? "Pin nas coordenadas do dataset (CC BY 4.0)"
+                          : colSelected.verified
+                            ? "Pin verificado no marco"
+                            : "Pin aproximado"}
                     </span>
                   </div>
                   <FichaFoto
@@ -10594,6 +10702,7 @@ export function App() {
                   />
                   {!colSelected.exact &&
                     !colSelected.verified &&
+                    !colSelected.coordDataset &&
                     !colSelected.noLocation && (
                     <p className="mt-2 text-sm text-[var(--dim)]">
                       O pin marca a área; quem te coloca no item é a referência
@@ -10638,7 +10747,17 @@ export function App() {
                     isSavingPlace={() => isSaving(colSelected.id)}
                   />
                   <div className="mt-4">
-                    <StateButtons item={colSelected} />
+                    <StateButtons
+                      item={colSelected}
+                      doneVerb={
+                        colSelected.type === "caixas"
+                          ? {
+                              mark: "Marcar como aberta",
+                              done: "Aberta — desmarcar",
+                            }
+                          : undefined
+                      }
+                    />
                   </div>
                 </article>
               )}
@@ -11766,7 +11885,10 @@ export function App() {
             (CC BY 4.0), com dados de localização do GTAVIMap (jeanropke) e
             landmarks do GTADB — 1.047 dos 1.308 colecionáveis e 53 itens do
             catálogo usam a coordenada dos arquivos do jogo dessa base (pin
-            exato); os demais seguem aproximados pela referência da ficha. Preços, códigos e janelas de horário variam entre
+            exato); os demais seguem aproximados pela referência da ficha.
+            As 240 caixas amarelas vêm da mesma base (categoria
+            yellow-loot-boxes, fonte openmap, CC BY 4.0), com selo de
+            coordenadas do dataset. Preços, códigos e janelas de horário variam entre
             guias; onde divergem, mostramos os dois valores com ⚠️.
           </p>
           <p className="mt-2">
@@ -11970,7 +12092,7 @@ export function App() {
               <>
                 <p className="text-base text-[var(--dim)]">
                   Busca em tudo: capítulos e missões, segredos do mapa, os
-                  1.311 colecionáveis, operações, armas, animais, troféus,
+                  1.551 colecionáveis (incl. 240 caixas amarelas), operações, armas, animais, troféus,
                   itens do 100% e dinheiro… Tocar num resultado abre
                   direto na ficha, já em foco no mapa quando tem pin.
                 </p>

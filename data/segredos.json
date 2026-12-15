@@ -64,8 +64,8 @@
    "category": "Recompensa",
    "status": "disponivel",
    "where": "Topo da torre de rádio Badger R&D, lado oeste do centro de Key Lento (ruazinha sem saída, píeres a noroeste)",
-   "how": "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa; no topo também fica uma cópia alternativa da carta “Axel Hughes”, confirmada no jogo (os arquivos do jogo só registram a cópia do trailer em Ambrosia — pegar qualquer uma conta). Guias antigos chamavam a carta do topo de “Danny McLean”, mas o Danny fica em Watson Bay, Grassrivers (pin na camada Colecionáveis).",
-   "reward": "Rifle SM-69 grátis + paraquedas + 2 cartas",
+   "how": "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa (spawn fixo). Ao lado da SM-69 fica uma caixa telefônica amarela de conteúdo aleatório: já deu o Axel Hughes (conferido no jogo), mas outros jogadores tiraram outras cartas e dinheiro dela — o spawn garantido do Axel é o trailer em West Ambrosia. Guias antigos chamavam a carta do topo de “Danny McLean”, mas o Danny fica em Watson Bay, Grassrivers (pin na camada Colecionáveis).",
+   "reward": "Rifle SM-69 grátis + paraquedas + carta Thelma + caixa amarela aleatória",
    "x": 68.4,
    "y": 62.9
   },
@@ -766,7 +766,7 @@
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Bluegrass Antenna Mast, torre vermelha e branca ao sul do aeroporto, norte de Hamlet (coordenadas do jogo X -2543, Y -2346)",
-   "how": "Salva antes, pula a cerca e sobe as escadas internas (5–8 min). No caminho, a caixa amarela guarda a carta Delights Dancer. No topo, pega um ovo do ninho, mira para fora da grade e joga com força máxima em direção à estrada: cutscene secreta do ovo no para-brisa. Paraquedas grátis e BASE jump para descer. ⚠️ Divergência: alguns guias apontam uma torre em Vice City (pin 3b); o ponto mais consistente é o mastro de Bluegrass, ao sul — o pin principal fica nele.",
+   "how": "Salva antes, pula a cerca e sobe as escadas internas (5–8 min). No caminho, a caixa amarela pode dar uma carta (conteúdo aleatório: carta, dinheiro ou joia — relato de Delights Dancer, sem garantia). No topo, pega um ovo do ninho, mira para fora da grade e joga com força máxima em direção à estrada: cutscene secreta do ovo no para-brisa. Paraquedas grátis e BASE jump para descer. ⚠️ Divergência: alguns guias apontam uma torre em Vice City (pin 3b); o ponto mais consistente é o mastro de Bluegrass, ao sul — o pin principal fica nele.",
    "reward": "Cutscene secreta + carta Delights Dancer + BASE jump",
    "x": 9.4,
    "y": 95.6

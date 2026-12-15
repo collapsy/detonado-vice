@@ -2692,6 +2692,10 @@ function collectibleLocations(item: Collectible): CollectibleLocation[] {
       alt: index > 0,
       label: index === 0 ? "pin principal" : "cópia alternativa",
       place: loc.name,
+      approx:
+        index === 0
+          ? (loc.approx ?? !(item.exact || item.verified))
+          : loc.approx,
     }));
   }
   return [
@@ -2705,6 +2709,7 @@ function collectibleLocations(item: Collectible): CollectibleLocation[] {
       label: "pin principal",
       place: AREAS[item.area].label,
       alt: false,
+      approx: !(item.exact || item.verified),
     },
     ...(item.altPins ?? []).map((pin, i) => ({
       area: pin.area,
@@ -9044,7 +9049,7 @@ export function App() {
                     </p>
                     <p>
                       <strong className="text-[var(--text)]">Migração 15/12/2026 (coordenadas dos arquivos do jogo):</strong>{" "}
-                      1.047 dos 1.308 colecionáveis (cartas 405/477, flamingos
+                      1.047 dos 1.308 colecionáveis (cartas 400/477, flamingos
                       118/125, pontes 151/202, stunt jumps 107/130, knife
                       35/40, base 23/25, WAiNK 100/108, drones 39/42,
                       subaquáticas 33/33, revistas 32/35, tattoo 10/17) e 53
@@ -9065,22 +9070,28 @@ export function App() {
                       pin.
                     </p>
                     <p>
-                      <strong className="text-[var(--text)]">Reauditoria 15/12/2026 (foto de local como verdade de campo):</strong>{" "}
-                      comparando com o jogo, os pins de carta ainda pareciam ruins — e a
-                      conferência no satélite confirmou o motivo: boa parte das cartas
-                      está ancorada no bairro/marco provável, não sobre o prédio exato
-                      da foto do local, com desvios típicos de 50–300 m (alguns caem em
-                      rua, praia ou rodovia vizinha). Nesta passada foram reauditadas
-                      visualmente no satélite as 18 cartas Delights Dancers (5 pins
-                      movidos para cima do prédio: Perla, Harley, Jason, Thelma e
-                      Tracy) e uma amostra de 144 cartas dos demais conjuntos, que
-                      confirmou o padrão. Não declaramos precisão que não foi
-                      verificada item a item: as cartas fora dessa amostra e os demais
-                      colecionáveis/segredos com foto de local seguem com selo de
-                      aproximado e a referência exata na ficha até a reauditá completa
-                      conjunto a conjunto, movendo cada pin para o prédio da screenshot
-                      onde ele for identificável. Pin inventado ou chutado não entra:
-                      onde o prédio não dá para identificar com segurança, o selo de
+                      <strong className="text-[var(--text)]">Reauditoria completa das cartas 15/12/2026 (satélite × foto do local):</strong>{" "}
+                      todas as 408 cartas com pin dentro do recorte foram lidas
+                      visualmente — recorte de satélite centrado no pin ao lado da
+                      foto do local — com uma segunda passada em zoom fino para
+                      confirmar cada movimento proposto (a lista exata das 144 da
+                      amostra anterior não pôde ser reconstruída, então o conjunto
+                      inteiro foi refeito). Cruzando com a migração acima: onde
+                      existe coordenada dos arquivos do jogo, ela prevalece — 13
+                      casos em que a leitura visual discordava da coordenada foram
+                      conferidos um a um no satélite e a coordenada do jogo estava
+                      sobre o prédio da ficha em todos. Para as 77 cartas sem
+                      coordenada de arquivo: 37 pins foram movidos para cima do
+                      prédio/marco da foto (mediana de 118 m, máximo de 580 m) e 8
+                      já estavam corretos — essas 45 ganham o selo &quot;Pin
+                      verificado no marco&quot;. Seguem aproximadas, com a referência
+                      exata na ficha: 18 cartas dentro do recorte cujo prédio não
+                      foi identificável com segurança (13 de marco genérico, 3 fora
+                      do enquadramento mesmo em recorte amplo, 2 de item pequeno ou
+                      subterrâneo), 13 cartas fora do recorte (borda com seta) e as
+                      3 Ed Comics #4–#6 sem local publicado. As cópias alternativas
+                      (sub-pins) não foram reauditadas nesta passada. Pin inventado
+                      não entra: onde o prédio não dá para identificar, o selo de
                       aproximado fica.
                     </p>
                   </div>
@@ -9091,6 +9102,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Reauditoria completa dos pins das cartas:</strong> as 408 cartas com pin no recorte foram conferidas visualmente no satélite contra a foto do local, com verificação em zoom fino de cada movimento. Onde há coordenada dos arquivos do jogo ela prevalece (13 divergências conferidas uma a uma — a coordenada estava certa em todas, inclusive a Perla no pátio ferroviário). Nas cartas sem coordenada de arquivo: 37 pins movidos para cima do prédio da foto (mediana de 118 m, máximo de 580 m) e 8 confirmados — selo novo &quot;Pin verificado no marco&quot;. Restam aproximadas 18 cartas de prédio não identificável com segurança, 13 fora do recorte e as 3 Ed Comics sem local. Detalhes em &quot;Precisão dos pins&quot;. Checklist, ids e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Renderização do mapa corrigida:</strong> no foco do Portal (Local 2, Reator 2), o pin caía no canto inferior direito, cortado pelo painel, com o lado direito da tela em azul sólido — o pin fica em x=99% do recorte de Grassrivers e o limite de pan impedia centralizar pin de borda. Agora o foco centra o ponto exato na área visível do mapa, descontando a altura do painel (recolhido ou expandido) e a coluna de controles, em qualquer zoom; além da borda do recorte da região o mapa continua com os recortes vizinhos (base, fatias e satélite posicionados pelas coordenadas do jogo), sem faixa vazia; trocar de lugar em item multi-lugar cruzando regiões (torre em Key Lento ↔ Reator 2 em Grassrivers) mantém o zoom em metros e recentraliza; e os nomes de lugares encolhem no zoom afastado e nunca renderizam cortados pela borda. Nenhum pin mudou de lugar; checklist, rota e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins migrados para coordenadas dos arquivos do jogo:</strong> com o dataset aberto GTA6Help (CC BY 4.0, dados GTAVIMap/GTADB), <strong className="text-[var(--text)]">1.047 colecionáveis e 53 itens do catálogo</strong> passaram a usar a coordenada exata do jogo (cartas por conjunto+nome+variante, flamingos/pontes/stunts por proximidade conferida, WAiNK/drones/subaquáticas por nome) — a Perla, por exemplo, estava ~735 m ao sul do prédio de controle do pátio ferroviário. Quem não casou com segurança mantém selo de aproximado e a referência da ficha; detalhes em &quot;Precisão dos pins&quot;. Créditos da base no rodapé.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Missing Persons refeita e âncoras de Port Gellhorn corrigidas:</strong> o pin do armazém continuava errado no jogo porque a âncora estava errada — a loja do Moses (Watkins Auto Parts) fica na Cavalry St, bem mais ao sul do que o mapa marcava, e o armazém coberto de hera fica ao lado da Burnout Scooters, em frente a ela (o pin antigo caía no ferro-velho atrás do Pay &apos;n&apos; Spray). A cadeia agora tem <strong className="text-[var(--text)]">7 lugares</strong>: pôsteres no Starlet Motel (ou reserva no 24/7 ao sul do Delights), sala de troféus do armazém, os <strong className="text-[var(--text)]">3 corpos</strong> (Susanne no carro rosa PRTYGRL do ferro-velho, Patrick sob o assoalho do trailer ao norte da torre de água, Donald no carro submerso do laguinho em U a oeste da cidade — selo tracejado onde a fonte dá o marco, não o ponto exato) e a volta ao armazém para o encontro final, cada um com o que fazer ali e check próprio. Na mesma passada, as âncoras publicadas de Starlet Motel, Delights e Watkins Auto Parts foram aplicadas a tudo que nomeia esses lugares (cartas e revista do Starlet, cartas do Delights, entregas/registro do Moses, show da Vicki, folheto do Kyle, safehouse e strangers) — vários pins estavam a mais de 1 km do prédio. Checklist e contadores intactos.</li>
@@ -10261,7 +10273,7 @@ export function App() {
                       className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                       style={{ background: colTypeInfo.color }}
                     >
-                      {colSelected.exact ? "Pin exato (coordenadas)" : "Pin aproximado"}
+                      {colSelected.exact ? "Pin exato (coordenadas do jogo)" : colSelected.verified ? "Pin verificado no marco" : "Pin aproximado"}
                     </span>
                   </div>
                   <FichaFoto

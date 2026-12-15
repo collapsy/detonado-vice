@@ -348,7 +348,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: telhado do Big House Storage Inc. em Crosstown, dentro da caixinha telefônica junto à porta da escada. Pin aproximado em Crosstown.", true, "copia"),
   ],
   "carta-america-s-next-top-hooker-2": [
-    L("vice-city", 52.3, 13.8, "East Salton — fora do Lusting Sensations",
+    L("vice-city", 52.39, 15.32, "East Salton — fora do Lusting Sensations",
       "Westbrook Dr, East Salton: fora do clube Lusting Sensations, sobre uma lixeira vermelha sob a mão de um manequim.", false, "copia"),
     L("vice-city", 51.2, 15.2, "Alternativa — garagem de neon, Decor District",
       "Alternativa: garagem iluminada de neon cheia de robôs a nordeste do Stockyard Speedshop, no Decor District, sobre uma mesa dos fundos. Pin aproximado no Stockyard.", true, "copia"),
@@ -360,7 +360,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: contêiner junto ao naufrágio nas Featherstone Islands (fora do recorte — pin na borda).", false, "copia"),
   ],
   "carta-the-legends-of-ratface-26": [
-    L("grassrivers", 30, 51.6, "South Watson Bay — Randy's Big Gas Mart",
+    L("grassrivers", 27.14, 53.42, "South Watson Bay — Randy's Big Gas Mart",
       "Randy's Big Gas Mart na Seabell Ave: área só de funcionários nos fundos, corredor, dentro do arquivo.", false, "copia"),
     L("grassrivers", 28.5, 52.5, "Alternativa — atrás do Guns Aplenty!",
       "Alternativa: atrás do Guns Aplenty!, gaveta aberta contra a parede no térreo.", false, "copia"),
@@ -378,7 +378,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: canteiro na ponta norte de South Vice-Dale — sobre um sofá gasto em frente a uma das casas. Pin aproximado no sul de Vice-Dale.", true, "copia"),
   ],
   "carta-right-wing-america-s-hero-30": [
-    L("grassrivers", 30.1, 52.3, "Watson Bay — bar abandonado Beachie's",
+    L("grassrivers", 28.06, 52.0, "Watson Bay — bar abandonado Beachie's",
       "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.", false, "copia"),
     L("grassrivers", 28.5, 52.5, "Alternativa — jardim a noroeste do Lori Scott Hair & Beauty",
       "Alternativa: jardim compartilhado de duas casas logo a noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão. Pin aproximado em Watson Bay.", true, "copia"),

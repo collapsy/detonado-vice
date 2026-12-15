@@ -60,28 +60,58 @@
   "pg-creepy": [
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
-    "name": "Pôster no Starlet Motel",
-    "task": "Escaneia o pôster Missing Persons no Starlet Motel para começar a investigação dos turistas desaparecidos (alternativa: o pôster reserva do Local 2 — marcar um dos dois basta).",
-    "approx": true,
+    "x": 62,
+    "y": 53.5,
+    "name": "Pôsteres no Starlet Motel",
+    "task": "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.",
     "altGroup": "inicio"
    },
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 44.9,
+    "x": 43,
+    "y": 52.7,
     "name": "Pôster reserva — 24/7 ao sul do Delights",
-    "task": "Pôster reserva na parede externa do 24/7 ao sul do Delights: mesmo começo, se o do Starlet Motel já não estiver acessível — marcar um dos dois pôsteres basta. Pin aproximado no Delights — procura o 24/7 logo ao sul.",
+    "task": "Os mesmos pôsteres ficam na parede externa do 24/7 ao sul do Delights — mesmo começo, se o Starlet Motel já não estiver acessível. Marcar um dos dois pôsteres basta. Pin aproximado logo ao sul do Delights.",
     "approx": true,
     "altGroup": "inicio"
    },
    {
     "area": "port-gellhorn",
-    "x": 39.5,
-    "y": 46.9,
-    "name": "Armazém perto da loja do Moses",
-    "task": "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. A reunião final do capítulo 3 (Return to the Trophy Room) é aqui mesmo — salva manualmente antes, há relato de travamento na troca de personagem."
+    "x": 42,
+    "y": 55.8,
+    "name": "Armazém do assassino — sala de troféus",
+    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 40.2,
+    "y": 46.8,
+    "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. Pin aproximado no ferro-velho — o carro rosa é o marco.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 44.7,
+    "y": 36,
+    "name": "Corpo 2 — Patrick Murray (trailer park)",
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line. Pin aproximado no trailer park, sob a torre.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 31.6,
+    "y": 52.9,
+    "name": "Corpo 3 — Donald Miller (carro submerso)",
+    "task": "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 42.1,
+    "y": 55.7,
+    "name": "Volta ao armazém — encontro final",
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."
    }
   ],
   "pg-cofres": [
@@ -374,11 +404,10 @@
   "ka-hulk": [
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
+    "x": 62,
+    "y": 53.5,
     "name": "Folheto Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
-    "approx": true
+    "task": "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
    },
    {
     "area": "kalaga",
@@ -632,11 +661,10 @@
   "bonus-kyle-s-mutated-strawberry": [
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
+    "x": 62,
+    "y": 53.5,
     "name": "Pôster Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
-    "approx": true
+    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
    },
    {
     "area": "ambrosia",
@@ -657,11 +685,10 @@
   "stranger-kyle-mckittrick": [
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
+    "x": 62,
+    "y": 53.5,
     "name": "Pôster Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
-    "approx": true
+    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
    },
    {
     "area": "ambrosia",
@@ -698,28 +725,58 @@
   "stranger-alvan-west-missing-persons": [
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
-    "name": "Pôster no Starlet Motel",
-    "task": "Escaneia o pôster Missing Persons no Starlet Motel para começar a investigação dos turistas desaparecidos (alternativa: o pôster reserva do Local 2 — marcar um dos dois basta).",
-    "approx": true,
+    "x": 62,
+    "y": 53.5,
+    "name": "Pôsteres no Starlet Motel",
+    "task": "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.",
     "altGroup": "inicio"
    },
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 44.9,
+    "x": 43,
+    "y": 52.7,
     "name": "Pôster reserva — 24/7 ao sul do Delights",
-    "task": "Pôster reserva na parede externa do 24/7 ao sul do Delights: mesmo começo, se o do Starlet Motel já não estiver acessível — marcar um dos dois pôsteres basta. Pin aproximado no Delights — procura o 24/7 logo ao sul.",
+    "task": "Os mesmos pôsteres ficam na parede externa do 24/7 ao sul do Delights — mesmo começo, se o Starlet Motel já não estiver acessível. Marcar um dos dois pôsteres basta. Pin aproximado logo ao sul do Delights.",
     "approx": true,
     "altGroup": "inicio"
    },
    {
     "area": "port-gellhorn",
-    "x": 39.5,
-    "y": 46.9,
-    "name": "Armazém perto da loja do Moses",
-    "task": "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. A reunião final do capítulo 3 (Return to the Trophy Room) é aqui mesmo — salva manualmente antes, há relato de travamento na troca de personagem."
+    "x": 42,
+    "y": 55.8,
+    "name": "Armazém do assassino — sala de troféus",
+    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 40.2,
+    "y": 46.8,
+    "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. Pin aproximado no ferro-velho — o carro rosa é o marco.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 44.7,
+    "y": 36,
+    "name": "Corpo 2 — Patrick Murray (trailer park)",
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line. Pin aproximado no trailer park, sob a torre.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 31.6,
+    "y": 52.9,
+    "name": "Corpo 3 — Donald Miller (carro submerso)",
+    "task": "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.",
+    "approx": true
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 42.1,
+    "y": 55.7,
+    "name": "Volta ao armazém — encontro final",
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."
    }
   ],
   "stranger-kirk-skunk-ape": [
@@ -803,8 +860,8 @@
   "carta-delights-dancers-1": [
    {
     "area": "port-gellhorn",
-    "x": 39.1,
-    "y": 43.5,
+    "x": 62,
+    "y": 53.5,
     "name": "Starlet Motel — cópia original",
     "task": "Porta em frente à recepção, no chão do banheiro ao lado do vaso. Some após Checking Out no capítulo 2.",
     "altGroup": "copia"
@@ -840,8 +897,8 @@
   "carta-vice-city-narcos-7": [
    {
     "area": "port-gellhorn",
-    "x": 40.6,
-    "y": 44.9,
+    "x": 62.1,
+    "y": 53.6,
     "name": "Starlet Motel — lavanderia (cópia original)",
     "task": "Sobre uma máquina de lavar da lavanderia do Starlet Motel. Some após Checking Out no capítulo 2.",
     "altGroup": "copia"
@@ -867,8 +924,8 @@
   "carta-los-santos-corkers-2": [
    {
     "area": "port-gellhorn",
-    "x": 41.7,
-    "y": 45.7,
+    "x": 61.9,
+    "y": 53.4,
     "name": "Cozinha do Starlet Motel — cópia original",
     "task": "Grudada na geladeira da cozinha do Starlet Motel. Some após Checking Out no capítulo 2.",
     "altGroup": "copia"
@@ -996,8 +1053,8 @@
   "carta-america-s-next-top-hooker-2": [
    {
     "area": "vice-city",
-    "x": 52.3,
-    "y": 13.8,
+    "x": 52.39,
+    "y": 15.32,
     "name": "East Salton — fora do Lusting Sensations",
     "task": "Westbrook Dr, East Salton: fora do clube Lusting Sensations, sobre uma lixeira vermelha sob a mão de um manequim.",
     "altGroup": "copia"
@@ -1033,8 +1090,8 @@
   "carta-the-legends-of-ratface-26": [
    {
     "area": "grassrivers",
-    "x": 30,
-    "y": 51.6,
+    "x": 27.14,
+    "y": 53.42,
     "name": "South Watson Bay — Randy's Big Gas Mart",
     "task": "Randy's Big Gas Mart na Seabell Ave: área só de funcionários nos fundos, corredor, dentro do arquivo.",
     "altGroup": "copia"
@@ -1088,8 +1145,8 @@
   "carta-right-wing-america-s-hero-30": [
    {
     "area": "grassrivers",
-    "x": 30.1,
-    "y": 52.3,
+    "x": 28.06,
+    "y": 52,
     "name": "Watson Bay — bar abandonado Beachie's",
     "task": "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.",
     "altGroup": "copia"
@@ -1334,11 +1391,10 @@
    },
    {
     "area": "port-gellhorn",
-    "x": 42.5,
-    "y": 39.8,
+    "x": 62,
+    "y": 53.5,
     "name": "Cópia da história — recepção do Starlet Motel (até o cap. 2)",
     "task": "Cópia da história: mesa da recepção do Starlet Motel, até o fim do capítulo 2.",
-    "approx": true,
     "altGroup": "copia"
    }
   ],

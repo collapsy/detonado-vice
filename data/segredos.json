@@ -401,11 +401,11 @@
    "title": "Creepy Photos (Missing Persons)",
    "category": "Easter egg",
    "status": "disponivel",
-   "where": "Armazém abandonado perto da loja do Moses",
-   "how": "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. O pôster reserva fica na parede externa do 24/7 ao sul do Delights. Salva manualmente antes da reunião final no capítulo 3 — há relato de travamento na troca de personagem.",
-   "reward": "Linha do serial killer de Port Gellhorn",
-   "x": 39.5,
-   "y": 46.9
+   "where": "Cadeia completa: pôsteres → armazém → 3 corpos → encontro final",
+   "how": "1) Lê os pôsteres na recepção do Starlet Motel (ou no 24/7 ao sul do Delights). 2) Armazém coberto de hera na Cavalry St, ao lado da Burnout Scooters e em frente à loja do Moses: entra rastejando pelo buraco baixo na lateral direita, atravessa a sala vermelha e examina os 3 armários — as fotos vão para o álbum Creepy Photos. 3) Acha os 3 corpos em qualquer ordem e reporta cada um na tip line: Susanne no porta-malas do carro rosa PRTYGRL do ferro-velho atrás do Pay 'n' Spray (em frente ao drive-in); Patrick sob o assoalho do trailer azul ao norte da torre de água; Donald no carro submerso do laguinho em U a oeste da cidade, junto à árvore morta. 4) Volta ao armazém para o encontro final — salva antes; com o parceiro rende os óculos Square Specs, sozinho leva à mina em Lummox (o jogo marca no mapa).",
+   "reward": "Linha do serial killer de Port Gellhorn + óculos Square Specs (final em dupla)",
+   "x": 42,
+   "y": 55.8
   },
   {
    "id": "pg-cofres",
@@ -547,8 +547,8 @@
    "where": "Watkins Auto Parts / loja do Moses, centro de Port Gellhorn",
    "how": "Depois de conhecer o Moses, entregas de carros limpos pagam bem e são repetíveis. Boa grana enquanto revisita a cidade.",
    "reward": "US$ 1.000–3.000+ por entrega",
-   "x": 40.5,
-   "y": 46.8
+   "x": 41.7,
+   "y": 56.8
   },
   {
    "id": "pg-joysystem",
@@ -573,8 +573,8 @@
    "where": "Starlet Motel (fechou depois de Checking Out)",
    "how": "Vicki no banheiro do escritório, Bryson Powers na lavanderia, Victor Maravilla na geladeira da cozinha; revistas na recepção e na cozinha. Consolo: o 100% de cartas só exige 15 dos 18 conjuntos, e cópias das revistas em outros lugares contam.",
    "reward": "3 cartas + 2 leituras",
-   "x": 42.5,
-   "y": 39.8
+   "x": 62,
+   "y": 53.5
   },
   {
    "id": "pg-ambulance",
@@ -599,8 +599,8 @@
    "where": "Delights, Port Gellhorn",
    "how": "Voltar ao Delights como Lucia entre 15h e 18h no mesmo dia de Girls' Trip para assistir ao show. Janela de um dia só.",
    "reward": "Cena opcional",
-   "x": 42.6,
-   "y": 60
+   "x": 43,
+   "y": 52
   },
   {
    "id": "pg-linda",
@@ -612,8 +612,8 @@
    "where": "Starlet Motel, recepção da Linda",
    "how": "US$ 900 de aluguel que sobem com o tempo; ela segura o colar até pagar. Pagar cedo saía mais barato.",
    "reward": "Colar de volta / economia no aluguel",
-   "x": 43,
-   "y": 40.6
+   "x": 62,
+   "y": 53.5
   },
   {
    "id": "pg-moses-registro",
@@ -625,8 +625,8 @@
    "where": "Loja do Moses, Port Gellhorn",
    "how": "O primeiro registro de veículo no Moses era grátis. Se foi gasto num sedã qualquer, o desconto se foi — era pra ter guardado pra um Standout.",
    "reward": "Um registro de veículo grátis",
-   "x": 40.9,
-   "y": 47.3
+   "x": 41.7,
+   "y": 56.8
   },
   {
    "id": "c3-snapmatic",

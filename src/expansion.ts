@@ -6917,11 +6917,11 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "title": "Alvan West (Missing Persons)",
   "group": "Capítulo 2 · ambos",
   "where": "Ícone ? de Alvan West no mapa do jogo, em Port Gellhorn — aparece no capítulo 2",
-  "detail": "O que fazer: Investigue os desaparecidos: Gellhorn's Missing Tourists e Missing Person. Começa no pôster Missing Persons (Starlet Motel ou no 24/7 ao sul do Delights) e termina num hangar perto da garagem do Moses.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
+  "detail": "O que fazer: Investigue os desaparecidos: Gellhorn's Missing Tourists e Missing Person. Lê os pôsteres no Starlet Motel (ou no 24/7 ao sul do Delights), entra no armazém coberto de hera ao lado da Burnout Scooters (em frente à loja do Moses) e examina os 3 armários; as fotos levam aos 3 corpos — Susanne no carro rosa do ferro-velho atrás do Pay 'n' Spray, Patrick sob o assoalho do trailer ao norte da torre de água, Donald no carro submerso do laguinho em U a oeste da cidade. Reporta cada corpo na tip line e volta ao armazém para o encontro final.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
   "meta": "Personagem secundário · capítulo 2 · ambos",
   "area": "port-gellhorn",
-  "x": 36.7,
-  "y": 41.7
+  "x": 42,
+  "y": 55.8
  },
  {
   "id": "stranger-moses",
@@ -6932,8 +6932,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Roube os veículos pedidos pelo Moses (Steal Vehicles for Moses) e pegue o presente dele (Collect Moses' Gift).\nRecompensa: Ele compra carros sem rastreador, dá o Sultan único e registra carros na Scooter Bros.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais). Tem troféu próprio, então não conta para o troféu das 8 cadeias.",
   "meta": "Personagem secundário · capítulo 2 · ambos",
   "area": "port-gellhorn",
-  "x": 38.2,
-  "y": 41.7
+  "x": 41.7,
+  "y": 56.8
  },
  {
   "id": "stranger-bret-vogel",

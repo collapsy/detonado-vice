@@ -57,13 +57,28 @@ const L = (
 
 // Cadeias reaproveitadas entre camadas (segredo, bônus e stranger da
 // mesma linha contam a mesma história com ids diferentes).
+// Cadeia completa (guias 2026-12): pôster → sala de troféus do armazém
+// (fotos no celular) → os 3 corpos, em qualquer ordem, reportando cada
+// um na tip line → volta ao armazém para o encontro final. Coordenadas
+// ancoradas em POIs publicados (Dexo/GTADB, gx/gy → % do recorte):
+// Starlet Motel (-5366,3480), Delights (-6373,3577), Watkins Auto
+// Parts (-6442,3272), objetivo "Investigate the Photos" (-6425,3336),
+// Pay 'n' Spray (-6576,3912), torre de água norte (-6337,4537).
 const MISSING_PERSONS: ItemLocation[] = [
-  L("port-gellhorn", 42.5, 39.8, "Pôster no Starlet Motel",
-    "Escaneia o pôster Missing Persons no Starlet Motel para começar a investigação dos turistas desaparecidos (alternativa: o pôster reserva do Local 2 — marcar um dos dois basta).", true, "inicio"),
-  L("port-gellhorn", 42.5, 44.9, "Pôster reserva — 24/7 ao sul do Delights",
-    "Pôster reserva na parede externa do 24/7 ao sul do Delights: mesmo começo, se o do Starlet Motel já não estiver acessível — marcar um dos dois pôsteres basta. Pin aproximado no Delights — procura o 24/7 logo ao sul.", true, "inicio"),
-  L("port-gellhorn", 39.5, 46.9, "Armazém perto da loja do Moses",
-    "Entra pelo buraco baixo na lateral: sala vermelha no fundo, armários dos três turistas desaparecidos e pôsteres que viram fotos no celular. A reunião final do capítulo 3 (Return to the Trophy Room) é aqui mesmo — salva manualmente antes, há relato de travamento na troca de personagem."),
+  L("port-gellhorn", 62.0, 53.5, "Pôsteres no Starlet Motel",
+    "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.", false, "inicio"),
+  L("port-gellhorn", 43.0, 52.7, "Pôster reserva — 24/7 ao sul do Delights",
+    "Os mesmos pôsteres ficam na parede externa do 24/7 ao sul do Delights — mesmo começo, se o Starlet Motel já não estiver acessível. Marcar um dos dois pôsteres basta. Pin aproximado logo ao sul do Delights.", true, "inicio"),
+  L("port-gellhorn", 42.0, 55.8, "Armazém do assassino — sala de troféus",
+    "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."),
+  L("port-gellhorn", 40.2, 46.8, "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. Pin aproximado no ferro-velho — o carro rosa é o marco.", true),
+  L("port-gellhorn", 44.7, 36.0, "Corpo 2 — Patrick Murray (trailer park)",
+    "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line. Pin aproximado no trailer park, sob a torre.", true),
+  L("port-gellhorn", 31.6, 52.9, "Corpo 3 — Donald Miller (carro submerso)",
+    "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.", true),
+  L("port-gellhorn", 42.1, 55.7, "Volta ao armazém — encontro final",
+    "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."),
 ];
 
 const SHIRLEY: ItemLocation[] = [
@@ -94,8 +109,8 @@ const FINAL_FLUSH: ItemLocation[] = [
 ];
 
 const KYLE: ItemLocation[] = [
-  L("port-gellhorn", 42.5, 39.8, "Pôster Pilot Wanted — Starlet Motel",
-    "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.", true),
+  L("port-gellhorn", 62.0, 53.5, "Pôster Pilot Wanted — Starlet Motel",
+    "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."),
   L("ambrosia", 118.3, 89.5, "McKittrick Farm",
     "Vai à McKittrick Farm, ao norte de Belville (fora do recorte de Ambrosia — o pin fica na borda, na direção da fazenda), pulveriza os campos e conhece o Kyle."),
   L("ambrosia", 119.3, 89.5, "Van de químicos — Belville",
@@ -196,8 +211,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Segue o gato pela Ghost Trail até o cemitério de animais perto da SR-73: escaneia o altar e, à noite, acende a vela apagada."),
   ],
   "ka-hulk": [
-    L("port-gellhorn", 42.5, 39.8, "Folheto Pilot Wanted — Starlet Motel",
-      "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.", true),
+    L("port-gellhorn", 62.0, 53.5, "Folheto Pilot Wanted — Starlet Motel",
+      "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."),
     L("kalaga", 49.5, 89.5, "McKittrick Farm — Frogswater",
       "Pulveriza os campos da McKittrick Farm (US$ 400) e conhece o Kyle. No capítulo 3, a decisão: matar o Kyle mutante = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️."),
     L("ambrosia", 119.3, 89.5, "Van de químicos — Belville",
@@ -271,7 +286,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa relatada: caixa amarela no deck dos fundos de uma casa ao norte do Pay 'n' Spray de Grayson. Pin aproximado em Grayson.", true, "copia"),
   ],
   "carta-delights-dancers-1": [
-    L("port-gellhorn", 39.1, 43.5, "Starlet Motel — cópia original",
+    L("port-gellhorn", 62.0, 53.5, "Starlet Motel — cópia original",
       "Porta em frente à recepção, no chão do banheiro ao lado do vaso. Some após Checking Out no capítulo 2.", false, "copia"),
     L("vice-city", 23.5, 89.5, "Southside — 2ª cópia recuperável",
       "Segunda cópia em Southside, Vice City, a leste do Reggie's Family Soul Food — recuperável depois do capítulo 2.", false, "copia"),
@@ -283,7 +298,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Também vista em caixa amarela no telhado a oeste do Cafe Orquidea, em Ocean Beach. Pin aproximado em Ocean Beach.", true, "copia"),
   ],
   "carta-vice-city-narcos-7": [
-    L("port-gellhorn", 40.6, 44.9, "Starlet Motel — lavanderia (cópia original)",
+    L("port-gellhorn", 62.1, 53.6, "Starlet Motel — lavanderia (cópia original)",
       "Sobre uma máquina de lavar da lavanderia do Starlet Motel. Some após Checking Out no capítulo 2.", false, "copia"),
     L("vice-city", 93.1, 41.1, "Ocean Beach — 2ª cópia recuperável",
       "Segunda cópia em Ocean Beach, Vice City, ao norte do Ocean Beach Refreshments — recuperável depois do capítulo 2.", false, "copia"),
@@ -291,7 +306,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Outro guia sugere uma cópia alternativa numa revista no posto de salva-vidas sul de Washington Beach. Pin aproximado no posto de salva-vidas da praia.", true, "copia"),
   ],
   "carta-los-santos-corkers-2": [
-    L("port-gellhorn", 41.7, 45.7, "Cozinha do Starlet Motel — cópia original",
+    L("port-gellhorn", 61.9, 53.4, "Cozinha do Starlet Motel — cópia original",
       "Grudada na geladeira da cozinha do Starlet Motel. Some após Checking Out no capítulo 2.", false, "copia"),
     L("ambrosia", 51.9, 39.7, "Ambrosia — 2ª cópia recuperável",
       "Segunda cópia em Ambrosia, a sudoeste do Biff's Gun Supply — recuperável depois do capítulo 2.", false, "copia"),
@@ -443,8 +458,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   "revista-20": [
     L("ambrosia", 115.9, 90.4, "Belville — casa ao norte do Peewees (permanente)",
       "Na sala de uma casa ao norte do Peewees em Belville, a logo à direita da casa do Andy — cópia permanente (fora do recorte — pin na borda).", false, "copia"),
-    L("port-gellhorn", 42.5, 39.8, "Cópia da história — recepção do Starlet Motel (até o cap. 2)",
-      "Cópia da história: mesa da recepção do Starlet Motel, até o fim do capítulo 2.", true, "copia"),
+    L("port-gellhorn", 62.0, 53.5, "Cópia da história — recepção do Starlet Motel (até o cap. 2)",
+      "Cópia da história: mesa da recepção do Starlet Motel, até o fim do capítulo 2.", false, "copia"),
   ],
   "revista-21": [
     L("grassrivers", -10.3, 2.2, "Capri — casa na estrada noroeste (permanente)",

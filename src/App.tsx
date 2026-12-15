@@ -4943,6 +4943,7 @@ function CatalogSection({
             area: item.area, x: item.x, y: item.y, name: item.where,
             task: item.detail,
             ...(item.exact ? { exact: true } : {}),
+            ...(item.verified ? { verified: true } : {}),
             ...(item.approx ? { approx: true } : {}),
           }
         : null,
@@ -5952,7 +5953,7 @@ function CatalogSection({
                   className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                   style={{ background: layer.color }}
                 >
-                  {!selectedPinned ? "Sem pin" : selected.pinKind === "zona" ? "Pin na área do habitat" : selected.pinKind === "marco" ? "Pin no local" : "Pin aproximado"}
+                  {!selectedPinned ? "Sem pin" : selected.pinKind === "zona" ? "Pin na área do habitat" : selected.exact ? "Pin exato — coordenadas do jogo" : selected.verified ? "Pin verificado no marco" : selected.pinKind === "marco" ? "Pin no local" : "Pin aproximado"}
                 </span>
               </div>
               <FichaFoto
@@ -7448,6 +7449,7 @@ export function App() {
               name: item.where,
               task: item.detail,
               ...(item.exact ? { exact: true } : {}),
+              ...(item.verified ? { verified: true } : {}),
               ...(item.approx ? { approx: true } : {}),
             }
           : null,
@@ -10640,6 +10642,44 @@ export function App() {
                       são área de habitat, não ponto.
                     </p>
                     <p>
+                      <strong className="text-[var(--text)]">Auditoria dos carros raros 15/12/2026 (Randy + Standouts):</strong>{" "}
+                      os 305 itens da seção Carros raros foram conferidos um a um no
+                      satélite contra o marco da ficha e os datasets gratuitos — e
+                      não, não estavam todos certos: a conversão usada na geração
+                      deslocava os pins aproximados em ~120 m (mediana), e os pins
+                      de Kalaga tinham o mesmo bug de altura do recorte das caixas
+                      amarelas. Resultado: <strong className="text-[var(--text)]">203 pins movidos</strong> (mediana
+                      de 120 m; maior: Hauners Ridgway, 2,7 km — estava num
+                      pântano de Grassrivers, o bunker é em Big Pine), 9 carros
+                      que estavam sem pin ganharam um (Lagoon Schafter, Sunset
+                      Sanchez, Donk Verus e Lacewing Maverick verificados no
+                      marco; Royal Sanchez, Turbo Ruiner, Dogfight FCR,
+                      Sandblasted Cliffhanger e Alpha Bison aproximados) e os 29
+                      Standouts antigos ganharam selo de verdade (16 já estavam na
+                      coordenada do jogo; o Bourbon Windsor andou 87 m até ela).
+                      Hoje a seção tem <strong className="text-[var(--text)]">283 pins: 73 exatos</strong> (coordenadas
+                      dos arquivos do jogo), <strong className="text-[var(--text)]">162 verificados no marco</strong> e{" "}
+                      <strong className="text-[var(--text)]">48 aproximados</strong> — esses seguem tracejados porque o
+                      marco não aparece no satélite (Waning Sands, Belville,
+                      Dwindle Wood, Mount Hailes e Moreau ficam fora da cobertura),
+                      porque as fontes divergem do lugar (Peppermint Stanier,
+                      Caliente Picador, Status RSX, Battler Picador) ou porque o
+                      ponto é variável (Henshaw Rhode é barco em movimento;
+                      Cereza Manana é cena de crime). Na Lista do Randy: 9 exatos,
+                      9 verificados e só o Jugular aproximado (garagem em Belville,
+                      fora da cobertura — o ponto é o do pedido do Randy). Sem pin
+                      seguem 22: os 3 disputados do Randy (Neon, Carbonizzare e
+                      Cypher — nenhum ponto publicado fecha com a ficha) e 19
+                      Standouts que são recompensa de missão/coleção ou sem fonte
+                      que feche com o marco (Burning Cypher, Pink Sunset Baller e
+                      Beer Buggy Bandito têm candidato no dataset, mas o marco não
+                      bate com a ficha — pin inventado não entra). Spot-checks que
+                      valem no jogo: o Jugular na garagem de Belville, o Burning
+                      Cypher no container de Port Gellhorn e o Gold Rope Infernus
+                      na casa da Reservoir St (o ponto comunitário cai num campo
+                      523 m ao norte; mantivemos a casa da ficha).
+                    </p>
+                    <p>
                       <strong className="text-[var(--text)]">Resíduo honesto depois da migração final:</strong>{" "}
                       aproximados, sem coordenada publicada que feche com a ficha,
                       restam só os 15 decks do Bret, 11 relíquias Kenton e a
@@ -10665,6 +10705,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Auditoria dos pins de carros raros:</strong> você perguntou se os pins estavam certos — conferimos os <strong className="text-[var(--text)]">305</strong> (Lista do Randy + Standouts) um a um no satélite e <strong className="text-[var(--text)]">203 estavam deslocados</strong> (mediana de 120 m; a conversão da geração errava sistematicamente, e Kalaga tinha o bug de altura do recorte). Agora são <strong className="text-[var(--text)]">73 pins exatos, 162 verificados no marco e 48 aproximados</strong> com motivo registrado, 9 carros ganharam pin novo e 22 seguem sem pin (recompensa ou sem fonte que feche — detalhe em &quot;Precisão dos pins&quot;). O selo da ficha também foi corrigido: carro com pin exato não aparece mais como &quot;Pin aproximado&quot;. Checklist, ids e fotos preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Foto dos carros + auditoria geral de fotos:</strong> a seção Carros raros ganhou foto em tudo: <strong className="text-[var(--text)]">Lista do Randy 22/22</strong> (antes 0), <strong className="text-[var(--text)]">Standouts 283/283 fichas</strong> (281 dos conjuntos + 2 fora dos conjuntos; antes 29 — foto própria de cada Standout; a única exceção é o Lacewing Maverick, sem foto publicada, que mostra o modelo base Buckingham Maverick com o rótulo dizendo isso, sem fingir que é o Standout) e <strong className="text-[var(--text)]">álbum WAiNK 268/277</strong> (antes 0; ficam sem foto os 8 slots de modelo sem nome publicado e o Taxi, que nenhuma fonte publica). A mesma auditoria varreu todas as camadas atrás de foto publicada faltando, com casamento por nome/local exatos e conferência visual de cada imagem: <strong className="text-[var(--text)]">animais 202→213/255, troféus 0→27/55</strong> (ícone oficial de cada troféu com arte publicada), <strong className="text-[var(--text)]">styles 19→44/79, revistas de tatuagem 6→16/17, revistas 3→15/35</strong> (rótulo “Um dos locais da revista”, porque a fonte mostra uma cópia do título), <strong className="text-[var(--text)]">flamingos 105→120/125, Strangers 11→15/25, vaults 6→7/8, operações 29→30/40, stunt jumps 127→129/130</strong>, Kraken subaquático e o bônus Making Gainz com a foto da Ajax Gym. Foto errada continua pior que nenhuma: duas revistas cuja fonte reusava o mesmo screenshot de lojas diferentes e uma tatuagem cuja foto mostrava um interior em vez do contêiner na praia foram descartadas na conferência. Lacunas honestas que seguem sem foto por falta de fonte confiável: 3 cartas Ed Comics sem local, 5 flamingos, 20 revistas, 18 garagens/safehouses, 10 operações, 2 bancos, 1 vault, 4 pontes, 2 knife flights, 3 drones de Moreau, 11 meditações, Kenton/decks/subaquáticas/caixas amarelas sem foto por item, lojas de armas, corridas, trials, tiro, pesca, challenges e cheats (capa de ícone do tipo cobre). Checklist, pins, foco e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Seção Carros raros:</strong> nova seção (menu Mais &gt; Economia) com a <strong className="text-[var(--text)]">Lista do Randy</strong> completa — 19 entregáveis confirmados com onde achar, spawn, valor-base + bônus de condição (US$ 5.000/7.500/10.000) e a regra registrar × entregar, mais os 3 disputados riscados no quadro (Neon, Carbonizzare, Cypher) marcados ⚠️ sem valor inventado; os <strong className="text-[var(--text)]">281 Standouts</strong> em 25 conjuntos com local, registro/venda quando publicados (⚠️ onde falta), Ultimate Edition e GTA+ sinalizados; e o <strong className="text-[var(--text)]">álbum WAiNK dos 277 modelos base</strong> por categoria, com a meta de 200 scans do 100% e os 8 slots sem nome publicado ⚠️. Pins no mapa: coordenada dos arquivos do jogo = selo exato, coordenada convertida do mapa comunitário = selo tracejado de aproximado com a referência na ficha; recompensa sem spawn fica sem pin. Os Standouts saíram da aba Garagem para cá com os mesmos ids — checks e fotos preservados — e a camada Tudo do mapa ganhou o grupo Carros raros. A recompensa final do Randy (Delivery Day) fica atrás do spoiler do capítulo 4.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Ícone próprio por tipo e foto ao clicar:</strong> cada tipo de coisa ganhou um <strong className="text-[var(--text)]">ícone próprio desenhado para o detonado</strong> — carta, flamingo, revista, revista de tatuagem, salto, voo sob ponte, knife flight, base jump, drone, meditação, tesouro do Kenton, WAiNK, cartão do Bret, descoberta subaquática, caixa amarela, segredo, operação, banco, cofre, receptador, arma única, loja de armas, animal, corrida, atividade, stranger, garagem, Standout, bônus e missão. O mesmo ícone aparece no <strong className="text-[var(--text)]">selo do pin</strong> ao aproximar o zoom (com o número pequeno ao lado), no grupo homogêneo, nos chips de filtro e legenda, na lista, na busca e no cabeçalho da ficha. Clicar num pin ou item abre o painel já no meio, com a <strong className="text-[var(--text)]">foto em destaque no topo</strong> (toque amplia), nome e ações — sem precisar expandir; item sem foto publicada mostra o ícone grande do tipo como capa, e a miniatura da lista usa o ícone quando não há foto. Cores por grupo, selos de precisão, foco um-a-um, zoom/camada ao voltar, spoilers e checklist intactos.</li>

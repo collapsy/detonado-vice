@@ -3457,8 +3457,9 @@
    "title": "Buckingham Bourbon Windsor (base: Windsor Drop)",
    "group": "Donks",
    "area": "vice-city",
-   "x": 48.7,
-   "y": 12.7,
+   "x": 49.18,
+   "y": 14.28,
+   "exact": true,
    "where": "Estúdio fotográfico do Sound4Sound Studio, Stockyard, Vice City (operação San4San; entrar pelas portas duplas do oeste). Desbloqueado, sem rastreador. ⚠️ Guias divergem: um diz que precisa do Key Cloner; outros dizem que está desbloqueado e sem rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 9.500.\nVenda: US$ 24.000.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Donks · registro US$ 9.500 · venda US$ 24.000"
@@ -3471,6 +3472,7 @@
    "area": "vice-city",
    "x": 30.84,
    "y": 47.81,
+   "exact": true,
    "where": "Logo dentro do portão do Saber Shipping Yard, Northbrook Dr, Little Cuba (item-chave da operação dos Guardia Brothers). Desbloqueado, sem rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 5.300.\nVenda: US$ 13.695 no scan; pago na prática: US$ 12.425 no Moses / US$ 12.395 no Pay 'n' Spray Downtown conforme o estado do carro.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ripped & Shredded · registro US$ 5.300 · venda US$ 13.695 no scan"
@@ -3483,6 +3485,7 @@
    "area": "vice-city",
    "x": 35.9,
    "y": 43.04,
+   "exact": true,
    "where": "Canto do quintal atrás da Casa Guardia, Little Cuba (operação Guardia Brothers; entrar pela NW 3rd Ave usando a caçamba como degrau; portão traseiro abre no interruptor). Desbloqueado, sem rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 3.650.\nVenda: US$ 9.350 no scan; vendido por US$ 8.500 no Pay 'n' Spray Balsero.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Street Racer · registro US$ 3.650 · venda US$ 9.350 no scan"
@@ -3493,8 +3496,9 @@
    "title": "Emperor Moses' Sultan",
    "group": "Street Racer",
    "area": "port-gellhorn",
-   "x": 44,
-   "y": 43.9,
+   "x": 41.83,
+   "y": 56.73,
+   "verified": true,
    "where": "Presente do Moses: completar os 7 Steal Vehicles for Moses (após Daily Driver); ele manda mensagem e o Sultan espera na garagenzinha ao lado da Watkins Auto Parts, Port Gellhorn. Registrar para ficar com ele",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 1.600.\nVenda: US$ 3.800 — não vender: é único e barato de manter.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Street Racer · registro US$ 1.600 · venda US$ 3.800 — não vender: é único e barato de manter"
@@ -3507,6 +3511,7 @@
    "area": "port-gellhorn",
    "x": 34.13,
    "y": 45.71,
+   "exact": true,
    "where": "Em frente ao La Cascara Motel abandonado, Gellhorn Ave, praia de Port Gellhorn (operação Kolt & Associates — espere briga). Trancado, alarme, sem rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 2.950.\nVenda: US$ 7.205 no scan; Moses pagou US$ 6.580–7.645.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ripped & Shredded · registro US$ 2.950 · venda US$ 7.205 no scan"
@@ -3519,6 +3524,7 @@
    "area": "vice-city",
    "x": 13.63,
    "y": 38.02,
+   "exact": true,
    "where": "Garagem sudeste do Leonida Carrier Warehouse, Balsero (operação ilegal; entrar pela garagem oeste). Desbloqueado, sem rastreador, 6 de storage, guincho para ATM",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto All-Terrain. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 6.700.\nVenda: US$ 16.140.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto All-Terrain · registro US$ 6.700 · venda US$ 16.140"
@@ -3531,6 +3537,7 @@
    "area": "vice-city",
    "x": 33.15,
    "y": 28.04,
+   "exact": true,
    "where": "Dentro da entrada norte da Janjak's Garage, Del Rio Blvd, La Perle (operação San4San; escada no lado oeste para entrar pelo telhado). Desbloqueado, sem rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 2.450.\nVenda: US$ 6.325 no scan; pago: US$ 5.570–5.750 (Moses/Pay 'n' Spray após reparo; US$ 5.150 danificado).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Donks · registro US$ 2.450 · venda US$ 6.325 no scan"
@@ -3541,8 +3548,9 @@
    "title": "Invetero Spiderweb Coquette (Coquette '64)",
    "group": "Retro",
    "area": "key-lento",
-   "x": 68.7,
-   "y": 62.2,
+   "x": 78.24,
+   "y": 48.78,
+   "verified": true,
    "where": "Garagem da party house em Dolphin Dr, nordeste de Key Lento. Código 092319 (data 09/23/19 na foto emoldurada perto da cozinha, andar de cima). Rastreador padrão → registrar/vender só em Pay 'n' Spray (capítulo 3)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Retro. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.750.\nVenda: US$ 11.200.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Retro · registro US$ 8.750 · venda US$ 11.200"
@@ -3555,6 +3563,7 @@
    "area": "vice-city",
    "x": 24.2,
    "y": 50.9,
+   "approx": true,
    "where": "Recompensa dos 5 murais 1010: abrir o post @1010 no Snapmatic cedo no Capítulo 3 (⚠️ perdível — some depois; estimativas de corte 46–55% da história), fotografar os 5 murais (Rockridge, Downtown ×2, Crosstown — trem pintado, Ocean Beach), ir à Southside Storage (ponta sul de Salton, norte da Slator Towing) e digitar 1010. A garagem vira sua",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 32.750 ⚠️ um guia diz que registra grátis ao sair dirigindo; outros guias dizem US$ 32.750 — conferir no WAiNK antes de pagar.\nVenda: US$ 22.950 no scan ⚠️ Beebom diz US$ 16.775; Arekkz US$ 22.000.\nPrazo: Perdível: leia o post do @1010 no Snapmatic logo no capítulo 3 e fotografe os 5 murais antes que o post suma (relatos entre 46% e 55% da história ⚠️).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ultra-Luxe · registro US$ 32.750 ⚠️ um guia diz que registra grátis ao sair dirigindo; outros guias dizem US$ 32.750 — conferir no WAiNK antes de pagar · venda US$ 22.950 no scan ⚠️ Beebom diz US$ 16.775"
@@ -3565,8 +3574,9 @@
    "title": "Pfister Vanessa's Growler",
    "group": "Girlypop",
    "area": "vice-city",
-   "x": 39.2,
-   "y": 18.9,
+   "x": 38.55,
+   "y": 24.79,
+   "verified": true,
    "where": "Garagem Del Rio Boulevard, atrás do Auntie's Place/Aunt Zola's, La Perle. No apê do Capítulo 3 (Bayside 201), laptop da Vanessa: senha MuffinsQueen15 (Muffins + Queen + 15), ler a conversa \"Unknown\" no WhatUp → código 92665. ⚠️ Perdível ao sair do apê no Capítulo 4. Vem pré-registrado (economiza ~US$ 29.450 do Growler base) e a garagem fica sua",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Girlypop. Depois decida: registrar para ficar com ele ou vender.\nRegistro: grátis — já vem registrado.\nVenda: — (carro pessoal; não é para vender).\nPrazo: Perdível: resolva o laptop da Vanessa enquanto morar no apartamento de Bayside (capítulo 3); ao sair dele no capítulo 4, perde.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Girlypop · registro grátis — já vem registrado · venda —"
@@ -3577,8 +3587,9 @@
    "title": "Annis Drifter Elegy ('90 Elegy drift)",
    "group": "Street Racer",
    "area": "port-gellhorn",
-   "x": 39.6,
-   "y": 44.9,
+   "x": 36.04,
+   "y": 69.06,
+   "verified": true,
    "where": "Garagem da Vapid Racing Performance / Gellhorn International Raceway, Kelly County (levantar a porta de rolo na mão; porta lateral + escritórios). Trancado, alarme, rastreador padrão ⚠️ gta6safecode diz que guias divergem no rastreador",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 14.250.\nVenda: US$ 3.725.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Street Racer · registro US$ 14.250 · venda US$ 3.725"
@@ -3589,8 +3600,9 @@
    "title": "Albany Cuban Hermes (Hermes '50, do GTA Vice City)",
    "group": "Throwback",
    "area": "port-gellhorn",
-   "x": 21.9,
-   "y": 28,
+   "x": 15.17,
+   "y": 34.08,
+   "verified": true,
    "where": "Contêiner amarelo SCOOP no cais sul de Draper Island (área restrita): empurrar o contêiner vermelho da frente com o telehandler e cortar o cadeado com a Cut-Off Tool (missão Meet the Heders, capítulo 3). Rastreador padrão → Pay 'n' Spray",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Throwback. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 21.650.\nVenda: US$ 5.850.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Throwback · registro US$ 21.650 · venda US$ 5.850"
@@ -3601,8 +3613,9 @@
    "title": "Declasse Applesauce Bobcat (Bobcat '55)",
    "group": "Retro",
    "area": "port-gellhorn",
-   "x": 41,
-   "y": 44.9,
+   "x": 52.21,
+   "y": 25.59,
+   "verified": true,
    "where": "Garagem do Red Apple Orchard (Father Scrumpy), oeste de Manifest Canyon. Código 360782 (revista ManlyGaze no loft do celeiro: edição 36, julho/1982 → 36+07+82). Rastreador padrão (o registro grátis do Moses não vale)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Retro. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 14.750.\nVenda: US$ 4.000.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Retro · registro US$ 14.750 · venda US$ 4.000"
@@ -3615,6 +3628,7 @@
    "area": "ambrosia",
    "x": 18.87,
    "y": 31.73,
+   "exact": true,
    "where": "Celeiro vermelho em Frogswater, Kelly County, em frente à placa \"PILOT WANTED\" (entrada lateral ao lado do contêiner azul; atrás da divisória de madeira). Sem rastreador/alarme. Não é \"do John Wick\" oficialmente: o apelido vem do build gunmetal com listras duplas no Capri Classic (Mustang '69 do filme). ⚠️ pode não spawnar na 1ª visita — salvar/recarregar",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 23.750 (1º registro do Moses sai grátis).\nVenda: US$ 5.450 num scan ⚠️ outra fonte US$ 2.800 conforme o estado do carro.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ripped & Shredded · registro US$ 23.750 · venda US$ 5.450 num scan ⚠️ outra fonte US$ 2.800 conforme o estado do carro"
@@ -3627,6 +3641,7 @@
    "area": "kalaga",
    "x": 16.84,
    "y": 30.51,
+   "exact": true,
    "where": "Atrás da casa de madeira de Sid Thompson, Grayson, Lummox County (perto dos trilhos/San Malo Bay). Gauntlet Custom '69 enferrujado azul-claro com supercharger — referência ao Charger '70 do Dom. Sem rastreador; pintar de preto (US$ 100 no Pay 'n' Spray de Grayson) para o visual do filme. ⚠️ Há um segundo carro do Dom: um '74 Vamos vermelho em Capri (Chevelle) — não confundir",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto DriveShaft Famous. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 23.750 (candidato clássico ao registro grátis do Moses).\nVenda: US$ 5.950 (base '69 Gauntlet Custom vende US$ 7.095).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto DriveShaft Famous · registro US$ 23.750 · venda US$ 5.950"
@@ -3639,6 +3654,7 @@
    "area": "grassrivers",
    "x": -4.2,
    "y": 3.92,
+   "exact": true,
    "where": "Em frente a uma casa decorada de Halloween em Capri (Fortuna St, sudeste de Capri). Não é um Ecto-1 de verdade: é uma Parkland '71 preta/turquesa com grafites de fantasmas e abóboras (referência a Ghostbusters + crew Ghosts Exposed do GTA Online). Desbloqueado",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Leonida Man. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 10.500.\nVenda: US$ 3.135.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Leonida Man · registro US$ 10.500 · venda US$ 3.135"
@@ -3649,8 +3665,9 @@
    "title": "Pegassi Lustrous Toros (Toros dourado, placa CASHTLKS)",
    "group": "Blinged Up",
    "area": "vice-city",
-   "x": 72,
-   "y": 27.2,
+   "x": 73.3,
+   "y": 26.56,
+   "verified": true,
    "where": "Garagem da mansão pálida de portão preto na estrada sul de Casanova Island (Rialto Islands, leste de Vespucci). Key Cloner + rastreador avançado → só registra após o Mamba GT do Randy; andar rápido para o rastreador não chamar a polícia. ⚠️ Não entregar ao Randy (ele aceita como \"Toros\" da Wish List — entregar um Toros comum e ficar com o dourado). Não confundir com o Charred Toros (La Perle, registro US$ 8.950, venda US$ 22.835)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Blinged Up. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 29.900.\nVenda: US$ 8.580 (faixa US$ 8.250–8.580).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Blinged Up · registro US$ 29.900 · venda US$ 8.580"
@@ -3663,6 +3680,7 @@
    "area": "vice-city",
    "x": 66.15,
    "y": 27.91,
+   "exact": true,
    "where": "Garagenzinha na entrada da Vespucci Mansion, Neptune Circle, Vespucci Island (operação ilegal; passar o portão). Desbloqueado, sem rastreador. Um dos 5 Emerus Standout (os outros: Seaspray/Capri, Black Widow/contêiner Port Vice City, Purple Drank/Waxman Island, Honeycomb/Dolos Crosstown) — o Emerus base só existe como Standout/cheat",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 29.900.\nVenda: US$ 33.000 (teto de venda de Standout; Purple Drank também reportado em ~US$ 33.000).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ultra-Luxe · registro US$ 29.900 · venda US$ 33.000"
@@ -3675,6 +3693,7 @@
    "area": "vice-city",
    "x": 71.96,
    "y": 42.81,
+   "exact": true,
    "where": "Recompensa da quest secreta No Flusher: escanear 10 dos 15 grafites de privada azul em Vice Beach com o WAiNK → esconderijo (código 8554013) → mansão de Andrew Node em Starfish Island (Sabal Cir), garagem aberta, sem rastreador (não precisa Key Cloner). É o carro mais rápido do jogo (Speed 9.2 vs. 8.7 do Thrax base)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 70.000 (Thrax base: US$ 100.000).\nVenda: US$ 23.375 ⚠️ alguns scans US$ 21.250.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ultra-Luxe · registro US$ 70.000 · venda US$ 23.375 ⚠️ alguns scans US$ 21.250"
@@ -3687,6 +3706,7 @@
    "area": "grassrivers",
    "x": 38.04,
    "y": 49,
+   "exact": true,
    "where": "Garagem sob a casa La Polilla Negra, Watson Bay (item-chave de operação)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto All-Terrain. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 6.700.\nVenda: ~US$ 16.315.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto All-Terrain · registro US$ 6.700 · venda ~US$ 16.315"
@@ -3699,6 +3719,7 @@
    "area": "ambrosia",
    "x": 59.64,
    "y": 40.62,
+   "exact": true,
    "where": "Hog Stars Garage, Ambrosia (skylight do telhado)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.500.\nVenda: US$ 21.890.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ripped & Shredded · registro US$ 8.500 · venda US$ 21.890"
@@ -3711,6 +3732,7 @@
    "area": "vice-city",
    "x": 42.44,
    "y": 18.44,
+   "exact": true,
    "where": "Quintal da Trap House, La Perle",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.950.\nVenda: US$ 22.835.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Donks · registro US$ 8.950 · venda US$ 22.835"
@@ -3721,8 +3743,9 @@
    "title": "Granforma Tsunami Zorrusso",
    "group": "Street Racer",
    "area": "vice-city",
-   "x": 38.4,
-   "y": 87.6,
+   "x": 37.31,
+   "y": 101.81,
+   "approx": true,
    "where": "Mansão Peacock Estates",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 87.400.\nVenda: US$ 23.375.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Street Racer · registro US$ 87.400 · venda US$ 23.375"
@@ -3735,6 +3758,7 @@
    "area": "vice-city",
    "x": 66.74,
    "y": 26.2,
+   "exact": true,
    "where": "Garagem de vila em Vespucci Island (Eclipse verde do Paul Walker)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ as guias atuais dizem que este carro (homenagem ao Paul Walker) NÃO é Standout e não entra na aba Standout do Progress — fica aqui pelo pin e pela foto. Depois decida: registrar para ficar com ele ou vender.\nRegistro: registra com o Moses, sem Key Cloner.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "⚠️ Não é Standout (homenagem) · registra com o Moses, sem Key Cloner",
@@ -3746,8 +3770,9 @@
    "title": "Grotti Preziosa Cheetah",
    "group": "Ultra-Luxe",
    "area": "vice-city",
-   "x": 39.7,
-   "y": 72.2,
+   "x": 55.77,
+   "y": 68.94,
+   "verified": true,
    "where": "Subsolo B1 das Pegassi Residences (Ultimate Edition)",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: —.\nVenda: US$ 15.250.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Ultra-Luxe · registro — · venda US$ 15.250",
@@ -3761,6 +3786,7 @@
    "area": "vice-city",
    "x": 22.81,
    "y": 42.55,
+   "exact": true,
    "where": "Garagem Domestic Timbers, Balsero — recompensa final da cadeia do Randy",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 11.600 ⚠️ (guias divergem: já registrada sem taxa × US$ 11.600 para registrar).\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Standout · Ultra-Luxe · recompensa do Randy (Delivery Day)",
@@ -3781,8 +3807,9 @@
    "title": "Hauners Ridgway",
    "group": "Fora dos conjuntos ⚠️",
    "area": "grassrivers",
-   "x": 49.5,
-   "y": 62,
+   "x": 15.26,
+   "y": 29.22,
+   "approx": true,
    "where": "Bunker IAA, Grassrivers — ⚠️ não registrável, nunca vira carro pessoal",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ não consta nos 281 Standouts catalogados — é candidato a um dos modelos base militares sem nome publicado (ver Álbum WAiNK). Depois decida: registrar para ficar com ele ou vender.\nRegistro: não registrável ⚠️.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "⚠️ Fora dos 281 Standouts · candidato a modelo base militar · não registrável",
@@ -3796,6 +3823,7 @@
    "area": "ambrosia",
    "x": 50.6,
    "y": 38.9,
+   "verified": true,
    "where": "Ambrosia, Reservoir St (Key Cloner) — o Standout de verdade; o da delegacia de Crosstown é modelo-base, código 5270",
    "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Blinged Up. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 34.750.\nVenda: US$ 17.160 ⚠️.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
    "meta": "Conjunto Blinged Up · registro US$ 34.750 · venda US$ 17.160 ⚠️"
@@ -12320,9 +12348,9 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: dentro da concessionária Status Auto Imports, Caledonia Blvd, Bayside (oeste da Dynamix Fitness; canto nordeste — há dois). Saia pelo vidro/parede leste. Alternativas: garagens de casas em Capri; em frente ao Y Hotel (Washington Beach/Ocean Beach); de dia, estacionamento da Vice City Pawn em Crosstown (VGC).\nSpawn: sem dica do Randy — disponível direto; o spot da Vice City Pawn é diurno.\nRecompensa: US$ 7.100 (PowerPyx). ⚠️ Divergência forte: GTA6Heists registrou cartão de US$ 14.915 em cópia de Capri, e outra run pagou US$ 14.470 contra cartão de US$ 15.100 — ou seja, o valor depende muito da cópia/variante escaneada. Confira o WAiNK antes de entregar.\nRegistrar ou entregar: regra geral. ⚠️ Cuidado com variantes Standout do Windsor (ex.: Windsor Bourbon) — entregue cópia comum.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 7.100",
    "area": "vice-city",
-   "x": 46.05,
-   "y": 22.83,
-   "approx": true
+   "x": 46.72,
+   "y": 23.17,
+   "verified": true
   },
   {
    "id": "randy-pegassi-toros",
@@ -12333,9 +12361,9 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: showroom hexagonal central no nordeste de Southside (PowerPyx) ou em frente ao Pegassi Residences, Bayside Dr, Tequesta Retreat, por volta das 18h30. Alternativas: andares 2–3 do estacionamento da Fig St (Ocean Beach); garagem em Casanova Island (Rialto Islands); Paradise Wines (norte de Kelly County); Starfish Island; um verde circulando em Downtown ou em frente ao Nine1Nine (VGC).\nSpawn: sem dica do Randy; se o showroom estiver vazio, salve e recarregue. O spot do Pegassi Residences é de fim de tarde (~18h30).\nRecompensa: US$ 13.250 + US$ 7.500 (PowerPyx/LeonidaGuide). ⚠️ PC Gamer (09/12/2026) registrou US$ 14.575 + US$ 7.500; GTA6Heists cita revenda de US$ 23.045 em outra cópia.\nRegistrar ou entregar: regra geral. ⚠️ Existem Toros Standout nomeados (ex.: Lustrous Toros dourado em Casanova Island; Charred Toros) — não entregue esses.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 13.250 (+ US$ 7.500)",
    "area": "vice-city",
-   "x": 24.99,
-   "y": 84.45,
-   "approx": true
+   "x": 26.26,
+   "y": 85.08,
+   "verified": true
   },
   {
    "id": "randy-pegassi-tempesta",
@@ -12347,7 +12375,7 @@
    "meta": "Lista do Randy · US$ 16.300 (+ US$ 10.000)",
    "area": "kalaga",
    "x": 81.97,
-   "y": 14,
+   "y": 27.99,
    "exact": true
   },
   {
@@ -12372,8 +12400,8 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: garagem trancada ao lado de uma casa ao norte de Peewees, norte de Belville (Leonard County; cul-de-sac de quatro casas ao norte do campus Cellerica). Alternativas: em frente à loja BITE, Atlantic Ave, Vice Beach (norte de Ocean Beach); estacionamento do The Vault (Downtown); encontro de carros no estacionamento da arquibancada em Gloriana Key.\nSpawn: sem dica do Randy nas listas de 7/9 dicas — disponível direto; se não estiver na garagem, salve e recarregue. Use o WAiNK para não confundir com outros sedãs esportivos de 4 portas.\nRecompensa: US$ 9.650 (PowerPyx). ⚠️ PC Gamer (24/11/2026) registrou US$ 10.615 + US$ 5.000 de bônus — conflito direto de valor-base.\nRegistrar ou entregar: regra geral. ⚠️ Alguns guias chamam a cópia da garagem de \"Bloodless Jugular\", nome que também aparece como Standout — confira a variante no WAiNK e entregue cópia comum.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 9.650",
    "area": "ambrosia",
-   "x": 112.91,
-   "y": 84.96,
+   "x": 115.38,
+   "y": 85.44,
    "approx": true
   },
   {
@@ -12385,9 +12413,9 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: atrás do balcão/recepção dentro da Status Auto Imports, Bayside (é grande, mas passa pelas portas da frente). Alternativas: driveway da segunda casa ao norte da rua principal em Vespucci Island (ao lado da Furia); mansões no norte de Capri; em frente à casa do Jugular em Belville (VGC); Starfish Island.\nSpawn: sem dica do Randy. ⚠️ GTA6Heists classifica como \"sem spot fixo\" (aleatório em ruas ricas de Capri/ilhas), enquanto PowerPyx/KeenGamer dão a concessionária como spot confiável — trate a Status Auto Imports como primeira tentativa e recarregue se faltar.\nRecompensa: US$ 15.650. Bônus de US$ 7.500 registrado em run filmada.\nRegistrar ou entregar: regra geral.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 15.650",
    "area": "vice-city",
-   "x": 45.61,
-   "y": 22.78,
-   "approx": true
+   "x": 46.28,
+   "y": 23.12,
+   "verified": true
   },
   {
    "id": "randy-grotti-itali-rsx",
@@ -12397,10 +12425,10 @@
    "where": "canto sul da Status Auto Imports, Bayside (saia pelo vidro do lado leste)",
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: canto sul da Status Auto Imports, Bayside (saia pelo vidro do lado leste). Alternativas: garagem privada com alarme em Vespucci Island (pule a cerca de madeira marrom-clara e entre pela porta lateral); casas no norte de Capri (ex.: driveway em Coconut Cove Ct, oeste de Capri, visto à noite); mansão a noroeste de Capri (VGC).\nSpawn: sem dica do Randy; a cópia de Capri foi vista entre 18h e 22h.\nRecompensa: US$ 16.600 + US$ 10.000 (total US$ 26.600 limpo, confirmado em run). ⚠️ GTA6Heists mediu valor de venda US$ 16.500 em uma cópia.\nRegistrar ou entregar: regra geral.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 16.600 (+ US$ 10.000)",
-   "area": "grassrivers",
-   "x": 117.76,
-   "y": -2.92,
-   "approx": true
+   "area": "vice-city",
+   "x": 44.84,
+   "y": 42.02,
+   "verified": true
   },
   {
    "id": "randy-pfister-growler",
@@ -12410,10 +12438,10 @@
    "where": "showroom hexagonal norte (Marlin Motors) no nordeste de Southside, dentro e ao redor",
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: showroom hexagonal norte (Marlin Motors) no nordeste de Southside, dentro e ao redor. Alternativas: estacionamento de vários andares da Fig St, Ocean Beach, por volta das 17h; Shore Dr (Ocean Beach); driveways no norte de Capri.\nSpawn: sem dica do Randy; o spot da Fig St é de fim de tarde (~17h).\nRecompensa: US$ 12.100 + US$ 7.500.\nRegistrar ou entregar: regra geral. ⚠️ Não entregue o Growler da Vanessa (carro já seu, em La Perle) — pegue uma cópia comum.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 12.100 (+ US$ 7.500)",
-   "area": "grassrivers",
-   "x": 96.53,
-   "y": 30.59,
-   "approx": true
+   "area": "vice-city",
+   "x": 26.03,
+   "y": 84.25,
+   "verified": true
   },
   {
    "id": "randy-bravado-gauntlet-hellfire",
@@ -12450,9 +12478,9 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: dois estacionados à esquerda da entrada da Status Auto Imports, Bayside. Alternativas: em frente/atrás do Nine1Nine, NE 7th St, Downtown; estacionamento do Grassrivers National Park (VGC, ocasional); Rialto/Starfish Islands.\nSpawn: sem dica do Randy. ⚠️ GTA6Heists classifica como \"sem spot fixo\" (escanear carros estacionados nas ruas ricas de Capri); PowerPyx/KeenGamer dão a concessionária como spot confiável.\nRecompensa: US$ 5.650 + US$ 5.000. ⚠️ GTA6Heists mediu US$ 5.520 + US$ 5.000 em uma cópia.\nRegistrar ou entregar: regra geral.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 5.650 (+ US$ 5.000)",
    "area": "vice-city",
-   "x": 91.81,
-   "y": 57.85,
-   "approx": true
+   "x": 91.17,
+   "y": 58.37,
+   "verified": true
   },
   {
    "id": "randy-bravado-banshee",
@@ -12476,9 +12504,9 @@
    "detail": "O que fazer: Roube uma cópia comum deste modelo (qualquer cópia conta — spot fixo, concessionária ou trânsito) e entregue na Leonida Auto World, em Balsero. Nunca entregue a versão Standout (única) do modelo.\nOnde: driveway da segunda casa ao norte da rua central em Casanova Island (Rialto Islands — spot do PowerPyx). Alternativas: showroom da Gallivanter, El Joven Blvd, Southside (games.gg); estacionamento do porto de Peacock Bay (VGC, ocasional); Capri Country Club; Starfish Island (segunda garagem de casa guardada, em runs filmadas).\nSpawn: sem dica do Randy. ⚠️ GTA6Heists classifica como \"sem spot fixo\" (ruas ricas de Capri, aleatório); PowerPyx dá o driveway de Casanova como spot fixo.\nRecompensa: US$ 20.200 (PowerPyx; empatado como maior base do núcleo). ⚠️ GTA6Heists mediu apenas US$ 6.725 (cópia imperfeita, sem bônus) — divergência extrema que reforça: confira o cartão WAiNK da cópia antes de entregar; se estiver muito abaixo, procure outra cópia.\nRegistrar ou entregar: regra geral.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 20.200",
    "area": "vice-city",
-   "x": 67.82,
-   "y": 43.02,
-   "approx": true
+   "x": 67.88,
+   "y": 43.46,
+   "verified": true
   },
   {
    "id": "randy-invetero-coquette-d10",
@@ -12502,9 +12530,9 @@
    "detail": "O que fazer: Job próprio do Randy (missão ¡Dale Mamba!): pegue a chave física dentro da mansão (o Key Cloner não funciona), roube o Mamba GT e entregue. É a entrega que destrava registrar carros com tracker avançado.\nOnde: mansão guardada em Leaf Links, Vice Beach (Delamore Dr, em frente ao buraco 2, segundo um guia). O carro fica perto da mansão/atrás do prédio à direita; a chave física está dentro da casa: entre pela área atrás da piscina, abra a porta com a Snap Gun e pegue a chave na bandeja vermelha / tigela sobre a mesa atrás do sofá da sala. ⚠️ Um guia descreve a chave \"em uma clutch bag\" — o local (mesa atrás do sofá) é consistente.\nSpawn: só pela missão ¡Dale Mamba! — o Randy liga no meio da lista. ⚠️ Timing divergente: após 5–7 entregas (Player.One/GTA6 LIFE), após ~10 entregas + Photo/Shoot (GamesFuze), \"todos menos um\" (VGC), e vários guias exigem capítulo 4 + missão Photo/Shoot concluída. Se a ligação não vier, entregue mais carros e avance na história. O Key Cloner não funciona (clássico de chave física).\nRecompensa: US$ 12.110 (Player.One) + bônus de condição. ⚠️ GTA6Heists pagou US$ 11.905 na cópia reparada deles.\nRegistrar ou entregar: a entrega é obrigatória para o desbloqueio mais importante da questline — após entregar e receber a ligação do Randy, todo Pay 'n' Spray passa a registrar/comprar carros com tracker avançado (seção 2). ⚠️ Não confunda com o '64 Mamba GT que o Wyman reconstrói a partir de quatro destroços — são carros diferentes.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 12.110 (missão ¡Dale Mamba!)",
    "area": "vice-city",
-   "x": 66.41,
-   "y": 7.64,
-   "approx": true
+   "x": 66.5,
+   "y": 7.91,
+   "verified": true
   },
   {
    "id": "randy-truffade-thrax",
@@ -12515,9 +12543,9 @@
    "detail": "O que fazer: Job final do Randy (missão Mansion Thrax), depois de entregar todos os outros: clone a chave, fuja da polícia ao desembarcar do ferry e entregue na garagem que o Randy marcar.\nOnde: estacionamento do Dalton Island Club, em frente ao Spa Spendido/Splendido (lado sudoeste). Chegue de ferry a partir de Waxman Island. Dois guardas patrulham (um anda em direção ao heliponto, outro fica junto ao carro) — elimine em silêncio, clone a chave e dirija com calma até o ferry. Ao desembarcar, espere 3 estrelas de procurado; perca a polícia e entregue na garagem que o Randy marcar (não é a Leonida Auto World).\nSpawn: só pela missão Mansion Thrax — o Randy liga quando todos os outros carros já foram entregues (\"o Thrax por último\"). Jason ou Lucia.\nRecompensa: US$ 31.510 (Player.One) — o maior pagamento publicado da questline. ⚠️ Valor de fonte única em cadeia (Player.One via agregadores); o KeenGamer lista \"N/A\". O Thrax é o carro comum mais rápido do jogo (Speed 8.7 no WAiNK, segundo a VGC/GameSpot via agregadores).\nRegistrar ou entregar: a cópia da missão deve ser entregue para fechar a lista e abrir o Delivery Day. Depois do desbloqueio do Mamba GT, cópias de mundo aberto do Thrax podem ser registradas normalmente (regra geral) — ⚠️ nenhum guia consultado publica spot fixo de mundo aberto para o Thrax fora da missão.\nPrazo: sem prazo de capítulo publicado — a lista abre no capítulo 3 (Clonin' Keys, Makin' Gs) e os pedidos posteriores chegam por ligação do Randy.\n100%: sem linha própria confirmada no checklist ⚠️ (guias de fã divergem); vale pelo dinheiro, pelo desbloqueio do tracker avançado e pelo troféu Supply & Demand no Delivery Day.",
    "meta": "Lista do Randy · US$ 31.510 (missão Mansion Thrax) — o que mais paga",
    "area": "vice-city",
-   "x": 87.77,
-   "y": 78.9,
-   "approx": true
+   "x": 87.24,
+   "y": 79.51,
+   "verified": true
   },
   {
    "id": "randy-pfister-neon",
@@ -12558,9 +12586,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Hangar no Vice City International Airport (VCIA), lado leste, perto dos tanques redondos; área restrita.\nVisual: Helicóptero azul/branco camuflado (PowerPyx).\nRecompensa: Não registrável (helicóptero).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Não registrável (helicóptero).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 19.74,
-   "y": 57.02,
-   "approx": true
+   "x": 21.14,
+   "y": 57.51,
+   "verified": true
   },
   {
    "id": "standout-buckingham-supervolito-avalanche-supervolito",
@@ -12571,9 +12599,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Telhado do Neo Paloma Apartments, Tequesta; entrar pelo saguão e subir de elevador.\nVisual: ⚠️\nRecompensa: Não registrável (helicóptero).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Não registrável (helicóptero).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 39.83,
-   "y": 66.24,
-   "approx": true
+   "x": 40.67,
+   "y": 66.79,
+   "verified": true
   },
   {
    "id": "standout-buckingham-shamal-cellerica-shamal",
@@ -12584,9 +12612,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Jato particular de Cecilia Richardson na pista do Chateau Cellerica, norte de Belville.\nVisual: ⚠️\nRecompensa: Não registrável (jato).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Não registrável (jato).) · Venda ⚠️ não publicada",
    "area": "ambrosia",
-   "x": 107.53,
-   "y": 64.16,
-   "approx": true
+   "x": 110.13,
+   "y": 64.51,
+   "verified": true
   },
   {
    "id": "standout-pegassi-vitello-dante-s-vitello",
@@ -12597,9 +12625,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem da mansão de Dante Fresh, lado oeste de Starfish Island (2ª casa à esquerda no sentido horário; casa da missão “Fresh Evidence”).\nVisual: ⚠️\nRecompensa: Registro US$ 43.750. · Venda US$ 17.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Registro US$ 43.750. · Venda US$ 17.150.",
    "area": "vice-city",
-   "x": 68.04,
-   "y": 43.46,
-   "approx": true
+   "x": 68.08,
+   "y": 43.9,
+   "verified": true
   },
   {
    "id": "standout-buckingham-jubilee-diamond-jubilee",
@@ -12623,9 +12651,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de vila de luxo no norte de Vespucci Island, Rialto Islands.\nVisual: ⚠️\nRecompensa: Registro US$ 40.650. · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Registro US$ 40.650. · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 65.14,
-   "y": 24.47,
-   "approx": true
+   "x": 65.27,
+   "y": 24.81,
+   "verified": true
   },
   {
    "id": "standout-piccia-furia-dragon-gate-furia",
@@ -12649,9 +12677,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Telhado do New Quay Plaza, Downtown.\nVisual: ⚠️\nRecompensa: Não registrável (helicóptero).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Não registrável (helicóptero).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 47.43,
-   "y": 55,
-   "approx": true
+   "x": 48.05,
+   "y": 55.49,
+   "verified": true
   },
   {
    "id": "standout-benefactor-dubsta-fatstaks-dubsta",
@@ -12688,9 +12716,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dolos Exotic Car Rental, Crosstown, do outro lado da rodovia do hospital.\nVisual: ⚠️ nome sugere padrão honeycomb, sem descrição confirmada.\nRecompensa: Registro US$ 59.900. · Venda US$ 19.900..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Registro US$ 59.900. · Venda US$ 19.900.",
    "area": "vice-city",
-   "x": 41.19,
-   "y": 33.99,
-   "approx": true
+   "x": 41.99,
+   "y": 34.39,
+   "verified": true
   },
   {
    "id": "standout-calder-dibnah-mosaic-dibnah",
@@ -12701,9 +12729,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Atracado em doca em Dalton Island.\nVisual: Iate; ⚠️\nRecompensa: Não registrável (iate).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ultra-Luxe · Não registrável (iate).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 86.85,
-   "y": 82.03,
-   "approx": true
+   "x": 86.37,
+   "y": 82.66,
+   "verified": true
   },
   {
    "id": "standout-progen-emerus-purple-drank-emerus",
@@ -12728,9 +12756,9 @@
    "meta": "Standout · Ultra-Luxe · Ultimate Edition · Não registrável (barco).) · Venda ⚠️ não publicada",
    "spoiler": "cap-4",
    "area": "vice-city",
-   "x": 91.4,
-   "y": 19.33,
-   "approx": true
+   "x": 90.78,
+   "y": 19.66,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-cypher-bareback-cypher",
@@ -12741,9 +12769,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem em Crosstown.\nVisual: ⚠️\nRecompensa: Registro US$ 23.000. · Venda US$ 6.000..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer · Registro US$ 23.000. · Venda US$ 6.000.",
    "area": "vice-city",
-   "x": 40.74,
-   "y": 28.8,
-   "approx": true
+   "x": 41.57,
+   "y": 29.16,
+   "verified": true
   },
   {
    "id": "standout-progen-emerus-black-widow-emerus",
@@ -12754,9 +12782,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container SCOOP amarelo no cais nordeste do Port of Vice City, junto às pilhas de containers vermelhos; levar Cut-Off Tool.\nVisual: ⚠️ nome remete a preto, sem descrição confirmada.\nRecompensa: Registro US$ 29.900. · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer · Registro US$ 29.900. · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 79.85,
-   "y": 58.54,
-   "approx": true
+   "x": 79.55,
+   "y": 59.05,
+   "verified": true
   },
   {
    "id": "standout-ocelot-jugular-bloodless-jugular",
@@ -12817,7 +12845,11 @@
    "group": "Street Racer",
    "where": "Container laranja junto ao campo de bola na borda norte do parque grande de Vice Beach",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container laranja junto ao campo de bola na borda norte do parque grande de Vice Beach; cortar o cadeado.\nVisual: ⚠️\nRecompensa: Registro US$ 12.150. · Venda US$ 3.300..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Street Racer · Registro US$ 12.150. · Venda US$ 3.300."
+   "meta": "Standout · Street Racer · Registro US$ 12.150. · Venda US$ 3.300.",
+   "area": "vice-city",
+   "x": 85.46,
+   "y": 30.53,
+   "verified": true
   },
   {
    "id": "standout-pegassi-tempesta-mojito-tempesta",
@@ -12841,8 +12873,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container SCOOP amarelo atrás de canteiro de obras em Capri; mover banheiro químico e caixote (escavadeira ajuda) e cortar o cadeado.\nVisual: ⚠️ nome sugere visual pixelado, sem descrição confirmada.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer",
    "area": "grassrivers",
-   "x": -15,
-   "y": 6.02,
+   "x": -10.47,
+   "y": 6.39,
    "approx": true
   },
   {
@@ -12854,9 +12886,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente ao clube privado Isla Tropical, ponta sul da Sunset Drive, Key Lento; sem chave (keyless).\nVisual: ⚠️ nome sugere duas faixas, sem descrição confirmada.\nRecompensa: Registro US$ 28.750. · Venda US$ 10.100..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer · Registro US$ 28.750. · Venda US$ 10.100.",
    "area": "key-lento",
-   "x": 59.59,
-   "y": 72.41,
-   "approx": true
+   "x": 61.03,
+   "y": 73.54,
+   "verified": true
   },
   {
    "id": "standout-invetero-coquette-d10-vice-vinyl-coquette",
@@ -12867,9 +12899,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem nas Rialto Islands.\nVisual: ⚠️\nRecompensa: Registro US$ 28.150. · Venda US$ 8.500..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer · Registro US$ 28.150. · Venda US$ 8.500.",
    "area": "vice-city",
-   "x": 68.55,
-   "y": 29.35,
-   "approx": true
+   "x": 68.57,
+   "y": 29.73,
+   "verified": true
   },
   {
    "id": "standout-90-annis-elegy-yago-s-elegy",
@@ -12889,9 +12921,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: GTA+ apenas: resgatado com a garagem de Crosstown a partir do Cap. 3.\nVisual: Elegy widebody (OpenLeonida).\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Street Racer · GTA+",
    "area": "vice-city",
-   "x": 43.58,
-   "y": 24.32,
-   "approx": true
+   "x": 44.3,
+   "y": 24.66,
+   "verified": true
   },
   {
    "id": "standout-72-declasse-picador-battler-picador",
@@ -12901,9 +12933,9 @@
    "where": "Celeiro em South Kelly County",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Celeiro em South Kelly County; também citado nos boxes do Ambrosia Raceway Park ⚠️ locais divergem entre fontes.\nVisual: Carro de corrida nº 99 (GTACulture, nos boxes de Ambrosia).\nRecompensa: Registro US$ 9.900. · Venda US$ 2.700..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car · Registro US$ 9.900. · Venda US$ 2.700.",
-   "area": "port-gellhorn",
-   "x": 107.06,
-   "y": 32.06,
+   "area": "ambrosia",
+   "x": 55.75,
+   "y": 6.73,
    "approx": true
   },
   {
@@ -12915,9 +12947,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ambrosia Raceway Park.\nVisual: ⚠️\nRecompensa: Registro US$ 6.750. · Venda US$ 1.850..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car · Registro US$ 6.750. · Venda US$ 1.850.",
    "area": "ambrosia",
-   "x": 45.95,
-   "y": 16.02,
-   "approx": true
+   "x": 50.29,
+   "y": 16.15,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-cypher-burning-cypher",
@@ -12937,9 +12969,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Gellhorn International Raceway.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car",
    "area": "port-gellhorn",
-   "x": 31.28,
-   "y": 71.16,
-   "approx": true
+   "x": 35.38,
+   "y": 71.38,
+   "verified": true
   },
   {
    "id": "standout-vapid-dominator-asp-murica-dominator",
@@ -12950,9 +12982,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ambrosia Raceway Park.\nVisual: ⚠️\nRecompensa: Registro US$ 11.250. · Venda US$ 3.050..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car · Registro US$ 11.250. · Venda US$ 3.050.",
    "area": "ambrosia",
-   "x": 46.15,
-   "y": 16.02,
-   "approx": true
+   "x": 50.49,
+   "y": 16.15,
+   "verified": true
   },
   {
    "id": "standout-progen-emerus-seaspray-emerus",
@@ -12962,10 +12994,10 @@
    "where": "Garagem de vila à beira-mar no noroeste de Capri.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de vila à beira-mar no noroeste de Capri.\nVisual: ⚠️\nRecompensa: Registro US$ 59.900. · Venda US$ 19.900..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car · Registro US$ 59.900. · Venda US$ 19.900.",
-   "area": "grassrivers",
-   "x": -24.86,
-   "y": -4.92,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 22.98,
+   "y": 99.16,
+   "verified": true
   },
   {
    "id": "standout-grotti-itali-rsx-status-rsx",
@@ -12976,8 +13008,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: ⚠️ Divergência: OpenLeonida diz sobre caminhão-plataforma nas estradas de floresta ao redor de Gellhorn, não na pista; ViceCityMapGuide diz sobre caminhão de reboque no Gellhorn International Raceway.\nVisual: ⚠️\nRecompensa: Registro US$ 40.650. · Venda US$ 16.475..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Stock Car · Registro US$ 40.650. · Venda US$ 16.475.",
    "area": "port-gellhorn",
-   "x": 55.4,
-   "y": 72.97,
+   "x": 58.81,
+   "y": 73.19,
    "approx": true
   },
   {
@@ -12989,9 +13021,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem em Starfish Island.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Race Bikes",
    "area": "vice-city",
-   "x": 72.55,
-   "y": 41.69,
-   "approx": true
+   "x": 72.46,
+   "y": 42.13,
+   "verified": true
   },
   {
    "id": "standout-dinka-double-t-crushed-velvet-double-t",
@@ -13002,9 +13034,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Perto do Sound4Sound Studio, Stockyard.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Race Bikes",
    "area": "vice-city",
-   "x": 49.09,
-   "y": 14.81,
-   "approx": true
+   "x": 49.67,
+   "y": 15.11,
+   "verified": true
   },
   {
    "id": "standout-principe-lectro-emilio-s-lectro",
@@ -13015,9 +13047,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Emilio's Auto Center, Rockridge.\nVisual: ⚠️\nRecompensa: Registro US$ 5.400. · Venda US$ 1.450..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Race Bikes · Registro US$ 5.400. · Venda US$ 1.450.",
    "area": "vice-city",
-   "x": 35.25,
-   "y": 36.88,
-   "approx": true
+   "x": 36.22,
+   "y": 37.28,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-sanchez-highwayman-sanchez",
@@ -13069,9 +13101,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ao lado de casa em Wild Hog Point.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Race Bikes",
    "area": "port-gellhorn",
-   "x": 14.77,
-   "y": 60.56,
-   "approx": true
+   "x": 19.33,
+   "y": 60.73,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-sanchez-royal-sanchez",
@@ -13080,7 +13112,11 @@
    "group": "Race Bikes",
    "where": "Container em North Mariana County.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container em North Mariana County.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Race Bikes"
+   "meta": "Standout · Race Bikes",
+   "area": "grassrivers",
+   "x": 52.14,
+   "y": 35.73,
+   "approx": true
   },
   {
    "id": "standout-nagasaki-carbon-rs-smokescreen-carbon-rs",
@@ -13100,9 +13136,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: dentro do armazém abandonado dos PTT Youngin$ em Southside (atrás da Krystal Inc. Electronics, off SW 13th St); subir containers e cair pelo telhado.\nVisual: ⚠️\nRecompensa: Registro US$ 800. · Venda US$ 2.090..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Race Bikes · Ultimate Edition · Registro US$ 800. · Venda US$ 2.090.",
    "area": "vice-city",
-   "x": 23.93,
-   "y": 85.11,
-   "approx": true
+   "x": 25.21,
+   "y": 85.75,
+   "verified": true
   },
   {
    "id": "standout-68-classique-stallion-apocalypse-stallion",
@@ -13113,9 +13149,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem perto de Mount Kalaga; também citado sobre trailer nos boxes do Ambrosia Raceway Park ⚠️\nVisual: ⚠️\nRecompensa: Venda US$ 2.275. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby · Venda US$ 2.275. · Registro ⚠️ não publicado",
    "area": "kalaga",
-   "x": 67.51,
-   "y": 3.3,
-   "approx": true
+   "x": 69.34,
+   "y": 6.12,
+   "verified": true
   },
   {
    "id": "standout-84-karin-rebel-cheshire-rebel",
@@ -13126,8 +13162,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem nos arredores de Port Gellhorn.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby",
    "area": "port-gellhorn",
-   "x": 53.36,
-   "y": 37.38,
+   "x": 56.83,
+   "y": 37.44,
    "approx": true
   },
   {
@@ -13139,9 +13175,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem em Ambrosia.\nVisual: Estado “Scrap” (sucata) na IGN.\nRecompensa: Venda US$ 275. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby · Venda US$ 275. · Registro ⚠️ não publicado",
    "area": "ambrosia",
-   "x": 58.02,
-   "y": 26.73,
-   "approx": true
+   "x": 62.03,
+   "y": 26.9,
+   "verified": true
   },
   {
    "id": "standout-81-declasse-walton-gravekeeper-walton",
@@ -13151,10 +13187,10 @@
    "where": "Atrás de casa em Grayson.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Atrás de casa em Grayson.\nVisual: ⚠️\nRecompensa: Venda US$ 575. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby · Venda US$ 575. · Registro ⚠️ não publicado",
-   "area": "kalaga",
-   "x": 9.83,
-   "y": 20.18,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 58.04,
+   "y": 1.48,
+   "verified": true
   },
   {
    "id": "standout-92-willard-grouse-thirsty-grouse",
@@ -13165,8 +13201,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Posto de gasolina em Moreau.\nVisual: ⚠️\nRecompensa: Venda US$ 200. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby · Venda US$ 200. · Registro ⚠️ não publicado",
    "area": "kalaga",
-   "x": 54.23,
-   "y": -6.71,
+   "x": 56.44,
+   "y": -13.98,
    "approx": true
   },
   {
@@ -13178,9 +13214,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ao lado de trailer em Ambrosia.\nVisual: ⚠️\nRecompensa: Venda US$ 1.600. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Demolition Derby · Venda US$ 1.600. · Registro ⚠️ não publicado",
    "area": "ambrosia",
-   "x": 43.24,
-   "y": 41.5,
-   "approx": true
+   "x": 47.66,
+   "y": 41.77,
+   "verified": true
   },
   {
    "id": "standout-mer-can-outlaw-love-buggy-outlaw",
@@ -13191,9 +13227,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem em Port Gellhorn.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Mudder",
    "area": "port-gellhorn",
-   "x": 40.72,
-   "y": 37.29,
-   "approx": true
+   "x": 44.55,
+   "y": 37.35,
+   "verified": true
   },
   {
    "id": "standout-86-declasse-rancher-mud-crasher-rancher",
@@ -13211,7 +13247,11 @@
    "group": "Mudder",
    "where": "Em frente a casa na costa de Grayson.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa na costa de Grayson.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Mudder"
+   "meta": "Standout · Mudder",
+   "area": "kalaga",
+   "x": 19.86,
+   "y": 23.65,
+   "verified": true
   },
   {
    "id": "standout-nagasaki-street-blazer-tormentor-street-blazer",
@@ -13222,8 +13262,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Velha cabana de pesca em Bonanza.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Mudder",
    "area": "kalaga",
-   "x": 40.87,
-   "y": -16.99,
+   "x": 43.46,
+   "y": -34.64,
    "approx": true
   },
   {
@@ -13235,9 +13275,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Celeiro no Mount Kalaga National Park.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Mudder",
    "area": "kalaga",
-   "x": 61.38,
-   "y": 4.77,
-   "approx": true
+   "x": 63.38,
+   "y": 9.11,
+   "verified": true
   },
   {
    "id": "standout-67-vapid-dominator-buggy-wyman-s-67-dominator-buggy",
@@ -13247,10 +13287,10 @@
    "where": "Ultimate Edition, Cap",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition, Cap. 2: Paradise Garage, Watson Bay, após a 1ª visita ao Thrillbilly Mud Club com Wyman.\nVisual: Buggy de lama do Wyman.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Mudder · Ultimate Edition",
-   "area": "grassrivers",
-   "x": 47.49,
-   "y": 49.44,
-   "approx": true
+   "area": "key-lento",
+   "x": 51.43,
+   "y": 1.06,
+   "verified": true
   },
   {
    "id": "standout-81-declasse-walton-blue-silk-walton",
@@ -13261,9 +13301,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estacionamento em North Rockridge, ao norte do Fleeca Field, junto à estação de metrô.\nVisual: ⚠️\nRecompensa: Registro US$ 3.400. · Venda US$ 950..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Donks · Registro US$ 3.400. · Venda US$ 950.",
    "area": "vice-city",
-   "x": 26.98,
-   "y": 27.05,
-   "approx": true
+   "x": 28.18,
+   "y": 27.41,
+   "verified": true
   },
   {
    "id": "standout-98-vapid-stanier-peppermint-stanier",
@@ -13274,8 +13314,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: ⚠️ Divergência: OpenLeonida/GTACulture dizem em frente a loja em La Perle, em frente à Saul's Transmission; GTAVL/Polygon dizem ao lado da Palmis Liquor, em frente ao mini-mercado Meli Melo (IGN: beco atrás).\nVisual: Donk verde-azulado (teal) em rodas grandes (GTACulture).\nRecompensa: Registro US$ 3.650. · Venda US$ 1.000..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Donks · Registro US$ 3.650. · Venda US$ 1.000.",
    "area": "vice-city",
-   "x": 35.77,
-   "y": 26.86,
+   "x": 36.72,
+   "y": 27.22,
    "approx": true
   },
   {
@@ -13287,8 +13327,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Você o vê fugir de cena de crime em Ocean Beach; no dia seguinte espera no estacionamento à beira-mar da costa leste de Waxman Island.\nVisual: ⚠️\nRecompensa: Registro US$ 4.900 (GameSpot via GTAVL). · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Lowriders · Registro US$ 4.900 (GameSpot via GTAVL). · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 93.72,
-   "y": 42.36,
+   "x": 93.04,
+   "y": 42.79,
    "approx": true
   },
   {
@@ -13340,7 +13380,7 @@
    "meta": "Standout · Lowriders · Registro US$ 2.800. · Venda US$ 7.085.",
    "area": "kalaga",
    "x": 93.16,
-   "y": 12.17,
+   "y": 24.35,
    "exact": true
   },
   {
@@ -13352,9 +13392,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Aeroporto de Bobcat Key, em frente ao prédio principal.\nVisual: Avião hot rod; ⚠️\nRecompensa: Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada",
    "area": "grassrivers",
-   "x": 7.22,
-   "y": 40.7,
-   "approx": true
+   "x": 11.12,
+   "y": 41.24,
+   "verified": true
   },
   {
    "id": "standout-western-sovereign-107-blood-fever-sovereign",
@@ -13365,9 +13405,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem em La Perle.\nVisual: ⚠️\nRecompensa: Registro US$ 6.150. · Venda US$ 1.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 6.150. · Venda US$ 1.650.",
    "area": "vice-city",
-   "x": 41.02,
-   "y": 17.91,
-   "approx": true
+   "x": 41.83,
+   "y": 18.23,
+   "verified": true
   },
   {
    "id": "standout-32-vapid-golfer-brimstone-golfer",
@@ -13378,9 +13418,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de mansão na Delamore Dr, Leaf Links.\nVisual: Carrinho/utility hot rod; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods",
    "area": "vice-city",
-   "x": 73.35,
-   "y": 5.19,
-   "approx": true
+   "x": 73.24,
+   "y": 5.44,
+   "verified": true
   },
   {
    "id": "standout-55-declasse-bobcat-500-broken-oak-bobcat",
@@ -13390,9 +13430,9 @@
    "where": "Em frente a rancho em North Leonard County.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a rancho em North Leonard County.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods",
-   "area": "ambrosia",
-   "x": 100.93,
-   "y": -40.8,
+   "area": "kalaga",
+   "x": 87.35,
+   "y": 77.04,
    "approx": true
   },
   {
@@ -13404,8 +13444,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: ⚠️ Divergência: IGN/GTAVL dizem container em Breakwater Quarry, North Mariana County; OpenLeonida diz antigo pátio de trem em North Mariana County.\nVisual: ⚠️\nRecompensa: Registro US$ 2.950. · Venda US$ 7.520..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 2.950. · Venda US$ 7.520.",
    "area": "grassrivers",
-   "x": 48.57,
-   "y": 35.3,
+   "x": 51.31,
+   "y": 35.82,
    "approx": true
   },
   {
@@ -13417,9 +13457,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estacionamento em Washington Beach.\nVisual: ⚠️\nRecompensa: Registro US$ 12.500. · Venda US$ 3.400..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 12.500. · Venda US$ 3.400.",
    "area": "vice-city",
-   "x": 86.85,
-   "y": 14.92,
-   "approx": true
+   "x": 86.37,
+   "y": 15.23,
+   "verified": true
   },
   {
    "id": "standout-68-classique-stallion-rampant-stallion",
@@ -13430,8 +13470,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de casa em cul-de-sac, Residencies at the Sabal Palms, Waning Sands.\nVisual: ⚠️\nRecompensa: Registro US$ 10.650. · Venda US$ 2.775..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 10.650. · Venda US$ 2.775.",
    "area": "ambrosia",
-   "x": 153.12,
-   "y": 33.27,
+   "x": 154.42,
+   "y": 33.5,
    "approx": true
   },
   {
@@ -13443,8 +13483,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Canto do estacionamento do La Costa Hotel, hotel à beira-mar na costa de Capri (Vela Rota Dr).\nVisual: ⚠️\nRecompensa: Registro US$ 6.550. · Venda US$ 6.545..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 6.550. · Venda US$ 6.545.",
    "area": "grassrivers",
-   "x": -18.63,
-   "y": 3.97,
+   "x": -14,
+   "y": 4.35,
    "approx": true
   },
   {
@@ -13455,10 +13495,10 @@
    "where": "Marina de Watson Bay, prédio pequeno no fim do armazém principal, leste da marina.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Marina de Watson Bay, prédio pequeno no fim do armazém principal, leste da marina.\nVisual: ⚠️ nome sugere foguete, sem descrição confirmada.\nRecompensa: Registro US$ 17.500. · Venda US$ 4.375..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Hot Rods · Registro US$ 17.500. · Venda US$ 4.375.",
-   "area": "grassrivers",
-   "x": 35.04,
-   "y": 52.8,
-   "approx": true
+   "area": "key-lento",
+   "x": 43.93,
+   "y": 5.61,
+   "verified": true
   },
   {
    "id": "standout-82-imponte-ruiner-turbo-ruiner",
@@ -13467,7 +13507,11 @@
    "group": "Hot Rods",
    "where": "Entrada de casa na Surfside Dr, Key Lento, perto da loja Key Lento Kahuna.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Entrada de casa na Surfside Dr, Key Lento, perto da loja Key Lento Kahuna.\nVisual: Preto com chamas pintadas e blower (GTACulture).\nRecompensa: Registro US$ 6.400. · Venda US$ 1.750..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Hot Rods · Registro US$ 6.400. · Venda US$ 1.750."
+   "meta": "Standout · Hot Rods · Registro US$ 6.400. · Venda US$ 1.750.",
+   "area": "key-lento",
+   "x": 63.59,
+   "y": 70.27,
+   "approx": true
   },
   {
    "id": "standout-65-vapid-dominator-anarchist-dominator",
@@ -13478,9 +13522,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Nível L3 (telhado) da garagem Vice City Plaza, Bayside; entrar pelo canto nordeste e subir rampas.\nVisual: Conversível preto fosco com faixas vermelhas (GTACulture).\nRecompensa: Registro US$ 6.900. · Venda US$ 1.725..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded · Registro US$ 6.900. · Venda US$ 1.725.",
    "area": "vice-city",
-   "x": 47.88,
-   "y": 20.74,
-   "approx": true
+   "x": 48.49,
+   "y": 21.06,
+   "verified": true
   },
   {
    "id": "standout-67-sirius-transgressor-axanthic-transgressor",
@@ -13491,9 +13535,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: restauração do Wyman (Classic Car Collection).\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded · Ultimate Edition",
    "area": "grassrivers",
-   "x": 5.55,
-   "y": 6.73,
-   "approx": true
+   "x": 9.51,
+   "y": 7.12,
+   "verified": true
   },
   {
    "id": "standout-77-imponte-phoenix-blazin-phoenix",
@@ -13504,9 +13548,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Phoenix do traficante que Jason e Cal tiram do pátio da polícia em “Unwanted Attention” (Cap. 1); depois Cal o deixa com Joey — falar com ele na Coastal Auto Care, Key Lento, e procurar no pátio.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded",
    "area": "key-lento",
-   "x": 61.53,
-   "y": 74.08,
-   "approx": true
+   "x": 62.91,
+   "y": 75.22,
+   "verified": true
   },
   {
    "id": "standout-77-imponte-phoenix-bloodbath-phoenix",
@@ -13530,8 +13574,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container de carga em Millport; precisa Cut-Off Tool.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded",
    "area": "kalaga",
-   "x": 102.65,
-   "y": 12.43,
+   "x": 103.49,
+   "y": 24.48,
    "approx": true
   },
   {
@@ -13569,8 +13613,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Galpão abandonado off Rockledge Rd, Bonanza, ao lado de casa numa saliência; forçar a porta. Encontrá-lo libera o cheat Cataclysm.\nVisual: ⚠️\nRecompensa: Registro US$ 1.800. · Venda US$ 1.510..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded · Registro US$ 1.800. · Venda US$ 1.510.",
    "area": "kalaga",
-   "x": 40.57,
-   "y": -13.11,
+   "x": 43.17,
+   "y": -26.81,
    "approx": true
   },
   {
@@ -13581,10 +13625,10 @@
    "where": "Garagem off Beaumont Ave, Watson Bay (paletes na porta).",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem off Beaumont Ave, Watson Bay (paletes na porta).\nVisual: ⚠️\nRecompensa: Registro US$ 11.900. · Venda US$ 3.250..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Ripped & Shredded · Registro US$ 11.900. · Venda US$ 3.250.",
-   "area": "grassrivers",
-   "x": 25.94,
-   "y": 50.44,
-   "approx": true
+   "area": "key-lento",
+   "x": 38.43,
+   "y": 2.41,
+   "verified": true
   },
   {
    "id": "standout-65-dundreary-chino-beast-chino",
@@ -13595,9 +13639,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Resort de luxo junto ao Lake Tallaloko.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro",
    "area": "kalaga",
-   "x": 82.07,
-   "y": 14.67,
-   "approx": true
+   "x": 83.5,
+   "y": 28.99,
+   "verified": true
   },
   {
    "id": "standout-pfister-comet-s2-class-act-comet",
@@ -13608,9 +13652,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: 1ª casa à esquerda ao cruzar a ponte para Starfish Island (entrada de mansão no sudoeste); levar Key Cloner.\nVisual: Porsche 911 verde (PowerPyx: “looks like a green Porsche 911”).\nRecompensa: Registro US$ 34.250. · Venda US$ 11.050..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 34.250. · Venda US$ 11.050.",
    "area": "vice-city",
-   "x": 68.27,
-   "y": 44.13,
-   "approx": true
+   "x": 68.3,
+   "y": 44.56,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-fcr-1000-dogfight-fcr",
@@ -13619,7 +13663,11 @@
    "group": "Retro",
    "where": "Escola de voo junto ao VCIA.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Escola de voo junto ao VCIA.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Retro"
+   "meta": "Standout · Retro",
+   "area": "vice-city",
+   "x": 52.44,
+   "y": 12.28,
+   "approx": true
   },
   {
    "id": "standout-64-declasse-mamba-gt-endurance-mamba-gt",
@@ -13630,9 +13678,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: restauração do Wyman.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Ultimate Edition",
    "area": "grassrivers",
-   "x": 4.96,
-   "y": 7.12,
-   "approx": true
+   "x": 8.92,
+   "y": 7.52,
+   "verified": true
   },
   {
    "id": "standout-56-vapid-slamvan-grady-s-slamvan",
@@ -13643,8 +13691,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sob o toldo da abandonada Grady's General Store, Rockledge Rd, Moreau.\nVisual: Caminhonete branca (PowerPyx).\nRecompensa: Registro US$ 17.500. · Venda US$ 5.225..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 17.500. · Venda US$ 5.225.",
    "area": "kalaga",
-   "x": 48.42,
-   "y": -7.42,
+   "x": 50.79,
+   "y": -15.42,
    "approx": true
   },
   {
@@ -13656,9 +13704,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem separada de casa logo a sudoeste de Ambrosia, ao lado de expansão de fábrica (“casa anti-açúcar”).\nVisual: ⚠️\nRecompensa: Registro US$ 15.500. · Venda US$ 4.620..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 15.500. · Venda US$ 4.620.",
    "area": "ambrosia",
-   "x": 38.87,
-   "y": 53.94,
-   "approx": true
+   "x": 43.42,
+   "y": 54.27,
+   "verified": true
   },
   {
    "id": "standout-lapwing-mallard-kyle-s-mallard",
@@ -13668,10 +13716,10 @@
    "where": "Avião agrícola de Kyle McKittrick na fazenda dele em Frogswater",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Avião agrícola de Kyle McKittrick na fazenda dele em Frogswater; seu para sempre após “Buddy...?” (Cap. 2/3).\nVisual: Crop duster; fica marcado no mapa onde você o deixar.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro",
-   "area": "kalaga",
-   "x": 38.15,
-   "y": 77.89,
-   "approx": true
+   "area": "ambrosia",
+   "x": 4.86,
+   "y": 39.6,
+   "verified": true
   },
   {
    "id": "standout-72-western-cliffhanger-magma-cliffhanger",
@@ -13682,9 +13730,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Encostada na cabana sul de duas cabanas abandonadas à beira-mar off Sweetbay Rd, Watson Bay; caminho de areia desde a estrada.\nVisual: Moto laranja/vermelha com pneus off-road especiais (PowerPyx/GTACulture).\nRecompensa: Registro US$ 9.400. · Venda US$ 2.805..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 9.400. · Venda US$ 2.805.",
    "area": "grassrivers",
-   "x": 26.18,
-   "y": 48.27,
-   "approx": true
+   "x": 29.56,
+   "y": 48.86,
+   "verified": true
   },
   {
    "id": "standout-bottcher-duster-meteor-duster",
@@ -13695,9 +13743,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Pista de North Kelly County, fora do hangar na ponta oeste, junto à I-297.\nVisual: Biplano vermelho (GTACulture).\nRecompensa: Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada",
    "area": "port-gellhorn",
-   "x": 77.19,
-   "y": 19.7,
-   "approx": true
+   "x": 79.98,
+   "y": 19.68,
+   "verified": true
   },
   {
    "id": "standout-western-sovereign-107-obsidian-sovereign",
@@ -13708,9 +13756,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container SCOOP amarelo em Draper Island.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro",
    "area": "port-gellhorn",
-   "x": 20.89,
+   "x": 25.26,
    "y": 26.43,
-   "approx": true
+   "verified": true
   },
   {
    "id": "standout-64-invetero-coquette-oubliette-coquette",
@@ -13721,9 +13769,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Enferrujando em container SCOOP em La Perle; levar Cut-Off Tool.\nVisual: Enferrujado (OpenLeonida).\nRecompensa: Registro US$ 29.150. · Venda US$ 11.200..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 29.150. · Venda US$ 11.200.",
    "area": "vice-city",
-   "x": 37.3,
-   "y": 25.34,
-   "approx": true
+   "x": 38.21,
+   "y": 25.7,
+   "verified": true
   },
   {
    "id": "standout-western-sovereign-107-peacock-sovereign",
@@ -13734,9 +13782,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sala dos fundos de loja de conveniência em Grassrivers.\nVisual: ⚠️\nRecompensa: Registro US$ 6.150. · Venda US$ 1.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Registro US$ 6.150. · Venda US$ 1.650.",
    "area": "grassrivers",
-   "x": 0.31,
-   "y": 16.14,
-   "approx": true
+   "x": 4.42,
+   "y": 16.57,
+   "verified": true
   },
   {
    "id": "standout-64-invetero-coquette-raul-s-coquette-classic",
@@ -13747,9 +13795,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Marina de Ocean Beach.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro",
    "area": "vice-city",
-   "x": 84.41,
-   "y": 52.81,
-   "approx": true
+   "x": 83.99,
+   "y": 53.29,
+   "verified": true
   },
   {
    "id": "standout-reynolds-kit-car-revival-kit-car",
@@ -13760,9 +13808,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: restauração do Wyman.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Ultimate Edition",
    "area": "grassrivers",
-   "x": 4.96,
-   "y": 7.14,
-   "approx": true
+   "x": 8.92,
+   "y": 7.53,
+   "verified": true
   },
   {
    "id": "standout-65-dundreary-chino-sal-s-chino",
@@ -13782,9 +13830,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Hangar no Wild Hog Airfield.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada",
    "area": "port-gellhorn",
-   "x": 22.83,
-   "y": 53.35,
-   "approx": true
+   "x": 27.15,
+   "y": 53.48,
+   "verified": true
   },
   {
    "id": "standout-61-sirius-sungrazer-springtime-sungrazer",
@@ -13808,9 +13856,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Na grama junto ao hangar do Henry J Edwards Airport, Bobcat Key, atrás do hangar mais ao norte.\nVisual: Avião na grama; ⚠️\nRecompensa: Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Retro · Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada",
    "area": "grassrivers",
-   "x": 6.1,
-   "y": 39.88,
-   "approx": true
+   "x": 10.03,
+   "y": 40.42,
+   "verified": true
   },
   {
    "id": "standout-77-bf-bandito-blood-moon-bandito",
@@ -13820,10 +13868,10 @@
    "where": "Sob tenda de off-roaders fora do Boone Speedway, Hamlet (lado sudoeste)",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sob tenda de off-roaders fora do Boone Speedway, Hamlet (lado sudoeste); conferir o nome — os outros da tenda não são Standouts.\nVisual: Buggy off-road vermelho (GTACulture).\nRecompensa: Registro US$ 4.750. · Venda US$ 1.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 4.750. · Venda US$ 1.650.",
-   "area": "grassrivers",
-   "x": 65.1,
-   "y": 57.21,
-   "approx": true
+   "area": "key-lento",
+   "x": 62.04,
+   "y": 11.57,
+   "verified": true
   },
   {
    "id": "standout-nagasaki-street-blazer-chrome-street-blazer",
@@ -13834,9 +13882,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container SCOOP amarelo em obras na estrada em Kelly County, leste de Port Gellhorn; Cut-Off Tool no cadeado vermelho.\nVisual: Quadriciclo ATV; ⚠️ cromado não confirmado em texto.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain",
    "area": "port-gellhorn",
-   "x": 57.49,
-   "y": 49.56,
-   "approx": true
+   "x": 60.85,
+   "y": 49.67,
+   "verified": true
   },
   {
    "id": "standout-vapid-sandking-xt-cultivator-sandking",
@@ -13860,9 +13908,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fora de cabana perto de Mount Kalaga.\nVisual: ⚠️\nRecompensa: Registro US$ 12.500. · Venda US$ 3.400..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 12.500. · Venda US$ 3.400.",
    "area": "kalaga",
-   "x": 44.28,
-   "y": 13.56,
-   "approx": true
+   "x": 46.78,
+   "y": 26.78,
+   "verified": true
   },
   {
    "id": "standout-72-dinka-enduro-flipside-enduro",
@@ -13873,9 +13921,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container perto de Mount Kalaga.\nVisual: ⚠️\nRecompensa: Registro US$ 2.400. · Venda US$ 650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 2.400. · Venda US$ 650.",
    "area": "kalaga",
-   "x": 29.4,
-   "y": 17.99,
-   "approx": true
+   "x": 32.32,
+   "y": 35.68,
+   "verified": true
   },
   {
    "id": "standout-67-declasse-yosemite-mountain-yosemite",
@@ -13885,10 +13933,10 @@
    "where": "Sob carport junto a cabana no Pelican River, leste de Watson Bay",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sob carport junto a cabana no Pelican River, leste de Watson Bay; fim de trilha de terra junto aos mangues, norte da estrada principal (Grassrivers/Mariana County).\nVisual: Pickup branca com faixas laterais marrons, sob a varanda de casa de madeira desgastada (GTACulture).\nRecompensa: Registro US$ 6.250. · Venda US$ 2.200..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 6.250. · Venda US$ 2.200.",
-   "area": "grassrivers",
-   "x": 49.04,
-   "y": 50.06,
-   "approx": true
+   "area": "key-lento",
+   "x": 52.36,
+   "y": 1.9,
+   "verified": true
   },
   {
    "id": "standout-77-bf-bandito-muckspreader-bandito",
@@ -13898,10 +13946,10 @@
    "where": "Container em ferro-velho em Hamlet.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container em ferro-velho em Hamlet.\nVisual: ⚠️\nRecompensa: Registro US$ 4.750. · Venda US$ 650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 4.750. · Venda US$ 650.",
-   "area": "grassrivers",
-   "x": 69.71,
-   "y": 57.55,
-   "approx": true
+   "area": "key-lento",
+   "x": 64.82,
+   "y": 12.02,
+   "verified": true
   },
   {
    "id": "standout-82-canis-crawler-nancy-s-crawler",
@@ -13911,10 +13959,10 @@
    "where": "Garagem da casa da podcaster Nancy Buchanan na costa oeste de Moreau",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem da casa da podcaster Nancy Buchanan na costa oeste de Moreau; código 6156 num bilhete no PC do esconderijo dela junto a torre de celular em North Kelly County.\nVisual: ⚠️\nRecompensa: Registro US$ 2.350. · Venda US$ 2.365..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 2.350. · Venda US$ 2.365.",
-   "area": "port-gellhorn",
-   "x": 74.6,
-   "y": -10.62,
-   "approx": true
+   "area": "kalaga",
+   "x": 32.93,
+   "y": 6.53,
+   "verified": true
   },
   {
    "id": "standout-72-western-cliffhanger-sandblasted-cliffhanger",
@@ -13923,7 +13971,11 @@
    "group": "All-Terrain",
    "where": "Container em Breakwater Quarry.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container em Breakwater Quarry.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · All-Terrain"
+   "meta": "Standout · All-Terrain",
+   "area": "key-lento",
+   "x": 32.96,
+   "y": 88.88,
+   "approx": true
   },
   {
    "id": "standout-73-bf-injection-sludge-wraith-injection",
@@ -13933,10 +13985,10 @@
    "where": "Thrillbilly Mud Club, na margem do rio em frente ao clube, junto à ponte ferroviária.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Thrillbilly Mud Club, na margem do rio em frente ao clube, junto à ponte ferroviária.\nVisual: Buggy off-road vermelho (GTACulture).\nRecompensa: Registro US$ 4.650. · Venda US$ 1.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 4.650. · Venda US$ 1.650.",
-   "area": "kalaga",
-   "x": 45.85,
-   "y": 55.88,
-   "approx": true
+   "area": "ambrosia",
+   "x": 20.74,
+   "y": -5.49,
+   "verified": true
   },
   {
    "id": "standout-vapid-caracara-4x4-smuggler-caracara",
@@ -13960,9 +14012,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: restauração do Wyman.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Ultimate Edition",
    "area": "grassrivers",
-   "x": 4.96,
-   "y": 7.14,
-   "approx": true
+   "x": 8.92,
+   "y": 7.53,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-caddy-tactical-caddy",
@@ -13973,9 +14025,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Lote de cascalho de lodge de madeira em Moreau, ao lado de um RV Moocher.\nVisual: Carrinho de golfe tático; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain",
    "area": "kalaga",
-   "x": 36.32,
-   "y": 7.44,
-   "approx": true
+   "x": 39.03,
+   "y": 14.45,
+   "verified": true
   },
   {
    "id": "standout-principe-esskey-thicc-esskey",
@@ -13986,9 +14038,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estoque do Ron Stop'n'Snack em Southside; entrar pela porta dos fundos.\nVisual: ⚠️\nRecompensa: Registro US$ 4.250. · Venda US$ 1.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · All-Terrain · Registro US$ 4.250. · Venda US$ 1.150.",
    "area": "vice-city",
-   "x": 23.58,
-   "y": 83.86,
-   "approx": true
+   "x": 24.88,
+   "y": 84.49,
+   "verified": true
   },
   {
    "id": "standout-bravado-banshee-driveshaft-banshee",
@@ -13998,10 +14050,10 @@
    "where": "Ferro-velho em Hamlet.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ferro-velho em Hamlet.\nVisual: ⚠️\nRecompensa: Registro US$ 24.500. · Venda US$ 6.525..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous · Registro US$ 24.500. · Venda US$ 6.525.",
-   "area": "grassrivers",
-   "x": 67.33,
-   "y": 57.88,
-   "approx": true
+   "area": "key-lento",
+   "x": 63.38,
+   "y": 12.47,
+   "verified": true
   },
   {
    "id": "standout-59-albany-devanity-driveshaft-devanity",
@@ -14011,10 +14063,10 @@
    "where": "Celeiro pequeno junto a escavadeira na fazenda da viúva Butter Collins, North Leonard County",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Celeiro pequeno junto a escavadeira na fazenda da viúva Butter Collins, North Leonard County; levantar a porta.\nVisual: Vermelho e branco, placa “P05 ESD” e faróis vermelhos — referência a Christine, de Stephen King (GTACulture).\nRecompensa: Registro US$ 21.750. · Venda US$ 6.490..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous · Registro US$ 21.750. · Venda US$ 6.490.",
-   "area": "ambrosia",
-   "x": 68.62,
-   "y": -39.07,
-   "approx": true
+   "area": "kalaga",
+   "x": 72.56,
+   "y": 78.75,
+   "verified": true
   },
   {
    "id": "standout-32-vapid-hustler-driveshaft-hustler",
@@ -14025,9 +14077,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa de Tommy O'Callahan no norte de Key Lento, à esquerda da grande entrada circular acima dos passeios de mergulho do Kenton.\nVisual: ⚠️\nRecompensa: Registro US$ 21.900. · Venda US$ 5.700..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous · Registro US$ 21.900. · Venda US$ 5.700.",
    "area": "key-lento",
-   "x": 75.57,
-   "y": 53.63,
-   "approx": true
+   "x": 76.56,
+   "y": 54.67,
+   "verified": true
   },
   {
    "id": "standout-78-osprey-journey-driveshaft-journey",
@@ -14037,10 +14089,10 @@
    "where": "Casa de Antigone Robertson em Watson Bay, sob casa elevada no norte da cidade.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa de Antigone Robertson em Watson Bay, sob casa elevada no norte da cidade.\nVisual: Motorhome marrom desgastado (GTACulture).\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous",
-   "area": "grassrivers",
-   "x": 35.33,
-   "y": 51.06,
-   "approx": true
+   "area": "key-lento",
+   "x": 44.09,
+   "y": 3.24,
+   "verified": true
   },
   {
    "id": "standout-vapid-marshall-driveshaft-marshall",
@@ -14051,9 +14103,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa de Benny Copperfield no norte de Port Gellhorn; divide o ponto com o Circles of Hell Youga (se a van estiver lá, volte depois); só das 5h às 19h; keyless.\nVisual: Monster truck; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous",
    "area": "port-gellhorn",
-   "x": 39.32,
-   "y": 39.62,
-   "approx": true
+   "x": 43.19,
+   "y": 39.68,
+   "verified": true
   },
   {
    "id": "standout-western-sovereign-107-driveshaft-sovereign",
@@ -14063,10 +14115,10 @@
    "where": "Casa de Hunter Bradley: sob casa de festa elevada na praia do outro lado do canal de Capri.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa de Hunter Bradley: sob casa de festa elevada na praia do outro lado do canal de Capri.\nVisual: ⚠️\nRecompensa: Registro US$ 6.150. · Venda US$ 1.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · DriveShaft Famous · Registro US$ 6.150. · Venda US$ 1.650.",
-   "area": "grassrivers",
-   "x": -10.94,
-   "y": -8.52,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 35.47,
+   "y": 95.38,
+   "verified": true
   },
   {
    "id": "standout-79-bravado-youga-xl-driveshaft-youga",
@@ -14078,7 +14130,7 @@
    "meta": "Standout · DriveShaft Famous · Registro US$ 10.650. · Venda US$ 2.775.",
    "area": "kalaga",
    "x": 99.92,
-   "y": 28.17,
+   "y": 56.34,
    "exact": true
   },
   {
@@ -14090,9 +14142,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Armazém em Salton.\nVisual: ⚠️\nRecompensa: Registro US$ 9.250. · Venda US$ 2.500..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Chopper · Registro US$ 9.250. · Venda US$ 2.500.",
    "area": "vice-city",
-   "x": 17.84,
-   "y": 44.49,
-   "approx": true
+   "x": 19.29,
+   "y": 44.92,
+   "verified": true
   },
   {
    "id": "standout-western-zombie-bobber-emerald-zombie-bobber",
@@ -14102,10 +14154,10 @@
    "where": "Atrás de casa em Grayson.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Atrás de casa em Grayson.\nVisual: ⚠️ nome remete a esmeralda, sem descrição confirmada.\nRecompensa: Registro US$ 12.500. · Venda US$ 3.400..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Chopper · Registro US$ 12.500. · Venda US$ 3.400.",
-   "area": "kalaga",
-   "x": 8.17,
-   "y": 20.12,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 56.44,
+   "y": 1.43,
+   "verified": true
   },
   {
    "id": "standout-lcc-avarus-final-chapter-avarus",
@@ -14116,9 +14168,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa suburbana em Ambrosia.\nVisual: ⚠️\nRecompensa: Registro US$ 2.100. · Venda US$ 1.900..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Chopper · Registro US$ 2.100. · Venda US$ 1.900.",
    "area": "ambrosia",
-   "x": 59.76,
-   "y": 29.69,
-   "approx": true
+   "x": 63.73,
+   "y": 29.91,
+   "verified": true
   },
   {
    "id": "standout-lcc-avarus-hellraiser-avarus",
@@ -14129,8 +14181,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a bar em Millport.\nVisual: ⚠️\nRecompensa: Registro US$ 7.000. · Venda US$ 1.900..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Chopper · Registro US$ 7.000. · Venda US$ 1.900.",
    "area": "kalaga",
-   "x": 97.39,
-   "y": 26.04,
+   "x": 98.38,
+   "y": 51.82,
    "approx": true
   },
   {
@@ -14141,10 +14193,10 @@
    "where": "Garagem separada atrás de casa branca de tijolos na Grisette Ave, Hamlet.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem separada atrás de casa branca de tijolos na Grisette Ave, Hamlet.\nVisual: ⚠️\nRecompensa: Registro US$ 7.000. · Venda US$ 2.475..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Chopper · Registro US$ 7.000. · Venda US$ 2.475.",
-   "area": "grassrivers",
-   "x": 72.08,
-   "y": 54.45,
-   "approx": true
+   "area": "key-lento",
+   "x": 66.25,
+   "y": 7.84,
+   "verified": true
   },
   {
    "id": "standout-lcc-avarus-monarch-avarus",
@@ -14194,9 +14246,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente à Cousin Carlo's Pizza, Sunbelt Hwy, sul de Key Lento.\nVisual: Fatia gigante de pizza no teto.\nRecompensa: Venda US$ 1.595. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Topper · Venda US$ 1.595. · Registro ⚠️ não publicado",
    "area": "key-lento",
-   "x": 62.22,
-   "y": 72.47,
-   "approx": true
+   "x": 63.58,
+   "y": 73.61,
+   "verified": true
   },
   {
    "id": "standout-81-declasse-walton-fruit-outlet-walton",
@@ -14220,9 +14272,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Father Scrumpy's Red Apple Orchard, Manifest Canyon: na entrada do pomar off SR-73, mais comum ao entardecer; a garagem do pomar (código 360782) é o outro lugar para olhar.\nVisual: ⚠️\nRecompensa: Venda US$ 1.430. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Topper · Venda US$ 1.430. · Registro ⚠️ não publicado",
    "area": "port-gellhorn",
-   "x": 49.94,
+   "x": 53.5,
    "y": 23.9,
-   "approx": true
+   "verified": true
   },
   {
    "id": "standout-vapid-shifter-shrimp-and-save-shifter",
@@ -14233,9 +14285,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente ao restaurante Shrimp & Save, Sunbelt Hwy, Key Lento.\nVisual: ⚠️\nRecompensa: Venda US$ 2.145. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Topper · Venda US$ 2.145. · Registro ⚠️ não publicado",
    "area": "key-lento",
-   "x": 65.13,
-   "y": 67.8,
-   "approx": true
+   "x": 66.42,
+   "y": 68.91,
+   "verified": true
   },
   {
    "id": "standout-70-vapid-ganado-smush-ganado",
@@ -14246,9 +14298,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto ao letreiro JUICE do abandonado Smush! Fresh Juice, South Kelly County.\nVisual: ⚠️\nRecompensa: Venda US$ 1.730. · Registro ⚠️ não publicado.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Topper · Venda US$ 1.730. · Registro ⚠️ não publicado",
    "area": "port-gellhorn",
-   "x": 53.85,
-   "y": 94.13,
-   "approx": true
+   "x": 57.31,
+   "y": 94.46,
+   "verified": true
   },
   {
    "id": "standout-calder-torlan-ambergris-torlan",
@@ -14259,8 +14311,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dentro do hangar-oficina do estaleiro ao lado da I-97, ponta sul de Waning Sands; alarme — levar Key Cloner.\nVisual: Iate dourado sobre trailer (PowerPyx).\nRecompensa: Não registrável (barco).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Não registrável (barco).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 63.54,
-   "y": -9.09,
+   "x": 63.71,
+   "y": -8.9,
    "approx": true
   },
   {
@@ -14272,9 +14324,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estacionamento em Washington Beach, atrás de muro com arbustos verdes.\nVisual: SUV preto com rodas douradas (PowerPyx).\nRecompensa: Registro US$ 27.600. · Venda US$ 7.050..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 27.600. · Venda US$ 7.050.",
    "area": "vice-city",
-   "x": 88.58,
-   "y": 8.57,
-   "approx": true
+   "x": 88.05,
+   "y": 8.84,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-fcr-1000-booty-fcr-1000",
@@ -14285,9 +14337,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Lockup “Section A” no VCIA.\nVisual: ⚠️\nRecompensa: Registro US$ 4.450. · Venda US$ 1.200..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 4.450. · Venda US$ 1.200.",
    "area": "vice-city",
-   "x": 20.84,
-   "y": 69.62,
-   "approx": true
+   "x": 22.22,
+   "y": 70.19,
+   "verified": true
   },
   {
    "id": "standout-88-pfister-comet-buttermilk-comet-retro",
@@ -14324,9 +14376,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem branca trancada de mansão na ponta oeste de Starfish Island; levantar a porta.\nVisual: G-wagon dourado (GTACulture).\nRecompensa: Registro US$ 20.750. · Venda US$ 5.650 ⚠️ GTACulture: venda US$ 2.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 20.750. · Venda US$ 5.650 ⚠️ GTACulture: venda US$ 2.650.",
    "area": "vice-city",
-   "x": 67.9,
-   "y": 41.63,
-   "approx": true
+   "x": 67.93,
+   "y": 42.07,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-caddy-glamor-caddy",
@@ -14337,8 +14389,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Mount Hailes Country Club.\nVisual: Carrinho de golfe; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up",
    "area": "kalaga",
-   "x": 107.74,
-   "y": 59.72,
+   "x": 108.44,
+   "y": 119.53,
    "approx": true
   },
   {
@@ -14350,9 +14402,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Deck superior coberto do estacionamento à beira-mar ao lado da torre de heliporto Crimson Palms, Washington Beach.\nVisual: ⚠️\nRecompensa: Registro US$ 38.750. · Venda US$ 16.300..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 38.750. · Venda US$ 16.300.",
    "area": "vice-city",
-   "x": 94.32,
-   "y": 39.83,
-   "approx": true
+   "x": 93.62,
+   "y": 40.24,
+   "verified": true
   },
   {
    "id": "standout-buckingham-windsor-drop-gold-scarab-windsor",
@@ -14363,8 +14415,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Propriedade grande em Waning Sands.\nVisual: ⚠️\nRecompensa: Registro US$ 31.650. · Venda US$ 15.100..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 31.650. · Venda US$ 15.100.",
    "area": "vice-city",
-   "x": 70.07,
-   "y": -19.37,
+   "x": 70.06,
+   "y": -19.24,
    "approx": true
   },
   {
@@ -14376,9 +14428,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a mansão nas Rialto Islands.\nVisual: Scooter de mobilidade; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up",
    "area": "vice-city",
-   "x": 60.41,
-   "y": 26.86,
-   "approx": true
+   "x": 60.67,
+   "y": 27.22,
+   "verified": true
   },
   {
    "id": "standout-gallivanter-baller-pink-sunset-baller",
@@ -14411,9 +14463,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de propriedade grande em Leaf Links, lado oeste da mansão; escalar o muro e cuidar do guarda.\nVisual: G-wagon vermelho e dourado (GTACulture).\nRecompensa: Registro US$ 20.750. · Venda US$ 5.650 ⚠️ GTACulture: venda US$ 2.650..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Blinged Up · Registro US$ 20.750. · Venda US$ 5.650 ⚠️ GTACulture: venda US$ 2.650.",
    "area": "vice-city",
-   "x": 64.41,
-   "y": 8.19,
-   "approx": true
+   "x": 64.56,
+   "y": 8.46,
+   "verified": true
   },
   {
    "id": "standout-nagasaki-street-blazer-azalea-street-blazer",
@@ -14423,10 +14475,10 @@
    "where": "Em frente a casa em Watson Bay",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa em Watson Bay; grama ao lado de casa vermelha sobre palafitas no fim de estrada de terra junto à água.\nVisual: Quadriciclo; ⚠️\nRecompensa: Registro US$ 4.650. · Venda US$ 1.300..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 4.650. · Venda US$ 1.300.",
-   "area": "grassrivers",
-   "x": 39.8,
-   "y": 50.44,
-   "approx": true
+   "area": "key-lento",
+   "x": 46.79,
+   "y": 2.41,
+   "verified": true
   },
   {
    "id": "standout-84-declasse-bobcat-xl-beach-candy-bobcat",
@@ -14437,8 +14489,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estacionamento na Loggerhead Rd, norte de Bobcat Key; Key Cloner.\nVisual: ⚠️\nRecompensa: Registro US$ 2.150. · Venda US$ 2.145..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 2.150. · Venda US$ 2.145.",
    "area": "grassrivers",
-   "x": -6.41,
-   "y": 22.52,
+   "x": -2.11,
+   "y": 22.97,
    "approx": true
   },
   {
@@ -14450,9 +14502,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem rosa de casa com portão em Vespucci Island, Rialto Islands, dividida com o Pink Licorice Astron; Key Cloner.\nVisual: ⚠️ garagem rosa; cor do carro não descrita em texto.\nRecompensa: Registro US$ 29.450. · Venda US$ 5.700..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 29.450. · Venda US$ 5.700.",
    "area": "vice-city",
-   "x": 66.26,
-   "y": 28.52,
-   "approx": true
+   "x": 66.35,
+   "y": 28.88,
+   "verified": true
   },
   {
    "id": "standout-59-albany-devanity-cotton-candy-devanity",
@@ -14476,9 +14528,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Entrada de casa de luxo em Capri.\nVisual: ⚠️\nRecompensa: Registro US$ 31.650. · Venda US$ 15.100..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 31.650. · Venda US$ 15.100.",
    "area": "grassrivers",
-   "x": -24.53,
-   "y": -4.05,
-   "approx": true
+   "x": -19.73,
+   "y": -3.71,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-apoc-glitterbomb-apoc",
@@ -14502,9 +14554,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dolos Exotic Car Rental, Crosstown.\nVisual: ⚠️\nRecompensa: Registro US$ 43.750. · Venda US$ 17.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 43.750. · Venda US$ 17.150.",
    "area": "vice-city",
-   "x": 41.08,
-   "y": 34.01,
-   "approx": true
+   "x": 41.88,
+   "y": 34.41,
+   "verified": true
   },
   {
    "id": "standout-calder-cb69-ocean-pearl-cb69",
@@ -14515,9 +14567,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Doca em Tequesta.\nVisual: Iate; ⚠️\nRecompensa: Não registrável (iate).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Não registrável (iate).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 45.18,
-   "y": 72.38,
-   "approx": true
+   "x": 45.87,
+   "y": 72.95,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-penumbra-party-girl-penumbra",
@@ -14528,8 +14580,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estacionamento de hotel em Capri.\nVisual: ⚠️\nRecompensa: Registro US$ 4.250. · Venda US$ 1.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 4.250. · Venda US$ 1.150.",
    "area": "grassrivers",
-   "x": -8.16,
-   "y": 0.88,
+   "x": -3.81,
+   "y": 1.24,
    "approx": true
   },
   {
@@ -14540,9 +14592,9 @@
    "where": "Casa suburbana em Waning Sands.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa suburbana em Waning Sands.\nVisual: Carrinho de golfe; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop",
-   "area": "kalaga",
-   "x": 120.77,
-   "y": 84.51,
+   "area": "vice-city",
+   "x": 58.34,
+   "y": -20.89,
    "approx": true
   },
   {
@@ -14554,9 +14606,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem rosa de casa com portão em Vespucci Island, dividida com o Bubblegum Growler; Key Cloner.\nVisual: ⚠️\nRecompensa: Registro US$ 15.500. · Venda US$ 4.200..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 15.500. · Venda US$ 4.200.",
    "area": "vice-city",
-   "x": 66.29,
-   "y": 28.5,
-   "approx": true
+   "x": 66.39,
+   "y": 28.86,
+   "verified": true
   },
   {
    "id": "standout-buckingham-jubilee-princess-jubilee",
@@ -14567,9 +14619,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa rica nas Rialto Islands.\nVisual: ⚠️\nRecompensa: Registro US$ 34.900. · Venda US$ 7.350..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Registro US$ 34.900. · Venda US$ 7.350.",
    "area": "vice-city",
-   "x": 62.1,
-   "y": 26.5,
-   "approx": true
+   "x": 62.31,
+   "y": 26.86,
+   "verified": true
   },
   {
    "id": "standout-lapwing-mammatus-pussycat-mammatus",
@@ -14579,9 +14631,9 @@
    "where": "Hangar abandonado em pista desativada ao sul de Hamlet, Grassrivers.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Hangar abandonado em pista desativada ao sul de Hamlet, Grassrivers.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop · Não registrável (⚠️ avião não registrável.) · Venda ⚠️ não publicada",
-   "area": "grassrivers",
-   "x": 72.18,
-   "y": 72,
+   "area": "key-lento",
+   "x": 66.31,
+   "y": 31.59,
    "approx": true
   },
   {
@@ -14593,9 +14645,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Waxman Island ⚠️ ponto exato não detalhado nas fontes consultadas.\nVisual: Scooter de mobilidade; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop",
    "area": "vice-city",
-   "x": 62.46,
-   "y": 43.17,
-   "approx": true
+   "x": 62.66,
+   "y": 43.61,
+   "verified": true
   },
   {
    "id": "standout-85-dinka-blista-she-s-all-that-blista",
@@ -14606,9 +14658,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a loja de cosméticos em Port Gellhorn.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Girlypop",
    "area": "port-gellhorn",
-   "x": 38.64,
-   "y": 53.59,
-   "approx": true
+   "x": 42.53,
+   "y": 53.73,
+   "verified": true
   },
   {
    "id": "standout-81-jobuilt-phantom-custom-1776-phantom",
@@ -14619,9 +14671,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Entre os caminhões Lando-Corp no pátio junto ao canal, sob a esteira da Allied Crystal, leste da interestadual em Ambrosia.\nVisual: Caminhão patriótico; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot",
    "area": "ambrosia",
-   "x": 68.14,
-   "y": 46.46,
-   "approx": true
+   "x": 71.87,
+   "y": 46.73,
+   "verified": true
   },
   {
    "id": "standout-bravado-dorado-allegiance-dorado",
@@ -14632,9 +14684,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Lava-carro a noroeste da Wyatt Motors, Ambrosia.\nVisual: Estampa de bandeira no teto (GTA6versity).\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot",
    "area": "ambrosia",
-   "x": 58.5,
-   "y": 39.51,
-   "approx": true
+   "x": 62.47,
+   "y": 39.78,
+   "verified": true
   },
   {
    "id": "standout-77-bf-bandito-beer-buggy-bandito",
@@ -14653,10 +14705,10 @@
    "where": "Sobre deck de madeira no telhado do bar do Thrillbilly Mud Club, junto à pista oval.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sobre deck de madeira no telhado do bar do Thrillbilly Mud Club, junto à pista oval.\nVisual: Monster truck de cerveja; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot",
-   "area": "ambrosia",
-   "x": 10.89,
-   "y": 0.13,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 90.57,
+   "y": 29.75,
+   "verified": true
   },
   {
    "id": "standout-72-schyster-deviant-born-free-deviant",
@@ -14667,9 +14719,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Ultimate Edition: agradecimento do Wyman no ferro-velho dele, ao fim de “Find Cars for Wyman”.\nVisual: Muscle car estrelas-e-listras (foto do Wyman, OpenLeonida).\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot · Ultimate Edition",
    "area": "grassrivers",
-   "x": 5.47,
-   "y": 6.92,
-   "approx": true
+   "x": 9.43,
+   "y": 7.32,
+   "verified": true
   },
   {
    "id": "standout-rugger-rhode-henshaw-rhode",
@@ -14680,8 +14732,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Lake Leonida, na água ⚠️ ponto exato variável — barco em movimento.\nVisual: Cores da campanha de Erin Henshaw.\nRecompensa: Não registrável (barco).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot · Não registrável (barco).) · Venda ⚠️ não publicada",
    "area": "ambrosia",
-   "x": 80.89,
-   "y": 24.65,
+   "x": 84.26,
+   "y": 24.82,
    "approx": true
   },
   {
@@ -14741,9 +14793,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto ao mercado de pulgas em Ambrosia.\nVisual: Carrinho de golfe; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Patriot",
    "area": "ambrosia",
-   "x": 75.34,
-   "y": 51.24,
-   "approx": true
+   "x": 78.87,
+   "y": 51.55,
+   "verified": true
   },
   {
    "id": "standout-vapid-caracara-4x4-truth-justice-caracara",
@@ -14767,8 +14819,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Na água fora do Swampy Sal's, Buckskin Swamp; margem junto aos ciprestes na borda norte do resort, descer dos abrigos de piquenique.\nVisual: Airboat com jacaré amarrado na frente (GTACulture).\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
    "area": "grassrivers",
-   "x": 61.8,
-   "y": -18.55,
+   "x": 64.17,
+   "y": -18.27,
    "approx": true
   },
   {
@@ -14779,10 +14831,10 @@
    "where": "Doca em Buckskin Swamp.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Doca em Buckskin Swamp.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
-   "area": "grassrivers",
-   "x": 42.43,
-   "y": -9.92,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 83.44,
+   "y": 93.89,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-caddy-camo-caddy",
@@ -14792,10 +14844,10 @@
    "where": "Junto a cabana em Buckskin Swamp.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto a cabana em Buckskin Swamp.\nVisual: Carrinho de golfe camuflado (nome); ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style",
-   "area": "grassrivers",
-   "x": 56.27,
-   "y": -17.92,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 95.85,
+   "y": 85.48,
+   "verified": true
   },
   {
    "id": "standout-airgator-airboat-09-dr-sheehan-s-airboat",
@@ -14806,9 +14858,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fim da doca de posto de pesquisa abandonado em Pelican Valley; atracado em píer de madeira atrás de quintal cercado nos mangues de Mariana County.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
    "area": "key-lento",
-   "x": 50.54,
-   "y": 22.61,
-   "approx": true
+   "x": 52.24,
+   "y": 23.52,
+   "verified": true
   },
   {
    "id": "standout-95-bravado-bison-900-gator-shack-bison",
@@ -14831,10 +14883,10 @@
    "where": "Plataforma de observação em Buckskin Swamp",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Plataforma de observação em Buckskin Swamp; cabana solitária sobre palafitas com pequeno píer em água aberta — chegar de barco.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
-   "area": "grassrivers",
-   "x": 51.12,
-   "y": -20.64,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 91.25,
+   "y": 82.62,
+   "verified": true
   },
   {
    "id": "standout-airgator-airboat-09-naughty-boy-airboat",
@@ -14844,10 +14896,10 @@
    "where": "Com o dono, aspirante a treinador de jacarés, no fim de doca junto a pequeno acampamento no cen",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Com o dono, aspirante a treinador de jacarés, no fim de doca junto a pequeno acampamento no centro de Buckskin Swamp.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
-   "area": "grassrivers",
-   "x": 51.92,
-   "y": -15.52,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 91.96,
+   "y": 88.01,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-boomazoom-spec-ops-boomazoom",
@@ -14871,8 +14923,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Swampy Sal's, Buckskin Swamp.\nVisual: Carrinho de golfe; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style",
    "area": "grassrivers",
-   "x": 61.39,
-   "y": -16.79,
+   "x": 63.76,
+   "y": -16.52,
    "approx": true
   },
   {
@@ -14884,9 +14936,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fim da longa passarela de madeira que avança pelo lago desde pequena ilha, Buckskin Swamp.\nVisual: ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Swamp Style · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
    "area": "port-gellhorn",
-   "x": 89.23,
-   "y": 77.43,
-   "approx": true
+   "x": 91.68,
+   "y": 77.68,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-sanchez-audacity-sanchez",
@@ -14968,9 +15020,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Quintal da frente de trailer de recém-casado off Ignatius Rd, Port Gellhorn; aparece após encontro em 3 visitas.\nVisual: ⚠️\nRecompensa: Registro US$ 6.750. · Venda US$ 2.035..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Registro US$ 6.750. · Venda US$ 2.035.",
    "area": "port-gellhorn",
-   "x": 27.89,
-   "y": 49.95,
-   "approx": true
+   "x": 32.07,
+   "y": 50.06,
+   "verified": true
   },
   {
    "id": "standout-82-maibatsu-caddy-celebration-caddy",
@@ -14981,8 +15033,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem no Mount Hailes Country Club; escombros bloqueiam a porta.\nVisual: Carrinho de golfe com balões.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "kalaga",
-   "x": 99.85,
-   "y": 48.52,
+   "x": 100.76,
+   "y": 97.01,
    "approx": true
   },
   {
@@ -15016,8 +15068,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Comunidade de aposentados Dwindle Wood, ilha-barreira ao norte de Vice Beach ⚠️ GTA6versity registra divergência de área (Leonard County × Vice Beach).\nVisual: Scooter turquesa com banco roxo.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "vice-city",
-   "x": 68.08,
-   "y": -22.34,
+   "x": 68.12,
+   "y": -22.21,
    "approx": true
   },
   {
@@ -15029,8 +15081,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dwindle Wood, junto à estrada ⚠️ área com divergência semelhante.\nVisual: Carrinho de golfe turquesa.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "vice-city",
-   "x": 67.28,
-   "y": -23.31,
+   "x": 67.34,
+   "y": -23.17,
    "approx": true
   },
   {
@@ -15040,7 +15092,11 @@
    "group": "Leonida Man",
    "where": "Container amarelo em Rockridge",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container amarelo em Rockridge; cortar o cadeado vermelho com Cut-Off Tool.\nVisual: Quadriciclo vermelho.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Leonida Man"
+   "meta": "Standout · Leonida Man",
+   "area": "vice-city",
+   "x": 29.22,
+   "y": 38.78,
+   "verified": true
   },
   {
    "id": "standout-78-osprey-journey-erotic-journey",
@@ -15051,9 +15107,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Parque de RVs a leste de Watson Bay (mesmo parque do King of Swing Youga).\nVisual: RV com flamingo rosa no topo; motorhome bem usado.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "ambrosia",
-   "x": 52.02,
-   "y": 6.95,
-   "approx": true
+   "x": 56.2,
+   "y": 7.04,
+   "verified": true
   },
   {
    "id": "standout-70-vapid-reclaimer-finns-reclaimer",
@@ -15064,9 +15120,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Beira da estrada perto de Millport, junto ao letreiro Finns Diner and Bait, estrada do Lake Tallaloko.\nVisual: Pickup azul anunciando o Finns Diner, peixe pendurado na vara.\nRecompensa: Registro US$ 7.500. · Venda US$ 2.165..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Registro US$ 7.500. · Venda US$ 2.165.",
    "area": "kalaga",
-   "x": 95.41,
-   "y": 14.69,
-   "approx": true
+   "x": 96.46,
+   "y": 29.03,
+   "verified": true
   },
   {
    "id": "standout-84-declasse-bobcat-xl-flamingo-bobcat",
@@ -15103,8 +15159,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa em Dwindle Wood.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "vice-city",
-   "x": 68.08,
-   "y": -22.15,
+   "x": 68.12,
+   "y": -22.02,
    "approx": true
   },
   {
@@ -15116,9 +15172,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Container em Port Gellhorn; lado sul da cidade, junto ao lote do antigo Kingpin Bowling, ao lado da I-404 (GTACulture).\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "port-gellhorn",
-   "x": 38.85,
-   "y": 56.9,
-   "approx": true
+   "x": 42.72,
+   "y": 57.06,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-manchez-myways-manchez",
@@ -15128,10 +15184,10 @@
    "where": "Abandonada na ponte ferroviária entre Moreau e South West Lummox County, perto de Grayson.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Abandonada na ponte ferroviária entre Moreau e South West Lummox County, perto de Grayson.\nVisual: Moto preta sobre os trilhos da ponte sobre a água.\nRecompensa: Registro US$ 2.700. · Venda US$ 935..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Registro US$ 2.700. · Venda US$ 935.",
-   "area": "port-gellhorn",
-   "x": 76.47,
-   "y": -8.95,
-   "approx": true
+   "area": "kalaga",
+   "x": 34.76,
+   "y": 11.11,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-caddy-partytime-caddy",
@@ -15142,9 +15198,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente à Sarena's Bargain Store, estrada principal oeste de Port Gellhorn.\nVisual: Carrinho de golfe com balões.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "port-gellhorn",
-   "x": 35.51,
-   "y": 51.46,
-   "approx": true
+   "x": 39.47,
+   "y": 51.59,
+   "verified": true
   },
   {
    "id": "standout-83-willard-moocher-preacher-s-moocher",
@@ -15155,8 +15211,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estrada de montanha em Moreau, Lummox County.\nVisual: Motorhome coberto de slogans de fim do mundo.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "port-gellhorn",
-   "x": 87.3,
-   "y": -20.29,
+   "x": 89.81,
+   "y": -20.49,
    "approx": true
   },
   {
@@ -15168,8 +15224,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Mount Hailes Country Club.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "kalaga",
-   "x": 96.44,
-   "y": 50.41,
+   "x": 97.45,
+   "y": 100.82,
    "approx": true
   },
   {
@@ -15181,9 +15237,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fora da água, em frente a casa decorada de Natal na Sunset Drive, Key Lento (Papai Noel, bonecos de neve e renas no telhado).\nVisual: Barco decorado de Natal.\nRecompensa: Não registrável (barco).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Não registrável (barco).) · Venda ⚠️ não publicada",
    "area": "key-lento",
-   "x": 65.76,
-   "y": 64.22,
-   "approx": true
+   "x": 67.02,
+   "y": 65.31,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-boomazoom-speedy-boomazoom",
@@ -15194,9 +15250,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem separada de casa vermelha na esquina da NW 3rd Ave com NW 3rd St, Little Cuba.\nVisual: Scooter 3× mais rápida que a comum (OpenLeonida).\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man",
    "area": "vice-city",
-   "x": 35.46,
-   "y": 51.27,
-   "approx": true
+   "x": 36.42,
+   "y": 51.74,
+   "verified": true
   },
   {
    "id": "standout-98-declasse-burrito-truther-burrito",
@@ -15207,8 +15263,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto a casa verde off Chestnut Dr, sul de Millport.\nVisual: Coberto de cartazes “Sera Is Real”.\nRecompensa: Registro US$ 2.400. · Venda US$ 2.365..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Registro US$ 2.400. · Venda US$ 2.365.",
    "area": "kalaga",
-   "x": 100.55,
-   "y": 31.55,
+   "x": 101.46,
+   "y": 62.92,
    "approx": true
   },
   {
@@ -15220,9 +15276,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Perto do dono, pendurado numa árvore no mangue a sudeste de Watson Bay, Pelican Valley.\nVisual: Jet ski pendurado em árvore.\nRecompensa: Não registrável (jet ski).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Leonida Man · Não registrável (jet ski).) · Venda ⚠️ não publicada",
    "area": "key-lento",
-   "x": 50.09,
-   "y": 18.92,
-   "approx": true
+   "x": 51.79,
+   "y": 19.8,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-boomazoom-yesteryear-boomazoom",
@@ -15245,10 +15301,10 @@
    "where": "Na areia junto a casa de festa na faixa de praia logo ao norte de Capri",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Na areia junto a casa de festa na faixa de praia logo ao norte de Capri; junto à cerca de grafite da casa (ao lado do Elven Queen Youga).\nVisual: Van pintada psicodélica (tema do conjunto); ⚠️ detalhe específico não publicado.\nRecompensa: Registro US$ 10.650. · Venda US$ 2.900..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 10.650. · Venda US$ 2.900.",
-   "area": "grassrivers",
-   "x": -11.04,
-   "y": -8.38,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 35.4,
+   "y": 95.52,
+   "verified": true
   },
   {
    "id": "standout-85-dinka-blista-ahol-blista",
@@ -15268,9 +15324,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Van dos metalheads no norte de Port Gellhorn, Gellhorn Ave, poucas portas ao norte da Stash House (segredo Circles of Hell); o DriveShaft Marshall pode ocupar o ponto.\nVisual: ⚠️\nRecompensa: Registro US$ 3.200. · Venda US$ 3.190..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 3.200. · Venda US$ 3.190.",
    "area": "port-gellhorn",
-   "x": 39.62,
-   "y": 39.17,
-   "approx": true
+   "x": 43.48,
+   "y": 39.24,
+   "verified": true
   },
   {
    "id": "standout-calder-dibnah-dot-matrix-dibnah",
@@ -15281,9 +15337,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Atracado numa vila em Vespucci Island, lado noroeste, Rialto Islands.\nVisual: Iate; ⚠️\nRecompensa: Não registrável (iate).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Não registrável (iate).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 64.75,
-   "y": 22.34,
-   "approx": true
+   "x": 64.88,
+   "y": 22.68,
+   "verified": true
   },
   {
    "id": "standout-79-bravado-youga-xl-elven-queen-youga",
@@ -15293,10 +15349,10 @@
    "where": "Junto à cerca de grafite da casa de festa na faixa de praia ao norte de Capri, ao lado do Acid",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto à cerca de grafite da casa de festa na faixa de praia ao norte de Capri, ao lado do Acid Youga; GTAVL: junto a cerca em estrada lateral ao norte de Capri, ao lado do “Fort Acid”.\nVisual: ⚠️\nRecompensa: Registro US$ 3.200. · Venda US$ 3.190..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 3.200. · Venda US$ 3.190.",
-   "area": "grassrivers",
-   "x": -11.04,
-   "y": -8.67,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 35.39,
+   "y": 95.22,
+   "verified": true
   },
   {
    "id": "standout-85-schyster-woodland-flower-child-woodland",
@@ -15307,9 +15363,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente à Psychic Boutique & Garden, logo ao sul da loja The Wonder Whale, Key Lento.\nVisual: ⚠️\nRecompensa: Registro US$ 7.400. · Venda US$ 2.000..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 7.400. · Venda US$ 2.000.",
    "area": "key-lento",
-   "x": 63.09,
-   "y": 71.49,
-   "approx": true
+   "x": 64.43,
+   "y": 72.63,
+   "verified": true
   },
   {
    "id": "standout-86-declasse-rancher-flower-powered-rancher",
@@ -15320,8 +15376,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Celeiro vermelho no fim de estrada de terra nos bosques a sudeste do Kalaga Reservoir, oeste de Millport (Land of Plenty barn, off Forest Mill Rd).\nVisual: ⚠️\nRecompensa: Registro US$ 1.400. · Venda US$ 1.430..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 1.400. · Venda US$ 1.430.",
    "area": "kalaga",
-   "x": 71.38,
-   "y": 26.02,
+   "x": 73.11,
+   "y": 51.81,
    "approx": true
   },
   {
@@ -15333,9 +15389,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Pendurada numa árvore na curva da ferrovia a leste do parque de tanques, entre Ambrosia e Chateau Cellerica (noroeste de Belville).\nVisual: Moto pendurada em árvore.\nRecompensa: Registro US$ 2.600. · Venda US$ 2.640..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 2.600. · Venda US$ 2.640.",
    "area": "ambrosia",
-   "x": 93.81,
-   "y": 52.39,
-   "approx": true
+   "x": 96.79,
+   "y": 52.71,
+   "verified": true
   },
   {
    "id": "standout-74-bravado-youga-interdimensional-youga",
@@ -15358,10 +15414,10 @@
    "where": "Parque de RVs em Watson Bay",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Parque de RVs em Watson Bay; entrada do trailer park off Seabell Ave, leste de Watson Bay.\nVisual: ⚠️\nRecompensa: Registro US$ 5.400. · Venda US$ 1.450..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 5.400. · Venda US$ 1.450.",
-   "area": "grassrivers",
-   "x": 46.71,
-   "y": 51.58,
-   "approx": true
+   "area": "key-lento",
+   "x": 50.96,
+   "y": 3.96,
+   "verified": true
   },
   {
    "id": "standout-ubermacht-cypher-pop-art-cypher",
@@ -15384,10 +15440,10 @@
    "where": "Em frente a casa respingada de tinta em Capri, fim de rua na Vela Rota Drive.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa respingada de tinta em Capri, fim de rua na Vela Rota Drive.\nVisual: Supercarro respingado de tinta; casa idem.\nRecompensa: Registro US$ 43.750. · Venda US$ 17.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 43.750. · Venda US$ 17.150.",
-   "area": "grassrivers",
-   "x": -19.8,
-   "y": -4.82,
-   "approx": true
+   "area": "port-gellhorn",
+   "x": 23.77,
+   "y": 97.11,
+   "verified": true
   },
   {
    "id": "standout-shitzu-squalo-street-art-squalo",
@@ -15398,9 +15454,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fora da água, em trailer numa entrada off Sunset Drive, centro de Key Lento.\nVisual: Lancha pintada; ⚠️\nRecompensa: Não registrável (barco).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Não registrável (barco).) · Venda ⚠️ não publicada",
    "area": "key-lento",
-   "x": 67.34,
-   "y": 59.53,
-   "approx": true
+   "x": 68.56,
+   "y": 60.61,
+   "verified": true
   },
   {
    "id": "standout-81-declasse-walton-tap-tap-walton",
@@ -15411,9 +15467,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Posto de gasolina em La Perle.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art",
    "area": "vice-city",
-   "x": 38.06,
-   "y": 20.53,
-   "approx": true
+   "x": 38.96,
+   "y": 20.86,
+   "verified": true
   },
   {
    "id": "standout-74-bravado-youga-third-eye-youga",
@@ -15423,9 +15479,9 @@
    "where": "Em frente à casa de uma vidente em Grayson",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente à casa de uma vidente em Grayson; junto a trailer na SR-45, centro de Grayson.\nVisual: ⚠️\nRecompensa: Registro US$ 5.400. · Venda US$ 1.595..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 5.400. · Venda US$ 1.595.",
-   "area": "kalaga",
-   "x": 10.33,
-   "y": 18.71,
+   "area": "port-gellhorn",
+   "x": 58.51,
+   "y": 0.39,
    "approx": true
   },
   {
@@ -15450,9 +15506,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dentro de armazém de reparo de barcos no norte de Key Lento (New Wave Customs, Dolphin Dr); forçar porta lateral ou usar snap gun.\nVisual: ⚠️\nRecompensa: Registro US$ 3.200. · Venda US$ 3.190..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Fine Art · Registro US$ 3.200. · Venda US$ 3.190.",
    "area": "key-lento",
-   "x": 74.56,
-   "y": 54.67,
-   "approx": true
+   "x": 75.57,
+   "y": 55.71,
+   "verified": true
   },
   {
    "id": "standout-bravado-bison-1800-alpha-bison",
@@ -15461,7 +15517,11 @@
    "group": "Law & Order",
    "where": "Em frente à delegacia na US-628, Moreau.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente à delegacia na US-628, Moreau.\nVisual: Pickup policial; ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Law & Order"
+   "meta": "Standout · Law & Order",
+   "area": "vice-city",
+   "x": 10.2,
+   "y": -99.81,
+   "approx": true
   },
   {
    "id": "standout-lure-predator-l35p-cold-case-l35p",
@@ -15471,10 +15531,10 @@
    "where": "Perdido nos pântanos de Watson Bay.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Perdido nos pântanos de Watson Bay.\nVisual: Barco policial perdido no pântano.\nRecompensa: Não registrável (barco policial).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Law & Order · Não registrável (barco policial).) · Venda ⚠️ não publicada",
-   "area": "grassrivers",
-   "x": 32.14,
-   "y": 63.59,
-   "approx": true
+   "area": "key-lento",
+   "x": 42.18,
+   "y": 20.2,
+   "verified": true
   },
   {
    "id": "standout-invetero-coquette-d10-enforcer-coquette",
@@ -15485,8 +15545,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Sobre pedestal em frente à delegacia de Capri, centro de Capri (Vela Rota Dr).\nVisual: Coquette policial em exibição.\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Law & Order · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
    "area": "grassrivers",
-   "x": -16.69,
-   "y": 1.67,
+   "x": -12.11,
+   "y": 2.02,
    "approx": true
   },
   {
@@ -15496,7 +15556,11 @@
    "group": "Law & Order",
    "where": "Telhado em Crosstown.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Telhado em Crosstown.\nVisual: Helicóptero policial; ⚠️\nRecompensa: Não registrável (helicóptero).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
-   "meta": "Standout · Law & Order · Não registrável (helicóptero).) · Venda ⚠️ não publicada"
+   "meta": "Standout · Law & Order · Não registrável (helicóptero).) · Venda ⚠️ não publicada",
+   "area": "vice-city",
+   "x": 42.14,
+   "y": 36.46,
+   "verified": true
   },
   {
    "id": "standout-pegassi-tempesta-valiant-tempesta",
@@ -15507,9 +15571,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Stand de recrutamento policial em frente ao Vice Museum of Art, Washington Beach (pátio do museu).\nVisual: Tempesta policial; ⚠️\nRecompensa: Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Law & Order · Não registrável (⚠️ não registrável.) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 91.56,
-   "y": 22.45,
-   "approx": true
+   "x": 90.94,
+   "y": 22.78,
+   "verified": true
   },
   {
    "id": "standout-albany-cavalcade-xl-booty-bang-cavalcade",
@@ -15520,9 +15584,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Casa do fundador da Booty Bang em Peacock Estates (sob o arco lateral da mansão do Gil).\nVisual: ⚠️\nRecompensa: Registro US$ 28.250. · Venda US$ 4.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Registro US$ 28.250. · Venda US$ 4.150.",
    "area": "vice-city",
-   "x": 36.82,
-   "y": 101.18,
-   "approx": true
+   "x": 37.73,
+   "y": 101.88,
+   "verified": true
   },
   {
    "id": "standout-lapwing-nimbus-booty-bang-nimbus",
@@ -15533,9 +15597,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Hangar no VCIA, plataforma norte.\nVisual: Jato executivo de marca; ⚠️\nRecompensa: Não registrável (jato).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Não registrável (jato).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 6.55,
-   "y": 51.63,
-   "approx": true
+   "x": 8.33,
+   "y": 52.11,
+   "verified": true
   },
   {
    "id": "standout-bravado-gauntlet-hellfire-copperheads-gauntlet",
@@ -15546,9 +15610,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Garagem de superfã na Reservoir St, Ambrosia: casa à beira do rio com tabela de basquete sobre a porta.\nVisual: ⚠️ tema do time Copperheads.\nRecompensa: Registro US$ 28.400. · Venda US$ 10.120..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Registro US$ 28.400. · Venda US$ 10.120.",
    "area": "ambrosia",
-   "x": 64.09,
-   "y": 32.65,
-   "approx": true
+   "x": 67.9,
+   "y": 32.88,
+   "verified": true
   },
   {
    "id": "standout-benefactor-schutzen-dwnply-s-schutzen",
@@ -15572,9 +15636,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Estádio dos Capri City Jackals, Capri.\nVisual: ⚠️ tema do time Jackals.\nRecompensa: Registro US$ 18.500. · Venda US$ 5.000..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Registro US$ 18.500. · Venda US$ 5.000.",
    "area": "grassrivers",
-   "x": -3.71,
-   "y": 7.18,
-   "approx": true
+   "x": 0.49,
+   "y": 7.58,
+   "verified": true
   },
   {
    "id": "standout-maibatsu-sanchez-jackals-sanchez",
@@ -15585,8 +15649,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Pista de motocross em Waning Sands.\nVisual: ⚠️\nRecompensa: Registro US$ 3.950. · Venda US$ 500..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Registro US$ 3.950. · Venda US$ 500.",
    "area": "ambrosia",
-   "x": 154.05,
-   "y": -1.68,
+   "x": 155.35,
+   "y": -1.64,
    "approx": true
   },
   {
@@ -15598,9 +15662,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Vaga VIP 03 do estacionamento subterrâneo da Sahara Arena, Downtown; descer as escadas desde a praça.\nVisual: SUV promocional verde-azulado “Vice City Narcos” (GTACulture).\nRecompensa: Registro US$ 28.250. · Venda US$ 8.850 ⚠️ IGN: US$ 4.150..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Registro US$ 28.250. · Venda US$ 8.850 ⚠️ IGN: US$ 4.150.",
    "area": "vice-city",
-   "x": 53,
-   "y": 41.75,
-   "approx": true
+   "x": 53.47,
+   "y": 42.19,
+   "verified": true
   },
   {
    "id": "standout-lure-predator-l20s-rainbow-ripple-l20s",
@@ -15611,9 +15675,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Com o streamer Merman Ray, junto à ilha mais ao norte do sul de Gambit Bay.\nVisual: Barco de streamer; ⚠️\nRecompensa: Não registrável (barco).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Clout Chaser · Não registrável (barco).) · Venda ⚠️ não publicada",
    "area": "key-lento",
-   "x": 50.09,
-   "y": 50.04,
-   "approx": true
+   "x": 51.79,
+   "y": 51.08,
+   "verified": true
   },
   {
    "id": "standout-del-perro-scorcher-candyman-scorcher",
@@ -15624,9 +15688,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a loja em Port Gellhorn.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
    "area": "port-gellhorn",
-   "x": 35.91,
-   "y": 51.54,
-   "approx": true
+   "x": 39.87,
+   "y": 51.67,
+   "verified": true
   },
   {
    "id": "standout-walter-cruiser-ghost-cruiser",
@@ -15637,9 +15701,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Memorial à beira da I-404 no sul de Port Gellhorn, junto ao memorial de Connie Hamilton.\nVisual: Bicicleta de memorial de estrada.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
    "area": "port-gellhorn",
-   "x": 40.57,
-   "y": 59.25,
-   "approx": true
+   "x": 44.38,
+   "y": 59.41,
+   "verified": true
   },
   {
    "id": "standout-del-perro-erode-glacier-erode",
@@ -15650,9 +15714,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Fundos de loja em Port Gellhorn.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
    "area": "port-gellhorn",
-   "x": 38.91,
-   "y": 46.92,
-   "approx": true
+   "x": 42.78,
+   "y": 47.03,
+   "verified": true
   },
   {
    "id": "standout-tuff-bmx-immortal-bmx",
@@ -15662,10 +15726,10 @@
    "where": "Junto às rampas na ponta leste da pista de BMX stunt run em Hamlet.",
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Junto às rampas na ponta leste da pista de BMX stunt run em Hamlet.\nVisual: BMX encostada junto à pista.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
-   "area": "grassrivers",
-   "x": 76.86,
-   "y": 51.17,
-   "approx": true
+   "area": "key-lento",
+   "x": 69.13,
+   "y": 3.4,
+   "verified": true
   },
   {
    "id": "standout-del-perro-erode-midsummer-erode",
@@ -15676,8 +15740,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Pendurada na mão do Bonanza Giant, figura de madeira nos bosques perto de Bonanza.\nVisual: Bicicleta na mão da estátua.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
    "area": "kalaga",
-   "x": 38.19,
-   "y": -9.79,
+   "x": 40.85,
+   "y": -20.14,
    "approx": true
   },
   {
@@ -15689,9 +15753,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Dentro do depósito dos fundos da loja de payday loans em Little Cuba, atrás de porta de rolo traseira.\nVisual: ⚠️\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Pedal Power",
    "area": "vice-city",
-   "x": 31.62,
-   "y": 41.98,
-   "approx": true
+   "x": 32.68,
+   "y": 42.41,
+   "verified": true
   },
   {
    "id": "standout-98-declasse-burrito-bugstars-burrito",
@@ -15702,8 +15766,8 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Em frente a casa coberta por tenda de fumigação no sudeste de Capri.\nVisual: Van azul da Bugstars (GTA6versity).\nRecompensa: Registro US$ 2.400. · Venda US$ 2.260..\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Throwback · Registro US$ 2.400. · Venda US$ 2.260.",
    "area": "grassrivers",
-   "x": -6.61,
-   "y": 4.85,
+   "x": -2.31,
+   "y": 5.22,
    "approx": true
   },
   {
@@ -15715,9 +15779,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Hangar no lado norte do VCIA.\nVisual: Jato da banda Love Fist.\nRecompensa: Não registrável (jato).) · Venda ⚠️ não publicada.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Throwback · Não registrável (jato).) · Venda ⚠️ não publicada",
    "area": "vice-city",
-   "x": 8.75,
-   "y": 52.22,
-   "approx": true
+   "x": 10.47,
+   "y": 52.7,
+   "verified": true
   },
   {
    "id": "standout-74-bravado-youga-love-fist-youga",
@@ -15728,9 +15792,9 @@
    "detail": "O que fazer: Escaneie com o WAiNK ou dirija uma vez para entrar na coleção (spawn fixo, nunca aparece no trânsito). Para ficar com ele: repinte, pague a taxa de registro e tenha vaga livre — o nome único some ao registrar.\nOnde: Mesmo hangar do VCIA, ao lado do Love Fist Shamal.\nVisual: Van da banda Love Fist.\nRecompensa: Registro/venda ⚠️ não publicados — confira no scan do WAiNK.\n100%: não conta (a IGN afirma o contrário, sem corroboração ⚠️) — escaneie também o modelo comum para a meta dos 200.",
    "meta": "Standout · Throwback",
    "area": "vice-city",
-   "x": 8.96,
-   "y": 52.38,
-   "approx": true
+   "x": 10.67,
+   "y": 52.85,
+   "verified": true
   },
   {
    "id": "standout-western-zombie-bobber-malibu-zombie-bobber",

@@ -57,8 +57,10 @@ export interface CatalogItem {
   // (pin de área, selo na ficha, foco mais afastado).
   pinKind?: "marco" | "zona";
   // Precisão do pin: exact = coordenada dos arquivos do jogo;
-  // approx = coordenada convertida do mapa comunitário (selo tracejado).
+  // verified = ponto da fonte conferido no marco no satélite;
+  // approx = sem marco identificável (selo tracejado, ficha é o guia).
   exact?: boolean;
+  verified?: boolean;
   approx?: boolean;
   spoiler?: "cap-4" | "cap-5";
   // Atalho opcional na ficha para outra aba do detonado (ex.: troféu →
@@ -3530,8 +3532,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Buckingham Bourbon Windsor (base: Windsor Drop)",
   "group": "Donks",
   "area": "vice-city",
-  "x": 48.7,
-  "y": 12.7,
+  "x": 49.18,
+  "y": 14.28,
+  "exact": true,
   "where": "Estúdio fotográfico do Sound4Sound Studio, Stockyard, Vice City (operação San4San; entrar pelas portas duplas do oeste). Desbloqueado, sem rastreador. ⚠️ Guias divergem: um diz que precisa do Key Cloner; outros dizem que está desbloqueado e sem rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 9.500.\nVenda: US$ 24.000.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Donks · registro US$ 9.500 · venda US$ 24.000"
@@ -3544,6 +3547,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 30.84,
   "y": 47.81,
+  "exact": true,
   "where": "Logo dentro do portão do Saber Shipping Yard, Northbrook Dr, Little Cuba (item-chave da operação dos Guardia Brothers). Desbloqueado, sem rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 5.300.\nVenda: US$ 13.695 no scan; pago na prática: US$ 12.425 no Moses / US$ 12.395 no Pay 'n' Spray Downtown conforme o estado do carro.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ripped & Shredded · registro US$ 5.300 · venda US$ 13.695 no scan"
@@ -3556,6 +3560,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 35.9,
   "y": 43.04,
+  "exact": true,
   "where": "Canto do quintal atrás da Casa Guardia, Little Cuba (operação Guardia Brothers; entrar pela NW 3rd Ave usando a caçamba como degrau; portão traseiro abre no interruptor). Desbloqueado, sem rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 3.650.\nVenda: US$ 9.350 no scan; vendido por US$ 8.500 no Pay 'n' Spray Balsero.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Street Racer · registro US$ 3.650 · venda US$ 9.350 no scan"
@@ -3566,8 +3571,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Emperor Moses' Sultan",
   "group": "Street Racer",
   "area": "port-gellhorn",
-  "x": 44,
-  "y": 43.9,
+  "x": 41.83,
+  "y": 56.73,
+  "verified": true,
   "where": "Presente do Moses: completar os 7 Steal Vehicles for Moses (após Daily Driver); ele manda mensagem e o Sultan espera na garagenzinha ao lado da Watkins Auto Parts, Port Gellhorn. Registrar para ficar com ele",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 1.600.\nVenda: US$ 3.800 — não vender: é único e barato de manter.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Street Racer · registro US$ 1.600 · venda US$ 3.800 — não vender: é único e barato de manter"
@@ -3580,6 +3586,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "port-gellhorn",
   "x": 34.13,
   "y": 45.71,
+  "exact": true,
   "where": "Em frente ao La Cascara Motel abandonado, Gellhorn Ave, praia de Port Gellhorn (operação Kolt & Associates — espere briga). Trancado, alarme, sem rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 2.950.\nVenda: US$ 7.205 no scan; Moses pagou US$ 6.580–7.645.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ripped & Shredded · registro US$ 2.950 · venda US$ 7.205 no scan"
@@ -3592,6 +3599,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 13.63,
   "y": 38.02,
+  "exact": true,
   "where": "Garagem sudeste do Leonida Carrier Warehouse, Balsero (operação ilegal; entrar pela garagem oeste). Desbloqueado, sem rastreador, 6 de storage, guincho para ATM",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto All-Terrain. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 6.700.\nVenda: US$ 16.140.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto All-Terrain · registro US$ 6.700 · venda US$ 16.140"
@@ -3604,6 +3612,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 33.15,
   "y": 28.04,
+  "exact": true,
   "where": "Dentro da entrada norte da Janjak's Garage, Del Rio Blvd, La Perle (operação San4San; escada no lado oeste para entrar pelo telhado). Desbloqueado, sem rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 2.450.\nVenda: US$ 6.325 no scan; pago: US$ 5.570–5.750 (Moses/Pay 'n' Spray após reparo; US$ 5.150 danificado).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Donks · registro US$ 2.450 · venda US$ 6.325 no scan"
@@ -3614,8 +3623,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Invetero Spiderweb Coquette (Coquette '64)",
   "group": "Retro",
   "area": "key-lento",
-  "x": 68.7,
-  "y": 62.2,
+  "x": 78.24,
+  "y": 48.78,
+  "verified": true,
   "where": "Garagem da party house em Dolphin Dr, nordeste de Key Lento. Código 092319 (data 09/23/19 na foto emoldurada perto da cozinha, andar de cima). Rastreador padrão → registrar/vender só em Pay 'n' Spray (capítulo 3)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Retro. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.750.\nVenda: US$ 11.200.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Retro · registro US$ 8.750 · venda US$ 11.200"
@@ -3628,6 +3638,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 24.2,
   "y": 50.9,
+  "approx": true,
   "where": "Recompensa dos 5 murais 1010: abrir o post @1010 no Snapmatic cedo no Capítulo 3 (⚠️ perdível — some depois; estimativas de corte 46–55% da história), fotografar os 5 murais (Rockridge, Downtown ×2, Crosstown — trem pintado, Ocean Beach), ir à Southside Storage (ponta sul de Salton, norte da Slator Towing) e digitar 1010. A garagem vira sua",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 32.750 ⚠️ um guia diz que registra grátis ao sair dirigindo; outros guias dizem US$ 32.750 — conferir no WAiNK antes de pagar.\nVenda: US$ 22.950 no scan ⚠️ Beebom diz US$ 16.775; Arekkz US$ 22.000.\nPrazo: Perdível: leia o post do @1010 no Snapmatic logo no capítulo 3 e fotografe os 5 murais antes que o post suma (relatos entre 46% e 55% da história ⚠️).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ultra-Luxe · registro US$ 32.750 ⚠️ um guia diz que registra grátis ao sair dirigindo; outros guias dizem US$ 32.750 — conferir no WAiNK antes de pagar · venda US$ 22.950 no scan ⚠️ Beebom diz US$ 16.775"
@@ -3638,8 +3649,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Pfister Vanessa's Growler",
   "group": "Girlypop",
   "area": "vice-city",
-  "x": 39.2,
-  "y": 18.9,
+  "x": 38.55,
+  "y": 24.79,
+  "verified": true,
   "where": "Garagem Del Rio Boulevard, atrás do Auntie's Place/Aunt Zola's, La Perle. No apê do Capítulo 3 (Bayside 201), laptop da Vanessa: senha MuffinsQueen15 (Muffins + Queen + 15), ler a conversa \"Unknown\" no WhatUp → código 92665. ⚠️ Perdível ao sair do apê no Capítulo 4. Vem pré-registrado (economiza ~US$ 29.450 do Growler base) e a garagem fica sua",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Girlypop. Depois decida: registrar para ficar com ele ou vender.\nRegistro: grátis — já vem registrado.\nVenda: — (carro pessoal; não é para vender).\nPrazo: Perdível: resolva o laptop da Vanessa enquanto morar no apartamento de Bayside (capítulo 3); ao sair dele no capítulo 4, perde.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Girlypop · registro grátis — já vem registrado · venda —"
@@ -3650,8 +3662,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Annis Drifter Elegy ('90 Elegy drift)",
   "group": "Street Racer",
   "area": "port-gellhorn",
-  "x": 39.6,
-  "y": 44.9,
+  "x": 36.04,
+  "y": 69.06,
+  "verified": true,
   "where": "Garagem da Vapid Racing Performance / Gellhorn International Raceway, Kelly County (levantar a porta de rolo na mão; porta lateral + escritórios). Trancado, alarme, rastreador padrão ⚠️ gta6safecode diz que guias divergem no rastreador",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 14.250.\nVenda: US$ 3.725.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Street Racer · registro US$ 14.250 · venda US$ 3.725"
@@ -3662,8 +3675,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Albany Cuban Hermes (Hermes '50, do GTA Vice City)",
   "group": "Throwback",
   "area": "port-gellhorn",
-  "x": 21.9,
-  "y": 28,
+  "x": 15.17,
+  "y": 34.08,
+  "verified": true,
   "where": "Contêiner amarelo SCOOP no cais sul de Draper Island (área restrita): empurrar o contêiner vermelho da frente com o telehandler e cortar o cadeado com a Cut-Off Tool (missão Meet the Heders, capítulo 3). Rastreador padrão → Pay 'n' Spray",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Throwback. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 21.650.\nVenda: US$ 5.850.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Throwback · registro US$ 21.650 · venda US$ 5.850"
@@ -3674,8 +3688,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Declasse Applesauce Bobcat (Bobcat '55)",
   "group": "Retro",
   "area": "port-gellhorn",
-  "x": 41,
-  "y": 44.9,
+  "x": 52.21,
+  "y": 25.59,
+  "verified": true,
   "where": "Garagem do Red Apple Orchard (Father Scrumpy), oeste de Manifest Canyon. Código 360782 (revista ManlyGaze no loft do celeiro: edição 36, julho/1982 → 36+07+82). Rastreador padrão (o registro grátis do Moses não vale)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Retro. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 14.750.\nVenda: US$ 4.000.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Retro · registro US$ 14.750 · venda US$ 4.000"
@@ -3688,6 +3703,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "ambrosia",
   "x": 18.87,
   "y": 31.73,
+  "exact": true,
   "where": "Celeiro vermelho em Frogswater, Kelly County, em frente à placa \"PILOT WANTED\" (entrada lateral ao lado do contêiner azul; atrás da divisória de madeira). Sem rastreador/alarme. Não é \"do John Wick\" oficialmente: o apelido vem do build gunmetal com listras duplas no Capri Classic (Mustang '69 do filme). ⚠️ pode não spawnar na 1ª visita — salvar/recarregar",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 23.750 (1º registro do Moses sai grátis).\nVenda: US$ 5.450 num scan ⚠️ outra fonte US$ 2.800 conforme o estado do carro.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ripped & Shredded · registro US$ 23.750 · venda US$ 5.450 num scan ⚠️ outra fonte US$ 2.800 conforme o estado do carro"
@@ -3700,6 +3716,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "kalaga",
   "x": 16.84,
   "y": 30.51,
+  "exact": true,
   "where": "Atrás da casa de madeira de Sid Thompson, Grayson, Lummox County (perto dos trilhos/San Malo Bay). Gauntlet Custom '69 enferrujado azul-claro com supercharger — referência ao Charger '70 do Dom. Sem rastreador; pintar de preto (US$ 100 no Pay 'n' Spray de Grayson) para o visual do filme. ⚠️ Há um segundo carro do Dom: um '74 Vamos vermelho em Capri (Chevelle) — não confundir",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto DriveShaft Famous. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 23.750 (candidato clássico ao registro grátis do Moses).\nVenda: US$ 5.950 (base '69 Gauntlet Custom vende US$ 7.095).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto DriveShaft Famous · registro US$ 23.750 · venda US$ 5.950"
@@ -3712,6 +3729,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "grassrivers",
   "x": -4.2,
   "y": 3.92,
+  "exact": true,
   "where": "Em frente a uma casa decorada de Halloween em Capri (Fortuna St, sudeste de Capri). Não é um Ecto-1 de verdade: é uma Parkland '71 preta/turquesa com grafites de fantasmas e abóboras (referência a Ghostbusters + crew Ghosts Exposed do GTA Online). Desbloqueado",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Leonida Man. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 10.500.\nVenda: US$ 3.135.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Leonida Man · registro US$ 10.500 · venda US$ 3.135"
@@ -3722,8 +3740,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Pegassi Lustrous Toros (Toros dourado, placa CASHTLKS)",
   "group": "Blinged Up",
   "area": "vice-city",
-  "x": 72,
-  "y": 27.2,
+  "x": 73.3,
+  "y": 26.56,
+  "verified": true,
   "where": "Garagem da mansão pálida de portão preto na estrada sul de Casanova Island (Rialto Islands, leste de Vespucci). Key Cloner + rastreador avançado → só registra após o Mamba GT do Randy; andar rápido para o rastreador não chamar a polícia. ⚠️ Não entregar ao Randy (ele aceita como \"Toros\" da Wish List — entregar um Toros comum e ficar com o dourado). Não confundir com o Charred Toros (La Perle, registro US$ 8.950, venda US$ 22.835)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Blinged Up. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 29.900.\nVenda: US$ 8.580 (faixa US$ 8.250–8.580).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Blinged Up · registro US$ 29.900 · venda US$ 8.580"
@@ -3736,6 +3755,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 66.15,
   "y": 27.91,
+  "exact": true,
   "where": "Garagenzinha na entrada da Vespucci Mansion, Neptune Circle, Vespucci Island (operação ilegal; passar o portão). Desbloqueado, sem rastreador. Um dos 5 Emerus Standout (os outros: Seaspray/Capri, Black Widow/contêiner Port Vice City, Purple Drank/Waxman Island, Honeycomb/Dolos Crosstown) — o Emerus base só existe como Standout/cheat",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 29.900.\nVenda: US$ 33.000 (teto de venda de Standout; Purple Drank também reportado em ~US$ 33.000).\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ultra-Luxe · registro US$ 29.900 · venda US$ 33.000"
@@ -3748,6 +3768,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 71.96,
   "y": 42.81,
+  "exact": true,
   "where": "Recompensa da quest secreta No Flusher: escanear 10 dos 15 grafites de privada azul em Vice Beach com o WAiNK → esconderijo (código 8554013) → mansão de Andrew Node em Starfish Island (Sabal Cir), garagem aberta, sem rastreador (não precisa Key Cloner). É o carro mais rápido do jogo (Speed 9.2 vs. 8.7 do Thrax base)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 70.000 (Thrax base: US$ 100.000).\nVenda: US$ 23.375 ⚠️ alguns scans US$ 21.250.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ultra-Luxe · registro US$ 70.000 · venda US$ 23.375 ⚠️ alguns scans US$ 21.250"
@@ -3760,6 +3781,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "grassrivers",
   "x": 38.04,
   "y": 49.0,
+  "exact": true,
   "where": "Garagem sob a casa La Polilla Negra, Watson Bay (item-chave de operação)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto All-Terrain. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 6.700.\nVenda: ~US$ 16.315.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto All-Terrain · registro US$ 6.700 · venda ~US$ 16.315"
@@ -3772,6 +3794,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "ambrosia",
   "x": 59.64,
   "y": 40.62,
+  "exact": true,
   "where": "Hog Stars Garage, Ambrosia (skylight do telhado)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ripped & Shredded. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.500.\nVenda: US$ 21.890.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ripped & Shredded · registro US$ 8.500 · venda US$ 21.890"
@@ -3784,6 +3807,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 42.44,
   "y": 18.44,
+  "exact": true,
   "where": "Quintal da Trap House, La Perle",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Donks. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 8.950.\nVenda: US$ 22.835.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Donks · registro US$ 8.950 · venda US$ 22.835"
@@ -3794,8 +3818,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Granforma Tsunami Zorrusso",
   "group": "Street Racer",
   "area": "vice-city",
-  "x": 38.4,
-  "y": 87.6,
+  "x": 37.31,
+  "y": 101.81,
+  "approx": true,
   "where": "Mansão Peacock Estates",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Street Racer. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 87.400.\nVenda: US$ 23.375.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Street Racer · registro US$ 87.400 · venda US$ 23.375"
@@ -3808,6 +3833,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 66.74,
   "y": 26.2,
+  "exact": true,
   "where": "Garagem de vila em Vespucci Island (Eclipse verde do Paul Walker)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ as guias atuais dizem que este carro (homenagem ao Paul Walker) NÃO é Standout e não entra na aba Standout do Progress — fica aqui pelo pin e pela foto. Depois decida: registrar para ficar com ele ou vender.\nRegistro: registra com o Moses, sem Key Cloner.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "⚠️ Não é Standout (homenagem) · registra com o Moses, sem Key Cloner",
@@ -3819,8 +3845,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Grotti Preziosa Cheetah",
   "group": "Ultra-Luxe",
   "area": "vice-city",
-  "x": 39.7,
-  "y": 72.2,
+  "x": 55.77,
+  "y": 68.94,
+  "verified": true,
   "where": "Subsolo B1 das Pegassi Residences (Ultimate Edition)",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: —.\nVenda: US$ 15.250.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Ultra-Luxe · registro — · venda US$ 15.250",
@@ -3834,6 +3861,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "vice-city",
   "x": 22.81,
   "y": 42.55,
+  "exact": true,
   "where": "Garagem Domestic Timbers, Balsero — recompensa final da cadeia do Randy",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Ultra-Luxe. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 11.600 ⚠️ (guias divergem: já registrada sem taxa × US$ 11.600 para registrar).\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Standout · Ultra-Luxe · recompensa do Randy (Delivery Day)",
@@ -3854,8 +3882,9 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "title": "Hauners Ridgway",
   "group": "Fora dos conjuntos ⚠️",
   "area": "grassrivers",
-  "x": 49.5,
-  "y": 62.0,
+  "x": 15.26,
+  "y": 29.22,
+  "approx": true,
   "where": "Bunker IAA, Grassrivers — ⚠️ não registrável, nunca vira carro pessoal",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — ⚠️ não consta nos 281 Standouts catalogados — é candidato a um dos modelos base militares sem nome publicado (ver Álbum WAiNK). Depois decida: registrar para ficar com ele ou vender.\nRegistro: não registrável ⚠️.\nVenda: —.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "⚠️ Fora dos 281 Standouts · candidato a modelo base militar · não registrável",
@@ -3869,6 +3898,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   "area": "ambrosia",
   "x": 50.6,
   "y": 38.9,
+  "verified": true,
   "where": "Ambrosia, Reservoir St (Key Cloner) — o Standout de verdade; o da delegacia de Crosstown é modelo-base, código 5270",
   "detail": "O que fazer: Escaneie o carro com o WAiNK antes de vender ou registrar — o scan conta para a coleção do conjunto Blinged Up. Depois decida: registrar para ficar com ele ou vender.\nRegistro: US$ 34.750.\nVenda: US$ 17.160 ⚠️.\n100%: Não conta para os 200 veículos que o 100% pede (só modelos comuns contam) — é coleção opcional.",
   "meta": "Conjunto Blinged Up · registro US$ 34.750 · venda US$ 17.160 ⚠️"

@@ -142,6 +142,21 @@ const MAP_WIDTH_M: Record<MapArea, number> = {
   kalaga: 5248,
 };
 
+// Canto superior esquerdo de cada recorte em coordenadas do jogo
+// (gx da borda oeste, gy da borda norte). Os recortes se sobrepõem:
+// com a origem de todos, o GameMap desenha os recortes vizinhos além
+// da borda da região atual — pan/foco perto da borda continua o mapa
+// de verdade em vez de cair num azul sólido (ex.: Reator 2 do Portal,
+// em x=99% de Grassrivers, com Key Lento cobrindo o lado leste).
+const MAP_CROP: Record<MapArea, { gx: number; gyTop: number }> = {
+  "key-lento": { gx: -8050, gyTop: -2950 },
+  "port-gellhorn": { gx: -8650, gyTop: 6850 },
+  "vice-city": { gx: -3050, gyTop: 2680 },
+  grassrivers: { gx: -6450, gyTop: 300 },
+  ambrosia: { gx: -4250, gyTop: 4980 },
+  kalaga: { gx: -6272, gyTop: 7680 },
+};
+
 const INITIAL_REGION: Record<MapArea, { x1: number; x2: number; y1: number; y2: number }> = {
   "key-lento": { x1: 54, x2: 95, y1: 12, y2: 88 },
   "port-gellhorn": { x1: 14, x2: 72, y1: 20, y2: 82 },
@@ -201,11 +216,15 @@ function clampView(v: View, size: { w: number; h: number }, area: MapArea): View
   const s = Math.min(maxScale(area), Math.max(minScale(size, ratio), v.s));
   const planeW = size.w * s;
   const planeH = planeW * ratio;
-  const margin = 90;
+  // Margem de meia tela em cada eixo: qualquer ponto do recorte —
+  // inclusive pin colado na borda (Reator 2 em x=99%) — pode ir ao
+  // centro da vista, em qualquer zoom. O pan para aí: a borda do
+  // recorte nunca passa do centro, e o que aparece além dela é o
+  // recorte vizinho desenhado por baixo (ou o oceano, na borda do
+  // mundo). A margem antiga de 90px impedia centralizar pin de borda
+  // e deixava uma faixa azul sólida de 90px na lateral.
   const clampAxis = (o: number, plane: number, box: number) =>
-    plane <= box
-      ? (box - plane) / 2
-      : Math.min(margin, Math.max(box - plane - margin, o));
+    Math.min(box / 2, Math.max(box - plane - box / 2, o));
   return { s, ox: clampAxis(v.ox, planeW, size.w), oy: clampAxis(v.oy, planeH, size.h) };
 }
 function regionView(
@@ -508,6 +527,80 @@ function GameMap({
     if (size) setView((v) => (v ? clampView(v, size, area) : v));
   }, [size]);
 
+  // Altura do painel de foco sobreposta ao mapa (no celular ele é fixo
+  // sobre a base da caixa; recolhido e expandido têm alturas bem
+  // diferentes). Medida no DOM porque o estado recolhido/expandido e o
+  // conteúdo (placeNav, contexto) vivem no FocusBar: o foco centra o
+  // pin na área VISÍVEL, descontando essa sobreposição — antes o pin
+  // centrava na caixa inteira e caía atrás do painel.
+  const [panelInset, setPanelInset] = useState(0);
+  useEffect(() => {
+    if (!focused) {
+      setPanelInset(0);
+      return;
+    }
+    let ro: ResizeObserver | null = null;
+    let raf = 0;
+    const measure = () => {
+      const box = boxRef.current;
+      const panel = document.querySelector(
+        '[aria-label="Modo foco: navegação entre itens"]',
+      );
+      if (!box || !panel) return;
+      const b = box.getBoundingClientRect();
+      const p = panel.getBoundingClientRect();
+      const overlap =
+        p.left < b.right && p.right > b.left
+          ? Math.min(b.height * 0.72, Math.max(0, b.bottom - p.top))
+          : 0;
+      // Arredonda para não recentralizar a cada pixel de rolagem.
+      const rounded = Math.round(overlap / 4) * 4;
+      setPanelInset((prev) =>
+        Math.abs(prev - rounded) < 4 ? prev : rounded,
+      );
+    };
+    // O painel entra no mesmo commit que o foco: medir depois da
+    // pintura e seguir mudanças de altura (recolher/expandir, trocar
+    // de item/lugar com placeNav) com ResizeObserver.
+    raf = requestAnimationFrame(() => {
+      measure();
+      const panel = document.querySelector(
+        '[aria-label="Modo foco: navegação entre itens"]',
+      );
+      if (panel) {
+        ro = new ResizeObserver(measure);
+        ro.observe(panel);
+      }
+    });
+    window.addEventListener("resize", measure);
+    // A sobreposição também muda quando a página rola até o mapa
+    // (o painel é fixo, a caixa se move) — ResizeObserver sozinho
+    // não pega isso e o inset ficava defasado, pin acima do centro.
+    window.addEventListener("scroll", measure, {
+      passive: true,
+      capture: true,
+    });
+    // A rolagem até o mapa pode terminar antes de o listener existir
+    // ou depois do rAF: medições tardias pegam a posição final.
+    const timers = [120, 400].map((ms) => setTimeout(measure, ms));
+    return () => {
+      cancelAnimationFrame(raf);
+      timers.forEach(clearTimeout);
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", measure, { capture: true });
+    };
+  }, [focused, selectedId, selectedKey]);
+  // Centro da área visível no foco: desconta o painel embaixo e a
+  // coluna de controles à direita (+/−/centro/ajuda/Aa).
+  const focusCenter = size
+    ? {
+        x: (size.w - 48) / 2,
+        y: Math.max(64, (size.h - panelInset) / 2),
+      }
+    : null;
+
+
   const planeW = size && view ? size.w * view.s : 0;
   const planeH = planeW * imgRatio;
 
@@ -524,57 +617,89 @@ function GameMap({
   const pxPerM = planeW ? planeW / MAP_WIDTH_M[area] : 0;
   const visibleWidthM = pxPerM && size ? size.w / pxPerM : 0;
   const showTiles = pxPerM * dpr > (3600 / MAP_WIDTH_M[area]) * 1.05;
-  const nativeTiles = MAP_TILES[area];
-  const visibleTiles: Array<{ url: string; left: number; top: number; width: number; height: number }> = [];
-  const visibleSatTiles: Array<{ url: string; left: number; top: number; width: number; height: number }> = [];
+  // Continuação além da borda do recorte: os 6 recortes se sobrepõem
+  // em coordenadas do jogo (MAP_CROP), então base e fatias dos vizinhos
+  // entram posicionados pela mesma projeção — pan/foco na borda mostra
+  // o mapa de verdade do outro lado, não um azul sólido. Só o que
+  // intersecta a vista (+ margem de pré-carga) é carregado; a troca
+  // atômica continua valendo para as fatias da região atual, e as dos
+  // vizinhos entram conforme carregam (por baixo das atuais).
+  interface TileRect {
+    url: string;
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    current: boolean;
+  }
+  const baseRects: TileRect[] = [];
+  const visibleTiles: TileRect[] = [];
+  const visibleSatTiles: TileRect[] = [];
   const preloadUrls: string[] = [];
-  if (showTiles && view && size) {
-    const marginX = Math.min((nativeTiles.tile / nativeTiles.w) * planeW, size.w * 0.6);
-    const marginY = Math.min((nativeTiles.tile / nativeTiles.h) * planeH, size.h * 0.6);
-    for (let r = 0; r < nativeTiles.rows; r++) {
-      for (let c = 0; c < nativeTiles.cols; c++) {
-        const tw = Math.min(nativeTiles.tile, nativeTiles.w - c * nativeTiles.tile);
-        const th = Math.min(nativeTiles.tile, nativeTiles.h - r * nativeTiles.tile);
-        const left = view.ox + ((c * nativeTiles.tile) / nativeTiles.w) * planeW;
-        const top = view.oy + ((r * nativeTiles.tile) / nativeTiles.h) * planeH;
-        const width = (tw / nativeTiles.w) * planeW;
-        const height = (th / nativeTiles.h) * planeH;
-        const url = nativeTiles.urls[r * nativeTiles.cols + c];
-        if (!url) continue;
-        if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
-          preloadUrls.push(url);
-        }
-        if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
-          visibleTiles.push({ url, left, top, width, height });
-        }
+  if (view && size && pxPerM > 0) {
+    const ordered = [...MAP_AREAS.filter((a) => a !== area), area];
+    for (const a of ordered) {
+      const current = a === area;
+      const wM = MAP_WIDTH_M[a];
+      const pw = wM * pxPerM;
+      const ph = pw * MAP_RATIO[a];
+      const ox = view.ox + (MAP_CROP[a].gx - MAP_CROP[area].gx) * pxPerM;
+      const oy = view.oy + (MAP_CROP[area].gyTop - MAP_CROP[a].gyTop) * pxPerM;
+      if (ox + pw <= 0 || oy + ph <= 0 || ox >= size.w || oy >= size.h) {
+        // Fora da vista: nem a base carrega. A margem de pré-carga das
+        // fatias só vale para recorte que já encosta na vista.
+        if (
+          ox + pw <= -size.w * 0.6 ||
+          oy + ph <= -size.h * 0.6 ||
+          ox >= size.w * 1.6 ||
+          oy >= size.h * 1.6
+        )
+          continue;
+      } else {
+        baseRects.push({
+          url: MAP_IMAGE[a],
+          left: ox,
+          top: oy,
+          width: pw,
+          height: ph,
+          current,
+        });
+        preloadUrls.push(MAP_IMAGE[a]);
       }
+      if (!showTiles) continue;
+      const collect = (
+        native: (typeof MAP_TILES)[MapArea],
+        out: TileRect[],
+      ) => {
+        const marginX = Math.min((native.tile / native.w) * pw, size.w * 0.6);
+        const marginY = Math.min((native.tile / native.h) * ph, size.h * 0.6);
+        for (let r = 0; r < native.rows; r++) {
+          for (let c = 0; c < native.cols; c++) {
+            const url = native.urls[r * native.cols + c];
+            if (!url) continue;
+            const tw = Math.min(native.tile, native.w - c * native.tile);
+            const th = Math.min(native.tile, native.h - r * native.tile);
+            const left = ox + ((c * native.tile) / native.w) * pw;
+            const top = oy + ((r * native.tile) / native.h) * ph;
+            const width = (tw / native.w) * pw;
+            const height = (th / native.h) * ph;
+            if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
+              preloadUrls.push(url);
+            }
+            if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
+              out.push({ url, left, top, width, height, current });
+            }
+          }
+        }
+      };
+      collect(MAP_TILES[a], visibleTiles);
+      // Fatias satélite de 512 m (grade própria, mesma projeção).
+      if (mapLayer === "satelite") collect(SAT_TILES[a], visibleSatTiles);
     }
   }
-  // Fatias satélite de 512 m (grade própria, mesma projeção/recorte).
-  if (showTiles && view && size && mapLayer === "satelite") {
-    const sat = SAT_TILES[area];
-    const marginX = Math.min((sat.tile / sat.w) * planeW, size.w * 0.6);
-    const marginY = Math.min((sat.tile / sat.h) * planeH, size.h * 0.6);
-    for (let r = 0; r < sat.rows; r++) {
-      for (let c = 0; c < sat.cols; c++) {
-        const url = sat.urls[r * sat.cols + c];
-        if (!url) continue;
-        const tw = Math.min(sat.tile, sat.w - c * sat.tile);
-        const th = Math.min(sat.tile, sat.h - r * sat.tile);
-        const left = view.ox + ((c * sat.tile) / sat.w) * planeW;
-        const top = view.oy + ((r * sat.tile) / sat.h) * planeH;
-        const width = (tw / sat.w) * planeW;
-        const height = (th / sat.h) * planeH;
-        if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
-          preloadUrls.push(url);
-        }
-        if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
-          visibleSatTiles.push({ url, left, top, width, height });
-        }
-      }
-    }
-  }
-  const visibleReady = visibleTiles.every((t) => cachedMapImage(t.url).state !== "loading");
+  const visibleReady = visibleTiles
+    .filter((t) => t.current)
+    .every((t) => cachedMapImage(t.url).state !== "loading");
   // Satélite no zoom fundo (foco ~200 m incluso), com histerese para não
   // piscar na fronteira. Cobertura completa do recorte (tiles de água
   // incluídos): a camada satélite é opaca e contínua até a borda, sem
@@ -585,9 +710,11 @@ function GameMap({
     else if (visibleWidthM >= 540) setSatDeep(false);
   }, [visibleWidthM]);
   const satActive = mapLayer === "satelite" && satDeep && showTiles;
-  const satReady = visibleSatTiles.every(
-    (t) => cachedMapImage(t.url).state !== "loading",
-  );
+  // Prontidão (troca atômica + indicador) só das fatias da região
+  // atual; as dos vizinhos entram conforme carregam, sem travar a vista.
+  const satReady = visibleSatTiles
+    .filter((t) => t.current)
+    .every((t) => cachedMapImage(t.url).state !== "loading");
   const satPending = satActive && !satReady;
   const tilesPending =
     showTiles && visibleTiles.length > 0 && (!visibleReady || satPending);
@@ -690,12 +817,22 @@ function GameMap({
         y2 - y1,
       );
     };
-    drawRect(MAP_IMAGE[area], view.ox, view.oy, planeW, planeH);
-    if (showTiles && visibleReady) {
-      for (const t of visibleTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
+    // Bases de todos os recortes que encostam na vista (vizinhos por
+    // baixo, região atual por cima): além da borda do recorte o mapa
+    // continua, sem faixa azul sólida.
+    for (const b of baseRects) drawRect(b.url, b.left, b.top, b.width, b.height);
+    if (showTiles) {
+      // Vizinhos entram conforme carregam; a região atual só troca
+      // quando todas as fatias dela estão prontas (troca atômica).
+      for (const t of visibleTiles) {
+        if (!t.current || visibleReady)
+          drawRect(t.url, t.left, t.top, t.width, t.height);
+      }
     }
     // Troca atômica também no satélite: só entra quando todas as fatias
-    // da vista carregaram; até lá o day nítido fica por baixo.
+    // da região atual carregaram; até lá o day nítido fica por baixo.
+    // As fatias satélite dos vizinhos acompanham a mesma troca para não
+    // abrir remendo satélite/day na sobreposição dos recortes.
     if (satActive && satReady) {
       for (const t of visibleSatTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
     }
@@ -960,8 +1097,21 @@ function GameMap({
     const pin = focused ? selectedEntry() : undefined;
     const pinX = pin ? view.ox + (pin.x / 100) * planeW : -999;
     const pinY = pin ? view.oy + (pin.y / 100) * planeH : -999;
+    // Fonte acompanha o zoom: afastado, nome de cidade/bairro menor
+    // para não dominar a tela (no print do Portal, SALTON/SOUTHSIDE
+    // ocupavam a vista de ~4,7 km); aproximando, volta ao tamanho cheio.
     const fontPx = (tier: number) =>
-      tier === 1 ? (visibleWidthM > 1100 ? 13 : 12) : tier === 2 ? 11 : 10;
+      tier === 1
+        ? visibleWidthM > 2600
+          ? 11
+          : visibleWidthM > 1100
+            ? 12
+            : 13
+        : tier === 2
+          ? visibleWidthM > 1100
+            ? 10
+            : 11
+          : 10;
     // Obstáculos: selos de pin/cluster, pontos exatos e controles são
     // caixas que nenhum rótulo pode invadir — nome coberto por selo lê
     // errado ("CATALAN ISLAND" virando "ATALAN ISLAND", "West Mall
@@ -1046,10 +1196,11 @@ function GameMap({
       }))
       .filter(
         (l) =>
-          (l.sx > -70 &&
-            l.sx < size.w + 70 &&
-            l.sy > -20 &&
-            l.sy < size.h + 20) ||
+          // Marco/POI só com a âncora dentro da vista: nome deslocado
+          // para dentro com o lugar fora da tela lê como outro lugar.
+          (l.tier === 1
+            ? l.sx > -70 && l.sx < size.w + 70 && l.sy > -20 && l.sy < size.h + 20
+            : l.sx >= 0 && l.sx <= size.w && l.sy >= 0 && l.sy <= size.h) ||
           // Cidade/bairro logo fora da vista do foco (ex.: Key Lento
           // 160 m ao sul da torre Badger): entra preso na borda, como
           // referência de direção — sem isso o foco fica sem nome.
@@ -1108,7 +1259,7 @@ function GameMap({
           Math.min(size.w - w / 2 - 4, Math.max(w / 2 + 4, x));
         const clampY = (y: number) =>
           Math.min(
-            size.h - h / 2 - (focused ? 104 : 32),
+            size.h - h / 2 - (focused ? Math.max(104, panelInset + 8) : 32),
             Math.max(h / 2 + 4, y),
           );
         spots.push(
@@ -1125,8 +1276,13 @@ function GameMap({
         const box = { x: cx - w / 2, y: cy - h / 2, w, h };
         if (box.x < 2 || box.x + w > size.w - 2) continue;
         // Rodapé ocupado: crédito/alternância sempre; no foco, o
-        // painel recolhido cobre ainda mais — rótulo não entra aí.
-        if (box.y < 2 || box.y + h > size.h - (focused ? 96 : 26)) continue;
+        // painel (recolhido ou expandido, altura medida) cobre ainda
+        // mais — rótulo não entra aí nem cortado pela borda.
+        if (
+          box.y < 2 ||
+          box.y + h > size.h - (focused ? Math.max(96, panelInset + 4) : 26)
+        )
+          continue;
         if (
           focused &&
           Math.abs(cx - pinX) < w / 2 + 30 &&
@@ -1158,7 +1314,7 @@ function GameMap({
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labelsOn, area, size, view, visibleWidthM, focused, entries, clusters, badgeOffsets]);
+  }, [labelsOn, area, size, view, visibleWidthM, focused, entries, clusters, badgeOffsets, panelInset]);
 
   // Selo nunca sai do mapa: pin de borda prensado no canto era empurrado
   // pelo leque de separação para fora da caixa (selo cortado/inalcançável
@@ -1169,7 +1325,8 @@ function GameMap({
     size
       ? {
           x: Math.min(size.w - 19, Math.max(19, x)),
-          y: Math.min(size.h - 16, Math.max(16, y)),
+          // No foco, o selo também não cai atrás do painel.
+          y: Math.min(size.h - panelInset - 16, Math.max(16, y)),
         }
       : { x, y };
 
@@ -1240,9 +1397,24 @@ function GameMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
-  // Troca de região sem remontar (navegação anterior/próximo cruzando
-  // regiões): fora do foco volta à visão da região; no foco, libera o
-  // guard para o efeito abaixo recentralizar mantendo o zoom atual.
+  // Troca de região sem remontar (navegação anterior/próximo ou
+  // Local 1↔2 de item multi-lugar cruzando regiões, ex.: Portal torre
+  // em Key Lento → Reator 2 em Grassrivers): a escala da vista é
+  // relativa à largura do recorte, então converte já no render para
+  // manter a mesma largura visível em metros no recorte novo. Fora do
+  // foco o efeito abaixo volta à visão da região; no foco, libera o
+  // guard para recentralizar com o zoom convertido.
+  const [renderArea, setRenderArea] = useState(area);
+  if (renderArea !== area) {
+    setRenderArea(area);
+    if (view && selectedId) {
+      // px/m constante: s é proporcional à largura do recorte.
+      setView({
+        ...view,
+        s: (view.s * MAP_WIDTH_M[area]) / MAP_WIDTH_M[renderArea],
+      });
+    }
+  }
   const prevArea = useRef(area);
   useEffect(() => {
     if (prevArea.current === area) return;
@@ -1275,12 +1447,18 @@ function GameMap({
       return;
     }
     prevSelected.current = selectedId;
-    if (!size || !view) return;
+    if (!size || !view || !focusCenter) return;
     // A altura do mapa cresce ao entrar no foco (painel recolhível):
-    // incluir o tamanho na chave recentraliza o pin na caixa nova, sem
-    // desfazer pan/zoom manual (tamanho não muda durante o gesto).
-    const key = `${selectedId}:${selectedKey ?? ""}:${focusNonce}:${Math.round(size.w)}x${Math.round(size.h)}`;
+    // incluir tamanho e sobreposição do painel na chave recentraliza o
+    // pin na área visível nova (entrar no foco, recolher/expandir o
+    // painel, trocar de item/lugar), sem desfazer pan/zoom manual
+    // (nem tamanho nem painel mudam durante o gesto).
+    const key = `${selectedId}:${selectedKey ?? ""}:${focusNonce}:${Math.round(size.w)}x${Math.round(size.h)}:${panelInset}`;
     if (appliedFocus.current === key) return;
+    // Lugar selecionado ainda em outra região (troca de recorte a
+    // caminho): não centrar no sub-pin irmão interpretado neste
+    // recorte — espera a região trocar e o pin certo entrar.
+    if (selectedKey && !entries.some((e) => e.key === selectedKey)) return;
     const entry = selectedEntry();
     if (!entry) return;
     if (!preFocusView.current) preFocusView.current = { area, view };
@@ -1290,14 +1468,15 @@ function GameMap({
       clampView(
         {
           s,
-          ox: size.w / 2 - (entry.x / 100) * size.w * s,
-          oy: size.h / 2 - (entry.y / 100) * size.w * s * imgRatio,
+          ox: focusCenter.x - (entry.x / 100) * size.w * s,
+          oy: focusCenter.y - (entry.y / 100) * size.w * s * imgRatio,
         },
         size,
         area,
       ),
     );
-  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId, selectedKey, focusNonce, focusZoom, entries, size, view, area, panelInset]);
 
   function onPointerDown(e: React.PointerEvent) {
     if ((e.target as HTMLElement).closest("[data-map-control]")) return;
@@ -1809,14 +1988,14 @@ function GameMap({
             onClick={() => {
               if (!size) return;
               const entry = selectedId ? selectedEntry() : undefined;
-              if (entry && view) {
+              if (entry && view && focusCenter) {
                 const s = Math.max(view.s, focusScale(area, entry.zone));
                 setView(
                   clampView(
                     {
                       s,
-                      ox: size.w / 2 - (entry.x / 100) * size.w * s,
-                      oy: size.h / 2 - (entry.y / 100) * size.w * s * imgRatio,
+                      ox: focusCenter.x - (entry.x / 100) * size.w * s,
+                      oy: focusCenter.y - (entry.y / 100) * size.w * s * imgRatio,
                     },
                     size,
                     area,
@@ -8912,6 +9091,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Renderização do mapa corrigida:</strong> no foco do Portal (Local 2, Reator 2), o pin caía no canto inferior direito, cortado pelo painel, com o lado direito da tela em azul sólido — o pin fica em x=99% do recorte de Grassrivers e o limite de pan impedia centralizar pin de borda. Agora o foco centra o ponto exato na área visível do mapa, descontando a altura do painel (recolhido ou expandido) e a coluna de controles, em qualquer zoom; além da borda do recorte da região o mapa continua com os recortes vizinhos (base, fatias e satélite posicionados pelas coordenadas do jogo), sem faixa vazia; trocar de lugar em item multi-lugar cruzando regiões (torre em Key Lento ↔ Reator 2 em Grassrivers) mantém o zoom em metros e recentraliza; e os nomes de lugares encolhem no zoom afastado e nunca renderizam cortados pela borda. Nenhum pin mudou de lugar; checklist, rota e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins migrados para coordenadas dos arquivos do jogo:</strong> com o dataset aberto GTA6Help (CC BY 4.0, dados GTAVIMap/GTADB), <strong className="text-[var(--text)]">1.047 colecionáveis e 53 itens do catálogo</strong> passaram a usar a coordenada exata do jogo (cartas por conjunto+nome+variante, flamingos/pontes/stunts por proximidade conferida, WAiNK/drones/subaquáticas por nome) — a Perla, por exemplo, estava ~735 m ao sul do prédio de controle do pátio ferroviário. Quem não casou com segurança mantém selo de aproximado e a referência da ficha; detalhes em &quot;Precisão dos pins&quot;. Créditos da base no rodapé.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Missing Persons refeita e âncoras de Port Gellhorn corrigidas:</strong> o pin do armazém continuava errado no jogo porque a âncora estava errada — a loja do Moses (Watkins Auto Parts) fica na Cavalry St, bem mais ao sul do que o mapa marcava, e o armazém coberto de hera fica ao lado da Burnout Scooters, em frente a ela (o pin antigo caía no ferro-velho atrás do Pay &apos;n&apos; Spray). A cadeia agora tem <strong className="text-[var(--text)]">7 lugares</strong>: pôsteres no Starlet Motel (ou reserva no 24/7 ao sul do Delights), sala de troféus do armazém, os <strong className="text-[var(--text)]">3 corpos</strong> (Susanne no carro rosa PRTYGRL do ferro-velho, Patrick sob o assoalho do trailer ao norte da torre de água, Donald no carro submerso do laguinho em U a oeste da cidade — selo tracejado onde a fonte dá o marco, não o ponto exato) e a volta ao armazém para o encontro final, cada um com o que fazer ali e check próprio. Na mesma passada, as âncoras publicadas de Starlet Motel, Delights e Watkins Auto Parts foram aplicadas a tudo que nomeia esses lugares (cartas e revista do Starlet, cartas do Delights, entregas/registro do Moses, show da Vicki, folheto do Kyle, safehouse e strangers) — vários pins estavam a mais de 1 km do prédio. Checklist e contadores intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins com múltiplos lugares:</strong> item que acontece em mais de um lugar não tem mais um pin só com o resto escondido no texto. <strong className="text-[var(--text)]">65 itens ganharam sub-pins, 161 lugares no total</strong>, em todas as camadas e no Tudo: selo com número e letra (4a, 4b, 4c), cada lugar com nome e o que fazer ali. Missing Persons (pin 4 de Port Gellhorn) virou 4a pôster no Starlet Motel, 4b pôster reserva no 24/7 ao sul do Delights e 4c armazém perto do Moses (a reunião final é lá mesmo); cofres dos Kolts 5a/5b/5c; Portal com torre Badger + Reator 2 (as 12 subestações LPL seguem sem pin individual — os guias ainda não publicaram os locais, e pin inventado não entra); 4 pôsteres do Radio Sniper, cadeia do Russo/Project Rumba em 4 lugares, 4 outdoors Peewees + resgate em Belville, Karkinos, Shirley, OVNI, atiradores, gato preto, Kyle, Martha &amp; Lyle, torres de vigia, Millport e farol St. Lucia (esses quatro últimos ganharam pin novo no fim da região, sem renumerar nada). Cartas e revistas com cópia alternativa/da história entraram no mesmo mecanismo — como são cópias do mesmo colecionável, marcar qualquer uma fecha o item (idem pôster inicial/reserva do Missing Persons e folheto do Skunk Ape). <strong className="text-[var(--text)]">O check agora é por lugar:</strong> marcar o cofre da La Cascara não marca os outros dois; a lista mostra &quot;3 locais&quot; ou &quot;1 de 3 lugares&quot;, a ficha lista os lugares em ordem com checkbox próprio e tocável para focar, o foco navega &quot;Local 1 de 3&quot; mantendo o zoom com os outros sub-pins esmaecidos, &quot;Feito — próximo pendente&quot; marca o lugar atual e vai ao próximo lugar pendente do item (depois, à rota, que mira o sub-pin pendente mais perto). O item só conta como concluído nos contadores e no 100% com todos os lugares obrigatórios marcados (cópia alternativa basta uma) — denominadores intactos — e quem já tinha um item multi-lugar marcado como feito mantém todos os lugares marcados. Lugar cuja fonte só dá bairro/referência mantém selo tracejado de aproximado com a referência exata na ficha. Tags No Flusher, murais 1010, relíquias Kenton e meditações continuam itens próprios nas camadas deles, agora linkados das fichas. E nenhuma marcação é irreversível: todo check alterna nos dois sentidos, o foco de item/lugar feito mostra botão &quot;Desmarcar&quot;, e depois de &quot;Feito — próximo pendente&quot; aparece &quot;Desfazer&quot; por alguns segundos, que reverte a marcação e volta o foco ao item/lugar anterior. Spoilers, satélite e nomes de lugares intactos. <strong className="text-[var(--text)]">Auditoria das fotos das cartas:</strong> as 480 cartas foram conferidas contra a fonte (MapPulse), foto a foto — hash exato (nenhuma foto de item repetida entre cartas) e comparação perceptual de cada foto nossa contra todas as artes e fotos de local da fonte. Resultado: 444 artes casam exatamente com a carta da ficha, 24 são a carta certa sob slug com erro de digitação da fonte (ex.: &quot;Back R. Heffer&quot;) e 3 cópias do Starlet (Vicki, Victor Maravilla, Chastity) conferem pelo nome na arte. Trocas reais encontradas: 2 fotos de local — a da Right Wing ouro (Ed Comics #36) era a foto compartilhada do Park Apartments da carta do Cyrus e ganhou a foto própria do apartamento; a do Bryson Powers mostrava a segunda cópia (Ocean Beach) e voltou para a cópia original do Starlet Motel. Nenhuma foto precisou ser removida. Bônus: 6 cartas Right Wing que estavam sem foto (Burning Desire e Red White &amp; Boom, que a fonte lista como cartas em dupla Flamer &amp; Right Wing e Great Uncle Sam &amp; President Blunt) ganharam arte e foto do local, e as Right Wing bronze/prata do Ed Comics ganharam foto do local — agora são 477 das 480 cartas com arte (só as 3 do Ed Comics sem local publicado seguem sem foto). E o &quot;parece foto repetida/errada&quot; tinha causa na miniatura da lista: ela cortava a arte retrato da carta numa caixa paisagem, escondendo nome e rosto (a Perla era o caso visível) — a miniatura agora mostra a carta inteira. O mesmo hash-check em armas únicas, animais e Standouts só achou repetições legítimas: a mesma entidade em duas camadas (carro de segredo = Standout, animal = Snapmatic) e foto de local compartilhada apenas entre itens do mesmo lugar nomeado. E a localização da Perla também não batia: o pin caía na rua entre o galpão e o prédio de controle do pátio ferroviário de North Balsero — movido para cima do prédio de controle (14,0/37,6 → 14,3/36,9). Reauditados os pins das 18 cartas Delights Dancers no satélite contra o prédio da ficha: 5 estavam fora do marco e foram movidos (Perla; Harley e Jason, do campo do drive-in para o prédio do Delights; Thelma, da rua para a torre Badger; Tracy, do estacionamento para o prédio do Vice-Dale Water Dept). As demais já estavam sobre o prédio ou mantêm o selo de aproximado onde a fonte só dá o bairro/referência, com a referência exata na ficha. Caso concreto apontado em print: o armazém do Creepy Photos (Missing Persons) caía numa curva de rua vazia ao norte da Gellhorn Drive — movido para cima do hangar abandonado perto da garagem do Moses, ao sul da via (39,8/45,8 → 39,5/46,9, ~140 m). Regra da reauditá daqui em diante: pin cuja ficha cita prédio/construção e cujo ponto cai em rua, água, estacionamento ou terreno vazio no satélite está errado até prova contrária — move para o prédio da ficha/foto ou fica aproximado com justificativa.</li>
@@ -9239,7 +9419,10 @@ export function App() {
               ref={mapRef}
             >
               <GameMap
-                key={`${area}-${mapMode}`}
+                // Sem a região na chave: trocar de região no foco
+                // (Local 1↔2 cruzando recortes) mantém zoom e
+                // centralização em vez de remontar na visão da região.
+                key={mapMode}
                 area={area}
                 pins={mapMode === "tudo" ? tudoPins : secretPins}
                 selectedId={mapMode === "tudo" ? tudoSelectedId : selectedId}

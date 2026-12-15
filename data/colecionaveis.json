@@ -241,10 +241,10 @@
    "title": "Jason",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — Delights: no balcão do banheiro",
-   "x": 42.53,
-   "y": 52.42,
-   "exact": false,
-   "verified": true
+   "x": 42.83,
+   "y": 51.81,
+   "exact": true,
+   "note": "⚠️ O pin exato usa a coordenada dos arquivos do jogo registrada como \"Officer XXX\" dentro do Delights, a poucos metros da Harley — é o ponto publicado da carta do Jason no balcão do banheiro; o nome divergente é da base, não do lugar."
   },
   {
    "id": "carta-delights-dancers-10",
@@ -957,9 +957,9 @@
    "title": "Junior Taufua prata (#7)",
    "area": "kalaga",
    "where": "Kalaga/Lummox — Costa leste de East Lummox: Overkeel Boatyard & Marina; na lateral do quadro de cortiça da entrada",
-   "x": 102.4,
-   "y": 64.2,
-   "exact": false
+   "x": 96.91,
+   "y": 2.56,
+   "exact": true
   },
   {
    "id": "carta-vice-city-manatees-8",
@@ -1012,9 +1012,9 @@
    "title": "John Morgan rosa empoeirado (#12)",
    "area": "vice-city",
    "where": "Vice City — Casanova Island: mesma vila; fundos da garagem, junto ao outro canto do pôster no chão",
-   "x": 70.7,
-   "y": 26,
-   "exact": false
+   "x": 73.39,
+   "y": 26.44,
+   "exact": true
   },
   {
    "id": "carta-vice-city-manatees-13",
@@ -1045,9 +1045,9 @@
    "title": "Anthony Ross rosa empoeirado (#15)",
    "area": "vice-city",
    "where": "Vice City — Margem oeste de Vespucci Island: vila creme grande na Neptune Cir; na garagem rosa, sobre o balcão",
-   "x": 68.3,
-   "y": 26.5,
-   "exact": false
+   "x": 66.28,
+   "y": 28.94,
+   "exact": true
   },
   {
    "id": "carta-vice-city-manatees-16",
@@ -1243,9 +1243,9 @@
    "title": "Mario Rugama azul-marinho (#9)",
    "area": "ambrosia",
    "where": "Ambrosia — East Belville: vila branca no fim do beco Caravel Ct; na garagem, no balcão de canto",
-   "x": 118.6,
-   "y": 91.8,
-   "exact": false
+   "x": 166.52,
+   "y": 71.99,
+   "exact": true
   },
   {
    "id": "carta-liberty-city-swingers-10",
@@ -1529,9 +1529,9 @@
    "title": "Remy Herbert azul-marinho (#11)",
    "area": "grassrivers",
    "where": "Grassrivers — Noroeste de Capri: vila bege na Clovis Way, oeste do Volcano Coffee Co; no balcão da academia caseira da garagem",
-   "x": -11.1,
-   "y": 1.8,
-   "exact": false
+   "x": -13.12,
+   "y": -2.18,
+   "exact": true
   },
   {
    "id": "carta-liberty-city-penetrators-12",
@@ -1573,9 +1573,9 @@
    "title": "Rion Yapa laranja vivo (#15)",
    "area": "ambrosia",
    "where": "Ambrosia — Waning Sands: ponta sul da ilha leste; na borda de pedra sobre a água, junto a uma escada e um gazebo",
-   "x": 172.5,
-   "y": 40.5,
-   "exact": false
+   "x": 202.39,
+   "y": 75.84,
+   "exact": true
   },
   {
    "id": "carta-liberty-city-penetrators-16",
@@ -1804,9 +1804,9 @@
    "title": "Anthony Poke II azul-marinho (#12)",
    "area": "vice-city",
    "where": "Vice City — Sudoeste de Peacock Bay: vila com entrada em U fora da Emory Ave; no degrau de cima das escadas da porta da frente",
-   "x": 40.1,
-   "y": 90.5,
-   "exact": false
+   "x": 29.89,
+   "y": 94.05,
+   "exact": true
   },
   {
    "id": "carta-liberty-city-wrath-13",
@@ -1837,9 +1837,9 @@
    "title": "James Bowery azul-marinho (#15)",
    "area": "ambrosia",
    "where": "Ambrosia — Waning Sands: casa branca e cinza no lado sul da Mamey Cir; sobre a capa da banheira de hidromassagem do pátio dos fundos",
-   "x": 163.3,
-   "y": 30.6,
-   "exact": false
+   "x": 172.83,
+   "y": 73.45,
+   "exact": true
   },
   {
    "id": "carta-liberty-city-wrath-16",
@@ -2032,11 +2032,11 @@
    "type": "cartas",
    "group": "Los Santos Corkers",
    "title": "Terrence Jackson vermelho profundo (#8)",
-   "area": "ambrosia",
+   "area": "vice-city",
    "where": "Ambrosia — Leste de Belville: atrás de uma casa rosa; no chão junto à piscina, entre duas espreguiçadeiras",
-   "x": 120.2,
-   "y": 90.6,
-   "exact": false
+   "x": 45.98,
+   "y": 0.74,
+   "exact": true
   },
   {
    "id": "carta-los-santos-corkers-9",
@@ -2045,9 +2045,9 @@
    "title": "Terrence Jackson azul-marinho (#9)",
    "area": "grassrivers",
    "where": "Grassrivers — Estação Amloco Railway, norte de Grassrivers: ao lado de um banco e uma bolsa de academia vermelha junto aos trilhos",
-   "x": 49.9,
-   "y": 62.5,
-   "exact": false
+   "x": 42.61,
+   "y": 33.32,
+   "exact": true
   },
   {
    "id": "carta-los-santos-corkers-10",
@@ -2111,9 +2111,9 @@
    "title": "Samuel Buono azul-marinho (#15)",
    "area": "grassrivers",
    "where": "Grassrivers — Watson Bay: casa de madeira com faixa vermelha na Seabell Ave; no banco da varanda, ao lado de um gnomo de jardim",
-   "x": 32.6,
-   "y": 51,
-   "exact": false
+   "x": 41.14,
+   "y": 54.45,
+   "exact": true
   },
   {
    "id": "carta-los-santos-corkers-16",
@@ -2628,9 +2628,9 @@
    "title": "Maximus Goldbart vermelho (#14)",
    "area": "vice-city",
    "where": "Vice City — Salton: prédio Vice City Parking Department; na mesa junto à rua, bem fora da entrada do estacionamento",
-   "x": 25.6,
-   "y": 52.2,
-   "exact": false
+   "x": 30.3,
+   "y": 72.57,
+   "exact": true
   },
   {
    "id": "carta-los-santos-pounders-15",
@@ -3066,11 +3066,11 @@
    "type": "cartas",
    "group": "Vice City Club De Fútbol",
    "title": "Oskar Wolff rosa empoeirado (#6)",
-   "area": "grassrivers",
+   "area": "port-gellhorn",
    "where": "Grassrivers — North Capri: armazém à beira da água; no escritório um andar acima, no quadro de cortiça",
-   "x": -8.4,
-   "y": 2.4,
-   "exact": false
+   "x": 37.64,
+   "y": 99.19,
+   "exact": true
   },
   {
    "id": "carta-vice-city-club-de-futbol-7",
@@ -3101,9 +3101,9 @@
    "title": "Anne Florence rosa empoeirado (#9)",
    "area": "vice-city",
    "where": "Vice City — Eastern Downtown: Shoreline Market; sobre o quiosque de táxi aquático",
-   "x": 39.9,
-   "y": 39.1,
-   "exact": false
+   "x": 53.17,
+   "y": 51.67,
+   "exact": true
   },
   {
    "id": "carta-vice-city-club-de-futbol-10",
@@ -3134,9 +3134,9 @@
    "title": "Ellie Burke rosa empoeirado (#12)",
    "area": "ambrosia",
    "where": "Ambrosia — West Belville: casa amarela na Caledonia Blvd; nos degraus de descida do pátio dos fundos",
-   "x": 118.8,
-   "y": 91.6,
-   "exact": false
+   "x": 89.35,
+   "y": 94.51,
+   "exact": true
   },
   {
    "id": "carta-vice-city-club-de-futbol-13",
@@ -3233,9 +3233,9 @@
    "title": "Emma Croydon rosa empoeirado (#21)",
    "area": "vice-city",
    "where": "Vice City — Ocean Beach: nos fundos da Venus Fitness na Indigo St; sobre um banco",
-   "x": 95.8,
-   "y": 44.2,
-   "exact": false
+   "x": 86.7,
+   "y": 43.57,
+   "exact": true
   },
   {
    "id": "carta-vice-city-club-de-futbol-22",
@@ -3332,9 +3332,9 @@
    "title": "Badge rosa empoeirado (#30)",
    "area": "vice-city",
    "where": "Vice City — South Balsero: casa azul na NW 25th Pl com NW 26th St; no quarto, na mesinha ao lado da cama",
-   "x": 14.6,
-   "y": 37.1,
-   "exact": false
+   "x": 7.3,
+   "y": 42.15,
+   "exact": true
   },
   {
    "id": "carta-jack-of-hearts-dancers-1",
@@ -3354,9 +3354,9 @@
    "title": "Kelly vermelho profundo (#4)",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — North Port Gellhorn: trailer rosa e branco numa estrada de terra oeste da Gellhorn Ave; na gaveta de baixo da cômoda do quarto",
-   "x": 43.7,
-   "y": 44.1,
-   "exact": false
+   "x": 41.89,
+   "y": 39.14,
+   "exact": true
   },
   {
    "id": "carta-jack-of-hearts-dancers-3",
@@ -3475,9 +3475,9 @@
    "title": "Jemila vermelho profundo",
    "area": "vice-city",
    "where": "Vice City — Rockridge: Lisette's Food Store na NW 10th Ave; no corrimão da varanda logo sobre a placa da loja",
-   "x": 39.7,
-   "y": 40.1,
-   "exact": false
+   "x": 33.05,
+   "y": 31.05,
+   "exact": true
   },
   {
    "id": "carta-jack-of-hearts-dancers-14",
@@ -3574,9 +3574,9 @@
    "title": "Malena vermelho profundo (#13)",
    "area": "ambrosia",
    "where": "Ambrosia — West Belville: casa amarela com cavalos falsos no jardim da frente, Prosperity St com Grace Ave, oeste da casa do Andy; sob a mão de um manequim na bancada do quarto dos fundos",
-   "x": 117.2,
-   "y": 89.5,
-   "exact": false
+   "x": 107.89,
+   "y": 89.82,
+   "exact": true
   },
   {
    "id": "carta-jack-of-hearts-dancers-23",
@@ -3728,9 +3728,9 @@
    "title": "Zaria \"Ri Ri\" Luckett ouro",
    "area": "ambrosia",
    "where": "Ambrosia — Little Hardin Island: praia na ponta sul; na areia junto a uma cadeira de deck solitária perto de um jet ski",
-   "x": 193.9,
-   "y": -40.7,
-   "exact": false
+   "x": 181.54,
+   "y": -29.82,
+   "exact": true
   },
   {
    "id": "carta-nine1nine-dancers-1",
@@ -3770,11 +3770,11 @@
    "type": "cartas",
    "group": "Nine1Nine Dancers",
    "title": "Braelynn vermelho profundo",
-   "area": "ambrosia",
+   "area": "port-gellhorn",
    "where": "Ambrosia — North Kelly County, noroeste de Ambrosia: observatório abandonado (entre pelo telhado do carro enferrujado); na plataforma de madeira no topo",
-   "x": 51.7,
-   "y": 37.8,
-   "exact": false
+   "x": 79.7,
+   "y": 23.65,
+   "exact": true
   },
   {
    "id": "carta-nine1nine-dancers-5",
@@ -3805,9 +3805,9 @@
    "title": "Chrissie vermelho profundo",
    "area": "kalaga",
    "where": "Kalaga/Lummox — Moreau, norte do Mount Kalaga National Park: caverna grande da MacAlister Gold Mine; sobre o cobertor vermelho junto ao lago",
-   "x": 27.7,
-   "y": 56.2,
-   "exact": false
+   "x": 46.99,
+   "y": -2.08,
+   "exact": true
   },
   {
    "id": "carta-nine1nine-dancers-8",
@@ -3871,9 +3871,9 @@
    "title": "Georgia vermelho profundo",
    "area": "kalaga",
    "where": "Kalaga/Lummox — East Millport: trailer branco na Forest Mill Road; na varanda, sob a cadeira de praia junto à porta",
-   "x": 95.1,
-   "y": 49.7,
-   "exact": false
+   "x": 101.71,
+   "y": 58.29,
+   "exact": true
   },
   {
    "id": "carta-nine1nine-dancers-14",
@@ -3970,9 +3970,9 @@
    "title": "Lavinia vermelho profundo",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — North Draper Island: armazém de engenharia e manutenção da refinaria Xero Draper; na mesa do escritório, junto ao monitor",
-   "x": 43.2,
-   "y": 43.6,
-   "exact": false
+   "x": 21.4,
+   "y": 23.11,
+   "exact": true
   },
   {
    "id": "carta-nine1nine-dancers-23",
@@ -4146,9 +4146,9 @@
    "title": "Ratface marrom (#2)",
    "area": "grassrivers",
    "where": "Grassrivers — West Capri: vila amarela grande no fim do beco Coconut Cove Ct; no quintal dos fundos, sobre a cama do cachorro no topo da casinha",
-   "x": -11.6,
-   "y": 2.7,
-   "exact": false
+   "x": -21.06,
+   "y": -0.8,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-3",
@@ -4179,9 +4179,9 @@
    "title": "Diddler marrom (#5)",
    "area": "grassrivers",
    "where": "Grassrivers — Leste de Capri, rumo à Terrapin Rd: torre de vigia no meio do labirinto de milho; suba a escada; num canto do corrimão superior",
-   "x": -10.9,
-   "y": -0.6,
-   "exact": false
+   "x": 11.24,
+   "y": 5.56,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-6",
@@ -4212,9 +4212,9 @@
    "title": "iFred marrom (#8)",
    "area": "grassrivers",
    "where": "Grassrivers — North Watson Bay: casa branca na Kingston Rd com o Unidentified Animal Pen (ponto WAiNK); no jardim dos fundos, sobre a casinha em forma de castelo",
-   "x": 33.2,
-   "y": 50.3,
-   "exact": false
+   "x": 31.39,
+   "y": 48.17,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-9",
@@ -4366,9 +4366,9 @@
    "title": "Todd roxo (#22)",
    "area": "ambrosia",
    "where": "Ambrosia — Margem sul do Richard Barebone State Park: torre de observação; plataforma superior, no chão sob o banco",
-   "x": 54.7,
-   "y": 40.3,
-   "exact": false
+   "x": 167.33,
+   "y": -12.26,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-23",
@@ -4377,9 +4377,9 @@
    "title": "Todd marrom (#23)",
    "area": "ambrosia",
    "where": "Ambrosia — Waning Sands: vila branca grande na Fairview Dr; na varanda telada junto à piscina dos fundos, sob uma mesinha lateral",
-   "x": 180,
-   "y": 31.4,
-   "exact": false
+   "x": 155.63,
+   "y": 30.75,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-24",
@@ -4509,9 +4509,9 @@
    "title": "Silver Age Betrayal marrom (#35)",
    "area": "grassrivers",
    "where": "Grassrivers — North Bobcat Key, junto a Bobcat Bight: estacionamento pequeno à beira-mar fora da Loggerhead Rd; nos banheiros femininos",
-   "x": -2,
-   "y": 32.1,
-   "exact": false
+   "x": -6.67,
+   "y": 20.36,
+   "exact": true
   },
   {
    "id": "carta-the-legends-of-ratface-36",
@@ -4828,9 +4828,9 @@
    "title": "Right Wing vs Left Wing vermelho (#28)",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — South Port Gellhorn: feira abandonada junto à roda-gigante antiga (ponto WAiNK Gellhorn Fun Fair); num carrinho de bate-bate amarelo enferrujado, no assento ao lado de um gnomo",
-   "x": 45,
-   "y": 46,
-   "exact": false
+   "x": 39.57,
+   "y": 57.52,
+   "exact": true
   },
   {
    "id": "carta-right-wing-america-s-hero-29",
@@ -4850,10 +4850,9 @@
    "title": "Right Wing vs Left Wing azul (#30)",
    "area": "grassrivers",
    "where": "Grassrivers — Watson Bay: bar abandonado Beachie's; sobre um barril no pátio dos fundos (alternativa: jardim compartilhado de duas casas logo noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão)",
-   "x": 29.7,
-   "y": 54.5,
-   "exact": false,
-   "verified": true
+   "x": 29.88,
+   "y": 54.39,
+   "exact": true
   },
   {
    "id": "carta-right-wing-america-s-hero-31",
@@ -5349,9 +5348,9 @@
    "title": "Vice City Monster Sculpture",
    "area": "vice-city",
    "where": "Vice City — Junto a uma cadeira quebrada sob a ponte da Flamingo Pkwy, aos pés da estátua Neptune Rises, Washington Beach. ⚠️ Outro guia situa na ponte da Dominoe Street",
-   "x": 94.2,
-   "y": 14.1,
-   "exact": false
+   "x": 80.88,
+   "y": -0.95,
+   "exact": true
   },
   {
    "id": "tattoo-4",
@@ -5371,9 +5370,9 @@
    "title": "Glide or Die Hovercraft",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — Na margem entre duas cadeiras de praia no acidente do hovercraft, ilha mais ao sul das Sandbars",
-   "x": -15.2,
-   "y": 58.6,
-   "exact": false
+   "x": -8.3,
+   "y": 79.83,
+   "exact": true
   },
   {
    "id": "tattoo-6",
@@ -5391,11 +5390,11 @@
    "type": "tattoo",
    "group": "Revistas de tatuagem",
    "title": "Tee'd Off Dino",
-   "area": "ambrosia",
+   "area": "port-gellhorn",
    "where": "Kelly (Frogswater) — Mesa do meio no pátio dos fundos do minigolfe abandonado Dino Golf, sul de Frogswater",
-   "x": 43.4,
-   "y": 48.3,
-   "exact": false
+   "x": 78.36,
+   "y": 47.75,
+   "exact": true
   },
   {
    "id": "tattoo-8",
@@ -5426,9 +5425,9 @@
    "title": "Circles of Hell Skull",
    "area": "port-gellhorn",
    "where": "Port Gellhorn — Borda vermelha junto à porta lateral da casa \"Welcome to the Hellhole\" na Gellhorn Ave, norte de Port Gellhorn",
-   "x": 41.2,
-   "y": 44.6,
-   "exact": false
+   "x": 67.17,
+   "y": 46.98,
+   "exact": true
   },
   {
    "id": "tattoo-11",
@@ -5437,9 +5436,9 @@
    "title": "The Tower Tarot & The High Priestess Tarot",
    "area": "port-gellhorn",
    "where": "Kelly — Sobre um colchão no térreo do observatório abandonado fora da Moonstone Hwy, North Kelly County",
-   "x": 15.7,
-   "y": 42.8,
-   "exact": false
+   "x": 79.66,
+   "y": 23.63,
+   "exact": true
   },
   {
    "id": "tattoo-12",
@@ -5448,9 +5447,9 @@
    "title": "Graffiti Point",
    "area": "kalaga",
    "where": "Kalaga/Lummox — mesa de trabalho no topo da torre de vigia de incêndio no Mount Kalaga National Park ⚠️ (guias divergem na região: sul de Kelly ou Lummox)",
-   "x": 58.1,
-   "y": 48.1,
-   "exact": false
+   "x": 15.97,
+   "y": 50.74,
+   "exact": true
   },
   {
    "id": "tattoo-13",
@@ -5492,9 +5491,9 @@
    "title": "Beached Cargo",
    "area": "kalaga",
    "where": "Kalaga/Lummox — Num contêiner azul aberto na praia junto ao cargueiro naufragado, Featherstone Islands",
-   "x": 7,
-   "y": -30,
-   "exact": false
+   "x": 18.45,
+   "y": -17.97,
+   "exact": true
   },
   {
    "id": "tattoo-17",
@@ -5514,9 +5513,11 @@
    "title": "Orca: A Whole Different Animal",
    "area": "key-lento",
    "where": "Key Lento — Southwind: sobre uma mesa no Chicky's Tiki Bar. Cópia da história: casa do Jason (mesa da sala junto à janela leste), Cap. 1",
-   "x": 19.7,
-   "y": 73.1,
-   "exact": false
+   "x": 21.9,
+   "y": 73.27,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ As cópias desta revista nos arquivos do jogo ficam em outros lugares (casa do Jason e afins); a cópia permanente do Chicky's Tiki Bar não tem coordenada de arquivo — pin verificado sobre o bar, em Southwind."
   },
   {
    "id": "revista-2",
@@ -5525,9 +5526,11 @@
    "title": "Remote Strike",
    "area": "key-lento",
    "where": "Key Lento — Southwind: sobre uma mesa no deck inferior do prédio no píer nordeste do Chicky's Tiki Bar. ⚠️ Outro guia cita uma cópia na sala de trauma do Ajax Gym, Washington Beach, acessível como Lucia a partir do Cap. 4",
-   "x": 20.5,
-   "y": 72.3,
-   "exact": false
+   "x": 22.71,
+   "y": 72.63,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Sem coordenada dos arquivos do jogo para o deck do píer nordeste do Chicky's — pin verificado sobre o prédio do píer, em Southwind."
   },
   {
    "id": "revista-3",
@@ -5558,9 +5561,11 @@
    "title": "Off the Hook",
    "area": "key-lento",
    "where": "Key Lento — Key Lento: no expositor do 247. Cópia da história: galpão de ferramentas sob a casa do Jason, Cap. 1",
-   "x": 73.19,
-   "y": 60.55,
-   "exact": true
+   "x": 76.58,
+   "y": 49.04,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Os pontos desta revista nos arquivos do jogo são a casa do Jason e um ponto em Surfside Drive; o expositor do 247 da ficha não tem coordenada de arquivo — pin verificado sobre o 247 de Key Lento."
   },
   {
    "id": "revista-6",
@@ -6416,10 +6421,11 @@
    "title": "Flamingo #48 — Catalan Key",
    "area": "vice-city",
    "where": "Junto a um carrinho verde no lado norte da lagoa de flamingos do Oceanarium",
-   "x": 54.35,
-   "y": 93.71,
+   "x": 56.61,
+   "y": 82.51,
    "exact": false,
-   "verified": true
+   "verified": true,
+   "note": "⚠️ Os guias contam 125 flamingos; a base de coordenadas dos arquivos do jogo tem 123 pontos — este e o #49 dividem a lagoa do Oceanarium e só há um ponto publicado ali (o do #49). Pin verificado sobre a lagoa, sem coordenada própria."
   },
   {
    "id": "flamingo-49",
@@ -6481,22 +6487,22 @@
    "type": "flamingos",
    "group": "Vice-Dale County",
    "title": "Flamingo #54 — Oeste de Vice-Dale",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Canto do bloco de banheiros verde a oeste do 247",
-   "x": 47.2,
-   "y": 36.5,
-   "exact": false
+   "x": 32.96,
+   "y": 1.26,
+   "exact": true
   },
   {
    "id": "flamingo-55",
    "type": "flamingos",
    "group": "Vice-Dale County",
    "title": "Flamingo #55 — Oeste de Vice-Dale",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Canto nordeste do canteiro de obras, nordeste do Pay 'N' Spray",
-   "x": 57.3,
-   "y": 30,
-   "exact": false
+   "x": 54.65,
+   "y": 4.21,
+   "exact": true
   },
   {
    "id": "flamingo-56",
@@ -6769,9 +6775,11 @@
    "title": "Flamingo #80 — Port Gellhorn",
    "area": "port-gellhorn",
    "where": "Em frente à casa rosa a noroeste da Dirt Merchants",
-   "x": 32.04,
-   "y": 49.65,
-   "exact": true
+   "x": 35.62,
+   "y": 48.76,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Sem ponto próprio na base de coordenadas (123 pontos × 125 flamingos dos guias): pin verificado sobre a casa rosa a noroeste da Dirt Merchants, pela referência da ficha."
   },
   {
    "id": "flamingo-81",
@@ -6813,8 +6821,8 @@
    "title": "Flamingo #84 — Port Gellhorn",
    "area": "port-gellhorn",
    "where": "Na piscina em frente à casa cheia de balões, casas mais a oeste",
-   "x": 44.13,
-   "y": 38.38,
+   "x": 32.04,
+   "y": 49.65,
    "exact": true
   },
   {
@@ -6857,9 +6865,9 @@
    "title": "Flamingo #88 — Port Gellhorn",
    "area": "port-gellhorn",
    "where": "No telhado de uma casa amarela ao lado de um sofá, ao norte da Wasteland Off-Road",
-   "x": 44.3,
-   "y": 47,
-   "exact": false
+   "x": 44.13,
+   "y": 38.38,
+   "exact": true
   },
   {
    "id": "flamingo-89",
@@ -6890,9 +6898,11 @@
    "title": "Flamingo #91 — Ambrosia",
    "area": "ambrosia",
    "where": "Canto da casa azul no lado norte da fazenda, a leste do Top Fun Drones",
-   "x": 89.11,
-   "y": -5.4,
-   "exact": true
+   "x": -116.28,
+   "y": 200.71,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Sem ponto próprio na base de coordenadas (123 pontos × 125 flamingos dos guias): pin verificado sobre a casa azul da referência da ficha."
   },
   {
    "id": "flamingo-92",
@@ -6923,9 +6933,9 @@
    "title": "Flamingo #94 — Ambrosia",
    "area": "ambrosia",
    "where": "Jardim em frente ao prédio em arco onde os motoqueiros Final Chapter ficam, ao sul do Biff's Gun Supply",
-   "x": 50.2,
-   "y": 39.1,
-   "exact": false
+   "x": 38.18,
+   "y": 42.7,
+   "exact": true
   },
   {
    "id": "flamingo-95",
@@ -7033,8 +7043,8 @@
    "title": "Flamingo #104 — Norte de Leonard",
    "area": "ambrosia",
    "where": "Ao lado de um barco virado na ilhotinha redonda no Lago Leonida",
-   "x": 38.18,
-   "y": 42.7,
+   "x": 89.11,
+   "y": -5.4,
    "exact": true
   },
   {
@@ -7044,9 +7054,11 @@
    "title": "Flamingo #105 — Richard Barebone State Park",
    "area": "vice-city",
    "where": "Numa pedra logo ao norte do naufrágio na margem leste",
-   "x": 42.1,
-   "y": 44.5,
-   "exact": false
+   "x": 33.71,
+   "y": 53.23,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Sem ponto próprio na base de coordenadas (123 pontos × 125 flamingos dos guias): pin verificado na pedra ao norte do naufrágio da margem leste, junto ao #106."
   },
   {
    "id": "flamingo-106",
@@ -7121,9 +7133,11 @@
    "title": "Flamingo #112 — Moreau",
    "area": "kalaga",
    "where": "Junto à fogueira do outro lado dos vagões de trem na área de sucata ao norte do rio, nordeste do 247 West Kalaga (o 111 está numa pedra perto)",
-   "x": 42.1,
-   "y": 60,
-   "exact": false
+   "x": 45.2,
+   "y": 8.81,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ Sem ponto próprio na base de coordenadas (123 pontos × 125 flamingos dos guias): pin verificado junto à fogueira da área de sucata, pela referência da ficha."
   },
   {
    "id": "flamingo-113",
@@ -7306,10 +7320,10 @@
    "type": "stunt-jumps",
    "group": "Mariana County",
    "title": "Saltrock Bridge East",
-   "area": "grassrivers",
+   "area": "key-lento",
    "where": "Ponta leste da Saltrock Bridge Desafio opcional: Encadear os dois.",
-   "x": 65.71,
-   "y": 79.29,
+   "x": 31.96,
+   "y": 87.51,
    "exact": true
   },
   {
@@ -7328,10 +7342,10 @@
    "type": "stunt-jumps",
    "group": "Mariana County",
    "title": "Key Lento Bridge East",
-   "area": "grassrivers",
+   "area": "key-lento",
    "where": "Ponta leste da mesma ponte quebrada Desafio opcional: Encadear os dois.",
-   "x": 76,
-   "y": 98.35,
+   "x": 55.75,
+   "y": 81.84,
    "exact": true
   },
   {
@@ -7341,9 +7355,9 @@
    "title": "Schlott Construction Key Lento",
    "area": "grassrivers",
    "where": "Rampa de caçamba no prédio inacabado no centro de Key Lento, sobre o centro comunitário até o telhado da delegacia Desafio opcional: Backflip.",
-   "x": 78.1,
-   "y": 97.5,
-   "exact": false
+   "x": 76,
+   "y": 98.35,
+   "exact": true
   },
   {
    "id": "stunt-8",
@@ -7361,10 +7375,10 @@
    "type": "stunt-jumps",
    "group": "Mariana County",
    "title": "Southpoint Airfield",
-   "area": "port-gellhorn",
+   "area": "key-lento",
    "where": "Monte de terra na ponta sul do aeródromo, para fora sobre a água Desafio opcional: 65+ mph no seu próprio carro.",
-   "x": 82.4,
-   "y": 30.67,
+   "x": 66.68,
+   "y": 35.57,
    "exact": true
   },
   {
@@ -7374,8 +7388,8 @@
    "title": "Longneck Trail",
    "area": "grassrivers",
    "where": "Ponte quebrada no rio que alimenta Cottonmouth Lake Desafio opcional: Quadriciclo.",
-   "x": 42,
-   "y": 34.94,
+   "x": 65.71,
+   "y": 79.29,
    "exact": true
   },
   {
@@ -7385,9 +7399,9 @@
    "title": "US Route 82 Construction",
    "area": "grassrivers",
    "where": "Canteiro no fim de uma trilha de terra saindo da US-82, onde North Mariana encontra Grassrivers Desafio opcional: Pular sobre a ponte.",
-   "x": 50.8,
-   "y": 64.3,
-   "exact": false
+   "x": 42,
+   "y": 34.94,
+   "exact": true
   },
   {
    "id": "stunt-12",
@@ -7396,8 +7410,8 @@
    "title": "Goliath Global Quarry Railroad",
    "area": "grassrivers",
    "where": "Morrinho ao lado dos trilhos no sul da pedreira Desafio opcional: Bravado Bison roubado.",
-   "x": 92.08,
-   "y": 45.73,
+   "x": 48.53,
+   "y": 30.08,
    "exact": true
   },
   {
@@ -7407,8 +7421,8 @@
    "title": "Goliath Global Quarry Storage",
    "area": "grassrivers",
    "where": "Pilha grande de pedras no meio da pedreira Desafio opcional: Backflip com o parceiro.",
-   "x": 74.86,
-   "y": 75.65,
+   "x": 49.61,
+   "y": 21.38,
    "exact": true
   },
   {
@@ -7418,8 +7432,8 @@
    "title": "Goliath Global Quarry Heap",
    "area": "grassrivers",
    "where": "Chapas de metal numa trilha à beira do penhasco no centro da pedreira Desafio opcional: 80+ pés.",
-   "x": 48.53,
-   "y": 30.08,
+   "x": 44.29,
+   "y": 22.73,
    "exact": true
   },
   {
@@ -7429,9 +7443,9 @@
    "title": "Goliath Global Quarry Lakeside",
    "area": "grassrivers",
    "where": "Pilha de areia contra um muro de tijolos no lado oeste da pedreira Desafio opcional: Bravado Bison roubado.",
-   "x": 38.4,
-   "y": 63.2,
-   "exact": false
+   "x": 35.08,
+   "y": 20.09,
+   "exact": true
   },
   {
    "id": "stunt-16",
@@ -7440,8 +7454,8 @@
    "title": "Goliath Global Quarry Conveyor",
    "area": "grassrivers",
    "where": "Monte em frente ao galpão principal da Goliath Global, sobre a esteira Desafio opcional: Pousar no telhado do galpão.",
-   "x": 87.45,
-   "y": 33.82,
+   "x": 45.86,
+   "y": 14.74,
    "exact": true
   },
   {
@@ -7451,9 +7465,9 @@
    "title": "Nehrling River",
    "area": "grassrivers",
    "where": "Borda da pedreira sobre um trecho estreito do rio Nehrling Desafio opcional: 150+ pés.",
-   "x": 38.7,
-   "y": 56.5,
-   "exact": false
+   "x": 29.37,
+   "y": 8.92,
+   "exact": true
   },
   {
    "id": "stunt-18",
@@ -7473,8 +7487,8 @@
    "title": "Hamlet Backyard",
    "area": "key-lento",
    "where": "Quintal de uma casa precária na Vine St, em frente à subestação LPL Desafio opcional: Pousar no estacionamento da LPL.",
-   "x": 73.72,
-   "y": 0.18,
+   "x": 64.73,
+   "y": 3.9,
    "exact": true
   },
   {
@@ -7484,8 +7498,8 @@
    "title": "Anderson Murphy Construction",
    "area": "key-lento",
    "where": "Margem do rio ao lado de um canteiro onde South Vice-Dale encontra Hamlet Desafio opcional: Passar sobre um barco.",
-   "x": 64.73,
-   "y": 3.9,
+   "x": 73.72,
+   "y": 0.18,
    "exact": true
   },
   {
@@ -7493,10 +7507,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "Apollo Aggregates Quarry",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Entre um prédio e uma lagoa na pedreira, sobre a Calderone Ave Desafio opcional: Backflip sobre a Calderone Ave.",
-   "x": 83.28,
-   "y": 26.05,
+   "x": 92.08,
+   "y": 45.73,
    "exact": true
   },
   {
@@ -7528,9 +7542,9 @@
    "title": "Skorpen Brothers Recycling",
    "area": "vice-city",
    "where": "Monte à beira da estrada entre a SW 3rd Ave e a estação de tratamento, sobre o rio Desafio opcional: Passar sobre um barco.",
-   "x": 62.9,
-   "y": 40.9,
-   "exact": false
+   "x": 16.48,
+   "y": 87.68,
+   "exact": true
   },
   {
    "id": "stunt-25",
@@ -7539,8 +7553,8 @@
    "title": "Cargo Road Construction",
    "area": "vice-city",
    "where": "Canteiro sobre um riacho ao lado da Cargo Rd, sudeste do VCIA Desafio opcional: Conversível com capota abaixada.",
-   "x": 56.57,
-   "y": 60.76,
+   "x": 24.32,
+   "y": 81.27,
    "exact": true
   },
   {
@@ -7548,10 +7562,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "Go Postal",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Rampa xadrez ao lado de uma pista no galpão de cargas Go Postal, sudoeste do VCIA Desafio opcional: 100+ mph.",
-   "x": 85.62,
-   "y": 22.59,
+   "x": 65.92,
+   "y": 20.36,
    "exact": true
   },
   {
@@ -7559,10 +7573,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "West Vice-Dale County Broken Bridge",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Ponte de rio fechada e quebrada na divisa West Vice-Dale/South Kelly Desafio opcional: Veículo roubado.",
-   "x": 36.13,
-   "y": 56.25,
+   "x": 29.37,
+   "y": 2.44,
    "exact": true
   },
   {
@@ -7581,10 +7595,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "Interstate 404",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Monte de cascalho logo a nordeste do aeroporto Desafio opcional: Backflip sobre a I-404.",
-   "x": 47.93,
-   "y": 26.33,
+   "x": 59.57,
+   "y": 0.56,
    "exact": true
   },
   {
@@ -7592,10 +7606,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "West Vice-Dale County Landfill",
-   "area": "vice-city",
+   "area": "grassrivers",
    "where": "Monte grande no meio do aterro, sobre a cerca até a Cargo Rd Desafio opcional: Pular sobre a Cargo Rd.",
-   "x": 53.95,
-   "y": 54.7,
+   "x": 55.76,
+   "y": 4.38,
    "exact": true
   },
   {
@@ -7603,10 +7617,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "VCIA North Central Gate",
-   "area": "key-lento",
+   "area": "vice-city",
    "where": "Rampa vermelha e branca junto à pista norte, perto do hangar VCAR Desafio opcional: 4 estrelas.",
-   "x": 31.96,
-   "y": 87.51,
+   "x": 4.39,
+   "y": 51.63,
    "exact": true
   },
   {
@@ -7614,11 +7628,11 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "VCIA Gator Parking",
-   "area": "key-lento",
+   "area": "vice-city",
    "where": "Do telhado da garagem Gator, cruzando um vão até o telhado da garagem Manatee Desafio opcional: 40+ mph num táxi amarelo.",
-   "x": 63.9,
-   "y": 75.7,
-   "exact": false
+   "x": 16.44,
+   "y": 65.51,
+   "exact": true
   },
   {
    "id": "stunt-33",
@@ -7627,8 +7641,8 @@
    "title": "VCIA Concourse",
    "area": "vice-city",
    "where": "Monte de terra atrás de cones no nível superior da VCIA Circular Desafio opcional: Táxi amarelo.",
-   "x": 13.74,
-   "y": 9.71,
+   "x": 21.14,
+   "y": 68.38,
    "exact": true
   },
   {
@@ -7638,8 +7652,8 @@
    "title": "Banner Hotel & Spa Parking",
    "area": "vice-city",
    "where": "Rampa de tábuas no telhado da garagem do hotel até a Bayside Dr Desafio opcional: Seu próprio carro.",
-   "x": 46.63,
-   "y": 11.44,
+   "x": 25.85,
+   "y": 64.62,
    "exact": true
   },
   {
@@ -7649,8 +7663,8 @@
    "title": "DTH Depot Parking",
    "area": "vice-city",
    "where": "Do estacionamento no telhado do galpão DTH até o telhado do galpão Sahara Desafio opcional: 4 estrelas.",
-   "x": 57.99,
-   "y": 7.62,
+   "x": 22.79,
+   "y": 74.54,
    "exact": true
   },
   {
@@ -7660,8 +7674,8 @@
    "title": "VCIA Storage Facility",
    "area": "vice-city",
    "where": "Borda de um canteiro ao lado do depósito, sobre a El Joven Blvd Desafio opcional: Qualquer van.",
-   "x": 48.47,
-   "y": 61.05,
+   "x": 26.65,
+   "y": 75.04,
    "exact": true
   },
   {
@@ -7671,8 +7685,8 @@
    "title": "Vice City Parking Department Salton",
    "area": "vice-city",
    "where": "Rampa de tábuas num telhado de garagem em Salton Desafio opcional: Pousar na Interstate 35.",
-   "x": 25.85,
-   "y": 64.62,
+   "x": 30.24,
+   "y": 71.31,
    "exact": true
   },
   {
@@ -7682,8 +7696,8 @@
    "title": "Vice City Parking Department Tequesta",
    "area": "vice-city",
    "where": "Último andar em frente à torre LomBank até a SW 7th St Desafio opcional: Sobre um trem do metrô.",
-   "x": 41.3,
-   "y": 36.35,
+   "x": 37.36,
+   "y": 80.17,
    "exact": true
   },
   {
@@ -7715,8 +7729,8 @@
    "title": "SW 4th Avenue Construction",
    "area": "vice-city",
    "where": "Monte de terra no fim da SW 4th Ave, sobre o rio sob a ponte ferroviária Desafio opcional: Pousar no estacionamento da LPL.",
-   "x": 30.24,
-   "y": 71.31,
+   "x": 38.44,
+   "y": 65,
    "exact": true
   },
   {
@@ -7726,8 +7740,8 @@
    "title": "Vice City Parking Department Downtown",
    "area": "vice-city",
    "where": "Quinto nível da garagem sob a ponte da I-97, sul de Downtown Desafio opcional: Seu próprio carro.",
-   "x": 36.76,
-   "y": 56.27,
+   "x": 38.38,
+   "y": 60.59,
    "exact": true
   },
   {
@@ -7735,10 +7749,10 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "Valdemar on the River Parking North",
-   "area": "key-lento",
+   "area": "vice-city",
    "where": "Borda norte do último andar da garagem Valdemar Desafio opcional: Pousar na West Royale St.",
-   "x": 55.75,
-   "y": 81.84,
+   "x": 36.13,
+   "y": 56.25,
    "exact": true
   },
   {
@@ -7748,8 +7762,8 @@
    "title": "Valdemar on the River Parking South",
    "area": "vice-city",
    "where": "Borda leste do último andar da garagem Valdemar até a West Royale St, Little Cuba Desafio opcional: Seu próprio carro.",
-   "x": 38.38,
-   "y": 60.59,
+   "x": 36.76,
+   "y": 56.27,
    "exact": true
   },
   {
@@ -7759,8 +7773,8 @@
    "title": "Downtown MVP Park",
    "area": "vice-city",
    "where": "Vão na parede do último andar no fim da SE 2nd St Desafio opcional: Parceiro, seu próprio carro.",
-   "x": 21.14,
-   "y": 68.38,
+   "x": 48.47,
+   "y": 61.05,
    "exact": true
   },
   {
@@ -7770,8 +7784,8 @@
    "title": "Shoreline Park Amphitheater",
    "area": "vice-city",
    "where": "Monte atrás do estacionamento do anfiteatro, através de um outdoor Black Hole até a Catalan Way Desafio opcional: Declasse Burrito.",
-   "x": 4.39,
-   "y": 51.63,
+   "x": 53.95,
+   "y": 54.7,
    "exact": true
   },
   {
@@ -7781,8 +7795,8 @@
    "title": "Mariner's Highway",
    "area": "vice-city",
    "where": "Ponte inferior inacabada sob a Mariner's Highway entre Downtown e Port Vice City Desafio opcional: Pousar na rodovia.",
-   "x": 85.16,
-   "y": 56.56,
+   "x": 56.57,
+   "y": 60.76,
    "exact": true
   },
   {
@@ -7814,8 +7828,8 @@
    "title": "Ocean Beach Marina",
    "area": "vice-city",
    "where": "Inclinação sobre a água entre o parque de Ocean Beach e a marina Desafio opcional: Com o parceiro.",
-   "x": 88.1,
-   "y": 44.92,
+   "x": 85.16,
+   "y": 56.56,
    "exact": true
   },
   {
@@ -7823,11 +7837,11 @@
    "type": "stunt-jumps",
    "group": "Vice-Dale County",
    "title": "Harrison Harbor Parking",
-   "area": "key-lento",
+   "area": "vice-city",
    "where": "Monte de terra no último andar da garagem Harrison Harbor Desafio opcional: Viatura com sirene ligada.",
-   "x": 63.3,
-   "y": 74.9,
-   "exact": false
+   "x": 83.13,
+   "y": 44.92,
+   "exact": true
   },
   {
    "id": "stunt-52",
@@ -7836,8 +7850,8 @@
    "title": "Vice Beach Police Headquarters",
    "area": "vice-city",
    "where": "Último andar da garagem da sede policial até a Harborside Ave Desafio opcional: Viatura com sirene ligada.",
-   "x": 89.74,
-   "y": 29.2,
+   "x": 83.76,
+   "y": 44.16,
    "exact": true
   },
   {
@@ -7847,8 +7861,8 @@
    "title": "Cruda Y Asi",
    "area": "vice-city",
    "where": "Estacionamento sobre o restaurante na Spirea Ln, descendo até a Huevo St Desafio opcional: Grotti Cheetah com Vice City FM ligada.",
-   "x": 90.41,
-   "y": 37.97,
+   "x": 84.36,
+   "y": 41.73,
    "exact": true
   },
   {
@@ -7858,8 +7872,8 @@
    "title": "Sixth & Harper Parking",
    "area": "vice-city",
    "where": "Último andar do Sixth & Harper, cruzando a Indigo St até o telhado do Ocean Beach Plus Desafio opcional: Encadear com Ocean Beach Plus.",
-   "x": 83.76,
-   "y": 44.16,
+   "x": 86.78,
+   "y": 44.03,
    "exact": true
   },
   {
@@ -7869,7 +7883,7 @@
    "title": "Ocean Beach Plus Parking",
    "area": "vice-city",
    "where": "Através do painel de vidro no último andar, descendo até a Thompson Ave Desafio opcional: Encadear com Sixth & Harper.",
-   "x": 83.13,
+   "x": 88.1,
    "y": 44.92,
    "exact": true
   },
@@ -7880,8 +7894,8 @@
    "title": "Ocean Beach MVP Park South",
    "area": "vice-city",
    "where": "Telhado de garagem ao lado do Bohemia Hotel até a Atlantic Ave Desafio opcional: Front flip.",
-   "x": 84.36,
-   "y": 41.73,
+   "x": 91.23,
+   "y": 43.4,
    "exact": true
   },
   {
@@ -7891,8 +7905,8 @@
    "title": "Vice City Parking Department Ocean Beach",
    "area": "vice-city",
    "where": "Telhado de garagem sobre uma fileira de lojas, cruzando a Grape St até um beco Desafio opcional: Carro roubado.",
-   "x": 86.78,
-   "y": 44.03,
+   "x": 90.41,
+   "y": 37.97,
    "exact": true
   },
   {
@@ -7902,8 +7916,8 @@
    "title": "Vice Beach Park In",
    "area": "vice-city",
    "where": "Canto do último andar da garagem City Picnic Market na Thompson Ave com D St Desafio opcional: Carro roubado.",
-   "x": 84.25,
-   "y": 27.85,
+   "x": 89.74,
+   "y": 29.2,
    "exact": true
   },
   {
@@ -7913,8 +7927,8 @@
    "title": "7777 Ocean Beach Parking",
    "area": "vice-city",
    "where": "Rampa de tábuas perto do topo da garagem Urban Edge Tower, até o telhado do Nolan Center Desafio opcional: Encadear com Nolan Center, Honey FM ligada.",
-   "x": 91.23,
-   "y": 43.4,
+   "x": 83.28,
+   "y": 26.05,
    "exact": true
   },
   {
@@ -7924,9 +7938,9 @@
    "title": "Nolan Center Parking",
    "area": "vice-city",
    "where": "Rampa de tábuas no último andar do Nolan Center até a Cabega St Desafio opcional: Encadear com 7777 Ocean Beach, Honey FM ligada.",
-   "x": 96.6,
-   "y": 44.2,
-   "exact": false
+   "x": 84.25,
+   "y": 27.85,
+   "exact": true
   },
   {
    "id": "stunt-61",
@@ -7935,9 +7949,9 @@
    "title": "Ocean Beach MVP Park North",
    "area": "vice-city",
    "where": "Borda do telhado da garagem Glasshouse até a Oleander Blvd Desafio opcional: Carro roubado.",
-   "x": 95.1,
-   "y": 44,
-   "exact": false
+   "x": 85.62,
+   "y": 22.59,
+   "exact": true
   },
   {
    "id": "stunt-62",
@@ -7968,8 +7982,8 @@
    "title": "Opulence Construction",
    "area": "vice-city",
    "where": "Pilha de areia atrás do Opulence Condominium inacabado, sobre um canal até a NE 19th St Ext Desafio opcional: Parceiro, seu próprio carro.",
-   "x": 14.38,
-   "y": 17.4,
+   "x": 57.99,
+   "y": 7.62,
    "exact": true
   },
   {
@@ -7979,8 +7993,8 @@
    "title": "Interstate 97 West",
    "area": "vice-city",
    "where": "Lateral da rampa I-97 para US-10 em La Perle Desafio opcional: Front flip.",
-   "x": 47.56,
-   "y": 18.04,
+   "x": 46.03,
+   "y": 10.4,
    "exact": true
   },
   {
@@ -7990,8 +8004,8 @@
    "title": "Interstate 97 East",
    "area": "vice-city",
    "where": "Meio da curva no mesmo trevo Desafio opcional: Pousar na I-97.",
-   "x": 38.44,
-   "y": 65,
+   "x": 46.63,
+   "y": 11.44,
    "exact": true
   },
   {
@@ -8001,9 +8015,9 @@
    "title": "Mastodon U.S.A",
    "area": "vice-city",
    "where": "Canto da fábrica de cimento junto à NE 14th St, através de um outdoor Black Holes até a I-97 Desafio opcional: Backflip através do outdoor.",
-   "x": 56.2,
-   "y": 40.6,
-   "exact": false
+   "x": 47.56,
+   "y": 18.04,
+   "exact": true
   },
   {
    "id": "stunt-68",
@@ -8012,8 +8026,8 @@
    "title": "Blackwell Sandrock",
    "area": "vice-city",
    "where": "Através do térreo de uma torre meio construída sobre a NE 3rd Ave em Bayside Desafio opcional: Com o parceiro.",
-   "x": 46.03,
-   "y": 10.4,
+   "x": 47.93,
+   "y": 26.33,
    "exact": true
   },
   {
@@ -8034,9 +8048,9 @@
    "title": "Vice-Dale Police Parking",
    "area": "vice-city",
    "where": "Telhado da garagem policial sobre a linha do trem até a NW 8th St em Crosstown Desafio opcional: Sobre um trem numa viatura.",
-   "x": 47.5,
-   "y": 35.5,
-   "exact": false
+   "x": 41.3,
+   "y": 36.35,
+   "exact": true
   },
   {
    "id": "stunt-71",
@@ -8045,8 +8059,8 @@
    "title": "Apollo Aggregates South",
    "area": "vice-city",
    "where": "Ao lado do cais de cargueiros sob a planta Apollo Aggregates, sobre a NW 15th St até a Westbrook Dr Desafio opcional: Seu próprio carro.",
-   "x": 18.29,
-   "y": 31.27,
+   "x": 20.52,
+   "y": 35.4,
    "exact": true
   },
   {
@@ -8056,8 +8070,8 @@
    "title": "Leone Street",
    "area": "vice-city",
    "where": "Da Leone St sobre o rio até a SR-120 no norte de Balsero Desafio opcional: Seu próprio carro.",
-   "x": 20.52,
-   "y": 35.4,
+   "x": 18.29,
+   "y": 31.27,
    "exact": true
   },
   {
@@ -8067,8 +8081,8 @@
    "title": "Lake Leonida Lock South",
    "area": "ambrosia",
    "where": "Prédio da eclusa com rampa, lado sul Desafio opcional: Encadear os dois jumps ao sul do lago.",
-   "x": 74.82,
-   "y": 40,
+   "x": 84.82,
+   "y": 44.2,
    "exact": true
   },
   {
@@ -8076,10 +8090,10 @@
    "type": "stunt-jumps",
    "group": "Leonard County",
    "title": "Waste Transfer Services Lake",
-   "area": "ambrosia",
+   "area": "vice-city",
    "where": "Monte no canto de uma estrada de serviço junto ao lago, sobre o rio Desafio opcional: Seu próprio carro.",
-   "x": 29.43,
-   "y": 80.27,
+   "x": 19.83,
+   "y": 4.28,
    "exact": true
   },
   {
@@ -8089,8 +8103,8 @@
    "title": "Waste Transfer Services Pond",
    "area": "vice-city",
    "where": "Morrinho junto a uma lagoa atrás de uma escavadeira, em frente à planta Desafio opcional: Encadear com o jump North.",
-   "x": 19.83,
-   "y": 4.28,
+   "x": 13.54,
+   "y": 5.25,
    "exact": true
   },
   {
@@ -8098,10 +8112,10 @@
    "type": "stunt-jumps",
    "group": "Leonard County",
    "title": "Waste Transfer Services North",
-   "area": "ambrosia",
+   "area": "vice-city",
    "where": "Monte enorme no lado norte do aterro Desafio opcional: Encadear com o jump Pond.",
-   "x": 34.98,
-   "y": 49.29,
+   "x": 13.74,
+   "y": 9.71,
    "exact": true
   },
   {
@@ -8109,10 +8123,10 @@
    "type": "stunt-jumps",
    "group": "Leonard County",
    "title": "Waste Transfer Services South",
-   "area": "ambrosia",
+   "area": "vice-city",
    "where": "Monte enorme no lado sul do aterro, junto a lixo em chamas Desafio opcional: 350+ pés.",
-   "x": 66.52,
-   "y": 10.58,
+   "x": 14.38,
+   "y": 17.4,
    "exact": true
   },
   {
@@ -8122,8 +8136,8 @@
    "title": "Lake Bonner Construction East",
    "area": "ambrosia",
    "where": "Monte sob a ponte da I-97, para fora sobre a água Desafio opcional: Pousar na I-97.",
-   "x": 14.05,
-   "y": 12.92,
+   "x": 177.53,
+   "y": 78.81,
    "exact": true
   },
   {
@@ -8133,8 +8147,8 @@
    "title": "Lake Bonner Construction West",
    "area": "ambrosia",
    "where": "Monte de terra num entroncamento em T atrás da Mamey Cir, Waning Sands Desafio opcional: Backflip.",
-   "x": 165.34,
-   "y": 31.86,
+   "x": 165.99,
+   "y": 69.69,
    "exact": true
   },
   {
@@ -8144,8 +8158,8 @@
    "title": "Thundergulf",
    "area": "ambrosia",
    "where": "Monte de terra ao lado do novo prédio Thundergulf, centro de Waning Sands Desafio opcional: Backflip sobre o Thundergulf.",
-   "x": 165.99,
-   "y": 69.69,
+   "x": 165.34,
+   "y": 31.86,
    "exact": true
   },
   {
@@ -8155,9 +8169,9 @@
    "title": "Lake Leonida Lock East",
    "area": "ambrosia",
    "where": "Prédio da eclusa com rampa, lado leste Desafio opcional: Interstate Yankee.",
-   "x": 38.6,
-   "y": 43.4,
-   "exact": false
+   "x": 116.03,
+   "y": 15.22,
+   "exact": true
   },
   {
    "id": "stunt-82",
@@ -8166,8 +8180,8 @@
    "title": "Richard Barebone Overpass South",
    "area": "ambrosia",
    "where": "Rampa de terra entre as pistas da I-97 na mesma obra de ponte Desafio opcional: 70+ mph num muscle car.",
-   "x": 26.4,
-   "y": 80.22,
+   "x": 155.91,
+   "y": -25.93,
    "exact": true
   },
   {
@@ -8177,8 +8191,8 @@
    "title": "Richard Barebone Overpass North",
    "area": "ambrosia",
    "where": "Pilha de terra na ponte inacabada da I-97 no Richard Barebone State Park, contramão Desafio opcional: 70+ mph e um backflip.",
-   "x": 69.51,
-   "y": -11.95,
+   "x": 153.68,
+   "y": -34.34,
    "exact": true
   },
   {
@@ -8186,10 +8200,10 @@
    "type": "stunt-jumps",
    "group": "Leonard County",
    "title": "The Free State of Henry Perculay",
-   "area": "vice-city",
+   "area": "kalaga",
    "where": "Borda de terra sobre a fazenda Henry Perculay Desafio opcional: encadear os dois saltos da National Park Trail.",
-   "x": 13.54,
-   "y": 5.25,
+   "x": 72.81,
+   "y": 72.57,
    "exact": true
   },
   {
@@ -8197,10 +8211,10 @@
    "type": "stunt-jumps",
    "group": "Leonard County",
    "title": "Kalaga River",
-   "area": "ambrosia",
+   "area": "kalaga",
    "where": "Monte ao lado da Tallaloko Lake Rd perto da I-297 Desafio opcional: Front flip.",
-   "x": 84.82,
-   "y": 44.2,
+   "x": 67.51,
+   "y": 80.25,
    "exact": true
   },
   {
@@ -8209,9 +8223,9 @@
    "group": "Kelly County",
    "title": "The Hog House",
    "area": "port-gellhorn",
-   "where": "⚠️ Este salto é nomeado nas listas, mas nenhum guia publicou a descrição do local — o pin marca só a área aproximada.",
-   "x": 49.21,
-   "y": 46.38,
+   "where": "Rampa junto ao The Hog House, em West Vice-Dale.",
+   "x": 60.43,
+   "y": 90.81,
    "exact": true
   },
   {
@@ -8221,8 +8235,8 @@
    "title": "Gellhorn Pylons",
    "area": "port-gellhorn",
    "where": "Trilha de terra entre dois postes de energia, ao norte de Port Gellhorn Desafio opcional: Qualquer picape.",
-   "x": 40.43,
-   "y": 44.9,
+   "x": 47.02,
+   "y": 89.52,
    "exact": true
   },
   {
@@ -8243,8 +8257,8 @@
    "title": "Gellhorn Hilltop",
    "area": "port-gellhorn",
    "where": "Fim de uma trilha de quadriciclo sobre um fosso de lixo a leste da cidade Desafio opcional: Mer-Can Outlaw.",
-   "x": 64.94,
-   "y": 31.79,
+   "x": 49.83,
+   "y": 60.79,
    "exact": true
   },
   {
@@ -8265,9 +8279,9 @@
    "title": "Abandoned Radio Station",
    "area": "port-gellhorn",
    "where": "Monte junto à antiga estação de rádio e uma árvore morta, descendo até Wild Hog Airfield Desafio opcional: Front flip.",
-   "x": 24.8,
-   "y": 57.1,
-   "exact": false
+   "x": 22.58,
+   "y": 57.25,
+   "exact": true
   },
   {
    "id": "stunt-92",
@@ -8276,8 +8290,8 @@
    "title": "Axiom House",
    "area": "port-gellhorn",
    "where": "Rampa à beira da estrada para dentro do estacionamento da Axiom House, Draper Island Desafio opcional: Mer-Can Blast.",
-   "x": 24.72,
-   "y": 28.19,
+   "x": 17.36,
+   "y": 27.57,
    "exact": true
   },
   {
@@ -8287,8 +8301,8 @@
    "title": "Draper Island",
    "area": "port-gellhorn",
    "where": "Rampa de caçamba no fim de um estacionamento entre as pistas da SR-45 Desafio opcional: Pousar na Interstate 45.",
-   "x": 17.36,
-   "y": 27.57,
+   "x": 24.72,
+   "y": 28.19,
    "exact": true
   },
   {
@@ -8298,8 +8312,8 @@
    "title": "Gellhorn Drive-In Theatre",
    "area": "port-gellhorn",
    "where": "Lateral da lanchonete do drive-in abandonado Desafio opcional: Quadriciclo.",
-   "x": 60.47,
-   "y": 50.43,
+   "x": 40.43,
+   "y": 44.9,
    "exact": true
   },
   {
@@ -8309,8 +8323,8 @@
    "title": "Prairie Court",
    "area": "port-gellhorn",
    "where": "Subindo um telhado desabado no fim da Prairie Ct até os quintais Desafio opcional: 2 estrelas numa Maibatsu Sanchez.",
-   "x": 62.89,
-   "y": 52.83,
+   "x": 40.21,
+   "y": 48.84,
    "exact": true
   },
   {
@@ -8320,8 +8334,8 @@
    "title": "Port Gellhorn Center of Praise & Purpose",
    "area": "port-gellhorn",
    "where": "Monte junto à US-183, sobre a igreja até a I-404 Desafio opcional: Backflip sobre a igreja.",
-   "x": 40.21,
-   "y": 48.84,
+   "x": 45.64,
+   "y": 45.03,
    "exact": true
   },
   {
@@ -8331,9 +8345,9 @@
    "title": "Gellhorn Roadworks West",
    "area": "port-gellhorn",
    "where": "Monte nas obras da estrada nova ao norte da US-183, de volta à US-183 Desafio opcional: 2 estrelas numa Maibatsu Sanchez.",
-   "x": 35.3,
-   "y": 34.3,
-   "exact": false
+   "x": 49.21,
+   "y": 46.38,
+   "exact": true
   },
   {
    "id": "stunt-98",
@@ -8342,8 +8356,8 @@
    "title": "Gellhorn Roadworks East",
    "area": "port-gellhorn",
    "where": "Monte nas obras da US-183, leste de Port Gellhorn Desafio opcional: Double backflip numa Sanchez.",
-   "x": 45.64,
-   "y": 45.03,
+   "x": 60.47,
+   "y": 50.43,
    "exact": true
   },
   {
@@ -8353,9 +8367,9 @@
    "title": "Starlet Motel Construction",
    "area": "port-gellhorn",
    "where": "Pilha de pedras no canteiro em frente ao Starlet Motel Desafio opcional: 2 estrelas numa Maibatsu Sanchez.",
-   "x": 22,
-   "y": 55.5,
-   "exact": false
+   "x": 62.89,
+   "y": 52.83,
+   "exact": true
   },
   {
    "id": "stunt-100",
@@ -8375,8 +8389,8 @@
    "title": "County Route 62 Roadworks",
    "area": "port-gellhorn",
    "where": "Monte sobre o rio ao lado da CR 62, norte de Emerald Springs Desafio opcional: 75+ mph numa picape.",
-   "x": 61.81,
-   "y": 32.75,
+   "x": 95.32,
+   "y": 58.46,
    "exact": true
   },
   {
@@ -8386,9 +8400,9 @@
    "title": "Kelly River",
    "area": "port-gellhorn",
    "where": "Fim da Magnolia Rd, através de um campo de flores sobre o rio Desafio opcional: 80+ mph no seu próprio carro.",
-   "x": 39.2,
-   "y": 40.2,
-   "exact": false
+   "x": 96.74,
+   "y": 58.48,
+   "exact": true
   },
   {
    "id": "stunt-103",
@@ -8397,8 +8411,8 @@
    "title": "South Ambrosia Broken Bridge",
    "area": "ambrosia",
    "where": "Ponte quebrada da US-35 entre Ambrosia e Emerald Springs Desafio opcional: 3 estrelas num muscle car.",
-   "x": 116.03,
-   "y": 15.22,
+   "x": 44.74,
+   "y": 89.65,
    "exact": true
   },
   {
@@ -8408,8 +8422,8 @@
    "title": "South Ambrosia Water Treatment",
    "area": "ambrosia",
    "where": "Monte junto a uma estrada de fazenda rumo à Aggro Feed & Farm Supply, oeste de Ambrosia Desafio opcional: Pousar no telhado da loja.",
-   "x": 44.74,
-   "y": 89.65,
+   "x": 34.98,
+   "y": 49.29,
    "exact": true
   },
   {
@@ -8419,9 +8433,9 @@
    "title": "Saputka River",
    "area": "port-gellhorn",
    "where": "Monte no fundo de um campo sobre a SR-32, Frogswater Desafio opcional: 50+ mph com 3 estrelas.",
-   "x": 30.6,
-   "y": 42.7,
-   "exact": false
+   "x": 70.11,
+   "y": 38.75,
+   "exact": true
   },
   {
    "id": "stunt-106",
@@ -8430,9 +8444,9 @@
    "title": "Manifest Canyon Trail East",
    "area": "port-gellhorn",
    "where": "Monte ao lado da trilha do cânion perto da US-70, sobre uma estrada de terra Desafio opcional: Encadear os dois jumps da trilha.",
-   "x": 21.2,
-   "y": 59.3,
-   "exact": false
+   "x": 64.94,
+   "y": 31.79,
+   "exact": true
   },
   {
    "id": "stunt-107",
@@ -8441,9 +8455,9 @@
    "title": "Manifest Canyon Trail West",
    "area": "port-gellhorn",
    "where": "Monte junto à curva da US-70, sobre a estrada Desafio opcional: Encadear os dois.",
-   "x": 30.8,
-   "y": 43,
-   "exact": false
+   "x": 61.81,
+   "y": 32.75,
+   "exact": true
   },
   {
    "id": "stunt-108",
@@ -8452,9 +8466,9 @@
    "title": "North Kelly County Railroad",
    "area": "port-gellhorn",
    "where": "Acostamento de estrada de terra subindo até os trilhos do trem Desafio opcional: Front flip sobre um trem.",
-   "x": 34.4,
-   "y": 39.4,
-   "exact": false
+   "x": 76.09,
+   "y": 32.68,
+   "exact": true
   },
   {
    "id": "stunt-109",
@@ -8463,8 +8477,8 @@
    "title": "North Kelly County Ledge",
    "area": "port-gellhorn",
    "where": "Fim de uma estrada de terra sobre uma ravina cheia de lixo Desafio opcional: Qualquer picape.",
-   "x": 70.11,
-   "y": 38.75,
+   "x": 82.4,
+   "y": 30.67,
    "exact": true
   },
   {
@@ -8474,9 +8488,9 @@
    "title": "Mud Club Pond",
    "area": "port-gellhorn",
    "where": "Sobre uma lagoa entre duas trilhas no Thrillbilly Mud Club Desafio opcional: Vapid Marshall.",
-   "x": 29.7,
-   "y": 35.1,
-   "exact": false
+   "x": 89.57,
+   "y": 34.32,
+   "exact": true
   },
   {
    "id": "stunt-111",
@@ -8485,8 +8499,8 @@
    "title": "Manifest Canyon",
    "area": "port-gellhorn",
    "where": "Trilha sobre um mirante, sobre a Moonstone Hwy Desafio opcional: Front flip.",
-   "x": 49.83,
-   "y": 60.79,
+   "x": 63.13,
+   "y": 26.4,
    "exact": true
   },
   {
@@ -8496,8 +8510,8 @@
    "title": "Lake Leonida Lock Northwest",
    "area": "port-gellhorn",
    "where": "Monte de terra no canal junto a um embarque de barcos, lado noroeste Desafio opcional: Pousar na Interstate 27.",
-   "x": 22.58,
-   "y": 57.25,
+   "x": 115.42,
+   "y": 25.4,
    "exact": true
   },
   {
@@ -8505,22 +8519,22 @@
    "type": "stunt-jumps",
    "group": "Kelly County",
    "title": "Lake Leonida Lock West",
-   "area": "port-gellhorn",
+   "area": "ambrosia",
    "where": "Prédio da eclusa com rampa no canal, lado oeste do lago Desafio opcional: JoBuilt Rubble.",
-   "x": 25.4,
-   "y": 58.6,
-   "exact": false
+   "x": 66.52,
+   "y": 10.58,
+   "exact": true
   },
   {
    "id": "stunt-114",
    "type": "stunt-jumps",
    "group": "Kelly County",
    "title": "Lake Leonida Lock Southwest",
-   "area": "port-gellhorn",
+   "area": "ambrosia",
    "where": "Prédio da eclusa com rampa, lado sudoeste Desafio opcional: Encadear os dois jumps ao sul do lago.",
-   "x": 36.2,
-   "y": 36.8,
-   "exact": false
+   "x": 74.82,
+   "y": 40,
+   "exact": true
   },
   {
    "id": "stunt-115",
@@ -8529,8 +8543,8 @@
    "title": "Mount Kalaga Lookout Point",
    "area": "kalaga",
    "where": "Pedra inclinada num mirante cênico saindo de uma trilha florestal, lado leste do parque Desafio opcional: Encadear os dois jumps da National Park Trail.",
-   "x": 55.98,
-   "y": 10.46,
+   "x": 70.79,
+   "y": 69.1,
    "exact": true
   },
   {
@@ -8540,8 +8554,8 @@
    "title": "Kalaga Roadside",
    "area": "kalaga",
    "where": "Fim de uma estrada de terra ao norte da Forest Mill Rd, oeste de Millport Desafio opcional: Passar sobre um motorhome.",
-   "x": 102.97,
-   "y": 37.67,
+   "x": 82.16,
+   "y": 60.63,
    "exact": true
   },
   {
@@ -8551,8 +8565,8 @@
    "title": "Millport Harbor",
    "area": "kalaga",
    "where": "Pilha de lixo num contêiner verde junto à Rushwood Logging, sobre a água Desafio opcional: 75+ mph.",
-   "x": 82.16,
-   "y": 60.63,
+   "x": 102.97,
+   "y": 37.67,
    "exact": true
   },
   {
@@ -8562,8 +8576,8 @@
    "title": "Mount Kalaga Visitor Center",
    "area": "kalaga",
    "where": "Encosta saindo da Forest Mill Rd, sobre todo o centro de visitantes Desafio opcional: Front flip sobre ele.",
-   "x": 67.51,
-   "y": 80.25,
+   "x": 57.43,
+   "y": 36.68,
    "exact": true
   },
   {
@@ -8573,8 +8587,8 @@
    "title": "West Kalaga Logging",
    "area": "kalaga",
    "where": "Saindo da Forest Mill Rd sobre uma ravina e de volta à estrada Desafio opcional: Front flip.",
-   "x": 41.71,
-   "y": 41.02,
+   "x": 51.07,
+   "y": 36.63,
    "exact": true
   },
   {
@@ -8584,8 +8598,8 @@
    "title": "Kalaga Pond",
    "area": "kalaga",
    "where": "Monte de terra ao lado de um caminho descendo pelo parque nacional Desafio opcional: Qualquer picape.",
-   "x": 72.81,
-   "y": 72.57,
+   "x": 50.8,
+   "y": 31.99,
    "exact": true
   },
   {
@@ -8595,8 +8609,8 @@
    "title": "Kalaga Ramp",
    "area": "kalaga",
    "where": "Rampa de madeira numa trilha de terra no norte do parque Desafio opcional: Double backflip numa Sanchez.",
-   "x": 50.8,
-   "y": 31.99,
+   "x": 41.71,
+   "y": 41.02,
    "exact": true
   },
   {
@@ -8606,8 +8620,8 @@
    "title": "Kalaga Ridge",
    "area": "kalaga",
    "where": "Fim de um caminho perto de ruínas, sobre uma estrada de montanha, lado oeste do parque Desafio opcional: Com o parceiro.",
-   "x": 57.43,
-   "y": 36.68,
+   "x": 30.49,
+   "y": 60.5,
    "exact": true
   },
   {
@@ -8628,8 +8642,8 @@
    "title": "Dock Coal Company Freeway",
    "area": "kalaga",
    "where": "Topo de uma passarela desabada na Dock Coal Company, sul de Moreau Desafio opcional: Backflip.",
-   "x": 70.79,
-   "y": 69.1,
+   "x": 55.98,
+   "y": 10.46,
    "exact": true
   },
   {
@@ -8639,8 +8653,8 @@
    "title": "Moreau Coal Mound",
    "area": "port-gellhorn",
    "where": "Monte de carvão junto aos trilhos perto da US-628, leste de Moreau Desafio opcional: Backflip sobre os trilhos.",
-   "x": 76.09,
-   "y": 32.68,
+   "x": 103.4,
+   "y": -13.51,
    "exact": true
   },
   {
@@ -8650,8 +8664,8 @@
    "title": "US Route 628",
    "area": "kalaga",
    "where": "Pilha de terra na Rockledge Rd antes da US-628, lado de Moreau do parque Desafio opcional: Pousar nos trilhos do outro lado.",
-   "x": 51.07,
-   "y": 36.63,
+   "x": 60.98,
+   "y": -2.65,
    "exact": true
   },
   {
@@ -8659,10 +8673,10 @@
    "type": "stunt-jumps",
    "group": "Lummox County",
    "title": "Moreau Broken Bridge",
-   "area": "port-gellhorn",
+   "area": "kalaga",
    "where": "Fim da linha férrea sobre a ponte quebrada acima da US-628 Desafio opcional: Pousar nos trilhos do outro lado.",
-   "x": 63.13,
-   "y": 26.4,
+   "x": 62.27,
+   "y": 0.04,
    "exact": true
   },
   {
@@ -8672,8 +8686,8 @@
    "title": "North Moreau Broken Bridge",
    "area": "kalaga",
    "where": "Ponte de estrada costeira quebrada no norte de Moreau Desafio opcional: Parceiro, Back Country Radio ligada.",
-   "x": 30.49,
-   "y": 60.5,
+   "x": 54.27,
+   "y": -29.21,
    "exact": true
   },
   {
@@ -8704,9 +8718,9 @@
    "group": "Vice-Dale",
    "title": "Hamlet Overpass",
    "area": "grassrivers",
-   "where": "Estrutura Hamlet Overpass, em Vice-Dale — passe voando por baixo dela.",
-   "x": 82.43,
-   "y": 48.38,
+   "where": "Estrutura Hamlet Overpass, em Grassrivers — passe voando por baixo dela.",
+   "x": 80.63,
+   "y": 58.52,
    "exact": true
   },
   {
@@ -8714,10 +8728,10 @@
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "Bright Maw Pass",
-   "area": "vice-city",
-   "where": "Estrutura Bright Maw Pass, em Vice-Dale — passe voando por baixo dela.",
-   "x": 55.96,
-   "y": 60.8,
+   "area": "key-lento",
+   "where": "Estrutura Bright Maw Pass, em Key Lento — passe voando por baixo dela.",
+   "x": 75.01,
+   "y": 12.1,
    "exact": true
   },
   {
@@ -8725,10 +8739,10 @@
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "Emory Avenue",
-   "area": "vice-city",
-   "where": "Estrutura Emory Avenue, em Vice-Dale — passe voando por baixo dela.",
-   "x": 85.74,
-   "y": 14.85,
+   "area": "key-lento",
+   "where": "Estrutura Emory Avenue, em Key Lento — passe voando por baixo dela.",
+   "x": 75.06,
+   "y": 3.37,
    "exact": true
   },
   {
@@ -8736,11 +8750,11 @@
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "South Vice-Dale County Overpass",
-   "area": "vice-city",
-   "where": "Estrutura South Vice-Dale County Overpass, em Vice-Dale — passe voando por baixo dela.",
-   "x": 45.1,
-   "y": 39.6,
-   "exact": false
+   "area": "grassrivers",
+   "where": "Estrutura South Vice-Dale County Overpass, em Grassrivers — passe voando por baixo dela.",
+   "x": 82.43,
+   "y": 48.38,
+   "exact": true
   },
   {
    "id": "ponte-5",
@@ -8748,7 +8762,7 @@
    "group": "Vice-Dale",
    "title": "Southside West",
    "area": "vice-city",
-   "where": "Estrutura Southside West, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Southside West, em Vice City — passe voando por baixo dela.",
    "x": 16.29,
    "y": 88.69,
    "exact": true
@@ -8759,9 +8773,9 @@
    "group": "Vice-Dale",
    "title": "Fuzzard Drain Canal Railroad East",
    "area": "vice-city",
-   "where": "Estrutura Fuzzard Drain Canal Railroad East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 54.75,
-   "y": 41.35,
+   "where": "Estrutura Fuzzard Drain Canal Railroad East, em Vice City — passe voando por baixo dela.",
+   "x": 16.11,
+   "y": 85.48,
    "exact": true
   },
   {
@@ -8770,9 +8784,9 @@
    "group": "Vice-Dale",
    "title": "Bluegrass Railroad Bridge",
    "area": "grassrivers",
-   "where": "Estrutura Bluegrass Railroad Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 67.47,
-   "y": 33.97,
+   "where": "Estrutura Bluegrass Railroad Bridge, em Grassrivers — passe voando por baixo dela.",
+   "x": 74.27,
+   "y": 35.62,
    "exact": true
   },
   {
@@ -8781,21 +8795,21 @@
    "group": "Vice-Dale",
    "title": "Fuzzard Drain Canal",
    "area": "vice-city",
-   "where": "Estrutura Fuzzard Drain Canal, em Vice-Dale — passe voando por baixo dela.",
-   "x": 63.4,
-   "y": 48.2,
-   "exact": false
+   "where": "Estrutura Fuzzard Drain Canal, em Vice City — passe voando por baixo dela.",
+   "x": 5.31,
+   "y": 90.15,
+   "exact": true
   },
   {
    "id": "ponte-9",
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "Pelican River",
-   "area": "vice-city",
-   "where": "Estrutura Pelican River, em Vice-Dale — passe voando por baixo dela.",
-   "x": 54.8,
-   "y": 47,
-   "exact": false
+   "area": "grassrivers",
+   "where": "Estrutura Pelican River, em Grassrivers — passe voando por baixo dela.",
+   "x": 63.57,
+   "y": 47.7,
+   "exact": true
   },
   {
    "id": "ponte-10",
@@ -8803,7 +8817,7 @@
    "group": "Vice-Dale",
    "title": "Catalan Key West",
    "area": "vice-city",
-   "where": "Estrutura Catalan Key West, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Catalan Key West, em Vice City — passe voando por baixo dela.",
    "x": 43.95,
    "y": 83.65,
    "exact": true
@@ -8814,7 +8828,7 @@
    "group": "Vice-Dale",
    "title": "Tequesta Bridge",
    "area": "vice-city",
-   "where": "Estrutura Tequesta Bridge, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Tequesta Bridge, em Vice City — passe voando por baixo dela.",
    "x": 47.73,
    "y": 72.26,
    "exact": true
@@ -8825,9 +8839,9 @@
    "group": "Vice-Dale",
    "title": "Downtown Southeast",
    "area": "vice-city",
-   "where": "Estrutura Downtown Southeast, em Vice-Dale — passe voando por baixo dela.",
-   "x": 43.59,
-   "y": 63.69,
+   "where": "Estrutura Downtown Southeast, em Vice City — passe voando por baixo dela.",
+   "x": 46.74,
+   "y": 63.42,
    "exact": true
   },
   {
@@ -8836,9 +8850,9 @@
    "group": "Vice-Dale",
    "title": "Downtown Southwest",
    "area": "vice-city",
-   "where": "Estrutura Downtown Southwest, em Vice-Dale — passe voando por baixo dela.",
-   "x": 46.74,
-   "y": 63.42,
+   "where": "Estrutura Downtown Southwest, em Vice City — passe voando por baixo dela.",
+   "x": 43.59,
+   "y": 63.69,
    "exact": true
   },
   {
@@ -8847,10 +8861,10 @@
    "group": "Vice-Dale",
    "title": "West Royale Street",
    "area": "vice-city",
-   "where": "Estrutura West Royale Street, em Vice-Dale — passe voando por baixo dela.",
-   "x": 51.4,
-   "y": 35.4,
-   "exact": false
+   "where": "Estrutura West Royale Street, em Vice City — passe voando por baixo dela.",
+   "x": 33.46,
+   "y": 57,
+   "exact": true
   },
   {
    "id": "ponte-15",
@@ -8858,10 +8872,10 @@
    "group": "Vice-Dale",
    "title": "Vice River South",
    "area": "vice-city",
-   "where": "Estrutura Vice River South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 51.7,
-   "y": 34.4,
-   "exact": false
+   "where": "Estrutura Vice River South, em Vice City — passe voando por baixo dela.",
+   "x": 30.78,
+   "y": 50.21,
+   "exact": true
   },
   {
    "id": "ponte-16",
@@ -8869,10 +8883,10 @@
    "group": "Vice-Dale",
    "title": "Vice River North",
    "area": "vice-city",
-   "where": "Estrutura Vice River North, em Vice-Dale — passe voando por baixo dela.",
-   "x": 60.1,
-   "y": 42.3,
-   "exact": false
+   "where": "Estrutura Vice River North, em Vice City — passe voando por baixo dela.",
+   "x": 29.55,
+   "y": 42.13,
+   "exact": true
   },
   {
    "id": "ponte-17",
@@ -8880,7 +8894,7 @@
    "group": "Vice-Dale",
    "title": "Fleeca Field Stadium",
    "area": "vice-city",
-   "where": "Estrutura Fleeca Field Stadium, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Fleeca Field Stadium, em Vice City — passe voando por baixo dela.",
    "x": 21.94,
    "y": 32.3,
    "exact": true
@@ -8891,9 +8905,9 @@
    "group": "Vice-Dale",
    "title": "Ron Gas – Balsero",
    "area": "vice-city",
-   "where": "Estrutura Ron Gas – Balsero, em Vice-Dale — passe voando por baixo dela.",
-   "x": 8.58,
-   "y": 36.46,
+   "where": "Estrutura Ron Gas – Balsero, em Vice City — passe voando por baixo dela.",
+   "x": 19.05,
+   "y": 30.38,
    "exact": true
   },
   {
@@ -8902,9 +8916,9 @@
    "group": "Vice-Dale",
    "title": "Balsero Overpass East",
    "area": "vice-city",
-   "where": "Estrutura Balsero Overpass East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 10.65,
-   "y": 32.98,
+   "where": "Estrutura Balsero Overpass East, em Vice City — passe voando por baixo dela.",
+   "x": 18.34,
+   "y": 26.03,
    "exact": true
   },
   {
@@ -8913,9 +8927,9 @@
    "group": "Vice-Dale",
    "title": "S-17 Canal Swing Bridge",
    "area": "vice-city",
-   "where": "Estrutura S-17 Canal Swing Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 30.78,
-   "y": 50.21,
+   "where": "Estrutura S-17 Canal Swing Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 12.53,
+   "y": 31.81,
    "exact": true
   },
   {
@@ -8924,9 +8938,9 @@
    "group": "Vice-Dale",
    "title": "Omega Parkway",
    "area": "vice-city",
-   "where": "Estrutura Omega Parkway, em Vice-Dale — passe voando por baixo dela.",
-   "x": 5.44,
-   "y": 26.2,
+   "where": "Estrutura Omega Parkway, em Vice City — passe voando por baixo dela.",
+   "x": 10.65,
+   "y": 32.98,
    "exact": true
   },
   {
@@ -8935,9 +8949,9 @@
    "group": "Vice-Dale",
    "title": "Leonida Power And Light",
    "area": "vice-city",
-   "where": "Estrutura Leonida Power And Light, em Vice-Dale — passe voando por baixo dela.",
-   "x": 68.75,
-   "y": 47.41,
+   "where": "Estrutura Leonida Power And Light, em Vice City — passe voando por baixo dela.",
+   "x": 10.17,
+   "y": 31.22,
    "exact": true
   },
   {
@@ -8946,10 +8960,10 @@
    "group": "Vice-Dale",
    "title": "Leonida Canal Southeast",
    "area": "vice-city",
-   "where": "Estrutura Leonida Canal Southeast, em Vice-Dale — passe voando por baixo dela.",
-   "x": 63.2,
-   "y": 40.9,
-   "exact": false
+   "where": "Estrutura Leonida Canal Southeast, em Vice City — passe voando por baixo dela.",
+   "x": 5.44,
+   "y": 26.2,
+   "exact": true
   },
   {
    "id": "ponte-24",
@@ -8957,10 +8971,10 @@
    "group": "Vice-Dale",
    "title": "Leonida Canal Southwest",
    "area": "vice-city",
-   "where": "Estrutura Leonida Canal Southwest, em Vice-Dale — passe voando por baixo dela.",
-   "x": 67.3,
-   "y": 39.8,
-   "exact": false
+   "where": "Estrutura Leonida Canal Southwest, em Vice City — passe voando por baixo dela.",
+   "x": 5.03,
+   "y": 23.06,
+   "exact": true
   },
   {
    "id": "ponte-25",
@@ -8968,9 +8982,9 @@
    "group": "Vice-Dale",
    "title": "Balsero Overpass South",
    "area": "vice-city",
-   "where": "Estrutura Balsero Overpass South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 12.53,
-   "y": 31.81,
+   "where": "Estrutura Balsero Overpass South, em Vice City — passe voando por baixo dela.",
+   "x": 1.79,
+   "y": 32.59,
    "exact": true
   },
   {
@@ -8979,9 +8993,9 @@
    "group": "Vice-Dale",
    "title": "Tisha-Wocka Flea Market Central",
    "area": "vice-city",
-   "where": "Estrutura Tisha-Wocka Flea Market Central, em Vice-Dale — passe voando por baixo dela.",
-   "x": 29.55,
-   "y": 42.13,
+   "where": "Estrutura Tisha-Wocka Flea Market Central, em Vice City — passe voando por baixo dela.",
+   "x": 1.66,
+   "y": 35.04,
    "exact": true
   },
   {
@@ -8990,9 +9004,9 @@
    "group": "Vice-Dale",
    "title": "Tisha-Wocka Flea Market West",
    "area": "vice-city",
-   "where": "Estrutura Tisha-Wocka Flea Market West, em Vice-Dale — passe voando por baixo dela.",
-   "x": 48.18,
-   "y": 5.93,
+   "where": "Estrutura Tisha-Wocka Flea Market West, em Vice City — passe voando por baixo dela.",
+   "x": 0.97,
+   "y": 35.15,
    "exact": true
   },
   {
@@ -9001,9 +9015,9 @@
    "group": "Vice-Dale",
    "title": "Tisha-Wocka Flea Market East",
    "area": "vice-city",
-   "where": "Estrutura Tisha-Wocka Flea Market East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 54.92,
-   "y": 5.78,
+   "where": "Estrutura Tisha-Wocka Flea Market East, em Vice City — passe voando por baixo dela.",
+   "x": 2.42,
+   "y": 34.75,
    "exact": true
   },
   {
@@ -9012,9 +9026,9 @@
    "group": "Vice-Dale",
    "title": "Balsero Overpass Central",
    "area": "vice-city",
-   "where": "Estrutura Balsero Overpass Central, em Vice-Dale — passe voando por baixo dela.",
-   "x": 10.17,
-   "y": 31.22,
+   "where": "Estrutura Balsero Overpass Central, em Vice City — passe voando por baixo dela.",
+   "x": 0.19,
+   "y": 34.52,
    "exact": true
   },
   {
@@ -9023,9 +9037,9 @@
    "group": "Vice-Dale",
    "title": "Balsero Overpass West",
    "area": "vice-city",
-   "where": "Estrutura Balsero Overpass West, em Vice-Dale — passe voando por baixo dela.",
-   "x": 19.05,
-   "y": 30.38,
+   "where": "Estrutura Balsero Overpass West, em Vice City — passe voando por baixo dela.",
+   "x": 1.06,
+   "y": 37.21,
    "exact": true
   },
   {
@@ -9034,9 +9048,9 @@
    "group": "Vice-Dale",
    "title": "Tisha-Wocka Flea Market Bridge",
    "area": "vice-city",
-   "where": "Estrutura Tisha-Wocka Flea Market Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 5.03,
-   "y": 23.06,
+   "where": "Estrutura Tisha-Wocka Flea Market Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 2.76,
+   "y": 41.77,
    "exact": true
   },
   {
@@ -9045,9 +9059,9 @@
    "group": "Vice-Dale",
    "title": "West Vice-Dale County North",
    "area": "vice-city",
-   "where": "Estrutura West Vice-Dale County North, em Vice-Dale — passe voando por baixo dela.",
-   "x": 18.34,
-   "y": 26.03,
+   "where": "Estrutura West Vice-Dale County North, em Vice City — passe voando por baixo dela.",
+   "x": 1.97,
+   "y": 47.6,
    "exact": true
   },
   {
@@ -9056,9 +9070,9 @@
    "group": "Vice-Dale",
    "title": "West Vice-Dale County South",
    "area": "vice-city",
-   "where": "Estrutura West Vice-Dale County South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 38.99,
-   "y": 17.43,
+   "where": "Estrutura West Vice-Dale County South, em Vice City — passe voando por baixo dela.",
+   "x": 1.81,
+   "y": 48.48,
    "exact": true
   },
   {
@@ -9066,10 +9080,10 @@
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "West Vice-Dale County Northeast",
-   "area": "vice-city",
-   "where": "Estrutura West Vice-Dale County Northeast, em Vice-Dale — passe voando por baixo dela.",
-   "x": 82.27,
-   "y": 12.6,
+   "area": "grassrivers",
+   "where": "Estrutura West Vice-Dale County Northeast, em Grassrivers — passe voando por baixo dela.",
+   "x": 68.69,
+   "y": 2.08,
    "exact": true
   },
   {
@@ -9078,7 +9092,7 @@
    "group": "Vice-Dale",
    "title": "Salton Overpass",
    "area": "vice-city",
-   "where": "Estrutura Salton Overpass, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Salton Overpass, em Vice City — passe voando por baixo dela.",
    "x": 6.7,
    "y": 47.32,
    "exact": true
@@ -9089,9 +9103,9 @@
    "group": "Vice-Dale",
    "title": "Leonida Auto World",
    "area": "vice-city",
-   "where": "Estrutura Leonida Auto World, em Vice-Dale — passe voando por baixo dela.",
-   "x": 81.06,
-   "y": 5.1,
+   "where": "Estrutura Leonida Auto World, em Vice City — passe voando por baixo dela.",
+   "x": 8.58,
+   "y": 36.46,
    "exact": true
   },
   {
@@ -9100,20 +9114,20 @@
    "group": "Vice-Dale",
    "title": "Muspachee River East",
    "area": "vice-city",
-   "where": "Estrutura Muspachee River East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 44.3,
-   "y": 39.2,
-   "exact": false
+   "where": "Estrutura Muspachee River East, em Vice City — passe voando por baixo dela.",
+   "x": -12.5,
+   "y": 41.77,
+   "exact": true
   },
   {
    "id": "ponte-38",
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "Cargo Road",
-   "area": "vice-city",
-   "where": "Estrutura Cargo Road, em Vice-Dale — passe voando por baixo dela.",
-   "x": 54.64,
-   "y": 31.18,
+   "area": "grassrivers",
+   "where": "Estrutura Cargo Road, em Grassrivers — passe voando por baixo dela.",
+   "x": 55.94,
+   "y": 0.15,
    "exact": true
   },
   {
@@ -9122,10 +9136,10 @@
    "group": "Vice-Dale",
    "title": "S-17 Canal Drawbridge South",
    "area": "vice-city",
-   "where": "Estrutura S-17 Canal Drawbridge South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 60.8,
-   "y": 33.8,
-   "exact": false
+   "where": "Estrutura S-17 Canal Drawbridge South, em Vice City — passe voando por baixo dela.",
+   "x": 33.78,
+   "y": 20.97,
+   "exact": true
   },
   {
    "id": "ponte-40",
@@ -9133,9 +9147,9 @@
    "group": "Vice-Dale",
    "title": "S-17 Canal Drawbridge Central",
    "area": "vice-city",
-   "where": "Estrutura S-17 Canal Drawbridge Central, em Vice-Dale — passe voando por baixo dela.",
-   "x": 66.72,
-   "y": 12.62,
+   "where": "Estrutura S-17 Canal Drawbridge Central, em Vice City — passe voando por baixo dela.",
+   "x": 38.99,
+   "y": 17.43,
    "exact": true
   },
   {
@@ -9144,9 +9158,9 @@
    "group": "Vice-Dale",
    "title": "Del Rio Boulevard",
    "area": "vice-city",
-   "where": "Estrutura Del Rio Boulevard, em Vice-Dale — passe voando por baixo dela.",
-   "x": 86.83,
-   "y": 10.55,
+   "where": "Estrutura Del Rio Boulevard, em Vice City — passe voando por baixo dela.",
+   "x": 48.18,
+   "y": 5.93,
    "exact": true
   },
   {
@@ -9155,10 +9169,10 @@
    "group": "Vice-Dale",
    "title": "Catalan Boulevard",
    "area": "vice-city",
-   "where": "Estrutura Catalan Boulevard, em Vice-Dale — passe voando por baixo dela.",
-   "x": 48.2,
-   "y": 39,
-   "exact": false
+   "where": "Estrutura Catalan Boulevard, em Vice City — passe voando por baixo dela.",
+   "x": 54.92,
+   "y": 5.78,
+   "exact": true
   },
   {
    "id": "ponte-43",
@@ -9166,9 +9180,9 @@
    "group": "Vice-Dale",
    "title": "Atlantic Causeway",
    "area": "vice-city",
-   "where": "Estrutura Atlantic Causeway, em Vice-Dale — passe voando por baixo dela.",
-   "x": 33.78,
-   "y": 20.97,
+   "where": "Estrutura Atlantic Causeway, em Vice City — passe voando por baixo dela.",
+   "x": 63.65,
+   "y": -5.1,
    "exact": true
   },
   {
@@ -9177,10 +9191,10 @@
    "group": "Vice-Dale",
    "title": "Delamore Bridge",
    "area": "vice-city",
-   "where": "Estrutura Delamore Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 51.2,
-   "y": 40.7,
-   "exact": false
+   "where": "Estrutura Delamore Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 70.02,
+   "y": -3.97,
+   "exact": true
   },
   {
    "id": "ponte-45",
@@ -9188,9 +9202,9 @@
    "group": "Vice-Dale",
    "title": "Tidal Avenue",
    "area": "vice-city",
-   "where": "Estrutura Tidal Avenue, em Vice-Dale — passe voando por baixo dela.",
-   "x": 76.11,
-   "y": 5.04,
+   "where": "Estrutura Tidal Avenue, em Vice City — passe voando por baixo dela.",
+   "x": 76.82,
+   "y": -3.08,
    "exact": true
   },
   {
@@ -9199,9 +9213,9 @@
    "group": "Vice-Dale",
    "title": "Flamingo Parkway South",
    "area": "vice-city",
-   "where": "Estrutura Flamingo Parkway South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 2.76,
-   "y": 41.77,
+   "where": "Estrutura Flamingo Parkway South, em Vice City — passe voando por baixo dela.",
+   "x": 79.98,
+   "y": -3.12,
    "exact": true
   },
   {
@@ -9210,9 +9224,9 @@
    "group": "Vice-Dale",
    "title": "Atlantic Avenue",
    "area": "vice-city",
-   "where": "Estrutura Atlantic Avenue, em Vice-Dale — passe voando por baixo dela.",
-   "x": 55.83,
-   "y": -2.28,
+   "where": "Estrutura Atlantic Avenue, em Vice City — passe voando por baixo dela.",
+   "x": 78.58,
+   "y": -0.11,
    "exact": true
   },
   {
@@ -9221,9 +9235,9 @@
    "group": "Vice-Dale",
    "title": "Oleander Bridge",
    "area": "vice-city",
-   "where": "Estrutura Oleander Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 41.02,
-   "y": 10.44,
+   "where": "Estrutura Oleander Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 76.11,
+   "y": 5.04,
    "exact": true
   },
   {
@@ -9232,9 +9246,9 @@
    "group": "Vice-Dale",
    "title": "Mariposa Avenue",
    "area": "vice-city",
-   "where": "Estrutura Mariposa Avenue, em Vice-Dale — passe voando por baixo dela.",
-   "x": 44.13,
-   "y": 8.54,
+   "where": "Estrutura Mariposa Avenue, em Vice City — passe voando por baixo dela.",
+   "x": 81.06,
+   "y": 5.1,
    "exact": true
   },
   {
@@ -9243,10 +9257,10 @@
    "group": "Vice-Dale",
    "title": "Vineyard Drive West",
    "area": "vice-city",
-   "where": "Estrutura Vineyard Drive West, em Vice-Dale — passe voando por baixo dela.",
-   "x": 58.5,
-   "y": 36.8,
-   "exact": false
+   "where": "Estrutura Vineyard Drive West, em Vice City — passe voando por baixo dela.",
+   "x": 82.27,
+   "y": 12.6,
+   "exact": true
   },
   {
    "id": "ponte-51",
@@ -9254,7 +9268,7 @@
    "group": "Vice-Dale",
    "title": "Ajax Gym/Lawton Theater",
    "area": "vice-city",
-   "where": "Estrutura Ajax Gym/Lawton Theater, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Ajax Gym/Lawton Theater, em Vice City — passe voando por baixo dela.",
    "x": 82.12,
    "y": 17.38,
    "exact": true
@@ -9265,10 +9279,10 @@
    "group": "Vice-Dale",
    "title": "Oleander Boulevard",
    "area": "vice-city",
-   "where": "Estrutura Oleander Boulevard, em Vice-Dale — passe voando por baixo dela.",
-   "x": 64.9,
-   "y": 49,
-   "exact": false
+   "where": "Estrutura Oleander Boulevard, em Vice City — passe voando por baixo dela.",
+   "x": 85.74,
+   "y": 14.85,
+   "exact": true
   },
   {
    "id": "ponte-53",
@@ -9276,20 +9290,20 @@
    "group": "Vice-Dale",
    "title": "Bonita Court Footbridge",
    "area": "vice-city",
-   "where": "Estrutura Bonita Court Footbridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 40,
-   "y": 41.1,
-   "exact": false
+   "where": "Estrutura Bonita Court Footbridge, em Vice City — passe voando por baixo dela.",
+   "x": 88.72,
+   "y": 12.7,
+   "exact": true
   },
   {
    "id": "ponte-54",
    "type": "pontes",
    "group": "Vice-Dale",
    "title": "Vineyard Drive East",
-   "area": "ambrosia",
-   "where": "Estrutura Vineyard Drive East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 156.52,
-   "y": 93.27,
+   "area": "vice-city",
+   "where": "Estrutura Vineyard Drive East, em Vice City — passe voando por baixo dela.",
+   "x": 86.83,
+   "y": 10.55,
    "exact": true
   },
   {
@@ -9298,9 +9312,9 @@
    "group": "Vice-Dale",
    "title": "Washington Beach Footbridge",
    "area": "vice-city",
-   "where": "Estrutura Washington Beach Footbridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 88.72,
-   "y": 12.7,
+   "where": "Estrutura Washington Beach Footbridge, em Vice City — passe voando por baixo dela.",
+   "x": 89.81,
+   "y": 19.26,
    "exact": true
   },
   {
@@ -9309,7 +9323,7 @@
    "group": "Vice-Dale",
    "title": "Casanova Island Bridge",
    "area": "vice-city",
-   "where": "Estrutura Casanova Island Bridge, em Vice-Dale — passe voando por baixo dela.",
+   "where": "Estrutura Casanova Island Bridge, em Vice City — passe voando por baixo dela.",
    "x": 79.61,
    "y": 24.11,
    "exact": true
@@ -9320,9 +9334,9 @@
    "group": "Vice-Dale",
    "title": "Washington Beach West",
    "area": "vice-city",
-   "where": "Estrutura Washington Beach West, em Vice-Dale — passe voando por baixo dela.",
-   "x": 89.81,
-   "y": 19.26,
+   "where": "Estrutura Washington Beach West, em Vice City — passe voando por baixo dela.",
+   "x": 66.72,
+   "y": 12.62,
    "exact": true
   },
   {
@@ -9331,9 +9345,9 @@
    "group": "Vice-Dale",
    "title": "Rivo Bridge",
    "area": "vice-city",
-   "where": "Estrutura Rivo Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 33.46,
-   "y": 57,
+   "where": "Estrutura Rivo Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 54.64,
+   "y": 31.18,
    "exact": true
   },
   {
@@ -9342,10 +9356,10 @@
    "group": "Vice-Dale",
    "title": "Macalister Causeway",
    "area": "vice-city",
-   "where": "Estrutura Macalister Causeway, em Vice-Dale — passe voando por baixo dela.",
-   "x": 45.1,
-   "y": 37.8,
-   "exact": false
+   "where": "Estrutura Macalister Causeway, em Vice City — passe voando por baixo dela.",
+   "x": 54.75,
+   "y": 41.35,
+   "exact": true
   },
   {
    "id": "ponte-60",
@@ -9353,9 +9367,9 @@
    "group": "Vice-Dale",
    "title": "Starfish Island",
    "area": "vice-city",
-   "where": "Estrutura Starfish Island, em Vice-Dale — passe voando por baixo dela.",
-   "x": 78.96,
-   "y": 49.79,
+   "where": "Estrutura Starfish Island, em Vice City — passe voando por baixo dela.",
+   "x": 68.75,
+   "y": 47.41,
    "exact": true
   },
   {
@@ -9364,10 +9378,10 @@
    "group": "Vice-Dale",
    "title": "Waxman Island East",
    "area": "vice-city",
-   "where": "Estrutura Waxman Island East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 60.6,
-   "y": 47.4,
-   "exact": false
+   "where": "Estrutura Waxman Island East, em Vice City — passe voando por baixo dela.",
+   "x": 78.96,
+   "y": 49.79,
+   "exact": true
   },
   {
    "id": "ponte-62",
@@ -9375,9 +9389,9 @@
    "group": "Vice-Dale",
    "title": "Gloriana Key North",
    "area": "vice-city",
-   "where": "Estrutura Gloriana Key North, em Vice-Dale — passe voando por baixo dela.",
-   "x": 61.53,
-   "y": 80.53,
+   "where": "Estrutura Gloriana Key North, em Vice City — passe voando por baixo dela.",
+   "x": 76.95,
+   "y": 70.17,
    "exact": true
   },
   {
@@ -9386,9 +9400,9 @@
    "group": "Vice-Dale",
    "title": "Catalan Key East",
    "area": "vice-city",
-   "where": "Estrutura Catalan Key East, em Vice-Dale — passe voando por baixo dela.",
-   "x": 48.44,
-   "y": 105.68,
+   "where": "Estrutura Catalan Key East, em Vice City — passe voando por baixo dela.",
+   "x": 61.53,
+   "y": 80.53,
    "exact": true
   },
   {
@@ -9397,9 +9411,9 @@
    "group": "Vice-Dale",
    "title": "Gloriana Key West",
    "area": "vice-city",
-   "where": "Estrutura Gloriana Key West, em Vice-Dale — passe voando por baixo dela.",
-   "x": 76.95,
-   "y": 70.17,
+   "where": "Estrutura Gloriana Key West, em Vice City — passe voando por baixo dela.",
+   "x": 60.32,
+   "y": 90.1,
    "exact": true
   },
   {
@@ -9408,9 +9422,9 @@
    "group": "Vice-Dale",
    "title": "Catalan Key South",
    "area": "vice-city",
-   "where": "Estrutura Catalan Key South, em Vice-Dale — passe voando por baixo dela.",
-   "x": 60.32,
-   "y": 90.1,
+   "where": "Estrutura Catalan Key South, em Vice City — passe voando por baixo dela.",
+   "x": 48.44,
+   "y": 105.68,
    "exact": true
   },
   {
@@ -9419,10 +9433,10 @@
    "group": "Vice-Dale",
    "title": "Port VC Bridge",
    "area": "vice-city",
-   "where": "Estrutura Port VC Bridge, em Vice-Dale — passe voando por baixo dela.",
-   "x": 49.2,
-   "y": 45.5,
-   "exact": false
+   "where": "Estrutura Port VC Bridge, em Vice City — passe voando por baixo dela.",
+   "x": 55.96,
+   "y": 60.8,
+   "exact": true
   },
   {
    "id": "ponte-67",
@@ -9430,20 +9444,20 @@
    "group": "Vice-Dale",
    "title": "Flamingo Parkway North",
    "area": "vice-city",
-   "where": "Estrutura Flamingo Parkway North, em Vice-Dale — passe voando por baixo dela.",
-   "x": 43.7,
-   "y": 36.9,
-   "exact": false
+   "where": "Estrutura Flamingo Parkway North, em Vice City — passe voando por baixo dela.",
+   "x": 73.09,
+   "y": -10.29,
+   "exact": true
   },
   {
    "id": "ponte-68",
    "type": "pontes",
    "group": "Kelly",
    "title": "Terrapin Road",
-   "area": "port-gellhorn",
-   "where": "Estrutura Terrapin Road, em Kelly — passe voando por baixo dela.",
-   "x": 48.55,
-   "y": 32.02,
+   "area": "grassrivers",
+   "where": "Estrutura Terrapin Road, em Grassrivers — passe voando por baixo dela.",
+   "x": 29.37,
+   "y": 4.41,
    "exact": true
   },
   {
@@ -9451,10 +9465,10 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Muspachee River West",
-   "area": "port-gellhorn",
-   "where": "Estrutura Muspachee River West, em Kelly — passe voando por baixo dela.",
-   "x": 45.06,
-   "y": 68.63,
+   "area": "grassrivers",
+   "where": "Estrutura Muspachee River West, em Grassrivers — passe voando por baixo dela.",
+   "x": 32.76,
+   "y": 0.27,
    "exact": true
   },
   {
@@ -9462,10 +9476,10 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Buckskin Swamp Southwest",
-   "area": "vice-city",
-   "where": "Estrutura Buckskin Swamp Southwest, em Kelly — passe voando por baixo dela.",
-   "x": -12.5,
-   "y": 41.77,
+   "area": "port-gellhorn",
+   "where": "Estrutura Buckskin Swamp Southwest, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 71.92,
+   "y": 93.63,
    "exact": true
   },
   {
@@ -9473,10 +9487,10 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Buckskin Swamp Channels",
-   "area": "ambrosia",
-   "where": "Estrutura Buckskin Swamp Channels, em Kelly — passe voando por baixo dela.",
-   "x": 36.84,
-   "y": 179.16,
+   "area": "port-gellhorn",
+   "where": "Estrutura Buckskin Swamp Channels, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 79.06,
+   "y": 81.44,
    "exact": true
   },
   {
@@ -9485,9 +9499,9 @@
    "group": "Kelly",
    "title": "Buckskin Swamp Southeast",
    "area": "port-gellhorn",
-   "where": "Estrutura Buckskin Swamp Southeast, em Kelly — passe voando por baixo dela.",
-   "x": 79.06,
-   "y": 81.44,
+   "where": "Estrutura Buckskin Swamp Southeast, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 100.19,
+   "y": 93.95,
    "exact": true
   },
   {
@@ -9495,32 +9509,32 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Leonida Canal Railroad",
-   "area": "port-gellhorn",
-   "where": "Estrutura Leonida Canal Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 29.8,
-   "y": 52.4,
-   "exact": false
+   "area": "vice-city",
+   "where": "Estrutura Leonida Canal Railroad, em Vice City — passe voando por baixo dela.",
+   "x": 4.69,
+   "y": 19.11,
+   "exact": true
   },
   {
    "id": "ponte-74",
    "type": "pontes",
    "group": "Kelly",
    "title": "Leonida Canal South",
-   "area": "port-gellhorn",
-   "where": "Estrutura Leonida Canal South, em Kelly — passe voando por baixo dela.",
-   "x": 35.5,
-   "y": 38.5,
-   "exact": false
+   "area": "vice-city",
+   "where": "Estrutura Leonida Canal South, em Vice City — passe voando por baixo dela.",
+   "x": 5.14,
+   "y": 8.73,
+   "exact": true
   },
   {
    "id": "ponte-75",
    "type": "pontes",
    "group": "Kelly",
    "title": "Leonida Canal",
-   "area": "port-gellhorn",
-   "where": "Estrutura Leonida Canal, em Kelly — passe voando por baixo dela.",
-   "x": 52.58,
-   "y": 65.11,
+   "area": "ambrosia",
+   "where": "Estrutura Leonida Canal, em Ambrosia — passe voando por baixo dela.",
+   "x": 59.68,
+   "y": 99.6,
    "exact": true
   },
   {
@@ -9528,10 +9542,10 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Leonida Canal North",
-   "area": "port-gellhorn",
-   "where": "Estrutura Leonida Canal North, em Kelly — passe voando por baixo dela.",
-   "x": 42.85,
-   "y": 84.11,
+   "area": "ambrosia",
+   "where": "Estrutura Leonida Canal North, em Ambrosia — passe voando por baixo dela.",
+   "x": 59.43,
+   "y": 90.22,
    "exact": true
   },
   {
@@ -9539,21 +9553,21 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Kelly River Railroad East",
-   "area": "port-gellhorn",
-   "where": "Estrutura Kelly River Railroad East, em Kelly — passe voando por baixo dela.",
-   "x": 33.4,
-   "y": 38.1,
-   "exact": false
+   "area": "ambrosia",
+   "where": "Estrutura Kelly River Railroad East, em Ambrosia — passe voando por baixo dela.",
+   "x": 50.81,
+   "y": 89.73,
+   "exact": true
   },
   {
    "id": "ponte-78",
    "type": "pontes",
    "group": "Kelly",
    "title": "Kelly River Railroad West",
-   "area": "port-gellhorn",
-   "where": "Estrutura Kelly River Railroad West, em Kelly — passe voando por baixo dela.",
-   "x": 37.79,
-   "y": 29.98,
+   "area": "ambrosia",
+   "where": "Estrutura Kelly River Railroad West, em Ambrosia — passe voando por baixo dela.",
+   "x": 46.96,
+   "y": 87.92,
    "exact": true
   },
   {
@@ -9562,9 +9576,9 @@
    "group": "Kelly",
    "title": "Ambrosia East Railroad North",
    "area": "ambrosia",
-   "where": "Estrutura Ambrosia East Railroad North, em Kelly — passe voando por baixo dela.",
-   "x": 59.43,
-   "y": 90.22,
+   "where": "Estrutura Ambrosia East Railroad North, em Ambrosia — passe voando por baixo dela.",
+   "x": 73.36,
+   "y": 55.88,
    "exact": true
   },
   {
@@ -9572,21 +9586,21 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Allied Crystal Pipeline",
-   "area": "port-gellhorn",
-   "where": "Estrutura Allied Crystal Pipeline, em Kelly — passe voando por baixo dela.",
-   "x": 55.9,
-   "y": 54.1,
-   "exact": false
+   "area": "ambrosia",
+   "where": "Estrutura Allied Crystal Pipeline, em Ambrosia — passe voando por baixo dela.",
+   "x": 72.47,
+   "y": 48.5,
+   "exact": true
   },
   {
    "id": "ponte-81",
    "type": "pontes",
    "group": "Kelly",
    "title": "Saputka River Mouth",
-   "area": "port-gellhorn",
-   "where": "Estrutura Saputka River Mouth, em Kelly — passe voando por baixo dela.",
-   "x": 52.66,
-   "y": 31.59,
+   "area": "ambrosia",
+   "where": "Estrutura Saputka River Mouth, em Ambrosia — passe voando por baixo dela.",
+   "x": 58.7,
+   "y": 5.49,
    "exact": true
   },
   {
@@ -9595,9 +9609,9 @@
    "group": "Kelly",
    "title": "North Kelly County Overpass East",
    "area": "port-gellhorn",
-   "where": "Estrutura North Kelly County Overpass East, em Kelly — passe voando por baixo dela.",
-   "x": 68.38,
-   "y": 36.73,
+   "where": "Estrutura North Kelly County Overpass East, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 112.21,
+   "y": 26.41,
    "exact": true
   },
   {
@@ -9606,9 +9620,9 @@
    "group": "Kelly",
    "title": "Kalaga River Railroad",
    "area": "port-gellhorn",
-   "where": "Estrutura Kalaga River Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 29.13,
-   "y": 78.75,
+   "where": "Estrutura Kalaga River Railroad, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 114.23,
+   "y": 24.19,
    "exact": true
   },
   {
@@ -9617,9 +9631,9 @@
    "group": "Kelly",
    "title": "Kalaga River Mouth",
    "area": "port-gellhorn",
-   "where": "Estrutura Kalaga River Mouth, em Kelly — passe voando por baixo dela.",
-   "x": 30.77,
-   "y": 82.76,
+   "where": "Estrutura Kalaga River Mouth, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 115.6,
+   "y": 25.14,
    "exact": true
   },
   {
@@ -9627,10 +9641,10 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "Kalaga River",
-   "area": "port-gellhorn",
-   "where": "Estrutura Kalaga River, em Kelly — passe voando por baixo dela.",
-   "x": 45.66,
-   "y": 83.63,
+   "area": "kalaga",
+   "where": "Estrutura Kalaga River, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 67.64,
+   "y": 90.19,
    "exact": true
   },
   {
@@ -9638,11 +9652,11 @@
    "type": "pontes",
    "group": "Kelly",
    "title": "North Leonard County Overpass North",
-   "area": "port-gellhorn",
-   "where": "Estrutura North Leonard County Overpass North, em Kelly — passe voando por baixo dela.",
-   "x": 24.9,
-   "y": 33.1,
-   "exact": false
+   "area": "kalaga",
+   "where": "Estrutura North Leonard County Overpass North, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 67.53,
+   "y": 87.98,
+   "exact": true
   },
   {
    "id": "ponte-87",
@@ -9650,9 +9664,9 @@
    "group": "Kelly",
    "title": "North Frogswater Railroad",
    "area": "port-gellhorn",
-   "where": "Estrutura North Frogswater Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 62.43,
-   "y": 36.97,
+   "where": "Estrutura North Frogswater Railroad, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 99.6,
+   "y": 29.78,
    "exact": true
   },
   {
@@ -9661,9 +9675,9 @@
    "group": "Kelly",
    "title": "Saputka River Railroad East",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River Railroad East, em Kelly — passe voando por baixo dela.",
-   "x": 28.26,
-   "y": 40.46,
+   "where": "Estrutura Saputka River Railroad East, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 93.94,
+   "y": 26.92,
    "exact": true
   },
   {
@@ -9672,10 +9686,10 @@
    "group": "Kelly",
    "title": "North Kelly County Overpass West",
    "area": "port-gellhorn",
-   "where": "Estrutura North Kelly County Overpass West, em Kelly — passe voando por baixo dela.",
-   "x": 44.8,
-   "y": 39.2,
-   "exact": false
+   "where": "Estrutura North Kelly County Overpass West, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 87.7,
+   "y": 15.81,
+   "exact": true
   },
   {
    "id": "ponte-90",
@@ -9683,9 +9697,9 @@
    "group": "Kelly",
    "title": "Providence Canyon Railroad",
    "area": "port-gellhorn",
-   "where": "Estrutura Providence Canyon Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 37.25,
-   "y": 84.1,
+   "where": "Estrutura Providence Canyon Railroad, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 66.79,
+   "y": 27.76,
    "exact": true
   },
   {
@@ -9694,9 +9708,9 @@
    "group": "Kelly",
    "title": "Saputka River East",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River East, em Kelly — passe voando por baixo dela.",
-   "x": 63.85,
-   "y": 55.63,
+   "where": "Estrutura Saputka River East, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 68.38,
+   "y": 36.73,
    "exact": true
   },
   {
@@ -9705,9 +9719,9 @@
    "group": "Kelly",
    "title": "Saputka River Railroad",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 66.79,
-   "y": 27.76,
+   "where": "Estrutura Saputka River Railroad, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 62.43,
+   "y": 36.97,
    "exact": true
   },
   {
@@ -9716,10 +9730,10 @@
    "group": "Kelly",
    "title": "Kelly River North",
    "area": "port-gellhorn",
-   "where": "Estrutura Kelly River North, em Kelly — passe voando por baixo dela.",
-   "x": 50.7,
-   "y": 51,
-   "exact": false
+   "where": "Estrutura Kelly River North, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 63.87,
+   "y": 41.03,
+   "exact": true
   },
   {
    "id": "ponte-94",
@@ -9727,10 +9741,10 @@
    "group": "Kelly",
    "title": "Graffiti Bridge",
    "area": "port-gellhorn",
-   "where": "Estrutura Graffiti Bridge, em Kelly — passe voando por baixo dela.",
-   "x": 43.3,
-   "y": 45.3,
-   "exact": false
+   "where": "Estrutura Graffiti Bridge, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 67.3,
+   "y": 46.35,
+   "exact": true
   },
   {
    "id": "ponte-95",
@@ -9738,10 +9752,10 @@
    "group": "Kelly",
    "title": "North Gellhorn Overpass",
    "area": "port-gellhorn",
-   "where": "Estrutura North Gellhorn Overpass, em Kelly — passe voando por baixo dela.",
-   "x": 24.1,
-   "y": 55.9,
-   "exact": false
+   "where": "Estrutura North Gellhorn Overpass, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 63.85,
+   "y": 55.63,
+   "exact": true
   },
   {
    "id": "ponte-96",
@@ -9749,10 +9763,10 @@
    "group": "Kelly",
    "title": "Kelly River South",
    "area": "port-gellhorn",
-   "where": "Estrutura Kelly River South, em Kelly — passe voando por baixo dela.",
-   "x": 34.4,
-   "y": 46.5,
-   "exact": false
+   "where": "Estrutura Kelly River South, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 78.3,
+   "y": 50.41,
+   "exact": true
   },
   {
    "id": "ponte-97",
@@ -9760,10 +9774,10 @@
    "group": "Kelly",
    "title": "Raceway Overpass East",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Overpass East, em Kelly — passe voando por baixo dela.",
-   "x": 43.7,
-   "y": 39.5,
-   "exact": false
+   "where": "Estrutura Raceway Overpass East, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 52.58,
+   "y": 65.11,
+   "exact": true
   },
   {
    "id": "ponte-98",
@@ -9771,9 +9785,9 @@
    "group": "Kelly",
    "title": "Gellhorn International Raceway",
    "area": "port-gellhorn",
-   "where": "Estrutura Gellhorn International Raceway, em Kelly — passe voando por baixo dela.",
-   "x": 39.4,
-   "y": 69.06,
+   "where": "Estrutura Gellhorn International Raceway, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 45.06,
+   "y": 68.63,
    "exact": true
   },
   {
@@ -9782,9 +9796,9 @@
    "group": "Kelly",
    "title": "Raceway Paddock Bridge",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Paddock Bridge, em Kelly — passe voando por baixo dela.",
-   "x": 78.3,
-   "y": 50.41,
+   "where": "Estrutura Raceway Paddock Bridge, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 39.4,
+   "y": 69.06,
    "exact": true
   },
   {
@@ -9793,7 +9807,7 @@
    "group": "Kelly",
    "title": "Raceway Parking",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Parking, em Kelly — passe voando por baixo dela.",
+   "where": "Estrutura Raceway Parking, em Port Gellhorn — passe voando por baixo dela.",
    "x": 39.81,
    "y": 75.3,
    "exact": true
@@ -9804,9 +9818,9 @@
    "group": "Kelly",
    "title": "Raceway Overpass North",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Overpass North, em Kelly — passe voando por baixo dela.",
-   "x": 67.3,
-   "y": 46.35,
+   "where": "Estrutura Raceway Overpass North, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 43.45,
+   "y": 75.08,
    "exact": true
   },
   {
@@ -9815,10 +9829,10 @@
    "group": "Kelly",
    "title": "Raceway Overpass Central",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Overpass Central, em Kelly — passe voando por baixo dela.",
-   "x": 53.6,
-   "y": 50.8,
-   "exact": false
+   "where": "Estrutura Raceway Overpass Central, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 42.85,
+   "y": 84.11,
+   "exact": true
   },
   {
    "id": "ponte-103",
@@ -9826,9 +9840,9 @@
    "group": "Kelly",
    "title": "Chepalle Billboard",
    "area": "port-gellhorn",
-   "where": "Estrutura Chepalle Billboard, em Kelly — passe voando por baixo dela.",
-   "x": 43.45,
-   "y": 75.08,
+   "where": "Estrutura Chepalle Billboard, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 45.66,
+   "y": 83.63,
    "exact": true
   },
   {
@@ -9837,10 +9851,10 @@
    "group": "Kelly",
    "title": "Raceway Overpass South",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Overpass South, em Kelly — passe voando por baixo dela.",
-   "x": 48.9,
-   "y": 41.3,
-   "exact": false
+   "where": "Estrutura Raceway Overpass South, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 42.72,
+   "y": 89.38,
+   "exact": true
   },
   {
    "id": "ponte-105",
@@ -9848,9 +9862,9 @@
    "group": "Kelly",
    "title": "Xero Billboard",
    "area": "port-gellhorn",
-   "where": "Estrutura Xero Billboard, em Kelly — passe voando por baixo dela.",
-   "x": 32.6,
-   "y": 29.25,
+   "where": "Estrutura Xero Billboard, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 37.25,
+   "y": 84.1,
    "exact": true
   },
   {
@@ -9859,9 +9873,9 @@
    "group": "Kelly",
    "title": "Raceway Stands",
    "area": "port-gellhorn",
-   "where": "Estrutura Raceway Stands, em Kelly — passe voando por baixo dela.",
-   "x": 44.4,
-   "y": 29.35,
+   "where": "Estrutura Raceway Stands, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 30.77,
+   "y": 82.76,
    "exact": true
   },
   {
@@ -9870,10 +9884,10 @@
    "group": "Kelly",
    "title": "Gellhorn Rally X",
    "area": "port-gellhorn",
-   "where": "Estrutura Gellhorn Rally X, em Kelly — passe voando por baixo dela.",
-   "x": 21,
-   "y": 52.2,
-   "exact": false
+   "where": "Estrutura Gellhorn Rally X, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 29.13,
+   "y": 78.75,
+   "exact": true
   },
   {
    "id": "ponte-108",
@@ -9881,9 +9895,9 @@
    "group": "Kelly",
    "title": "Capri Bay Railroad",
    "area": "port-gellhorn",
-   "where": "Estrutura Capri Bay Railroad, em Kelly — passe voando por baixo dela.",
-   "x": 28.75,
-   "y": 99.84,
+   "where": "Estrutura Capri Bay Railroad, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 34.26,
+   "y": 95.16,
    "exact": true
   },
   {
@@ -9892,10 +9906,10 @@
    "group": "Kelly",
    "title": "Emerald Bridge",
    "area": "port-gellhorn",
-   "where": "Estrutura Emerald Bridge, em Kelly — passe voando por baixo dela.",
-   "x": 37.8,
-   "y": 37.7,
-   "exact": false
+   "where": "Estrutura Emerald Bridge, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 45.66,
+   "y": 103.32,
+   "exact": true
   },
   {
    "id": "ponte-110",
@@ -9903,10 +9917,10 @@
    "group": "Kelly",
    "title": "South Kelly County Overpass",
    "area": "port-gellhorn",
-   "where": "Estrutura South Kelly County Overpass, em Kelly — passe voando por baixo dela.",
-   "x": 18.7,
-   "y": 50,
-   "exact": false
+   "where": "Estrutura South Kelly County Overpass, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 52.15,
+   "y": 98.51,
+   "exact": true
   },
   {
    "id": "ponte-111",
@@ -9914,10 +9928,10 @@
    "group": "Kelly",
    "title": "Gowing Railroad Bridge",
    "area": "port-gellhorn",
-   "where": "Estrutura Gowing Railroad Bridge, em Kelly — passe voando por baixo dela.",
-   "x": 40.6,
-   "y": 45.4,
-   "exact": false
+   "where": "Estrutura Gowing Railroad Bridge, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 28.26,
+   "y": 40.46,
+   "exact": true
   },
   {
    "id": "ponte-112",
@@ -9925,10 +9939,10 @@
    "group": "Kelly",
    "title": "Draper Island South",
    "area": "port-gellhorn",
-   "where": "Estrutura Draper Island South, em Kelly — passe voando por baixo dela.",
-   "x": 19.2,
-   "y": 27.7,
-   "exact": false
+   "where": "Estrutura Draper Island South, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 32.6,
+   "y": 29.25,
+   "exact": true
   },
   {
    "id": "ponte-113",
@@ -9936,10 +9950,10 @@
    "group": "Kelly",
    "title": "Draper Island Bridge",
    "area": "port-gellhorn",
-   "where": "Estrutura Draper Island Bridge, em Kelly — passe voando por baixo dela.",
-   "x": 20.9,
-   "y": 27.2,
-   "exact": false
+   "where": "Estrutura Draper Island Bridge, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 37.79,
+   "y": 29.98,
+   "exact": true
   },
   {
    "id": "ponte-114",
@@ -9947,9 +9961,9 @@
    "group": "Kelly",
    "title": "Saputka River Railroad North",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River Railroad North, em Kelly — passe voando por baixo dela.",
-   "x": 46,
-   "y": 32.11,
+   "where": "Estrutura Saputka River Railroad North, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 44.4,
+   "y": 29.35,
    "exact": true
   },
   {
@@ -9958,10 +9972,10 @@
    "group": "Kelly",
    "title": "Saputka River Railroad West",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River Railroad West, em Kelly — passe voando por baixo dela.",
-   "x": 24.4,
-   "y": 51.8,
-   "exact": false
+   "where": "Estrutura Saputka River Railroad West, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 46,
+   "y": 32.11,
+   "exact": true
   },
   {
    "id": "ponte-116",
@@ -9969,10 +9983,10 @@
    "group": "Kelly",
    "title": "Saputka River West",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River West, em Kelly — passe voando por baixo dela.",
-   "x": 37.5,
-   "y": 43.4,
-   "exact": false
+   "where": "Estrutura Saputka River West, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 48.55,
+   "y": 32.02,
+   "exact": true
   },
   {
    "id": "ponte-117",
@@ -9980,9 +9994,9 @@
    "group": "Kelly",
    "title": "Saputka River",
    "area": "port-gellhorn",
-   "where": "Estrutura Saputka River, em Kelly — passe voando por baixo dela.",
-   "x": 63.87,
-   "y": 41.03,
+   "where": "Estrutura Saputka River, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 52.66,
+   "y": 31.59,
    "exact": true
   },
   {
@@ -9991,7 +10005,7 @@
    "group": "Kelly",
    "title": "Draper Island East",
    "area": "port-gellhorn",
-   "where": "Estrutura Draper Island East, em Kelly — passe voando por baixo dela.",
+   "where": "Estrutura Draper Island East, em Port Gellhorn — passe voando por baixo dela.",
    "x": 40.42,
    "y": 22.79,
    "exact": true
@@ -10001,10 +10015,10 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "Saltrock Bridge",
-   "area": "grassrivers",
-   "where": "Estrutura Saltrock Bridge, em Mariana — passe voando por baixo dela.",
-   "x": 88.37,
-   "y": 51.74,
+   "area": "key-lento",
+   "where": "Estrutura Saltrock Bridge, em Key Lento — passe voando por baixo dela.",
+   "x": 29.52,
+   "y": 86.39,
    "exact": true
   },
   {
@@ -10012,10 +10026,10 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "Permit Causeway",
-   "area": "grassrivers",
-   "where": "Estrutura Permit Causeway, em Mariana — passe voando por baixo dela.",
-   "x": 54.37,
-   "y": 38.86,
+   "area": "key-lento",
+   "where": "Estrutura Permit Causeway, em Key Lento — passe voando por baixo dela.",
+   "x": 25.43,
+   "y": 81.24,
    "exact": true
   },
   {
@@ -10023,10 +10037,10 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "Keylime Causeway",
-   "area": "grassrivers",
-   "where": "Estrutura Keylime Causeway, em Mariana — passe voando por baixo dela.",
-   "x": 63.57,
-   "y": 47.7,
+   "area": "key-lento",
+   "where": "Estrutura Keylime Causeway, em Key Lento — passe voando por baixo dela.",
+   "x": 54.22,
+   "y": 83.33,
    "exact": true
   },
   {
@@ -10035,9 +10049,9 @@
    "group": "Mariana",
    "title": "Old Fort Road Bridge",
    "area": "grassrivers",
-   "where": "Estrutura Old Fort Road Bridge, em Mariana — passe voando por baixo dela.",
-   "x": 88.29,
-   "y": 58.23,
+   "where": "Estrutura Old Fort Road Bridge, em Grassrivers — passe voando por baixo dela.",
+   "x": 69,
+   "y": 81.2,
    "exact": true
   },
   {
@@ -10046,9 +10060,9 @@
    "group": "Mariana",
    "title": "Lento Causeway",
    "area": "grassrivers",
-   "where": "Estrutura Lento Causeway, em Mariana — passe voando por baixo dela.",
-   "x": 50.82,
-   "y": 53.55,
+   "where": "Estrutura Lento Causeway, em Grassrivers — passe voando por baixo dela.",
+   "x": 85.12,
+   "y": 75.05,
    "exact": true
   },
   {
@@ -10057,7 +10071,7 @@
    "group": "Mariana",
    "title": "North Key Lento",
    "area": "grassrivers",
-   "where": "Estrutura North Key Lento, em Mariana — passe voando por baixo dela.",
+   "where": "Estrutura North Key Lento, em Grassrivers — passe voando por baixo dela.",
    "x": 95.47,
    "y": 82.67,
    "exact": true
@@ -10067,21 +10081,21 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "South Isla Maldia",
-   "area": "grassrivers",
-   "where": "Estrutura South Isla Maldia, em Mariana — passe voando por baixo dela.",
-   "x": 49.7,
-   "y": 58.3,
-   "exact": false
+   "area": "key-lento",
+   "where": "Estrutura South Isla Maldia, em Key Lento — passe voando por baixo dela.",
+   "x": 82.95,
+   "y": 32.63,
+   "exact": true
   },
   {
    "id": "ponte-126",
    "type": "pontes",
    "group": "Mariana",
    "title": "Isla Maldia",
-   "area": "grassrivers",
-   "where": "Estrutura Isla Maldia, em Mariana — passe voando por baixo dela.",
-   "x": 50.67,
-   "y": 47.14,
+   "area": "key-lento",
+   "where": "Estrutura Isla Maldia, em Key Lento — passe voando por baixo dela.",
+   "x": 90.29,
+   "y": 17.53,
    "exact": true
   },
   {
@@ -10089,10 +10103,10 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "North Isla Maldia",
-   "area": "grassrivers",
-   "where": "Estrutura North Isla Maldia, em Mariana — passe voando por baixo dela.",
-   "x": 61.59,
-   "y": 51.76,
+   "area": "key-lento",
+   "where": "Estrutura North Isla Maldia, em Key Lento — passe voando por baixo dela.",
+   "x": 93.19,
+   "y": 5.98,
    "exact": true
   },
   {
@@ -10101,9 +10115,9 @@
    "group": "Mariana",
    "title": "Bluegrass South",
    "area": "grassrivers",
-   "where": "Estrutura Bluegrass South, em Mariana — passe voando por baixo dela.",
-   "x": 74.27,
-   "y": 35.62,
+   "where": "Estrutura Bluegrass South, em Grassrivers — passe voando por baixo dela.",
+   "x": 66.39,
+   "y": 40.52,
    "exact": true
   },
   {
@@ -10112,9 +10126,9 @@
    "group": "Mariana",
    "title": "Fuzzard Drain Canal Railroad West",
    "area": "grassrivers",
-   "where": "Estrutura Fuzzard Drain Canal Railroad West, em Mariana — passe voando por baixo dela.",
-   "x": 50.39,
-   "y": 38.32,
+   "where": "Estrutura Fuzzard Drain Canal Railroad West, em Grassrivers — passe voando por baixo dela.",
+   "x": 63.61,
+   "y": 36.55,
    "exact": true
   },
   {
@@ -10123,9 +10137,9 @@
    "group": "Mariana",
    "title": "Bluegrass North",
    "area": "grassrivers",
-   "where": "Estrutura Bluegrass North, em Mariana — passe voando por baixo dela.",
-   "x": 75.2,
-   "y": 35.79,
+   "where": "Estrutura Bluegrass North, em Grassrivers — passe voando por baixo dela.",
+   "x": 67.47,
+   "y": 33.97,
    "exact": true
   },
   {
@@ -10134,10 +10148,10 @@
    "group": "Mariana",
    "title": "North Mariana County Railroad Southeast",
    "area": "grassrivers",
-   "where": "Estrutura North Mariana County Railroad Southeast, em Mariana — passe voando por baixo dela.",
-   "x": 41,
-   "y": 62.3,
-   "exact": false
+   "where": "Estrutura North Mariana County Railroad Southeast, em Grassrivers — passe voando por baixo dela.",
+   "x": 54.37,
+   "y": 38.86,
+   "exact": true
   },
   {
    "id": "ponte-132",
@@ -10145,9 +10159,9 @@
    "group": "Mariana",
    "title": "North Mariana County Railroad Southwest",
    "area": "grassrivers",
-   "where": "Estrutura North Mariana County Railroad Southwest, em Mariana — passe voando por baixo dela.",
-   "x": 69,
-   "y": 81.2,
+   "where": "Estrutura North Mariana County Railroad Southwest, em Grassrivers — passe voando por baixo dela.",
+   "x": 50.39,
+   "y": 38.32,
    "exact": true
   },
   {
@@ -10156,10 +10170,10 @@
    "group": "Mariana",
    "title": "North Mariana County Overpass",
    "area": "grassrivers",
-   "where": "Estrutura North Mariana County Overpass, em Mariana — passe voando por baixo dela.",
-   "x": 43.6,
-   "y": 57.3,
-   "exact": false
+   "where": "Estrutura North Mariana County Overpass, em Grassrivers — passe voando por baixo dela.",
+   "x": 50.31,
+   "y": 39.3,
+   "exact": true
   },
   {
    "id": "ponte-134",
@@ -10167,9 +10181,9 @@
    "group": "Mariana",
    "title": "East Big Pine",
    "area": "grassrivers",
-   "where": "Estrutura East Big Pine, em Mariana — passe voando por baixo dela.",
-   "x": 18.86,
-   "y": 24.56,
+   "where": "Estrutura East Big Pine, em Grassrivers — passe voando por baixo dela.",
+   "x": 50.67,
+   "y": 47.14,
    "exact": true
   },
   {
@@ -10178,9 +10192,9 @@
    "group": "Mariana",
    "title": "East Watson Bay",
    "area": "grassrivers",
-   "where": "Estrutura East Watson Bay, em Mariana — passe voando por baixo dela.",
-   "x": 29.65,
-   "y": 46.17,
+   "where": "Estrutura East Watson Bay, em Grassrivers — passe voando por baixo dela.",
+   "x": 50.82,
+   "y": 53.55,
    "exact": true
   },
   {
@@ -10189,9 +10203,9 @@
    "group": "Mariana",
    "title": "Watson Bay",
    "area": "grassrivers",
-   "where": "Estrutura Watson Bay, em Mariana — passe voando por baixo dela.",
-   "x": 28.96,
-   "y": 49.15,
+   "where": "Estrutura Watson Bay, em Grassrivers — passe voando por baixo dela.",
+   "x": 46.02,
+   "y": 53.74,
    "exact": true
   },
   {
@@ -10200,9 +10214,9 @@
    "group": "Mariana",
    "title": "Gavin's Creek East",
    "area": "grassrivers",
-   "where": "Estrutura Gavin's Creek East, em Mariana — passe voando por baixo dela.",
-   "x": 46.02,
-   "y": 53.74,
+   "where": "Estrutura Gavin's Creek East, em Grassrivers — passe voando por baixo dela.",
+   "x": 38.63,
+   "y": 52.79,
    "exact": true
   },
   {
@@ -10211,9 +10225,9 @@
    "group": "Mariana",
    "title": "Gavin's Creek West",
    "area": "grassrivers",
-   "where": "Estrutura Gavin's Creek West, em Mariana — passe voando por baixo dela.",
-   "x": 48.76,
-   "y": 29.41,
+   "where": "Estrutura Gavin's Creek West, em Grassrivers — passe voando por baixo dela.",
+   "x": 28.96,
+   "y": 49.15,
    "exact": true
   },
   {
@@ -10222,9 +10236,9 @@
    "group": "Mariana",
    "title": "North Watson Bay",
    "area": "grassrivers",
-   "where": "Estrutura North Watson Bay, em Mariana — passe voando por baixo dela.",
-   "x": 22.39,
-   "y": 50.74,
+   "where": "Estrutura North Watson Bay, em Grassrivers — passe voando por baixo dela.",
+   "x": 29.65,
+   "y": 46.17,
    "exact": true
   },
   {
@@ -10233,9 +10247,9 @@
    "group": "Mariana",
    "title": "Bobcat Key South",
    "area": "grassrivers",
-   "where": "Estrutura Bobcat Key South, em Mariana — passe voando por baixo dela.",
-   "x": 8.55,
-   "y": 39.38,
+   "where": "Estrutura Bobcat Key South, em Grassrivers — passe voando por baixo dela.",
+   "x": 22.39,
+   "y": 50.74,
    "exact": true
   },
   {
@@ -10244,9 +10258,9 @@
    "group": "Mariana",
    "title": "Bobcat Key Central",
    "area": "grassrivers",
-   "where": "Estrutura Bobcat Key Central, em Mariana — passe voando por baixo dela.",
-   "x": 0.37,
-   "y": 17.56,
+   "where": "Estrutura Bobcat Key Central, em Grassrivers — passe voando por baixo dela.",
+   "x": 8.55,
+   "y": 39.38,
    "exact": true
   },
   {
@@ -10255,9 +10269,9 @@
    "group": "Mariana",
    "title": "North Mariana County Railroad West",
    "area": "grassrivers",
-   "where": "Estrutura North Mariana County Railroad West, em Mariana — passe voando por baixo dela.",
-   "x": 42.14,
-   "y": 33.7,
+   "where": "Estrutura North Mariana County Railroad West, em Grassrivers — passe voando por baixo dela.",
+   "x": 18.86,
+   "y": 24.56,
    "exact": true
   },
   {
@@ -10266,9 +10280,9 @@
    "group": "Mariana",
    "title": "Nehrling River East",
    "area": "grassrivers",
-   "where": "Estrutura Nehrling River East, em Mariana — passe voando por baixo dela.",
-   "x": 80.63,
-   "y": 58.52,
+   "where": "Estrutura Nehrling River East, em Grassrivers — passe voando por baixo dela.",
+   "x": 8.41,
+   "y": 12.36,
    "exact": true
   },
   {
@@ -10277,9 +10291,9 @@
    "group": "Mariana",
    "title": "Nehrling River Railroad",
    "area": "grassrivers",
-   "where": "Estrutura Nehrling River Railroad, em Mariana — passe voando por baixo dela.",
-   "x": 63.61,
-   "y": 36.55,
+   "where": "Estrutura Nehrling River Railroad, em Grassrivers — passe voando por baixo dela.",
+   "x": 3.06,
+   "y": 10.65,
    "exact": true
   },
   {
@@ -10288,10 +10302,10 @@
    "group": "Mariana",
    "title": "Nehrling River West",
    "area": "grassrivers",
-   "where": "Estrutura Nehrling River West, em Mariana — passe voando por baixo dela.",
-   "x": 39,
-   "y": 61.5,
-   "exact": false
+   "where": "Estrutura Nehrling River West, em Grassrivers — passe voando por baixo dela.",
+   "x": 0.8,
+   "y": 11.61,
+   "exact": true
   },
   {
    "id": "ponte-146",
@@ -10299,9 +10313,9 @@
    "group": "Mariana",
    "title": "Bobcat Key North",
    "area": "grassrivers",
-   "where": "Estrutura Bobcat Key North, em Mariana — passe voando por baixo dela.",
-   "x": 0.8,
-   "y": 11.61,
+   "where": "Estrutura Bobcat Key North, em Grassrivers — passe voando por baixo dela.",
+   "x": 0.37,
+   "y": 17.56,
    "exact": true
   },
   {
@@ -10310,9 +10324,9 @@
    "group": "Mariana",
    "title": "Capri Island",
    "area": "port-gellhorn",
-   "where": "Estrutura Capri Island, em Mariana — passe voando por baixo dela.",
-   "x": 45.66,
-   "y": 103.32,
+   "where": "Estrutura Capri Island, em Port Gellhorn — passe voando por baixo dela.",
+   "x": 28.75,
+   "y": 99.84,
    "exact": true
   },
   {
@@ -10321,7 +10335,7 @@
    "group": "Mariana",
    "title": "Breakwater Quarry",
    "area": "grassrivers",
-   "where": "Estrutura Breakwater Quarry, em Mariana — passe voando por baixo dela.",
+   "where": "Estrutura Breakwater Quarry, em Grassrivers — passe voando por baixo dela.",
    "x": 40.63,
    "y": 19.92,
    "exact": true
@@ -10331,11 +10345,11 @@
    "type": "pontes",
    "group": "Mariana",
    "title": "Caprice City Canal",
-   "area": "vice-city",
-   "where": "Estrutura Caprice City Canal, em Mariana — passe voando por baixo dela.",
-   "x": 92.5,
-   "y": 42.5,
-   "exact": false
+   "area": "grassrivers",
+   "where": "Estrutura Caprice City Canal, em Grassrivers — passe voando por baixo dela.",
+   "x": 44.67,
+   "y": 13.35,
+   "exact": true
   },
   {
    "id": "ponte-150",
@@ -10343,9 +10357,9 @@
    "group": "Mariana",
    "title": "Seabell Avenue",
    "area": "grassrivers",
-   "where": "Estrutura Seabell Avenue, em Mariana — passe voando por baixo dela.",
-   "x": 50.31,
-   "y": 39.3,
+   "where": "Estrutura Seabell Avenue, em Grassrivers — passe voando por baixo dela.",
+   "x": 64.49,
+   "y": 22.71,
    "exact": true
   },
   {
@@ -10354,10 +10368,10 @@
    "group": "Mariana",
    "title": "Goliath Global Quarry",
    "area": "grassrivers",
-   "where": "Estrutura Goliath Global Quarry, em Mariana — passe voando por baixo dela.",
-   "x": 41.6,
-   "y": 51.6,
-   "exact": false
+   "where": "Estrutura Goliath Global Quarry, em Grassrivers — passe voando por baixo dela.",
+   "x": 48.76,
+   "y": 29.41,
+   "exact": true
   },
   {
    "id": "ponte-152",
@@ -10365,9 +10379,9 @@
    "group": "Mariana",
    "title": "SND Station Footbridge",
    "area": "grassrivers",
-   "where": "Estrutura SND Station Footbridge, em Mariana — passe voando por baixo dela.",
-   "x": 38.63,
-   "y": 52.79,
+   "where": "Estrutura SND Station Footbridge, em Grassrivers — passe voando por baixo dela.",
+   "x": 42.14,
+   "y": 33.7,
    "exact": true
   },
   {
@@ -10376,9 +10390,9 @@
    "group": "Mariana",
    "title": "Atlee River",
    "area": "grassrivers",
-   "where": "Estrutura Atlee River, em Mariana — passe voando por baixo dela.",
-   "x": 66.39,
-   "y": 40.52,
+   "where": "Estrutura Atlee River, em Grassrivers — passe voando por baixo dela.",
+   "x": 61.59,
+   "y": 51.76,
    "exact": true
   },
   {
@@ -10386,10 +10400,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "North Leonard County Railway",
-   "area": "ambrosia",
-   "where": "Estrutura North Leonard County Railway, em Leonard — passe voando por baixo dela.",
-   "x": 66.96,
-   "y": -15.31,
+   "area": "kalaga",
+   "where": "Estrutura North Leonard County Railway, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 86.49,
+   "y": 64.84,
    "exact": true
   },
   {
@@ -10397,10 +10411,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "North Leonard County Overpass",
-   "area": "ambrosia",
-   "where": "Estrutura North Leonard County Overpass, em Leonard — passe voando por baixo dela.",
-   "x": 69.92,
-   "y": -12.65,
+   "area": "kalaga",
+   "where": "Estrutura North Leonard County Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 93.06,
+   "y": 65.93,
    "exact": true
   },
   {
@@ -10409,9 +10423,9 @@
    "group": "Leonard",
    "title": "Richard Barebone Overpass West",
    "area": "ambrosia",
-   "where": "Estrutura Richard Barebone Overpass West, em Leonard — passe voando por baixo dela.",
-   "x": 122.96,
-   "y": 14.91,
+   "where": "Estrutura Richard Barebone Overpass West, em Ambrosia — passe voando por baixo dela.",
+   "x": 151.21,
+   "y": -31.95,
    "exact": true
   },
   {
@@ -10420,9 +10434,9 @@
    "group": "Leonard",
    "title": "Richard Barebone Overpass East",
    "area": "ambrosia",
-   "where": "Estrutura Richard Barebone Overpass East, em Leonard — passe voando por baixo dela.",
-   "x": 50.81,
-   "y": 89.73,
+   "where": "Estrutura Richard Barebone Overpass East, em Ambrosia — passe voando por baixo dela.",
+   "x": 152.15,
+   "y": -32.74,
    "exact": true
   },
   {
@@ -10431,9 +10445,9 @@
    "group": "Leonard",
    "title": "Waning Sands Railroad",
    "area": "ambrosia",
-   "where": "Estrutura Waning Sands Railroad, em Leonard — passe voando por baixo dela.",
-   "x": 181.13,
-   "y": 33.67,
+   "where": "Estrutura Waning Sands Railroad, em Ambrosia — passe voando por baixo dela.",
+   "x": 161.17,
+   "y": -4.56,
    "exact": true
   },
   {
@@ -10442,7 +10456,7 @@
    "group": "Leonard",
    "title": "Waning Sands Overpass",
    "area": "ambrosia",
-   "where": "Estrutura Waning Sands Overpass, em Leonard — passe voando por baixo dela.",
+   "where": "Estrutura Waning Sands Overpass, em Ambrosia — passe voando por baixo dela.",
    "x": 162.96,
    "y": -4.34,
    "exact": true
@@ -10453,9 +10467,9 @@
    "group": "Leonard",
    "title": "Leith River North",
    "area": "vice-city",
-   "where": "Estrutura Leith River North, em Leonard — passe voando por baixo dela.",
-   "x": 5.14,
-   "y": 8.73,
+   "where": "Estrutura Leith River North, em Vice City — passe voando por baixo dela.",
+   "x": 57.04,
+   "y": -45.11,
    "exact": true
   },
   {
@@ -10464,9 +10478,9 @@
    "group": "Leonard",
    "title": "Leith River Central",
    "area": "vice-city",
-   "where": "Estrutura Leith River Central, em Leonard — passe voando por baixo dela.",
-   "x": 7.34,
-   "y": 8.27,
+   "where": "Estrutura Leith River Central, em Vice City — passe voando por baixo dela.",
+   "x": 60.97,
+   "y": -29.26,
    "exact": true
   },
   {
@@ -10475,9 +10489,9 @@
    "group": "Leonard",
    "title": "Leith River South",
    "area": "ambrosia",
-   "where": "Estrutura Leith River South, em Leonard — passe voando por baixo dela.",
-   "x": 58.7,
-   "y": 5.49,
+   "where": "Estrutura Leith River South, em Ambrosia — passe voando por baixo dela.",
+   "x": 184.7,
+   "y": 41.95,
    "exact": true
   },
   {
@@ -10486,7 +10500,7 @@
    "group": "Leonard",
    "title": "Waning Sands Central",
    "area": "ambrosia",
-   "where": "Estrutura Waning Sands Central, em Leonard — passe voando por baixo dela.",
+   "where": "Estrutura Waning Sands Central, em Ambrosia — passe voando por baixo dela.",
    "x": 177.85,
    "y": 38.76,
    "exact": true
@@ -10497,9 +10511,9 @@
    "group": "Leonard",
    "title": "Tybee Channel Railroad South",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel Railroad South, em Leonard — passe voando por baixo dela.",
-   "x": 72.47,
-   "y": 48.5,
+   "where": "Estrutura Tybee Channel Railroad South, em Ambrosia — passe voando por baixo dela.",
+   "x": 162.59,
+   "y": 66.81,
    "exact": true
   },
   {
@@ -10508,9 +10522,9 @@
    "group": "Leonard",
    "title": "Evergreen Mall Bridge",
    "area": "ambrosia",
-   "where": "Estrutura Evergreen Mall Bridge, em Leonard — passe voando por baixo dela.",
-   "x": 119.72,
-   "y": 15.58,
+   "where": "Estrutura Evergreen Mall Bridge, em Ambrosia — passe voando por baixo dela.",
+   "x": 166.07,
+   "y": 67.92,
    "exact": true
   },
   {
@@ -10519,9 +10533,9 @@
    "group": "Leonard",
    "title": "Belville North Railroad",
    "area": "ambrosia",
-   "where": "Estrutura Belville North Railroad, em Leonard — passe voando por baixo dela.",
-   "x": 84.66,
-   "y": 91.95,
+   "where": "Estrutura Belville North Railroad, em Ambrosia — passe voando por baixo dela.",
+   "x": 156.68,
+   "y": 79.12,
    "exact": true
   },
   {
@@ -10530,9 +10544,9 @@
    "group": "Leonard",
    "title": "Belville East Railroad",
    "area": "vice-city",
-   "where": "Estrutura Belville East Railroad, em Leonard — passe voando por baixo dela.",
-   "x": 42.27,
-   "y": 5.72,
+   "where": "Estrutura Belville East Railroad, em Vice City — passe voando por baixo dela.",
+   "x": 49.65,
+   "y": -3.65,
    "exact": true
   },
   {
@@ -10541,9 +10555,9 @@
    "group": "Leonard",
    "title": "Belville East Overpass",
    "area": "ambrosia",
-   "where": "Estrutura Belville East Overpass, em Leonard — passe voando por baixo dela.",
-   "x": 84.37,
-   "y": 55.84,
+   "where": "Estrutura Belville East Overpass, em Ambrosia — passe voando por baixo dela.",
+   "x": 169.96,
+   "y": 96.46,
    "exact": true
   },
   {
@@ -10552,9 +10566,9 @@
    "group": "Leonard",
    "title": "Tybee Channel Mouth East",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel Mouth East, em Leonard — passe voando por baixo dela.",
-   "x": 64.25,
-   "y": 94.73,
+   "where": "Estrutura Tybee Channel Mouth East, em Ambrosia — passe voando por baixo dela.",
+   "x": 180.73,
+   "y": 84.07,
    "exact": true
   },
   {
@@ -10563,9 +10577,9 @@
    "group": "Leonard",
    "title": "Tybee Channel South",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel South, em Leonard — passe voando por baixo dela.",
-   "x": 59.68,
-   "y": 99.6,
+   "where": "Estrutura Tybee Channel South, em Ambrosia — passe voando por baixo dela.",
+   "x": 176.8,
+   "y": 79.82,
    "exact": true
   },
   {
@@ -10574,9 +10588,9 @@
    "group": "Leonard",
    "title": "West Mall Drive",
    "area": "ambrosia",
-   "where": "Estrutura West Mall Drive, em Leonard — passe voando por baixo dela.",
-   "x": 46.96,
-   "y": 87.92,
+   "where": "Estrutura West Mall Drive, em Ambrosia — passe voando por baixo dela.",
+   "x": 152.87,
+   "y": 52.79,
    "exact": true
   },
   {
@@ -10585,10 +10599,10 @@
    "group": "Leonard",
    "title": "Tybee Channel Central",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel Central, em Leonard — passe voando por baixo dela.",
-   "x": 52.6,
-   "y": 41,
-   "exact": false
+   "where": "Estrutura Tybee Channel Central, em Ambrosia — passe voando por baixo dela.",
+   "x": 145.34,
+   "y": 41.73,
+   "exact": true
   },
   {
    "id": "ponte-173",
@@ -10596,9 +10610,9 @@
    "group": "Leonard",
    "title": "Tybee Channel Railroad North",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel Railroad North, em Leonard — passe voando por baixo dela.",
-   "x": 73.36,
-   "y": 55.88,
+   "where": "Estrutura Tybee Channel Railroad North, em Ambrosia — passe voando por baixo dela.",
+   "x": 122.96,
+   "y": 14.91,
    "exact": true
   },
   {
@@ -10607,10 +10621,10 @@
    "group": "Leonard",
    "title": "Tybee Channel North",
    "area": "ambrosia",
-   "where": "Estrutura Tybee Channel North, em Leonard — passe voando por baixo dela.",
-   "x": 41.8,
-   "y": 43.5,
-   "exact": false
+   "where": "Estrutura Tybee Channel North, em Ambrosia — passe voando por baixo dela.",
+   "x": 119.72,
+   "y": 15.58,
+   "exact": true
   },
   {
    "id": "ponte-175",
@@ -10618,9 +10632,9 @@
    "group": "Leonard",
    "title": "Belville Canal North",
    "area": "ambrosia",
-   "where": "Estrutura Belville Canal North, em Leonard — passe voando por baixo dela.",
-   "x": 145.34,
-   "y": 41.73,
+   "where": "Estrutura Belville Canal North, em Ambrosia — passe voando por baixo dela.",
+   "x": 84.09,
+   "y": 51.86,
    "exact": true
   },
   {
@@ -10629,9 +10643,9 @@
    "group": "Leonard",
    "title": "Belville Canal Railroad",
    "area": "ambrosia",
-   "where": "Estrutura Belville Canal Railroad, em Leonard — passe voando por baixo dela.",
-   "x": 156.68,
-   "y": 79.12,
+   "where": "Estrutura Belville Canal Railroad, em Ambrosia — passe voando por baixo dela.",
+   "x": 84.37,
+   "y": 55.84,
    "exact": true
   },
   {
@@ -10639,10 +10653,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "Belville Canal South",
-   "area": "vice-city",
-   "where": "Estrutura Belville Canal South, em Leonard — passe voando por baixo dela.",
-   "x": 32.85,
-   "y": 7.41,
+   "area": "ambrosia",
+   "where": "Estrutura Belville Canal South, em Ambrosia — passe voando por baixo dela.",
+   "x": 84.66,
+   "y": 91.95,
    "exact": true
   },
   {
@@ -10651,9 +10665,9 @@
    "group": "Leonard",
    "title": "County Route 62",
    "area": "ambrosia",
-   "where": "Estrutura County Route 62, em Leonard — passe voando por baixo dela.",
-   "x": 35.59,
-   "y": 0.27,
+   "where": "Estrutura County Route 62, em Ambrosia — passe voando por baixo dela.",
+   "x": 86.96,
+   "y": 99.12,
    "exact": true
   },
   {
@@ -10662,20 +10676,20 @@
    "group": "Leonard",
    "title": "Ambrosia East Railroad South",
    "area": "ambrosia",
-   "where": "Estrutura Ambrosia East Railroad South, em Leonard — passe voando por baixo dela.",
-   "x": 50.3,
-   "y": 37.9,
-   "exact": false
+   "where": "Estrutura Ambrosia East Railroad South, em Ambrosia — passe voando por baixo dela.",
+   "x": 64.25,
+   "y": 94.73,
+   "exact": true
   },
   {
    "id": "ponte-180",
    "type": "pontes",
    "group": "Leonard",
    "title": "South Leonard County Railroad North",
-   "area": "port-gellhorn",
-   "where": "Estrutura South Leonard County Railroad North, em Leonard — passe voando por baixo dela.",
-   "x": 93.94,
-   "y": 26.92,
+   "area": "vice-city",
+   "where": "Estrutura South Leonard County Railroad North, em Vice City — passe voando por baixo dela.",
+   "x": 7.34,
+   "y": 8.27,
    "exact": true
   },
   {
@@ -10683,10 +10697,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "South Leonard County Railroad South",
-   "area": "ambrosia",
-   "where": "Estrutura South Leonard County Railroad South, em Leonard — passe voando por baixo dela.",
-   "x": 84.09,
-   "y": 51.86,
+   "area": "vice-city",
+   "where": "Estrutura South Leonard County Railroad South, em Vice City — passe voando por baixo dela.",
+   "x": 7.37,
+   "y": 13.61,
    "exact": true
   },
   {
@@ -10694,10 +10708,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "Caledonia Boulevard",
-   "area": "ambrosia",
-   "where": "Estrutura Caledonia Boulevard, em Leonard — passe voando por baixo dela.",
-   "x": 62.63,
-   "y": -9.12,
+   "area": "vice-city",
+   "where": "Estrutura Caledonia Boulevard, em Vice City — passe voando por baixo dela.",
+   "x": 32.85,
+   "y": 7.41,
    "exact": true
   },
   {
@@ -10705,10 +10719,10 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "Belville Canal East",
-   "area": "ambrosia",
-   "where": "Estrutura Belville Canal East, em Leonard — passe voando por baixo dela.",
-   "x": 86.96,
-   "y": 99.12,
+   "area": "vice-city",
+   "where": "Estrutura Belville Canal East, em Vice City — passe voando por baixo dela.",
+   "x": 41.02,
+   "y": 10.44,
    "exact": true
   },
   {
@@ -10716,21 +10730,21 @@
    "type": "pontes",
    "group": "Leonard",
    "title": "S-17 Canal Drawbridge North",
-   "area": "ambrosia",
-   "where": "Estrutura S-17 Canal Drawbridge North, em Leonard — passe voando por baixo dela.",
-   "x": 57.3,
-   "y": 42.1,
-   "exact": false
+   "area": "vice-city",
+   "where": "Estrutura S-17 Canal Drawbridge North, em Vice City — passe voando por baixo dela.",
+   "x": 44.13,
+   "y": 8.54,
+   "exact": true
   },
   {
    "id": "ponte-185",
    "type": "pontes",
    "group": "Leonard",
    "title": "Belville Town Overpass",
-   "area": "ambrosia",
-   "where": "Estrutura Belville Town Overpass, em Leonard — passe voando por baixo dela.",
-   "x": 152.87,
-   "y": 52.79,
+   "area": "vice-city",
+   "where": "Estrutura Belville Town Overpass, em Vice City — passe voando por baixo dela.",
+   "x": 42.27,
+   "y": 5.72,
    "exact": true
   },
   {
@@ -10739,9 +10753,9 @@
    "group": "Lummox",
    "title": "West Kalaga Overpass West",
    "area": "kalaga",
-   "where": "Estrutura West Kalaga Overpass West, em Lummox — passe voando por baixo dela.",
-   "x": 67.64,
-   "y": 90.19,
+   "where": "Estrutura West Kalaga Overpass West, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 21.61,
+   "y": 69.79,
    "exact": true
   },
   {
@@ -10750,7 +10764,7 @@
    "group": "Lummox",
    "title": "West Kalaga Overpass South",
    "area": "kalaga",
-   "where": "Estrutura West Kalaga Overpass South, em Lummox — passe voando por baixo dela.",
+   "where": "Estrutura West Kalaga Overpass South, em Kalaga/Lummox — passe voando por baixo dela.",
    "x": 36.2,
    "y": 22.83,
    "exact": true
@@ -10761,9 +10775,9 @@
    "group": "Lummox",
    "title": "West Kalaga Overpass North",
    "area": "kalaga",
-   "where": "Estrutura West Kalaga Overpass North, em Lummox — passe voando por baixo dela.",
-   "x": 68.56,
-   "y": 9.55,
+   "where": "Estrutura West Kalaga Overpass North, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 35.84,
+   "y": 20.4,
    "exact": true
   },
   {
@@ -10772,9 +10786,9 @@
    "group": "Lummox",
    "title": "West Moreau Railroad South",
    "area": "kalaga",
-   "where": "Estrutura West Moreau Railroad South, em Lummox — passe voando por baixo dela.",
-   "x": 21.61,
-   "y": 69.79,
+   "where": "Estrutura West Moreau Railroad South, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 35.54,
+   "y": 17.88,
    "exact": true
   },
   {
@@ -10783,9 +10797,9 @@
    "group": "Lummox",
    "title": "West Moreau Railroad North",
    "area": "kalaga",
-   "where": "Estrutura West Moreau Railroad North, em Lummox — passe voando por baixo dela.",
-   "x": 66.79,
-   "y": 28.17,
+   "where": "Estrutura West Moreau Railroad North, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 34.93,
+   "y": 12.67,
    "exact": true
   },
   {
@@ -10794,9 +10808,9 @@
    "group": "Lummox",
    "title": "West Moreau Overpass",
    "area": "kalaga",
-   "where": "Estrutura West Moreau Overpass, em Lummox — passe voando por baixo dela.",
-   "x": 35.54,
-   "y": 17.88,
+   "where": "Estrutura West Moreau Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 44.11,
+   "y": 10.24,
    "exact": true
   },
   {
@@ -10805,9 +10819,9 @@
    "group": "Lummox",
    "title": "Macalister Gold Mine",
    "area": "kalaga",
-   "where": "Estrutura Macalister Gold Mine, em Lummox — passe voando por baixo dela.",
-   "x": 64.06,
-   "y": 39.5,
+   "where": "Estrutura Macalister Gold Mine, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 53.03,
+   "y": 8.77,
    "exact": true
   },
   {
@@ -10816,9 +10830,9 @@
    "group": "Lummox",
    "title": "Kalaga River South",
    "area": "kalaga",
-   "where": "Estrutura Kalaga River South, em Lummox — passe voando por baixo dela.",
-   "x": 34.93,
-   "y": 12.67,
+   "where": "Estrutura Kalaga River South, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 66.79,
+   "y": 28.17,
    "exact": true
   },
   {
@@ -10827,9 +10841,9 @@
    "group": "Lummox",
    "title": "Kalaga Reservoir",
    "area": "kalaga",
-   "where": "Estrutura Kalaga Reservoir, em Lummox — passe voando por baixo dela.",
-   "x": 43.25,
-   "y": 79.25,
+   "where": "Estrutura Kalaga Reservoir, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 64.06,
+   "y": 39.5,
    "exact": true
   },
   {
@@ -10838,9 +10852,9 @@
    "group": "Lummox",
    "title": "South Kalaga Overpass",
    "area": "kalaga",
-   "where": "Estrutura South Kalaga Overpass, em Lummox — passe voando por baixo dela.",
-   "x": 44.11,
-   "y": 10.24,
+   "where": "Estrutura South Kalaga Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 71,
+   "y": 44.92,
    "exact": true
   },
   {
@@ -10849,9 +10863,9 @@
    "group": "Lummox",
    "title": "North Kalaga Bridge",
    "area": "kalaga",
-   "where": "Estrutura North Kalaga Bridge, em Lummox — passe voando por baixo dela.",
-   "x": 71,
-   "y": 44.92,
+   "where": "Estrutura North Kalaga Bridge, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 68.56,
+   "y": 9.55,
    "exact": true
   },
   {
@@ -10860,10 +10874,10 @@
    "group": "Lummox",
    "title": "Macalister River Central",
    "area": "kalaga",
-   "where": "Estrutura Macalister River Central, em Lummox — passe voando por baixo dela.",
-   "x": 36.8,
-   "y": 59.9,
-   "exact": false
+   "where": "Estrutura Macalister River Central, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 72.64,
+   "y": 9.77,
+   "exact": true
   },
   {
    "id": "ponte-198",
@@ -10871,9 +10885,9 @@
    "group": "Lummox",
    "title": "Macalister River North",
    "area": "kalaga",
-   "where": "Estrutura Macalister River North, em Lummox — passe voando por baixo dela.",
-   "x": 72.64,
-   "y": 9.77,
+   "where": "Estrutura Macalister River North, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 80.83,
+   "y": 0.74,
    "exact": true
   },
   {
@@ -10882,9 +10896,9 @@
    "group": "Lummox",
    "title": "Interstate 297 Overpass",
    "area": "kalaga",
-   "where": "Estrutura Interstate 297 Overpass, em Lummox — passe voando por baixo dela.",
-   "x": 35.84,
-   "y": 20.4,
+   "where": "Estrutura Interstate 297 Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 88.34,
+   "y": 8.51,
    "exact": true
   },
   {
@@ -10893,9 +10907,9 @@
    "group": "Lummox",
    "title": "East Lummox County Overpass",
    "area": "kalaga",
-   "where": "Estrutura East Lummox County Overpass, em Lummox — passe voando por baixo dela.",
-   "x": 67.53,
-   "y": 87.98,
+   "where": "Estrutura East Lummox County Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 95.62,
+   "y": 16.15,
    "exact": true
   },
   {
@@ -10904,9 +10918,9 @@
    "group": "Lummox",
    "title": "Tallaloko River",
    "area": "kalaga",
-   "where": "Estrutura Tallaloko River, em Lummox — passe voando por baixo dela.",
-   "x": 53.03,
-   "y": 8.77,
+   "where": "Estrutura Tallaloko River, em Kalaga/Lummox — passe voando por baixo dela.",
+   "x": 95.35,
+   "y": 33.51,
    "exact": true
   },
   {
@@ -10915,7 +10929,7 @@
    "group": "Lummox",
    "title": "Millport Overpass",
    "area": "kalaga",
-   "where": "Estrutura Millport Overpass, em Lummox — passe voando por baixo dela.",
+   "where": "Estrutura Millport Overpass, em Kalaga/Lummox — passe voando por baixo dela.",
    "x": 99.85,
    "y": 39.02,
    "exact": true
@@ -10927,8 +10941,8 @@
    "title": "Peacock Bay Luxury Condominiums South",
    "area": "vice-city",
    "where": "Entre os prédios de Peacock Bay Luxury Condominiums South.",
-   "x": 32.92,
-   "y": 91.16,
+   "x": 30.99,
+   "y": 91.77,
    "exact": true
   },
   {
@@ -10938,8 +10952,8 @@
    "title": "Peacock Bay Luxury Condominiums North",
    "area": "vice-city",
    "where": "Entre os prédios de Peacock Bay Luxury Condominiums North.",
-   "x": 34.58,
-   "y": 89.32,
+   "x": 30.73,
+   "y": 90.27,
    "exact": true
   },
   {
@@ -10949,8 +10963,8 @@
    "title": "The Fitz-Gerald",
    "area": "vice-city",
    "where": "Entre os prédios de The Fitz-Gerald.",
-   "x": 45.34,
-   "y": 62.66,
+   "x": 32.7,
+   "y": 89.3,
    "exact": true
   },
   {
@@ -10960,9 +10974,9 @@
    "title": "The Fitz-Gerald North",
    "area": "vice-city",
    "where": "Entre os prédios de The Fitz-Gerald North.",
-   "x": 36.6,
-   "y": 33.6,
-   "exact": false
+   "x": 34.58,
+   "y": 89.32,
+   "exact": true
   },
   {
    "id": "knife-5",
@@ -10982,8 +10996,8 @@
    "title": "The Fitz-Gerald South",
    "area": "vice-city",
    "where": "Entre os prédios de The Fitz-Gerald South.",
-   "x": 80.89,
-   "y": 46.05,
+   "x": 32.92,
+   "y": 91.16,
    "exact": true
   },
   {
@@ -10993,8 +11007,8 @@
    "title": "Grand Majestic Aparthotel",
    "area": "vice-city",
    "where": "Entre os prédios de Grand Majestic Aparthotel.",
-   "x": 43.13,
-   "y": 66.14,
+   "x": 37.11,
+   "y": 77.57,
    "exact": true
   },
   {
@@ -11015,8 +11029,8 @@
    "title": "Dock of the Bay Condominiums",
    "area": "vice-city",
    "where": "Entre os prédios de Dock of the Bay Condominiums.",
-   "x": 46.67,
-   "y": 41.16,
+   "x": 43.89,
+   "y": 76.35,
    "exact": true
   },
   {
@@ -11026,8 +11040,8 @@
    "title": "Neo Paloma Apartments",
    "area": "vice-city",
    "where": "Entre os prédios de Neo Paloma Apartments.",
-   "x": 45.46,
-   "y": 48.5,
+   "x": 39.65,
+   "y": 66.54,
    "exact": true
   },
   {
@@ -11037,8 +11051,8 @@
    "title": "Tequesta on the Water Apartments",
    "area": "vice-city",
    "where": "Entre os prédios de Tequesta on the Water Apartments.",
-   "x": 37.11,
-   "y": 77.57,
+   "x": 43.13,
+   "y": 66.14,
    "exact": true
   },
   {
@@ -11048,8 +11062,8 @@
    "title": "Aurium Condominiums",
    "area": "vice-city",
    "where": "Entre os prédios de Aurium Condominiums.",
-   "x": 47.28,
-   "y": 55.91,
+   "x": 44.9,
+   "y": 66.79,
    "exact": true
   },
   {
@@ -11059,8 +11073,8 @@
    "title": "Tequesta Tides Hotel & Spa South",
    "area": "vice-city",
    "where": "Entre os prédios de Tequesta Tides Hotel & Spa South.",
-   "x": 39.65,
-   "y": 66.54,
+   "x": 47.09,
+   "y": 67,
    "exact": true
   },
   {
@@ -11070,8 +11084,8 @@
    "title": "Tequesta Tides Hotel & Spa North",
    "area": "vice-city",
    "where": "Entre os prédios de Tequesta Tides Hotel & Spa North.",
-   "x": 43.89,
-   "y": 76.35,
+   "x": 47.67,
+   "y": 66.39,
    "exact": true
   },
   {
@@ -11081,8 +11095,8 @@
    "title": "Moon",
    "area": "vice-city",
    "where": "Entre os prédios de Moon.",
-   "x": 47.49,
-   "y": 30.32,
+   "x": 42.12,
+   "y": 60.21,
    "exact": true
   },
   {
@@ -11092,8 +11106,8 @@
    "title": "Rico Huxley Hotels",
    "area": "vice-city",
    "where": "Entre os prédios de Rico Huxley Hotels.",
-   "x": 46.91,
-   "y": 40.27,
+   "x": 47.56,
+   "y": 61.24,
    "exact": true
   },
   {
@@ -11103,8 +11117,8 @@
    "title": "The Clarissa Hotel East",
    "area": "vice-city",
    "where": "Entre os prédios de The Clarissa Hotel East.",
-   "x": 52.57,
-   "y": 60.68,
+   "x": 50.11,
+   "y": 61.5,
    "exact": true
   },
   {
@@ -11114,8 +11128,8 @@
    "title": "The Clarissa Hotel North",
    "area": "vice-city",
    "where": "Entre os prédios de The Clarissa Hotel North.",
-   "x": 50.11,
-   "y": 61.5,
+   "x": 52.57,
+   "y": 60.68,
    "exact": true
   },
   {
@@ -11125,9 +11139,9 @@
    "title": "PJ Butlin Baron",
    "area": "vice-city",
    "where": "Entre os prédios de PJ Butlin Baron.",
-   "x": 54.2,
-   "y": 30.6,
-   "exact": false
+   "x": 44.69,
+   "y": 60.53,
+   "exact": true
   },
   {
    "id": "knife-20",
@@ -11136,8 +11150,8 @@
    "title": "BAM1 Condominiums",
    "area": "vice-city",
    "where": "Entre os prédios de BAM1 Condominiums.",
-   "x": 42.12,
-   "y": 60.21,
+   "x": 45.34,
+   "y": 62.66,
    "exact": true
   },
   {
@@ -11147,8 +11161,8 @@
    "title": "Shorefront HQ",
    "area": "vice-city",
    "where": "Entre os prédios de Shorefront HQ.",
-   "x": 44.9,
-   "y": 66.79,
+   "x": 48.32,
+   "y": 61.01,
    "exact": true
   },
   {
@@ -11169,8 +11183,8 @@
    "title": "LNB HQ",
    "area": "vice-city",
    "where": "Entre os prédios de LNB HQ.",
-   "x": 48.32,
-   "y": 61.01,
+   "x": 47.28,
+   "y": 55.91,
    "exact": true
   },
   {
@@ -11180,9 +11194,9 @@
    "title": "Leonida Point Apartments",
    "area": "vice-city",
    "where": "Entre os prédios de Leonida Point Apartments.",
-   "x": 37.6,
-   "y": 31,
-   "exact": false
+   "x": 47.34,
+   "y": 54.62,
+   "exact": true
   },
   {
    "id": "knife-25",
@@ -11191,8 +11205,8 @@
    "title": "Arcadia Towers Apartments",
    "area": "vice-city",
    "where": "Entre os prédios de Arcadia Towers Apartments.",
-   "x": 47.09,
-   "y": 67,
+   "x": 45.46,
+   "y": 48.5,
    "exact": true
   },
   {
@@ -11202,8 +11216,8 @@
    "title": "Nauticus Condominiums",
    "area": "vice-city",
    "where": "Entre os prédios de Nauticus Condominiums.",
-   "x": 47.34,
-   "y": 54.62,
+   "x": 46.8,
+   "y": 42.45,
    "exact": true
   },
   {
@@ -11213,9 +11227,9 @@
    "title": "Derwent Towers",
    "area": "vice-city",
    "where": "Entre os prédios de Derwent Towers.",
-   "x": 29.7,
-   "y": 29,
-   "exact": false
+   "x": 46.67,
+   "y": 41.16,
+   "exact": true
   },
   {
    "id": "knife-28",
@@ -11224,8 +11238,8 @@
    "title": "Flora Hotel",
    "area": "vice-city",
    "where": "Entre os prédios de Flora Hotel.",
-   "x": 47.56,
-   "y": 61.24,
+   "x": 46.91,
+   "y": 40.27,
    "exact": true
   },
   {
@@ -11235,8 +11249,8 @@
    "title": "Aida Towers",
    "area": "vice-city",
    "where": "Entre os prédios de Aida Towers.",
-   "x": 44.69,
-   "y": 60.53,
+   "x": 47.5,
+   "y": 34.16,
    "exact": true
   },
   {
@@ -11246,8 +11260,8 @@
    "title": "Archipelago Apartments",
    "area": "vice-city",
    "where": "Entre os prédios de Archipelago Apartments.",
-   "x": 89.59,
-   "y": 56.29,
+   "x": 47.49,
+   "y": 30.32,
    "exact": true
   },
   {
@@ -11268,8 +11282,8 @@
    "title": "Positano Towers",
    "area": "vice-city",
    "where": "Entre os prédios de Positano Towers.",
-   "x": 90,
-   "y": 11.86,
+   "x": 89.59,
+   "y": 56.29,
    "exact": true
   },
   {
@@ -11279,9 +11293,9 @@
    "title": "Harrison Harbor",
    "area": "vice-city",
    "where": "Entre os prédios de Harrison Harbor.",
-   "x": 52.4,
-   "y": 29.2,
-   "exact": false
+   "x": 80.89,
+   "y": 46.05,
+   "exact": true
   },
   {
    "id": "knife-34",
@@ -11301,8 +11315,8 @@
    "title": "Lampedusa",
    "area": "vice-city",
    "where": "Entre os prédios de Lampedusa.",
-   "x": 47.67,
-   "y": 66.39,
+   "x": 92.7,
+   "y": 14.66,
    "exact": true
   },
   {
@@ -11312,8 +11326,8 @@
    "title": "The Zaffre",
    "area": "vice-city",
    "where": "Entre os prédios de The Zaffre.",
-   "x": 47.5,
-   "y": 34.16,
+   "x": 90,
+   "y": 11.86,
    "exact": true
   },
   {
@@ -11323,8 +11337,8 @@
    "title": "Jia Luxury Condos",
    "area": "vice-city",
    "where": "Entre os prédios de Jia Luxury Condos.",
-   "x": 92.7,
-   "y": 14.66,
+   "x": 89.26,
+   "y": 10.8,
    "exact": true
   },
   {
@@ -11334,8 +11348,8 @@
    "title": "The Wash Haus",
    "area": "vice-city",
    "where": "Entre os prédios de The Wash Haus.",
-   "x": 89.26,
-   "y": 10.8,
+   "x": 87.54,
+   "y": 7.21,
    "exact": true
   },
   {
@@ -11345,8 +11359,8 @@
    "title": "Maison Estaque",
    "area": "vice-city",
    "where": "Entre os prédios de Maison Estaque.",
-   "x": 46.8,
-   "y": 42.45,
+   "x": 86.8,
+   "y": 4.54,
    "exact": true
   },
   {
@@ -11378,8 +11392,8 @@
    "title": "Eternity Apartments",
    "area": "vice-city",
    "where": "Topo de Eternity Apartments — o ponto de salto fica aqui.",
-   "x": 47.67,
-   "y": 67.32,
+   "x": 34.58,
+   "y": 77.59,
    "exact": true
   },
   {
@@ -11389,8 +11403,8 @@
    "title": "The Borough Condominiums",
    "area": "vice-city",
    "where": "Topo de The Borough Condominiums — o ponto de salto fica aqui.",
-   "x": 91.4,
-   "y": 13.82,
+   "x": 41.14,
+   "y": 80.06,
    "exact": true
   },
   {
@@ -11400,8 +11414,8 @@
    "title": "Sahara Tower",
    "area": "vice-city",
    "where": "Topo de Sahara Tower — o ponto de salto fica aqui.",
-   "x": 46.39,
-   "y": 48.8,
+   "x": 42.03,
+   "y": 72.15,
    "exact": true
   },
   {
@@ -11411,8 +11425,8 @@
    "title": "Fenestra Plaza",
    "area": "vice-city",
    "where": "Topo de Fenestra Plaza — o ponto de salto fica aqui.",
-   "x": 49.12,
-   "y": 30.02,
+   "x": 44.67,
+   "y": 68.71,
    "exact": true
   },
   {
@@ -11422,8 +11436,8 @@
    "title": "Tequesta Tides Hotel & Spa South",
    "area": "vice-city",
    "where": "Topo de Tequesta Tides Hotel & Spa South — o ponto de salto fica aqui.",
-   "x": 34.58,
-   "y": 77.59,
+   "x": 47.67,
+   "y": 67.32,
    "exact": true
   },
   {
@@ -11433,8 +11447,8 @@
    "title": "Tequesta Tides Hotel & Spa West",
    "area": "vice-city",
    "where": "Topo de Tequesta Tides Hotel & Spa West — o ponto de salto fica aqui.",
-   "x": 44.67,
-   "y": 68.71,
+   "x": 47.45,
+   "y": 66.24,
    "exact": true
   },
   {
@@ -11444,8 +11458,8 @@
    "title": "Tequesta Tides Hotel & Spa North",
    "area": "vice-city",
    "where": "Topo de Tequesta Tides Hotel & Spa North — o ponto de salto fica aqui.",
-   "x": 41.14,
-   "y": 80.06,
+   "x": 48.75,
+   "y": 65.93,
    "exact": true
   },
   {
@@ -11455,8 +11469,8 @@
    "title": "Rico Huxley Hotels",
    "area": "vice-city",
    "where": "Topo de Rico Huxley Hotels — o ponto de salto fica aqui.",
-   "x": 47.54,
-   "y": 60,
+   "x": 46.05,
+   "y": 61.41,
    "exact": true
   },
   {
@@ -11466,8 +11480,8 @@
    "title": "Pike Financial Center",
    "area": "vice-city",
    "where": "Topo de Pike Financial Center — o ponto de salto fica aqui.",
-   "x": 47.11,
-   "y": 40.38,
+   "x": 47.54,
+   "y": 60,
    "exact": true
   },
   {
@@ -11477,8 +11491,8 @@
    "title": "Heath Bank",
    "area": "vice-city",
    "where": "Topo de Heath Bank — o ponto de salto fica aqui.",
-   "x": 47.45,
-   "y": 66.24,
+   "x": 42.01,
+   "y": 59.07,
    "exact": true
   },
   {
@@ -11488,8 +11502,8 @@
    "title": "Valdemar on the River",
    "area": "vice-city",
    "where": "Topo de Valdemar on the River — o ponto de salto fica aqui.",
-   "x": 42.01,
-   "y": 59.07,
+   "x": 36.09,
+   "y": 56.39,
    "exact": true
   },
   {
@@ -11499,8 +11513,8 @@
    "title": "Vice Civic Center",
    "area": "vice-city",
    "where": "Topo de Vice Civic Center — o ponto de salto fica aqui.",
-   "x": 44.93,
-   "y": 49.43,
+   "x": 39.72,
+   "y": 49.77,
    "exact": true
   },
   {
@@ -11510,8 +11524,8 @@
    "title": "Arcadia Towers South",
    "area": "vice-city",
    "where": "Topo de Arcadia Towers South — o ponto de salto fica aqui.",
-   "x": 46.05,
-   "y": 61.41,
+   "x": 44.93,
+   "y": 49.43,
    "exact": true
   },
   {
@@ -11521,8 +11535,8 @@
    "title": "Arcadia Towers East",
    "area": "vice-city",
    "where": "Topo de Arcadia Towers East — o ponto de salto fica aqui.",
-   "x": 47.78,
-   "y": 29.49,
+   "x": 46.39,
+   "y": 48.8,
    "exact": true
   },
   {
@@ -11532,9 +11546,9 @@
    "title": "Maven Residences",
    "area": "vice-city",
    "where": "Topo de Maven Residences — o ponto de salto fica aqui.",
-   "x": 34,
-   "y": 31.2,
-   "exact": false
+   "x": 47.11,
+   "y": 40.38,
+   "exact": true
   },
   {
    "id": "base-17",
@@ -11554,8 +11568,8 @@
    "title": "One Stracathro Tower",
    "area": "vice-city",
    "where": "Topo de One Stracathro Tower — o ponto de salto fica aqui.",
-   "x": 42.03,
-   "y": 72.15,
+   "x": 49.12,
+   "y": 30.02,
    "exact": true
   },
   {
@@ -11565,8 +11579,8 @@
    "title": "Archipelago Apartments North",
    "area": "vice-city",
    "where": "Topo de Archipelago Apartments North — o ponto de salto fica aqui.",
-   "x": 36.09,
-   "y": 56.39,
+   "x": 47.78,
+   "y": 29.49,
    "exact": true
   },
   {
@@ -11576,8 +11590,8 @@
    "title": "High Life Hotel",
    "area": "vice-city",
    "where": "Topo de High Life Hotel — o ponto de salto fica aqui.",
-   "x": 48.75,
-   "y": 65.93,
+   "x": 93.71,
+   "y": 57.3,
    "exact": true
   },
   {
@@ -11587,8 +11601,8 @@
    "title": "La Villette",
    "area": "vice-city",
    "where": "Topo de La Villette — o ponto de salto fica aqui.",
-   "x": 39.72,
-   "y": 49.77,
+   "x": 91.4,
+   "y": 13.82,
    "exact": true
   },
   {
@@ -11598,8 +11612,8 @@
    "title": "Crimson Palms",
    "area": "vice-city",
    "where": "Topo de Crimson Palms — o ponto de salto fica aqui.",
-   "x": 93.71,
-   "y": 57.3,
+   "x": 87.11,
+   "y": 3.1,
    "exact": true
   },
   {
@@ -11609,9 +11623,9 @@
    "title": "Providence Canyon Antenna Mast",
    "area": "port-gellhorn",
    "where": "Topo de Providence Canyon Antenna Mast — o ponto de salto fica aqui.",
-   "x": 25.9,
-   "y": 48.6,
-   "exact": false
+   "x": 64.38,
+   "y": 20.37,
+   "exact": true
   },
   {
    "id": "base-24",
@@ -12225,9 +12239,9 @@
    "title": "Marshland Animal Park (prova 3)",
    "area": "grassrivers",
    "where": "Van Top Fun de Watson Bay. Tempo para vencer 1:17 (esta só precisa terminar, qualquer tempo). Prêmio US$ 3.000.",
-   "x": 34,
-   "y": 52.6,
-   "exact": false
+   "x": 57.65,
+   "y": 46.47,
+   "exact": true
   },
   {
    "id": "drone-3-1",
@@ -12577,9 +12591,11 @@
    "title": "Adler Creek (prova 2)",
    "area": "kalaga",
    "where": "Van Top Fun de Moreau Sawmill. Tempo para vencer 1:21. Prêmio US$ 1.500.",
-   "x": 37.2,
-   "y": 48.4,
-   "exact": false
+   "x": 36.87,
+   "y": 12.5,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ A base de coordenadas só publica a van do Top Fun de Moreau, não o início desta prova — pin verificado sobre o Adler Creek, onde a prova acontece."
   },
   {
    "id": "drone-13-3",
@@ -12588,9 +12604,11 @@
    "title": "Macalister Gold Mine (prova 3)",
    "area": "kalaga",
    "where": "Van Top Fun de Moreau Sawmill. Tempo para vencer 0:59 (esta só precisa terminar, qualquer tempo). Prêmio US$ 3.000.",
-   "x": 34.3,
-   "y": 52.7,
-   "exact": false
+   "x": 52.44,
+   "y": 7.81,
+   "exact": false,
+   "verified": true,
+   "note": "⚠️ A base de coordenadas só publica a van do Top Fun de Moreau — pin verificado sobre a Macalister Gold Mine, onde a prova acontece."
   },
   {
    "id": "drone-14-1",
@@ -12632,9 +12650,9 @@
    "title": "Jason's House — sessão 1 (Jason (capítulo 1))",
    "area": "key-lento",
    "where": "Deck/doca atrás da casa do Jason em Key Lento (Peach Palm Dr), com a Lucia, na manhã após Down to Earth — só capítulo 1. Quem conta: só o Jason. +Focus permanente.",
-   "x": 67.2,
-   "y": 64,
-   "exact": false
+   "x": 72.18,
+   "y": 52.39,
+   "exact": true
   },
   {
    "id": "medit-2",
@@ -12643,9 +12661,9 @@
    "title": "Smooth Sand — sessão 2 (Jason)",
    "area": "key-lento",
    "where": "Banco de areia pequeno na costa oeste de Capri, ao norte de Belpoint (barco ou nado); padrão de pedras na areia marca o assento. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": -7,
-   "y": -58.3,
-   "exact": false
+   "x": -8.13,
+   "y": -82.37,
+   "exact": true
   },
   {
    "id": "medit-3",
@@ -12654,9 +12672,9 @@
    "title": "Smooth Sand — sessão 3 (Lucia)",
    "area": "key-lento",
    "where": "Banco de areia pequeno na costa oeste de Capri, ao norte de Belpoint (barco ou nado); padrão de pedras na areia marca o assento. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": -7,
-   "y": -56.1,
-   "exact": false
+   "x": -8.13,
+   "y": -82.37,
+   "exact": true
   },
   {
    "id": "medit-4",
@@ -12665,9 +12683,9 @@
    "title": "Swamp — sessão 4 (Jason)",
    "area": "port-gellhorn",
    "where": "Doca de madeira ao lado da torre de observação no meio de Buckskin Swamp (airboat facilita). Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 86.5,
-   "y": 87.4,
-   "exact": false
+   "x": 91.45,
+   "y": 82.71,
+   "exact": true
   },
   {
    "id": "medit-5",
@@ -12676,31 +12694,31 @@
    "title": "Swamp — sessão 5 (Lucia)",
    "area": "port-gellhorn",
    "where": "Doca de madeira ao lado da torre de observação no meio de Buckskin Swamp (airboat facilita). Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 86.2,
-   "y": 87.1,
-   "exact": false
+   "x": 91.45,
+   "y": 82.71,
+   "exact": true
   },
   {
    "id": "medit-6",
    "type": "meditacoes",
    "group": "Kelly",
    "title": "Worn Stone — sessão 6 (Jason)",
-   "area": "ambrosia",
+   "area": "port-gellhorn",
    "where": "Margem do Emerald River em Camp Moonflower, Emerald Springs. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 41.5,
-   "y": 53.8,
-   "exact": false
+   "x": 81.06,
+   "y": 77.33,
+   "exact": true
   },
   {
    "id": "medit-7",
    "type": "meditacoes",
    "group": "Kelly",
    "title": "Worn Stone — sessão 7 (Lucia)",
-   "area": "ambrosia",
+   "area": "port-gellhorn",
    "where": "Margem do Emerald River em Camp Moonflower, Emerald Springs. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 37.7,
-   "y": 39.9,
-   "exact": false
+   "x": 81.06,
+   "y": 77.33,
+   "exact": true
   },
   {
    "id": "medit-8",
@@ -12709,9 +12727,9 @@
    "title": "Red Rocks — sessão 8 (Jason)",
    "area": "port-gellhorn",
    "where": "Manifest Canyon, perto de onde a ferrovia cruza a rodovia (nordeste de Port Gellhorn). Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 44.6,
-   "y": 45.2,
-   "exact": false
+   "x": 65.49,
+   "y": 27.83,
+   "exact": true
   },
   {
    "id": "medit-9",
@@ -12720,9 +12738,9 @@
    "title": "Red Rocks — sessão 9 (Lucia)",
    "area": "port-gellhorn",
    "where": "Manifest Canyon, perto de onde a ferrovia cruza a rodovia (nordeste de Port Gellhorn). Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 39.4,
-   "y": 43.9,
-   "exact": false
+   "x": 65.49,
+   "y": 27.83,
+   "exact": true
   },
   {
    "id": "medit-10",
@@ -12731,9 +12749,9 @@
    "title": "Water Wheel — sessão 10 (Jason)",
    "area": "kalaga",
    "where": "Ao lado da roda d'água da ruína da Lawton Co. Paper Mill, no rio no sul de Moreau. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 60.4,
-   "y": 53.7,
-   "exact": false
+   "x": 42.26,
+   "y": 11.94,
+   "exact": true
   },
   {
    "id": "medit-11",
@@ -12742,9 +12760,9 @@
    "title": "Water Wheel — sessão 11 (Lucia)",
    "area": "kalaga",
    "where": "Ao lado da roda d'água da ruína da Lawton Co. Paper Mill, no rio no sul de Moreau. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 40.8,
-   "y": 49.6,
-   "exact": false
+   "x": 42.26,
+   "y": 11.94,
+   "exact": true
   },
   {
    "id": "medit-12",
@@ -12753,9 +12771,9 @@
    "title": "Jutting Cliff — sessão 12 (Jason)",
    "area": "kalaga",
    "where": "Ao lado de uma torre num penhasco sobre uma mina no Mount Kalaga National Park. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 46.9,
-   "y": 47.3,
-   "exact": false
+   "x": 61.2,
+   "y": 23.39,
+   "exact": true
   },
   {
    "id": "medit-13",
@@ -12764,9 +12782,9 @@
    "title": "Jutting Cliff — sessão 13 (Lucia)",
    "area": "kalaga",
    "where": "Ao lado de uma torre num penhasco sobre uma mina no Mount Kalaga National Park. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 37.6,
-   "y": 46.1,
-   "exact": false
+   "x": 61.2,
+   "y": 23.39,
+   "exact": true
   },
   {
    "id": "medit-14",
@@ -12775,9 +12793,9 @@
    "title": "Waterfall — sessão 14 (Jason)",
    "area": "kalaga",
    "where": "Noroeste do Lake Tallaloko, sobre uma cachoeira num rio que corre para leste. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 36.9,
-   "y": 53.2,
-   "exact": false
+   "x": 76.16,
+   "y": 2,
+   "exact": true
   },
   {
    "id": "medit-15",
@@ -12786,9 +12804,9 @@
    "title": "Waterfall — sessão 15 (Lucia)",
    "area": "kalaga",
    "where": "Noroeste do Lake Tallaloko, sobre uma cachoeira num rio que corre para leste. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 54,
-   "y": 45.7,
-   "exact": false
+   "x": 76.16,
+   "y": 2,
+   "exact": true
   },
   {
    "id": "medit-16",
@@ -12797,9 +12815,9 @@
    "title": "Seaside — sessão 16 (Jason)",
    "area": "ambrosia",
    "where": "Afloramento rochoso na praia a leste de Waning Sands. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 165.7,
-   "y": 28,
-   "exact": false
+   "x": 188.34,
+   "y": 4.07,
+   "exact": true
   },
   {
    "id": "medit-17",
@@ -12808,9 +12826,9 @@
    "title": "Seaside — sessão 17 (Lucia)",
    "area": "ambrosia",
    "where": "Afloramento rochoso na praia a leste de Waning Sands. Quem conta: Jason e Lucia. +Focus permanente.",
-   "x": 159.8,
-   "y": 37.2,
-   "exact": false
+   "x": 188.34,
+   "y": 4.07,
+   "exact": true
   },
   {
    "id": "medit-18",
@@ -12819,9 +12837,9 @@
    "title": "Ascent Mountain — sessão 18 (Jason + Lucia juntos)",
    "area": "kalaga",
    "where": "Círculo de pedras no cume do Mount Kalaga — só aparece após as outras 17 sessões. Conta: 1 (juntos). +Focus permanente.",
-   "x": 55.6,
-   "y": 57,
-   "exact": false
+   "x": 54.59,
+   "y": 58.94,
+   "exact": true
   },
   {
    "id": "kenton-nuestra-senora-de-la-noche-1",
@@ -14315,8 +14333,8 @@
    "title": "No Flusher Tag #2",
    "area": "vice-city",
    "where": "Calçada junto ao cul-de-sac da Harborside Ave, em frente ao Maritime Court Luxury Apartments, noroeste de Ocean Beach.",
-   "x": 92.98,
-   "y": 41.77,
+   "x": 86.93,
+   "y": 16.83,
    "exact": true
   },
   {
@@ -14326,8 +14344,8 @@
    "title": "No Flusher Tag #3",
    "area": "vice-city",
    "where": "Portside Ln, na curva em torno do conjunto azul e branco, oeste de Ocean Beach.",
-   "x": 89.48,
-   "y": 38.52,
+   "x": 80.86,
+   "y": 38.67,
    "exact": true
   },
   {
@@ -14337,8 +14355,8 @@
    "title": "No Flusher Tag #4",
    "area": "vice-city",
    "where": "Calçada na esquina da Shore Dr com Huevo St, em frente ao bar Banana Hole, leste de Ocean Beach.",
-   "x": 87.41,
-   "y": 41.46,
+   "x": 92.98,
+   "y": 41.77,
    "exact": true
   },
   {
@@ -14348,10 +14366,9 @@
    "title": "No Flusher Tag #5",
    "area": "vice-city",
    "where": "Calçada em D St com Atlantic Ave, em frente ao restaurante Fuji Kitchen, norte de Ocean Beach.",
-   "x": 93.27,
-   "y": 44.67,
-   "exact": false,
-   "verified": true
+   "x": 91.06,
+   "y": 29.41,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-6",
@@ -14360,8 +14377,8 @@
    "title": "No Flusher Tag #6",
    "area": "vice-city",
    "where": "Calçada na Mariposa Ave, em frente ao conjunto bege e verde-azulado, norte de Washington Beach.",
-   "x": 86.93,
-   "y": 16.83,
+   "x": 81.36,
+   "y": 2.17,
    "exact": true
   },
   {
@@ -14371,8 +14388,8 @@
    "title": "No Flusher Tag #7",
    "area": "vice-city",
    "where": "Calçada ao longo da Shore Dr, em frente às Positano Towers, sul de Ocean Beach.",
-   "x": 84.97,
-   "y": 48.21,
+   "x": 92.09,
+   "y": 55.97,
    "exact": true
   },
   {
@@ -14393,10 +14410,9 @@
    "title": "No Flusher Tag #9",
    "area": "vice-city",
    "where": "Calçada em Koko Blvd com Admiral Cswy, em frente ao Luxx Artemis Heights Building, sudoeste de Ocean Beach.",
-   "x": 93.39,
-   "y": 43.95,
-   "exact": false,
-   "verified": true
+   "x": 84.97,
+   "y": 48.21,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-10",
@@ -14405,9 +14421,9 @@
    "title": "No Flusher Tag #10",
    "area": "vice-city",
    "where": "Calçada em Seaview Blvd com Shore Dr, em frente aos Hathaway Apartments, Ocean Beach.",
-   "x": 93.5,
-   "y": 44.6,
-   "exact": false
+   "x": 92.33,
+   "y": 48.44,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-11",
@@ -14416,9 +14432,9 @@
    "title": "No Flusher Tag #11",
    "area": "vice-city",
    "where": "Calçada na lateral da Grape St, em frente ao Jollies, Ocean Beach.",
-   "x": 93,
-   "y": 43.2,
-   "exact": false
+   "x": 89.48,
+   "y": 38.52,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-12",
@@ -14427,8 +14443,8 @@
    "title": "No Flusher Tag #12",
    "area": "vice-city",
    "where": "Calçada na lateral da Cabega St, em frente ao Tootsie Katz Shrimp House, norte de Ocean Beach.",
-   "x": 92.09,
-   "y": 55.97,
+   "x": 86.57,
+   "y": 27.64,
    "exact": true
   },
   {
@@ -14438,8 +14454,8 @@
    "title": "No Flusher Tag #13",
    "area": "vice-city",
    "where": "Calçada na lateral da Barlow St perto da costa, em frente ao Sea Scoop Cafe, sudeste de Washington Beach.",
-   "x": 87.9,
-   "y": 7.6,
+   "x": 94.45,
+   "y": 23.5,
    "exact": true
   },
   {
@@ -14449,9 +14465,9 @@
    "title": "No Flusher Tag #14",
    "area": "vice-city",
    "where": "Calçada perto da Northside Ave, em frente ao Wash Haus, Washington Beach.",
-   "x": 96.4,
-   "y": 11.8,
-   "exact": false
+   "x": 87.9,
+   "y": 7.6,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15",
@@ -14460,10 +14476,9 @@
    "title": "No Flusher Tag #15",
    "area": "vice-city",
    "where": "Calçada na lateral da Huevo St, em frente ao prédio Bean Machine Coffee, Ocean Beach.",
-   "x": 92.97,
-   "y": 44.07,
-   "exact": false,
-   "verified": true
+   "x": 87.41,
+   "y": 41.46,
+   "exact": true
   },
   {
    "id": "caixa-amarela-259",
@@ -14605,7 +14620,7 @@
    "area": "kalaga",
    "where": "Leonard County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Random contents (a card, cash, jewelry...). On the small dock, on the cooler next to the tent.” Coordenadas do jogo (500, 6018).",
    "x": 129.04,
-   "y": 36.07,
+   "y": 72.14,
    "exact": false,
    "coordDataset": true
   },
@@ -14617,7 +14632,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Random contents (a card, cash, jewelry...). On the shoulder of the road next to the RV and the umbrella table.” Coordenadas do jogo (-1907, 6291).",
    "x": 83.17,
-   "y": 30.14,
+   "y": 60.29,
    "exact": false,
    "coordDataset": true
   },
@@ -14629,7 +14644,7 @@
    "area": "kalaga",
    "where": "Mount Kalaga National Park, Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Random contents (a card, cash, jewelry...). On the rocks downstream of Dawson Dam, east side, next to fishing gear.” Coordenadas do jogo (-2757, 7131).",
    "x": 66.98,
-   "y": 11.91,
+   "y": 23.83,
    "exact": false,
    "coordDataset": true
   },
@@ -14665,7 +14680,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Behind the house.” Coordenadas do jogo (-1130, 7038).",
    "x": 97.98,
-   "y": 13.93,
+   "y": 27.86,
    "exact": false,
    "coordDataset": true
   },
@@ -14689,7 +14704,7 @@
    "area": "kalaga",
    "where": "Millport — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “To the side of the shed.” Coordenadas do jogo (-936, 6217).",
    "x": 101.68,
-   "y": 31.75,
+   "y": 63.5,
    "exact": false,
    "coordDataset": true
   },
@@ -14869,7 +14884,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Can contain some cash.” Coordenadas do jogo (-3045, 8746).",
    "x": 61.49,
-   "y": -23.13,
+   "y": -46.27,
    "exact": false,
    "coordDataset": true
   },
@@ -14905,7 +14920,7 @@
    "area": "kalaga",
    "where": "Grayson — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Outside, on the left of the Ledford Motorcycle Workshop. A card can be inside.” Coordenadas do jogo (-5620, 6786).",
    "x": 12.42,
-   "y": 19.4,
+   "y": 38.8,
    "exact": false,
    "coordDataset": true
   },
@@ -15001,7 +15016,7 @@
    "area": "kalaga",
    "where": "Little Hardin Island — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the edge of the pier. Can contain the Garth Buxton card (Liberty City Swingers).” Coordenadas do jogo (490, 6259).",
    "x": 128.85,
-   "y": 30.84,
+   "y": 61.68,
    "exact": false,
    "coordDataset": true
   },
@@ -15049,7 +15064,7 @@
    "area": "kalaga",
    "where": "Leonard County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “At a picnic spot.” Coordenadas do jogo (-126, 5458).",
    "x": 117.11,
-   "y": 48.22,
+   "y": 96.44,
    "exact": false,
    "coordDataset": true
   },
@@ -15085,7 +15100,7 @@
    "area": "kalaga",
    "where": "Bonanza — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Located on top of the furthest pier piling. (Bring a boat you can climb on to reach it)” Coordenadas do jogo (-4506, 8273).",
    "x": 33.65,
-   "y": -12.87,
+   "y": -25.74,
    "exact": false,
    "coordDataset": true
   },
@@ -15109,7 +15124,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the billboard walkway.” Coordenadas do jogo (-1872, 7637).",
    "x": 83.84,
-   "y": 0.93,
+   "y": 1.87,
    "exact": false,
    "coordDataset": true
   },
@@ -15121,7 +15136,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “At the back” Coordenadas do jogo (-4127, 8450).",
    "x": 40.87,
-   "y": -16.71,
+   "y": -33.42,
    "exact": false,
    "coordDataset": true
   },
@@ -15181,7 +15196,7 @@
    "area": "kalaga",
    "where": "Leonard County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In the cave. Can contain the Si-Woo Choo card.” Coordenadas do jogo (458, 5648).",
    "x": 128.24,
-   "y": 44.1,
+   "y": 88.19,
    "exact": false,
    "coordDataset": true
   },
@@ -15205,7 +15220,7 @@
    "area": "kalaga",
    "where": "Vinewood Beach — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Inside, on the back shelf.” Coordenadas do jogo (333, 5013).",
    "x": 125.86,
-   "y": 57.88,
+   "y": 115.76,
    "exact": false,
    "coordDataset": true
   },
@@ -15289,7 +15304,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the porch of the Lake Tallaloko cabin.” Coordenadas do jogo (-1947, 6946).",
    "x": 82.41,
-   "y": 15.93,
+   "y": 31.86,
    "exact": false,
    "coordDataset": true
   },
@@ -15421,7 +15436,7 @@
    "area": "kalaga",
    "where": "Grayson — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the workbench outside the shack.” Coordenadas do jogo (-5819, 6389).",
    "x": 8.63,
-   "y": 28.02,
+   "y": 56.03,
    "exact": false,
    "coordDataset": true
   },
@@ -15553,7 +15568,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In the garage.” Relato de carta nesta caixa: Collectible Card — relato, não garantia: outra visita pode dar outra carta, dinheiro ou joia. Coordenadas do jogo (-2717, 7479).",
    "x": 67.74,
-   "y": 4.36,
+   "y": 8.72,
    "exact": false,
    "coordDataset": true
   },
@@ -15757,7 +15772,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In the shed.” Coordenadas do jogo (-3486, 7429).",
    "x": 53.09,
-   "y": 5.45,
+   "y": 10.89,
    "exact": false,
    "coordDataset": true
   },
@@ -15925,7 +15940,7 @@
    "area": "kalaga",
    "where": "Frampton Islands — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In a small camp close to the shore.” Coordenadas do jogo (-2175, 8110).",
    "x": 78.07,
-   "y": -9.33,
+   "y": -18.66,
    "exact": false,
    "coordDataset": true
   },
@@ -15937,7 +15952,7 @@
    "area": "kalaga",
    "where": "Frampton Islands — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the beach, close to some trash.” Coordenadas do jogo (-2007, 8426).",
    "x": 81.27,
-   "y": -16.19,
+   "y": -32.38,
    "exact": false,
    "coordDataset": true
   },
@@ -15973,7 +15988,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the beach next to a crate, in front of The Steel Drop bar.” Coordenadas do jogo (-1805, 8034).",
    "x": 85.12,
-   "y": -7.68,
+   "y": -15.36,
    "exact": false,
    "coordDataset": true
   },
@@ -16009,7 +16024,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Behind the Mount Kalaga sign.” Coordenadas do jogo (-2699, 6629).",
    "x": 68.08,
-   "y": 22.81,
+   "y": 45.62,
    "exact": false,
    "coordDataset": true
   },
@@ -16093,7 +16108,7 @@
    "area": "kalaga",
    "where": "Leonard County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Can contain cigarettes.” Coordenadas do jogo (-429, 6227).",
    "x": 111.34,
-   "y": 31.53,
+   "y": 63.06,
    "exact": false,
    "coordDataset": true
   },
@@ -16105,7 +16120,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Can contain a collectible card.” Coordenadas do jogo (-1243, 7239).",
    "x": 95.83,
-   "y": 9.57,
+   "y": 19.14,
    "exact": false,
    "coordDataset": true
   },
@@ -16117,7 +16132,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In the tunnel at the end of the bridge, on the right-hand side.” Coordenadas do jogo (-2574, 7277).",
    "x": 70.46,
-   "y": 8.75,
+   "y": 17.49,
    "exact": false,
    "coordDataset": true
   },
@@ -16165,7 +16180,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Can contain sunglasses and jewelry.” Coordenadas do jogo (-1955, 8133).",
    "x": 82.26,
-   "y": -9.83,
+   "y": -19.66,
    "exact": false,
    "coordDataset": true
   },
@@ -16297,7 +16312,7 @@
    "area": "kalaga",
    "where": "Moreau — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In the rail wagon.” Coordenadas do jogo (-3955, 8073).",
    "x": 44.15,
-   "y": -8.53,
+   "y": -17.06,
    "exact": false,
    "coordDataset": true
   },
@@ -16381,7 +16396,7 @@
    "area": "kalaga",
    "where": "Mount Kalaga National Park — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “At the top of the old mill tower. Contents are random (for example a flare gun).” Coordenadas do jogo (-3478, 7630).",
    "x": 53.24,
-   "y": 1.09,
+   "y": 2.17,
    "exact": false,
    "coordDataset": true
   },
@@ -16429,7 +16444,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Random contents (a card, cash, jewelry...). On the shoulder of the road next to the RV and the umbrella table.” Coordenadas do jogo (-2016, 6305).",
    "x": 81.1,
-   "y": 29.84,
+   "y": 59.68,
    "exact": false,
    "coordDataset": true
   },
@@ -16561,7 +16576,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Next to the river.” Coordenadas do jogo (-1782, 7767).",
    "x": 85.56,
-   "y": -1.89,
+   "y": -3.78,
    "exact": false,
    "coordDataset": true
   },
@@ -16585,7 +16600,7 @@
    "area": "kalaga",
    "where": "Millport — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “By a gravestone next to the railway.” Coordenadas do jogo (-1225, 6646).",
    "x": 96.17,
-   "y": 22.44,
+   "y": 44.88,
    "exact": false,
    "coordDataset": true
   },
@@ -16753,7 +16768,7 @@
    "area": "kalaga",
    "where": "Millport — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Go up the stairs by the marker: the box is in the middle. Can contain 3 wallets.” Coordenadas do jogo (-649, 6512).",
    "x": 107.15,
-   "y": 25.35,
+   "y": 50.69,
    "exact": false,
    "coordDataset": true
   },
@@ -16801,7 +16816,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the desk inside the building.” Coordenadas do jogo (-437, 5799).",
    "x": 111.19,
-   "y": 40.82,
+   "y": 81.64,
    "exact": false,
    "coordDataset": true
   },
@@ -16921,7 +16936,7 @@
    "area": "kalaga",
    "where": "Grayson — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the back porch. Can contain shrooms.” Coordenadas do jogo (-5707, 6820).",
    "x": 10.77,
-   "y": 18.66,
+   "y": 37.33,
    "exact": false,
    "coordDataset": true
   },
@@ -16981,7 +16996,7 @@
    "area": "kalaga",
    "where": "Millport — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “In front of the house, next to the car.” Coordenadas do jogo (-1147, 6236).",
    "x": 97.66,
-   "y": 31.34,
+   "y": 62.67,
    "exact": false,
    "coordDataset": true
   },
@@ -17017,7 +17032,7 @@
    "area": "kalaga",
    "where": "Grayson, Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Coordenadas do jogo (-5354, 6794).",
    "x": 17.49,
-   "y": 19.23,
+   "y": 38.45,
    "exact": false,
    "coordDataset": true
   },
@@ -17077,7 +17092,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “Inside the office cabin.” Coordenadas do jogo (-294, 5524).",
    "x": 113.91,
-   "y": 46.79,
+   "y": 93.58,
    "exact": false,
    "coordDataset": true
   },
@@ -17089,7 +17104,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “A card can be inside.” Coordenadas do jogo (-3160, 7289).",
    "x": 59.3,
-   "y": 8.49,
+   "y": 16.97,
    "exact": false,
    "coordDataset": true
   },
@@ -17101,7 +17116,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the dock.” Coordenadas do jogo (-2057, 7163).",
    "x": 80.32,
-   "y": 11.22,
+   "y": 22.44,
    "exact": false,
    "coordDataset": true
   },
@@ -17149,7 +17164,7 @@
    "area": "kalaga",
    "where": "Lummox County — caixa amarela de conteúdo aleatório (carta, dinheiro ou joia). Referência do dataset: “On the pier, near the start.” Coordenadas do jogo (-1861, 7169).",
    "x": 84.05,
-   "y": 11.09,
+   "y": 22.18,
    "exact": false,
    "coordDataset": true
   },

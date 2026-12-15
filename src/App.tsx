@@ -9623,6 +9623,64 @@ export function App() {
                       a torre divergente do ovo, a van de Belville, o cemitério
                       de animais e o bueiro de Millport.
                     </p>
+                    <p>
+                      <strong className="text-[var(--text)]">Migração final 15/12/2026 (auditoria nome + coordenada):</strong>{" "}
+                      cruzando o nome de cada item com o segundo dataset gratuito
+                      (fb) e o ponto dos arquivos do jogo (GTA6Help,{" "}
+                      <em>game_files</em>), com conferência do marco no satélite,
+                      fecharam as categorias que a migração por proximidade tinha
+                      embaralhado: <strong className="text-[var(--text)]">pontes 202/202,
+                      stunt jumps 130/130, knife flights 40/40 e base jumps 25/25</strong>{" "}
+                      com pin exato — 187 pontes, 108 stunts, 34 knife e 21 base
+                      estavam no ponto de outro item da mesma categoria (o stunt
+                      do portão norte do VCIA, por exemplo, estava em Key Lento,
+                      7,7 km fora; o da Ocean Beach Marina estava no ponto da
+                      Mariner&apos;s Highway). Também fecharam:{" "}
+                      <strong className="text-[var(--text)]">cartas 475/480 exatas</strong>{" "}
+                      (34 aproximadas ganharam a coordenada publicada, inclusive
+                      Jason no Delights e Junior Taufua prata no Overkeel
+                      Boatyard; restam 2 verificadas no marco — cópias originais
+                      do Starlet Motel — e as 3 Ed Comics sem local),{" "}
+                      <strong className="text-[var(--text)]">WAiNK 108/108</strong>{" "}
+                      (as 15 tags No Flusher foram reatribuídas pelo prédio/rua da
+                      ficha: Fuji Kitchen, Jollies, Wash Haus, Bean Machine…),{" "}
+                      <strong className="text-[var(--text)]">tattoo 17/17, meditações
+                      18/18</strong> (sessões nos pontos nomeados: Smooth Sand,
+                      Swamp, Worn Stone, Red Rocks, Water Wheel, Jutting Cliff,
+                      Waterfall, Seaside, casa do Jason e Ascent), drones 40
+                      exatos + 2 verificados e revistas 31 exatas + 3 verificadas.
+                      As <strong className="text-[var(--text)]">40 caixas amarelas de
+                      Kalaga</strong> tinham um bug de conversão (altura do recorte
+                      dobrada): o y de todas foi recalculado da coordenada da
+                      própria ficha. No catálogo,{" "}
+                      <strong className="text-[var(--text)]">45 pins nomeados</strong>{" "}
+                      foram para a coordenada do jogo conferindo o prédio no
+                      satélite: 14 garagens, 11 lojas de armas, 7 operações, 5
+                      academias, 3 strangers (Randy, Tyrone, Yasmani — o ponto de
+                      contato é o ícone &quot;?&quot;), 2 vaults de Downtown, 2
+                      armas únicas (Redneck W-22 no vagão de Moreau, Smuggler
+                      Gorse 425 na ilha norte de Permit Keys) e o King Gator
+                      Adventure Golf. Os pins de zona dos animais não mudaram —
+                      são área de habitat, não ponto.
+                    </p>
+                    <p>
+                      <strong className="text-[var(--text)]">Resíduo honesto depois da migração final:</strong>{" "}
+                      aproximados, sem coordenada publicada que feche com a ficha,
+                      restam só os 15 decks do Bret, 11 relíquias Kenton e a
+                      revista Outback Gas Junkie. Verificados no marco (ponto
+                      sobre o prédio/marco da ficha, sem coordenada de arquivo
+                      daquele lugar): 2 cartas do Starlet Motel, 5 flamingos —
+                      os guias contam 125, a base de coordenadas tem 123 pontos,
+                      e 3 pontos publicados (ruínas de navio ×2 e topo de ilha)
+                      não casam com nenhuma ficha, então não viraram pin de
+                      ninguém —, as revistas Orca e Remote Strike sobre o
+                      Chicky&apos;s Tiki Bar e a Off the Hook sobre o expositor
+                      do 247 de Key Lento (as cópias dela nos arquivos do jogo
+                      ficam na casa do Jason e em Surfside Drive), e as provas
+                      de drone Adler Creek e Macalister Gold Mine (a base só
+                      publica a van do Top Fun de Moreau). Divergência vira selo
+                      e nota na ficha, nunca pin forçado.
+                    </p>
                   </div>
                 </HomeAccordion>
 
@@ -9631,6 +9689,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Migração final de pins: pontes, stunts, knife e base fechados:</strong> a auditoria nome + coordenada achou o estrago da migração por proximidade: nas categorias sem nome no ponto, os pins estavam <strong className="text-[var(--text)]">trocados entre si</strong> — 187 pontes, 108 stunt jumps, 34 knife flights e 21 base jumps estavam no ponto de outro item. Agora <strong className="text-[var(--text)]">pontes 202/202, stunts 130/130, knife 40/40 e base 25/25</strong> têm pin exato dos arquivos do jogo, conferido no satélite (o stunt do portão do VCIA saiu de Key Lento para Vice City; o The Hog House ganhou o ponto publicado e a ficha parou de dizer que ninguém tinha publicado). Junto: <strong className="text-[var(--text)]">34 cartas</strong> aproximadas viraram exatas (475/480; só restam as cópias do Starlet verificadas e as 3 Ed Comics sem local), as <strong className="text-[var(--text)]">15 tags No Flusher</strong> foram reatribuídas pelo prédio da ficha (WAiNK 108/108), <strong className="text-[var(--text)]">tattoo 17/17 e meditações 18/18</strong> fecharam, as <strong className="text-[var(--text)]">40 caixas amarelas de Kalaga</strong> tiveram o bug de conversão do y corrigido, revistas Orca/Remote Strike foram para cima do Chicky&apos;s Tiki Bar e a Off the Hook para o expositor do 247 (selo verificado — sem coordenada de arquivo nesses lugares), e <strong className="text-[var(--text)]">45 pins do catálogo</strong> (garagens, lojas de armas, operações, academias, vaults de Downtown, strangers Randy/Tyrone/Yasmani e as armas únicas Redneck W-22 e Smuggler Gorse 425) foram para a coordenada do jogo. Flamingos: 120 exatos + 5 verificados — os guias contam 125 e a base tem 123 pontos, divergência registrada nas fichas. Restam aproximados só decks do Bret, 11 relíquias Kenton e a revista Outback. Detalhes em &quot;Precisão dos pins&quot;. Checklist, ids, checks por lugar, spoilers e fotos preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Gun Nut House são quatro casas:</strong> o segredo <strong className="text-[var(--text)]">Gun Nut House</strong> (Key Lento, pin 12) tratava o rifle como se ficasse numa casa só no sul da ilha — na verdade a <strong className="text-[var(--text)]">Gun Nut SMS-01</strong> pode estar em <strong className="text-[var(--text)]">quatro casas Gun Nut</strong> com a mesma maleta preta no balcão da cozinha: a casa de palafita creme da costa sudeste de Key Lento (sudeste do Wonder Whale, carport embaixo, parabólica na parede, placa Beware of the Dog), a casa de Gambit Bay logo ao sul do Rusty Anchor, a casa da rua em loop no nordeste de Watson Bay e a casa no oeste de Ambrosia, perto da Spaceship House (entrada pela porta lateral). Agora são <strong className="text-[var(--text)]">sub-pins 12a a 12d</strong>, cada um sobre o telhado da casa no satélite com selo &quot;Pin verificado no marco&quot; — e os mesmos lugares na arma única, na aba Armas. O rifle só aparece com o dono armado em casa: a ficha explica conferir com o Focus na porta (vermelha = dono fora, maleta vazia) antes de arrombar, o loot extra da casa sudeste (cofre, colete, espingarda, LMG 6 no quarto, H-AT na banheira) e que dá pra pegar desde o capítulo 1. Marcar a casa onde pegou fecha o item — as outras não viram pendência, e quem já tinha marcado mantém o check.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins de 39 cartas corrigidos com as coordenadas do jogo:</strong> a conferência por foto tinha posto vários pins no prédio errado — a <strong className="text-[var(--text)]">Brianna Blue</strong>, por exemplo, estava num complexo industrial a ~360 m da ilha certa em Pelican Valley (o galpão da caçada do Mr. Mangrove). Agora <strong className="text-[var(--text)]">39 cartas têm pin exato</strong> dos arquivos do jogo, conferido no satélite. A <strong className="text-[var(--text)]">Chastity</strong> separou os dois lugares possíveis — fora do Lusting Sensations, em East Salton, e o galpão de robôs no Decor District, que só abre à noite — e as segundas cópias da <strong className="text-[var(--text)]">Vicki</strong> (Southside) e do <strong className="text-[var(--text)]">Bryson Powers</strong> (Ocean Beach) foram ajustadas para o ponto exato. Checklist preservado.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Casa da Mandy corrigida e auditoria de todos os segredos:</strong> o pin do <strong className="text-[var(--text)]">jardim da Mandy</strong> (Key Lento, pin 9) caía num estacionamento perto da marina — agora cai na casa dela, na Peach Palm Drive, com selo &quot;Pin verificado no marco&quot;. Como os segredos não tinham passado pela migração de coordenadas, os <strong className="text-[var(--text)]">126 segredos foram auditados</strong> contra as fontes gratuitas e o satélite: <strong className="text-[var(--text)]">84 pins movidos</strong> (mediana de ~460 m; maior destino coordenado: caps do Mario/Luigi, 1,9 km — a âncora de zona da La Llorona mudou 3,1 km e segue aproximada), 5 ganharam pin novo (Ecto-1, ritual do pentagrama, The Gentrifier, casa do San Andreas e Arthur Morgan miniatura) e os sub-pins das cadeias foram reauditados junto — inclusive os 3 códigos da ilha, que viraram sub-pins com check próprio. Cada segredo agora mostra o selo de precisão na ficha: 66 pin exato (coordenadas do jogo), 46 verificado no marco e 6 aproximado (zona, encontro aleatório ou sem coordenada publicada — motivos em &quot;Precisão dos pins&quot;). Checklist e checks por lugar preservados.</li>
@@ -12042,9 +12101,12 @@ export function App() {
             (map.gtadb.org), com camada satélite no zoom fundo. Map data:{" "}
             <a className="underline" href="https://gta6help.com/map/data/" target="_blank" rel="noopener">GTA6Help</a>{" "}
             (CC BY 4.0), com dados de localização do GTAVIMap (jeanropke) e
-            landmarks do GTADB — 1.047 dos 1.308 colecionáveis e 53 itens do
-            catálogo usam a coordenada dos arquivos do jogo dessa base (pin
-            exato); os demais seguem aproximados pela referência da ficha.
+            landmarks do GTADB — 1.269 dos 1.311 colecionáveis (fora as caixas
+            amarelas) usam a coordenada dos arquivos do jogo dessa base (pin
+            exato); 12 têm pin verificado sobre o marco da ficha, 27 seguem
+            aproximados pela referência da ficha e 3 cartas Ed Comics não
+            têm local publicado. No catálogo, 98 pins nomeados usam a
+            coordenada do jogo.
             As 240 caixas amarelas vêm da mesma base (categoria
             yellow-loot-boxes, fonte openmap, CC BY 4.0), com selo de
             coordenadas do dataset. Preços, códigos e janelas de horário variam entre

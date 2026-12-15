@@ -1265,8 +1265,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Jogue uma rodada de minigolfe até o fim — terminar conta, não precisa vencer. 18 buracos, par 42. Buracos notáveis: Pink Flamingos, Loop de Loop, Gator's Lair, King Gator.\nCusto: US$ 10 (9 buracos) / US$ 15 (18) ⚠️ (guias divergem no preço) (um vídeo diz US$ 25).\nRecompensa: Aumento de Focus e o boné King Gator ao terminar qualquer partida. Dá para jogar sozinho ou em dupla (sobe o relacionamento).\n100%: Conta para jogar em 2 dos 3 campos de minigolfe que o 100% pede.",
   "meta": "Minigolfe · jogar em 2 de 3 para o 100%",
   "area": "port-gellhorn",
-  "x": 86.4,
-  "y": 87.3
+  "x": 89.98,
+  "y": 97.52
  },
  {
   "id": "campo-frontier-adventure-golf",
@@ -1398,8 +1398,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Treine aqui para subir Strength (pesos, que aumentam a vida máxima) e Cardio (esteira, bike, saco de pancada, correr, pedalar e nadar, que aumentam a stamina).\nCusto: Mensalidade única de US$ 600, válida para os dois personagens.\nDica: Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness do celular); Focus não treina na academia e não cai. Treinar em dupla sobe os dois, e proteína depois do treino encurta a recuperação.\n100%: Não conta direto para o 100%; Strength nível 4 nos dois personagens ao mesmo tempo dá o troféu Personal Best.",
   "meta": "Academia · US$ 600",
   "area": "vice-city",
-  "x": 41.6,
-  "y": 29.3
+  "x": 50.19,
+  "y": 22.19
  },
  {
   "id": "academia-venus-fitness",
@@ -1410,8 +1410,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Treine aqui para subir Strength (pesos, que aumentam a vida máxima) e Cardio (esteira, bike, saco de pancada, correr, pedalar e nadar, que aumentam a stamina).\nCusto: Mensalidade única de US$ 600, válida para os dois personagens.\nDica: Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness do celular); Focus não treina na academia e não cai. Treinar em dupla sobe os dois, e proteína depois do treino encurta a recuperação.\n100%: Não conta direto para o 100%; Strength nível 4 nos dois personagens ao mesmo tempo dá o troféu Personal Best.",
   "meta": "Academia · US$ 600",
   "area": "vice-city",
-  "x": 93.4,
-  "y": 39.6
+  "x": 86.61,
+  "y": 43.86
  },
  {
   "id": "academia-zenith",
@@ -1422,8 +1422,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Treine aqui para subir Strength (pesos, que aumentam a vida máxima) e Cardio (esteira, bike, saco de pancada, correr, pedalar e nadar, que aumentam a stamina).\nCusto: Mensalidade única de US$ 750, válida para os dois personagens.\nDica: Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness do celular); Focus não treina na academia e não cai. Treinar em dupla sobe os dois, e proteína depois do treino encurta a recuperação.\n100%: Não conta direto para o 100%; Strength nível 4 nos dois personagens ao mesmo tempo dá o troféu Personal Best.",
   "meta": "Academia · US$ 750",
   "area": "vice-city",
-  "x": 40,
-  "y": 36.5
+  "x": 41.43,
+  "y": 61.56
  },
  {
   "id": "academia-aichi-condominiums-outdoor-gym",
@@ -1434,8 +1434,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Treine aqui para subir Strength (pesos, que aumentam a vida máxima) e Cardio (esteira, bike, saco de pancada, correr, pedalar e nadar, que aumentam a stamina).\nCusto: Mensalidade única de US$ 950, válida para os dois personagens.\nDica: Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness do celular); Focus não treina na academia e não cai. Treinar em dupla sobe os dois, e proteína depois do treino encurta a recuperação.\n100%: Não conta direto para o 100%; Strength nível 4 nos dois personagens ao mesmo tempo dá o troféu Personal Best.",
   "meta": "Academia · US$ 950",
   "area": "vice-city",
-  "x": 41.2,
-  "y": 36.5
+  "x": 83.93,
+  "y": 0.53
  },
  {
   "id": "academia-y-hotel-fitness-club",
@@ -1446,8 +1446,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Treine aqui para subir Strength (pesos, que aumentam a vida máxima) e Cardio (esteira, bike, saco de pancada, correr, pedalar e nadar, que aumentam a stamina).\nCusto: Mensalidade única de US$ 1.200, válida para os dois personagens.\nDica: Strength e Cardio caem se ficar sem treinar (veja as janelas no app Fitness do celular); Focus não treina na academia e não cai. Treinar em dupla sobe os dois, e proteína depois do treino encurta a recuperação.\n100%: Não conta direto para o 100%; Strength nível 4 nos dois personagens ao mesmo tempo dá o troféu Personal Best.",
   "meta": "Academia · US$ 1.200",
   "area": "vice-city",
-  "x": 89.8,
-  "y": 8.8
+  "x": 92.29,
+  "y": 20.65
  },
  {
   "id": "academia-ajax-gym-lawton-theater",
@@ -7001,8 +7001,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Faça os trabalhos da Yasmani: Jewelry Jobs, ATM Jobs, Payday Loan Jobs, Steal the Gold Blammer, Bank Jobs e os seguintes.\nRecompensa: Snap Gun e Key Cloner; ela compra joias e notas marcadas e libera os roubos a joalheria, banco e cofres grandes.\n100%: Não conta direto para o 100%; entra nas 100 tarefas opcionais que o 100% pede.",
   "meta": "Personagem secundário · capítulo 3",
   "area": "vice-city",
-  "x": 30.8,
-  "y": 40.6
+  "x": 34.19,
+  "y": 49.35
  },
  {
   "id": "stranger-randy",
@@ -7013,8 +7013,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Complete a lista de carros do Randy (Wish List, 16 carros) e as missões Steal the Coquette D10, ¡Dale Mamba!, Mansion Thrax, Delivery Day e Collect the Tempesta.\nRecompensa: Key Cloner, troféu Supply & Demand, o Tempesta e a garagem Domestic Timbers.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais). Tem troféu próprio, então não conta para o troféu das 8 cadeias.",
   "meta": "Personagem secundário · capítulo 3 · Jason",
   "area": "vice-city",
-  "x": 34.9,
-  "y": 39.2
+  "x": 7.67,
+  "y": 34.7
  },
  {
   "id": "stranger-tyrone",
@@ -7025,8 +7025,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Complete Take Out Kitty Litter e Spin On This para o Tyrone.\nRecompensa: Troféu Spin On This!; ele compra narcóticos e libera os ataques aos laboratórios.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais). Tem troféu próprio, então não conta para o troféu das 8 cadeias.",
   "meta": "Personagem secundário · capítulo 3",
   "area": "vice-city",
-  "x": 34.8,
-  "y": 33.5
+  "x": 41.66,
+  "y": 23.94
  },
  {
   "id": "stranger-dunk",

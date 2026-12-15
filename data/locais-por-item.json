@@ -3,10 +3,11 @@
   "kl-portal": [
    {
     "area": "key-lento",
-    "x": 68.4,
-    "y": 62.9,
+    "x": 68.35,
+    "y": 62.86,
     "name": "Torre Badger R&D",
-    "task": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (Locais 2 a 13) apertando o interruptor da letra certa de cada uma — a frase é LIFEISPASSINGMEBY."
+    "task": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (Locais 2 a 13) apertando o interruptor da letra certa de cada uma — a frase é LIFEISPASSINGMEBY.",
+    "exact": true
    },
    {
     "area": "vice-city",
@@ -126,37 +127,66 @@
     "progressKey": "kl-portal--loc-2"
    }
   ],
-  "kl-shirley": [
+  "kl-codigos": [
    {
     "area": "key-lento",
-    "x": 68.5,
-    "y": 61,
-    "name": "Casa da Shirley",
-    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1."
+    "x": 60.72,
+    "y": 73.53,
+    "name": "Brian's Lockup — código 7700",
+    "task": "Fechadura do Brian's Lockup: código 7700.",
+    "exact": true
    },
    {
     "area": "key-lento",
-    "x": 69.6,
-    "y": 62,
+    "x": 72.44,
+    "y": 56.82,
+    "name": "Escritório de canoas/caiaques — código 8953",
+    "task": "Escritório da locadora de canoas e caiaques: código 8953 (há um cofre lá dentro).",
+    "verified": true
+   },
+   {
+    "area": "key-lento",
+    "x": 73.57,
+    "y": 55.18,
+    "name": "Depósito da Keyline Painters — código 5035",
+    "task": "Depósito da Keyline Painters: código 5035.",
+    "verified": true
+   }
+  ],
+  "kl-shirley": [
+   {
+    "area": "key-lento",
+    "x": 72.8,
+    "y": 52.59,
+    "name": "Casa da Shirley",
+    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1.",
+    "verified": true
+   },
+   {
+    "area": "key-lento",
+    "x": 70.56,
+    "y": 61.67,
     "name": "Three Sheets Liquor",
-    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1)."
+    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1).",
+    "exact": true
    }
   ],
   "kl-final-flush": [
    {
     "area": "key-lento",
-    "x": 90.5,
-    "y": 20.6,
+    "x": 89.67,
+    "y": 21.88,
     "name": "Pôster #NOFLUSHERS — banheiro de Corsair Key",
-    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK."
+    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 39.2,
-    "y": 71.6,
+    "x": 34.27,
+    "y": 74.1,
     "name": "Frank's Waffles — Tequesta",
-    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta. Pin aproximado no bairro — confere a referência na ficha.",
-    "approx": true
+    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta.",
+    "exact": true
    },
    {
     "area": "grassrivers",
@@ -170,11 +200,12 @@
   "pg-creepy": [
    {
     "area": "port-gellhorn",
-    "x": 62,
-    "y": 53.5,
+    "x": 61.96,
+    "y": 53.56,
     "name": "Pôsteres no Starlet Motel",
     "task": "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.",
-    "altGroup": "inicio"
+    "altGroup": "inicio",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
@@ -187,26 +218,27 @@
    },
    {
     "area": "port-gellhorn",
-    "x": 42,
-    "y": 55.8,
+    "x": 42.15,
+    "y": 56,
     "name": "Armazém do assassino — sala de troféus",
-    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."
+    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem).",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
-    "x": 40.2,
-    "y": 46.8,
+    "x": 39.85,
+    "y": 46.6,
     "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
-    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. Pin aproximado no ferro-velho — o carro rosa é o marco.",
-    "approx": true
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
-    "x": 44.7,
-    "y": 36,
+    "x": 43.68,
+    "y": 36.38,
     "name": "Corpo 2 — Patrick Murray (trailer park)",
-    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line. Pin aproximado no trailer park, sob a torre.",
-    "approx": true
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
@@ -218,59 +250,66 @@
    },
    {
     "area": "port-gellhorn",
-    "x": 42.1,
-    "y": 55.7,
+    "x": 42.15,
+    "y": 56,
     "name": "Volta ao armazém — encontro final",
-    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta.",
+    "verified": true
    }
   ],
   "pg-cofres": [
    {
     "area": "port-gellhorn",
-    "x": 35.7,
-    "y": 47.1,
+    "x": 33.7,
+    "y": 45.9,
     "name": "La Cascara Motel — código 6969",
-    "task": "Cofre no quarto do tenente, no último andar do La Cascara Motel: código 6969 (US$ 3–7 mil)."
+    "task": "Cofre no quarto do tenente, no último andar do La Cascara Motel: código 6969 (US$ 3–7 mil).",
+    "exact": true
    },
    {
     "area": "port-gellhorn",
-    "x": 40.5,
-    "y": 38.5,
+    "x": 39.51,
+    "y": 39.94,
     "name": "Brooks Boatworks — código 6823",
-    "task": "Cofre da Brooks Boatworks: código 6823 — o mapa na parede do escritório de segurança lista os códigos dos três cofres."
+    "task": "Cofre da Brooks Boatworks: código 6823 — o mapa na parede do escritório de segurança lista os códigos dos três cofres.",
+    "exact": true
    },
    {
     "area": "port-gellhorn",
-    "x": 42.8,
-    "y": 59.5,
+    "x": 42.68,
+    "y": 57.68,
     "name": "Kingpin Bowling — código 0300",
-    "task": "Cofre do Kingpin Bowling: código 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás."
+    "task": "Cofre do Kingpin Bowling: código 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás.",
+    "exact": true
    }
   ],
   "pg-ovni": [
    {
     "area": "port-gellhorn",
-    "x": 42.8,
-    "y": 36.7,
+    "x": 55.87,
+    "y": 41.98,
     "name": "Estrada a noroeste do Starlet Motel",
-    "task": "Depois das 2h da manhã, sozinho: carro abandonado com luzes piscando e roupas espalhadas, trilha mato adentro até o feixe de luz. Quem é abduzido é você — depois dorme para os pesadelos do sonho alienígena."
+    "task": "Depois das 2h da manhã, sozinho: carro abandonado com luzes piscando e roupas espalhadas, trilha mato adentro até o feixe de luz. Quem é abduzido é você — depois dorme para os pesadelos do sonho alienígena. O mesmo evento tem outros pontos relatados na região; este é o da estrada a noroeste do Starlet.",
+    "verified": true
    },
    {
     "area": "grassrivers",
-    "x": 68,
-    "y": 71.2,
+    "x": 77.57,
+    "y": 67.44,
     "name": "South Point Airfield — laboratório",
-    "task": "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake: liberta o alienígena no laboratório real do South Point."
+    "task": "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake: liberta o alienígena no laboratório real do South Point.",
+    "verified": true
    }
   ],
   "vc-ovo": [
    {
     "area": "vice-city",
-    "x": 9.4,
-    "y": 95.6,
+    "x": 9.31,
+    "y": 95.3,
     "name": "Bluegrass Antenna Mast",
     "task": "Ponto mais consistente dos guias (coordenadas do jogo X -2543, Y -2346): salva antes, pula a cerca e sobe as escadas internas (5–8 min); no topo, pega um ovo do ninho e joga com força máxima em direção à estrada para a cutscene do ovo no para-brisa.",
-    "altGroup": "torre"
+    "altGroup": "torre",
+    "exact": true
    },
    {
     "area": "vice-city",
@@ -285,111 +324,121 @@
   "vc-russo": [
    {
     "area": "vice-city",
-    "x": 50,
-    "y": 52.5,
+    "x": 50.02,
+    "y": 52.55,
     "name": "Memorial Friends of Freedom",
-    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
+    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown.",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 30.8,
-    "y": 46.2,
+    "x": 35.14,
+    "y": 55.13,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
-    "approx": true
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 122,
-    "y": 103.6,
+    "x": 122.05,
+    "y": 103.48,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui.",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 16.4,
-    "y": 28.8,
+    "x": 16.45,
+    "y": 28.82,
     "name": "Bunker 2 — Big Pine / Project Rumba",
-    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
+    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui.",
+    "exact": true
    }
   ],
   "vc-radio-sniper": [
    {
     "area": "vice-city",
-    "x": 39.2,
-    "y": 18.7,
+    "x": 39.27,
+    "y": 25.95,
     "name": "Pôster 1 — Aunt Zola's Soul Food, La Perle",
-    "task": "Escaneia o pôster com QR no Aunt Zola's Soul Food, em La Perle."
+    "task": "Escaneia o pôster com QR no Aunt Zola's Soul Food, em La Perle.",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 41.5,
-    "y": 20.9,
+    "x": 37.02,
+    "y": 24.41,
     "name": "Pôster 2 — TWA Ponya Tattoo, Del Rio Blvd",
-    "task": "Escaneia o pôster com QR no TWA Ponya Tattoo, na Del Rio Boulevard (em frente à garagem Del Rio)."
+    "task": "Escaneia o pôster com QR no TWA Ponya Tattoo, na Del Rio Boulevard (em frente à garagem Del Rio).",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 37.7,
-    "y": 16.4,
+    "x": 38.08,
+    "y": 22.55,
     "name": "Pôster 3 — Drip Drops, Del Rio Blvd",
-    "task": "Escaneia o pôster com QR no Drip Drops, na Del Rio Boulevard."
+    "task": "Escaneia o pôster com QR no Drip Drops, na Del Rio Boulevard.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 46.6,
-    "y": 34.7,
+    "x": 44.19,
+    "y": 27.53,
     "name": "Pôster 4 — Jack of Hearts, Crosstown",
-    "task": "Estúdio no 2º andar do Jack of Hearts, em Crosstown — só do capítulo 3 em diante. Pin aproximado no quarteirão do Jack of Hearts.",
-    "approx": true
+    "task": "Estúdio no 2º andar do Jack of Hearts, em Crosstown — só do capítulo 3 em diante.",
+    "exact": true
    }
   ],
   "vc-atiradores": [
    {
     "area": "vice-city",
-    "x": 89.5,
-    "y": 10.5,
+    "x": 81.92,
+    "y": 3.38,
     "name": "Estacionamento ao lado dos Aichi Condominiums",
-    "task": "À noite: sobe ao último andar do estacionamento ao lado dos Aichi Condominiums, na Northside Avenue, e mantém distância do homem de colete branco ao telefone."
+    "task": "À noite: sobe ao último andar do estacionamento ao lado dos Aichi Condominiums, na Northside Avenue, e mantém distância do homem de colete branco ao telefone.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 64.3,
-    "y": 34.1,
+    "x": 87.29,
+    "y": -1.19,
     "name": "Telhado — Crimson Palms",
     "task": "Depois do tiro e do OVNI, investiga o telhado do Crimson Palms: um dos atiradores estava aqui.",
-    "approx": true
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 88.9,
-    "y": 9.4,
+    "x": 88.54,
+    "y": 4.21,
     "name": "Telhado — The Wash Haus",
-    "task": "Telhado do The Wash Haus, em Washington Beach: outro atirador, que eliminou o anterior."
+    "task": "Telhado do The Wash Haus, em Washington Beach: outro atirador, que eliminou o anterior.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 93.4,
-    "y": 10.7,
+    "x": 84.49,
+    "y": -2.18,
     "name": "Telhado — Aichi Condominiums",
-    "task": "Telhado dos Aichi Condominiums: o último atirador — os rifles do evento (FIB, IAA e Internal Affairs) ficam nos telhados."
+    "task": "Telhado dos Aichi Condominiums: o último atirador — os rifles do evento (FIB, IAA e Internal Affairs) ficam nos telhados.",
+    "verified": true
    }
   ],
   "vc-no-flushers": [
    {
     "area": "key-lento",
-    "x": 90.5,
-    "y": 20.6,
+    "x": 89.67,
+    "y": 21.88,
     "name": "Pôster #NOFLUSHERS — banheiro de Corsair Key",
-    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK."
+    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 39.2,
-    "y": 71.6,
+    "x": 34.27,
+    "y": 74.1,
     "name": "Frank's Waffles — Tequesta",
-    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta. Pin aproximado no bairro — confere a referência na ficha.",
-    "approx": true
+    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta.",
+    "exact": true
    },
    {
     "area": "grassrivers",
@@ -403,121 +452,133 @@
   "vc-peewees": [
    {
     "area": "vice-city",
-    "x": 4.5,
-    "y": 32.4,
+    "x": 4.53,
+    "y": 32.38,
     "name": "Outdoor 1 — Vice-Dale/Balsero",
-    "task": "Escaneia o outdoor Peewees sobre a rampa da US-10 no oeste de Balsero, pelo lado certo (lado oeste), com o WAiNK."
+    "task": "Escaneia o outdoor Peewees sobre a rampa da US-10 no oeste de Balsero, pelo lado certo (lado oeste), com o WAiNK.",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 37.9,
-    "y": 29.2,
+    "x": 37.88,
+    "y": 29.15,
     "name": "Outdoor 2 — Mariana County",
-    "task": "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers: escaneia pelo lado certo com o WAiNK."
+    "task": "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers: escaneia pelo lado certo com o WAiNK.",
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 23.9,
-    "y": 50.7,
+    "x": 23.88,
+    "y": 50.66,
     "name": "Outdoor 3 — Lummox County",
-    "task": "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP: escaneia pelo lado certo com o WAiNK."
+    "task": "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP: escaneia pelo lado certo com o WAiNK.",
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 89.8,
-    "y": 95.3,
+    "x": 89.77,
+    "y": 95.28,
     "name": "Outdoor 4 — Leonard County/Waning Sands",
-    "task": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport: escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE."
+    "task": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport: escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE.",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 31,
-    "y": -3.8,
+    "x": 31.03,
+    "y": -3.84,
     "name": "Resgate do prêmio — Peewees de Belville",
-    "task": "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Belville fica ao norte de Vice City."
+    "task": "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Belville fica ao norte de Vice City.",
+    "exact": true
    }
   ],
   "gr-skunk": [
    {
     "area": "grassrivers",
-    "x": 78.7,
-    "y": 63.3,
+    "x": 78.69,
+    "y": 63.42,
     "name": "Folheto no Skeeter's — Hamlet",
     "task": "Lê o folheto “Have You Seen Skunk Ape?” no Skeeter's, em Hamlet, e liga para o Kirk (alternativa: o caixa eletrônico do Local 2 — marcar um dos dois basta).",
-    "altGroup": "folheto"
+    "altGroup": "folheto",
+    "exact": true
    },
    {
     "area": "key-lento",
-    "x": 62,
-    "y": 76.3,
+    "x": 67.78,
+    "y": 65.18,
     "name": "Caixa eletrônico — Key Lento",
     "task": "O mesmo folheto “Have You Seen Skunk Ape?” fica no caixa eletrônico ao sul da Nifty Threads Island Wear, em Key Lento — marcar um dos dois folhetos basta.",
-    "altGroup": "folheto"
+    "altGroup": "folheto",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 51.2,
-    "y": 62.5,
-    "name": "Cottonmouth Lake — missões noturnas",
-    "task": "As 3 missões noturnas do Kirk terminam no Cottonmouth Lake (Mr. Mangrove; a última é só com a Lucia e fecha no capítulo 2). Pin aproximado no lago.",
-    "approx": true
+    "x": 49.84,
+    "y": 57.58,
+    "name": "Cottonmouth Lake Trail — missões noturnas",
+    "task": "As 3 missões noturnas do Kirk terminam no Cottonmouth Lake (Mr. Mangrove; a última é só com a Lucia e fecha no capítulo 2). O pin marca a trilha do lago.",
+    "exact": true
    }
   ],
   "gr-caranguejo": [
    {
     "area": "grassrivers",
-    "x": 67.8,
-    "y": 44.5,
+    "x": 50.53,
+    "y": 66.62,
     "name": "Pelican Valley Outpost — prédio principal",
-    "task": "Ilha de lama no Gullet Marsh (vai de barco): liga a energia atrás do prédio, senha do computador CLEAVES (a palavra não riscada no assoalho). O experimento de sucesso é o 0036; dobro = cofre 0072, dentro do prédio."
+    "task": "Ilha de lama no Gullet Marsh (vai de barco): liga a energia atrás do prédio, senha do computador CLEAVES (a palavra não riscada no assoalho). O experimento de sucesso é o 0036; dobro = cofre 0072, dentro do prédio.",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 49.8,
-    "y": 59.4,
+    "x": 49.9,
+    "y": 67.14,
     "name": "Galpão de barcos — código 0212",
-    "task": "Casa de barcos do posto de pesquisa de Pelican Valley: código da porta 0212 (a Crabshack VF5 fica aqui)."
+    "task": "Casa de barcos do posto de pesquisa de Pelican Valley: código da porta 0212 (a Crabshack VF5 fica aqui).",
+    "exact": true
    }
   ],
   "ka-gato": [
    {
     "area": "kalaga",
-    "x": 15,
-    "y": 33.7,
+    "x": 9.81,
+    "y": 42.06,
     "name": "Loja de iscas — Grayson",
-    "task": "Avista o gato preto pela primeira vez perto da loja de iscas, em Grayson. Pin aproximado no centro de Grayson.",
-    "approx": true
+    "task": "Avista o gato preto pela primeira vez perto da loja de iscas (Marlin's Bait Shop), em Grayson.",
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 12.2,
-    "y": 35.3,
+    "x": 14.37,
+    "y": 31.73,
     "name": "Loja de motos — Grayson",
     "task": "Segunda aparição do gato preto, perto da loja de motos (Ledford Motorcycle Workshop). Depois dorme ao menos 2 dias.",
-    "approx": true
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 15,
-    "y": 33.7,
+    "x": 10.86,
+    "y": 38.5,
     "name": "Benson Real Estate — Grayson",
-    "task": "Entra no Benson Real Estate/Rentals na SR-45 (o escritório abre depois da segunda aparição) e escaneia a revista sob a mesa com velas, como Jason."
+    "task": "Entra no Benson Real Estate/Rentals na SR-45 (o escritório abre depois da segunda aparição) e escaneia a revista sob a mesa com velas, como Jason.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 14,
-    "y": 36.1,
+    "x": 11.7,
+    "y": 41.02,
     "name": "Cemitério de animais — sul de Grayson",
-    "task": "Segue o gato pela Ghost Trail até o cemitério de animais perto da SR-73: escaneia o altar e, à noite, acende a vela apagada."
+    "task": "Segue o gato pela Ghost Trail até o cemitério de animais perto da SR-73: escaneia o altar e, à noite, acende a vela apagada. Pin aproximado — o miado ecoante perto daqui é a pista do cemitério.",
+    "approx": true
    }
   ],
   "ka-hulk": [
    {
     "area": "port-gellhorn",
-    "x": 62,
-    "y": 53.5,
+    "x": 61.96,
+    "y": 53.56,
     "name": "Folheto Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
+    "task": "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
+    "verified": true
    },
    {
     "area": "ambrosia",
@@ -538,59 +599,63 @@
   "ka-martha": [
    {
     "area": "kalaga",
-    "x": 38.6,
-    "y": 21.2,
-    "name": "Galpão ao sul de Bonanza",
-    "task": "Ordem que não perde nada: abre o porta-malas do Vamos primeiro e pega o revólver do Lyle — registrar/vender antes pode apagar a arma para sempre ⚠️. Lê o scrapbook (mesa, banco ou porta-malas ⚠️)."
+    "x": 43.18,
+    "y": -26.82,
+    "name": "Galpão em Bonanza",
+    "task": "Ordem que não perde nada: abre o porta-malas do Vamos primeiro e pega o revólver do Lyle — registrar/vender antes pode apagar a arma para sempre ⚠️. Lê o scrapbook (mesa, banco ou porta-malas ⚠️).",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 36.3,
-    "y": 62.7,
+    "x": 51.66,
+    "y": -20.05,
     "name": "Cabana ao norte de Moreau — Outlaw's Cabin",
-    "task": "Na cabana, entra pela escotilha dos fundos/porão: a pistola da Martha fica na lareira."
+    "task": "Na cabana, entra pela escotilha dos fundos/porão: a pistola da Martha fica no forno/lareira.",
+    "verified": true
    }
   ],
   "ka-torres": [
    {
     "area": "kalaga",
-    "x": 42,
-    "y": 59.3,
+    "x": 70.83,
+    "y": 60.37,
     "name": "Switchback Tower — sudeste do Mount Kalaga",
-    "task": "Diário de bordo com avistamento de 14 de junho, 23h59. Pin aproximado no sudeste do parque — a referência é a torre Switchback.",
-    "approx": true
+    "task": "Diário de bordo com avistamento de 14 de junho, 23h59, no topo da torre Switchback.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 38.3,
-    "y": 51.1,
+    "x": 38.53,
+    "y": 49.44,
     "name": "Kalaga Tower — Forest Mill Rd",
-    "task": "Torre de vigia de incêndio na Forest Mill Rd, norte do Rusty Willis Jr. Hunting Supplies: diário sobre ruídos estranhos vindos de Moreau e uma ordem de evacuação; pegue dinheiro e a carta colecionável no topo."
+    "task": "Torre de vigia de incêndio na Forest Mill Rd, norte do Rusty Willis Jr. Hunting Supplies: diário sobre ruídos estranhos vindos de Moreau e uma ordem de evacuação; pegue dinheiro e a carta colecionável no topo.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 34.8,
-    "y": 62.2,
-    "name": "Stone Hills Tower — perto do cume",
-    "task": "Bilhete no topo com o código do galpão na base: ⚠️ 69185 ou 691865 conforme o guia. Dentro fica o Watch Guard Logbook. A quarta torre, Moreau Tower, está queimada e sem diário. Pin aproximado perto do cume.",
-    "approx": true
+    "x": 61.22,
+    "y": 24.87,
+    "name": "Stone Hills Tower",
+    "task": "Bilhete no topo com o código do galpão na base: ⚠️ 69185 ou 691865 conforme o guia. Dentro fica o Watch Guard Logbook. A quarta torre, Moreau Tower, está queimada e sem diário.",
+    "verified": true
    }
   ],
   "ka-millport": [
    {
     "area": "kalaga",
-    "x": 98.5,
-    "y": 52,
+    "x": 98.44,
+    "y": 52.13,
     "name": "Jacob's Tavern — Millport",
-    "task": "Na taverna, o romance The Cowboy's Prayer Is to Die Young (referência a RDR) conta como leitura colecionável."
+    "task": "Na taverna, o romance The Cowboy's Prayer Is to Die Young (referência a RDR) conta como leitura colecionável.",
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 95,
-    "y": 50.8,
+    "x": 98.38,
+    "y": 57.69,
     "name": "Rua do SUV Jurassic Park — Millport",
-    "task": "Na rua, o SUV amarelo-e-verde placa RAWWRR estilo Jurassic Park pode ser pego. Pin aproximado no centro de Millport.",
-    "approx": true
+    "task": "Na rua, o SUV amarelo-e-verde placa RAWWRR estilo Jurassic Park pode ser pego.",
+    "verified": true
    },
    {
     "area": "kalaga",
@@ -604,135 +669,149 @@
   "am-farol": [
    {
     "area": "kalaga",
-    "x": 132.1,
+    "x": 132.13,
     "y": 59,
     "name": "Farol St. Lucia — deck da lanterna",
-    "task": "Ponta norte de Little Hardin Island, a leste de Millport. À noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto."
+    "task": "Ponta norte de Little Hardin Island, a leste de Millport. À noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto.",
+    "exact": true
    },
    {
     "area": "kalaga",
-    "x": 129.4,
-    "y": 54.8,
+    "x": 129.5,
+    "y": 54.77,
     "name": "Casa do faroleiro",
-    "task": "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio."
+    "task": "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 136.7,
-    "y": 58.5,
+    "x": 136.66,
+    "y": 58.46,
     "name": "Naufrágio a leste — Cursed Knife",
-    "task": "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos."
+    "task": "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos.",
+    "verified": true
    }
   ],
   "bonus-shirley-s-rum-get-shirley-s-rum": [
    {
     "area": "key-lento",
-    "x": 68.5,
-    "y": 61,
+    "x": 72.8,
+    "y": 52.59,
     "name": "Casa da Shirley",
-    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1."
+    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1.",
+    "verified": true
    },
    {
     "area": "key-lento",
-    "x": 69.6,
-    "y": 62,
+    "x": 70.56,
+    "y": 61.67,
     "name": "Three Sheets Liquor",
-    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1)."
+    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1).",
+    "exact": true
    }
   ],
   "stranger-shirley": [
    {
     "area": "key-lento",
-    "x": 68.5,
-    "y": 61,
+    "x": 72.8,
+    "y": 52.59,
     "name": "Casa da Shirley",
-    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1."
+    "task": "Fala com a Shirley, vizinha do Jason: ela pede o rum Salty Squid (Get Shirley's Rum) e a scooter (Steal the Scooter). As duas tarefas somem depois de Tourist Trap, no capítulo 1.",
+    "verified": true
    },
    {
     "area": "key-lento",
-    "x": 69.6,
-    "y": 62,
+    "x": 70.56,
+    "y": 61.67,
     "name": "Three Sheets Liquor",
-    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1)."
+    "task": "Pega o rum Salty Squid na Three Sheets Liquor e volta para entregar na casa da Shirley (Local 1).",
+    "exact": true
    }
   ],
   "bonus-project-rumba-brainwashing-presidente-russo": [
    {
     "area": "vice-city",
-    "x": 50,
-    "y": 52.5,
+    "x": 50.02,
+    "y": 52.55,
     "name": "Memorial Friends of Freedom",
-    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
+    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown.",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 30.8,
-    "y": 46.2,
+    "x": 35.14,
+    "y": 55.13,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
-    "approx": true
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 122,
-    "y": 103.6,
+    "x": 122.05,
+    "y": 103.48,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui.",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 16.4,
-    "y": 28.8,
+    "x": 16.45,
+    "y": 28.82,
     "name": "Bunker 2 — Big Pine / Project Rumba",
-    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
+    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui.",
+    "exact": true
    }
   ],
   "stranger-jose-bermudez": [
    {
     "area": "vice-city",
-    "x": 50,
-    "y": 52.5,
+    "x": 50.02,
+    "y": 52.55,
     "name": "Memorial Friends of Freedom",
-    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
+    "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown.",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 30.8,
-    "y": 46.2,
+    "x": 35.14,
+    "y": 55.13,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
-    "approx": true
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers.",
+    "verified": true
    },
    {
     "area": "kalaga",
-    "x": 122,
-    "y": 103.6,
+    "x": 122.05,
+    "y": 103.48,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui.",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 16.4,
-    "y": 28.8,
+    "x": 16.45,
+    "y": 28.82,
     "name": "Bunker 2 — Big Pine / Project Rumba",
-    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
+    "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui.",
+    "exact": true
    }
   ],
   "bonus-the-final-flush-dr-merle-no-flushers": [
    {
     "area": "key-lento",
-    "x": 90.5,
-    "y": 20.6,
+    "x": 89.67,
+    "y": 21.88,
     "name": "Pôster #NOFLUSHERS — banheiro de Corsair Key",
-    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK."
+    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 39.2,
-    "y": 71.6,
+    "x": 34.27,
+    "y": 74.1,
     "name": "Frank's Waffles — Tequesta",
-    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta. Pin aproximado no bairro — confere a referência na ficha.",
-    "approx": true
+    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta.",
+    "exact": true
    },
    {
     "area": "grassrivers",
@@ -746,18 +825,19 @@
   "stranger-dr-merle-no-flushers": [
    {
     "area": "key-lento",
-    "x": 90.5,
-    "y": 20.6,
+    "x": 89.67,
+    "y": 21.88,
     "name": "Pôster #NOFLUSHERS — banheiro de Corsair Key",
-    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK."
+    "task": "Escaneia o QR code do pôster “Stop! Don't Flush” dentro do banheiro público de Corsair Key com o WAiNK e responde TRUTH (há pôster também no Nine1Nine, em Vice City). As 15 tags No Flusher são itens próprios em Colecionáveis > Escaneamentos WAiNK.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 39.2,
-    "y": 71.6,
+    "x": 34.27,
+    "y": 74.1,
     "name": "Frank's Waffles — Tequesta",
-    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta. Pin aproximado no bairro — confere a referência na ficha.",
-    "approx": true
+    "task": "Encontro com o contato do Dr. Merle no Frank's Waffles, em Tequesta.",
+    "exact": true
    },
    {
     "area": "grassrivers",
@@ -771,10 +851,11 @@
   "bonus-kyle-s-mutated-strawberry": [
    {
     "area": "port-gellhorn",
-    "x": 62,
-    "y": 53.5,
+    "x": 61.96,
+    "y": 53.56,
     "name": "Pôster Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
+    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
+    "verified": true
    },
    {
     "area": "ambrosia",
@@ -795,10 +876,11 @@
   "stranger-kyle-mckittrick": [
    {
     "area": "port-gellhorn",
-    "x": 62,
-    "y": 53.5,
+    "x": 61.96,
+    "y": 53.56,
     "name": "Pôster Pilot Wanted — Starlet Motel",
-    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
+    "task": "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle.",
+    "verified": true
    },
    {
     "area": "ambrosia",
@@ -819,27 +901,30 @@
   "bonus-ufo-alien-rescue-alien-dreams": [
    {
     "area": "port-gellhorn",
-    "x": 42.8,
-    "y": 36.7,
+    "x": 55.87,
+    "y": 41.98,
     "name": "Estrada a noroeste do Starlet Motel",
-    "task": "Depois das 2h da manhã, sozinho: carro abandonado com luzes piscando e roupas espalhadas, trilha mato adentro até o feixe de luz. Quem é abduzido é você — depois dorme para os pesadelos do sonho alienígena."
+    "task": "Depois das 2h da manhã, sozinho: carro abandonado com luzes piscando e roupas espalhadas, trilha mato adentro até o feixe de luz. Quem é abduzido é você — depois dorme para os pesadelos do sonho alienígena. O mesmo evento tem outros pontos relatados na região; este é o da estrada a noroeste do Starlet.",
+    "verified": true
    },
    {
     "area": "grassrivers",
-    "x": 68,
-    "y": 71.2,
+    "x": 77.57,
+    "y": 67.44,
     "name": "South Point Airfield — laboratório",
-    "task": "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake: liberta o alienígena no laboratório real do South Point."
+    "task": "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake: liberta o alienígena no laboratório real do South Point.",
+    "verified": true
    }
   ],
   "stranger-alvan-west-missing-persons": [
    {
     "area": "port-gellhorn",
-    "x": 62,
-    "y": 53.5,
+    "x": 61.96,
+    "y": 53.56,
     "name": "Pôsteres no Starlet Motel",
     "task": "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.",
-    "altGroup": "inicio"
+    "altGroup": "inicio",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
@@ -852,26 +937,27 @@
    },
    {
     "area": "port-gellhorn",
-    "x": 42,
-    "y": 55.8,
+    "x": 42.15,
+    "y": 56,
     "name": "Armazém do assassino — sala de troféus",
-    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."
+    "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem).",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
-    "x": 40.2,
-    "y": 46.8,
+    "x": 39.85,
+    "y": 46.6,
     "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
-    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. Pin aproximado no ferro-velho — o carro rosa é o marco.",
-    "approx": true
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
-    "x": 44.7,
-    "y": 36,
+    "x": 43.68,
+    "y": 36.38,
     "name": "Corpo 2 — Patrick Murray (trailer park)",
-    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line. Pin aproximado no trailer park, sob a torre.",
-    "approx": true
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
@@ -883,52 +969,57 @@
    },
    {
     "area": "port-gellhorn",
-    "x": 42.1,
-    "y": 55.7,
+    "x": 42.15,
+    "y": 56,
     "name": "Volta ao armazém — encontro final",
-    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta.",
+    "verified": true
    }
   ],
   "stranger-kirk-skunk-ape": [
    {
     "area": "grassrivers",
-    "x": 78.7,
-    "y": 63.3,
+    "x": 78.69,
+    "y": 63.42,
     "name": "Folheto no Skeeter's — Hamlet",
     "task": "Lê o folheto “Have You Seen Skunk Ape?” no Skeeter's, em Hamlet, e liga para o Kirk (alternativa: o caixa eletrônico do Local 2 — marcar um dos dois basta).",
-    "altGroup": "folheto"
+    "altGroup": "folheto",
+    "exact": true
    },
    {
     "area": "key-lento",
-    "x": 62,
-    "y": 76.3,
+    "x": 67.78,
+    "y": 65.18,
     "name": "Caixa eletrônico — Key Lento",
     "task": "O mesmo folheto “Have You Seen Skunk Ape?” fica no caixa eletrônico ao sul da Nifty Threads Island Wear, em Key Lento — marcar um dos dois folhetos basta.",
-    "altGroup": "folheto"
+    "altGroup": "folheto",
+    "exact": true
    },
    {
     "area": "grassrivers",
-    "x": 51.2,
-    "y": 62.5,
-    "name": "Cottonmouth Lake — missões noturnas",
-    "task": "As 3 missões noturnas do Kirk terminam no Cottonmouth Lake (Mr. Mangrove; a última é só com a Lucia e fecha no capítulo 2). Pin aproximado no lago.",
-    "approx": true
+    "x": 49.84,
+    "y": 57.58,
+    "name": "Cottonmouth Lake Trail — missões noturnas",
+    "task": "As 3 missões noturnas do Kirk terminam no Cottonmouth Lake (Mr. Mangrove; a última é só com a Lucia e fecha no capítulo 2). O pin marca a trilha do lago.",
+    "exact": true
    }
   ],
   "standout-pfister-vanessa-s-growler": [
    {
     "area": "vice-city",
-    "x": 51,
-    "y": 25.7,
+    "x": 47.9,
+    "y": 27.74,
     "name": "Apartamento Bayside 201 — laptop da Vanessa",
-    "task": "No apê do capítulo 3 (Bayside 201), laptop da Vanessa: senha MuffinsQueen15, ler a conversa “Unknown” no WhatUp → código 92665. ⚠️ Perdível ao sair do apê no capítulo 4."
+    "task": "No apê do capítulo 3 (Bayside 201), laptop da Vanessa: senha MuffinsQueen15, ler a conversa “Unknown” no WhatUp → código 92665. ⚠️ Perdível ao sair do apê no capítulo 4.",
+    "verified": true
    },
    {
     "area": "vice-city",
-    "x": 41.5,
-    "y": 20.9,
+    "x": 38.58,
+    "y": 24.68,
     "name": "Garagem Del Rio Boulevard",
-    "task": "Garagem na Del Rio Boulevard, atrás do Auntie's Place/Aunt Zola's, em La Perle (em frente ao Twa Ponya Tattoo): o Growler vem pré-registrado e a garagem fica sua."
+    "task": "Garagem na Del Rio Boulevard, atrás do Auntie's Place/Aunt Zola's, em La Perle (em frente ao Twa Ponya Tattoo): o Growler vem pré-registrado e a garagem fica sua.",
+    "exact": true
    }
   ],
   "pesca-candy-fish": [
@@ -1001,11 +1092,12 @@
    },
    {
     "area": "vice-city",
-    "x": 23.5,
-    "y": 89.5,
+    "x": 22.51,
+    "y": 89.79,
     "name": "Southside — 2ª cópia recuperável",
     "task": "Segunda cópia em Southside, Vice City, a leste do Reggie's Family Soul Food — recuperável depois do capítulo 2.",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    }
   ],
   "carta-delights-dancers-2": [
@@ -1052,11 +1144,12 @@
    },
    {
     "area": "vice-city",
-    "x": 93.1,
-    "y": 41.1,
+    "x": 97.88,
+    "y": 27.72,
     "name": "Ocean Beach — 2ª cópia recuperável",
     "task": "Segunda cópia em Ocean Beach, Vice City, ao norte do Ocean Beach Refreshments — recuperável depois do capítulo 2.",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    },
    {
     "area": "vice-city",
@@ -1210,18 +1303,19 @@
   "carta-america-s-next-top-hooker-2": [
    {
     "area": "vice-city",
-    "x": 52.39,
-    "y": 15.32,
+    "x": 35.05,
+    "y": 64.32,
     "name": "East Salton — fora do Lusting Sensations",
     "task": "Westbrook Dr, East Salton: fora do clube Lusting Sensations, sobre uma lixeira vermelha sob a mão de um manequim.",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    },
    {
     "area": "vice-city",
-    "x": 51.2,
-    "y": 15.2,
-    "name": "Alternativa — garagem de neon, Decor District",
-    "task": "Alternativa: garagem iluminada de neon cheia de robôs a nordeste do Stockyard Speedshop, no Decor District, sobre uma mesa dos fundos. Pin aproximado no Stockyard.",
+    "x": 54.9,
+    "y": 9.8,
+    "name": "Alternativa — galpão de robôs, Decor District",
+    "task": "Alternativa: galpão de robôs na NE 17th St, Decor District, nordeste do Stockyard Speedshop — mesa dos fundos, junto ao computador. Só abre à noite (depois das 20h40), como Jason.",
     "approx": true,
     "altGroup": "copia"
    }
@@ -1247,11 +1341,12 @@
   "carta-the-legends-of-ratface-26": [
    {
     "area": "grassrivers",
-    "x": 27.14,
-    "y": 53.42,
+    "x": 32.68,
+    "y": 55.61,
     "name": "South Watson Bay — Randy's Big Gas Mart",
     "task": "Randy's Big Gas Mart na Seabell Ave: área só de funcionários nos fundos, corredor, dentro do arquivo.",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    },
    {
     "area": "grassrivers",
@@ -1302,11 +1397,12 @@
   "carta-right-wing-america-s-hero-30": [
    {
     "area": "grassrivers",
-    "x": 28.06,
-    "y": 52,
+    "x": 29.7,
+    "y": 54.5,
     "name": "Watson Bay — bar abandonado Beachie's",
     "task": "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "verified": true
    },
    {
     "area": "grassrivers",
@@ -1367,8 +1463,8 @@
    },
    {
     "area": "key-lento",
-    "x": 68.3,
-    "y": 60.9,
+    "x": 72.13,
+    "y": 52.65,
     "name": "Cópia da história — casa do Jason (cap. 1)",
     "task": "Cópia da história: mesa da sala junto à janela leste da casa do Jason, só no capítulo 1.",
     "altGroup": "copia"
@@ -1421,8 +1517,8 @@
    },
    {
     "area": "key-lento",
-    "x": 68.3,
-    "y": 60.9,
+    "x": 72.13,
+    "y": 52.65,
     "name": "Cópia da história — galpão sob a casa do Jason (cap. 1)",
     "task": "Cópia da história: galpão de ferramentas sob a casa do Jason, só no capítulo 1.",
     "altGroup": "copia"
@@ -1439,8 +1535,8 @@
    },
    {
     "area": "key-lento",
-    "x": 68.3,
-    "y": 60.9,
+    "x": 72.13,
+    "y": 52.65,
     "name": "Cópia da história — deck dos fundos da casa do Jason (cap. 1)",
     "task": "Cópia da história: deck dos fundos da casa do Jason, junto aos pesos, só no capítulo 1.",
     "altGroup": "copia"
@@ -1457,11 +1553,12 @@
    },
    {
     "area": "key-lento",
-    "x": 62.4,
-    "y": 73.3,
+    "x": 78.24,
+    "y": 48.78,
     "name": "Cópia citada — casa de festa, Key Lento",
     "task": "Outro guia cita uma cópia dentro da casa de festa no canto sudeste de Key Lento (Party House, Dolphin Drive).",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "verified": true
    }
   ],
   "revista-12": [
@@ -1494,8 +1591,8 @@
    },
    {
     "area": "key-lento",
-    "x": 68.3,
-    "y": 60.9,
+    "x": 72.13,
+    "y": 52.65,
     "name": "Cópia da história — mesa da sala da casa do Jason (cap. 1)",
     "task": "Cópia da história: mesa da sala da casa do Jason, só no capítulo 1.",
     "altGroup": "copia"
@@ -1530,8 +1627,8 @@
    },
    {
     "area": "key-lento",
-    "x": 68.3,
-    "y": 60.9,
+    "x": 72.13,
+    "y": 52.65,
     "name": "Cópia da história — mesinha da casa do Jason (cap. 1)",
     "task": "Cópia da história: mesinha ao lado da cama da casa do Jason, só no capítulo 1. Um guia também cita cópia em Port Gellhorn, sem detalhar o ponto.",
     "altGroup": "copia"
@@ -1540,11 +1637,12 @@
   "revista-20": [
    {
     "area": "ambrosia",
-    "x": 115.9,
-    "y": 90.4,
+    "x": 111.42,
+    "y": 88.23,
     "name": "Belville — casa ao norte do Peewees (permanente)",
     "task": "Na sala de uma casa ao norte do Peewees em Belville, a logo à direita da casa do Andy — cópia permanente (fora do recorte — pin na borda).",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    },
    {
     "area": "port-gellhorn",
@@ -1584,11 +1682,12 @@
    },
    {
     "area": "key-lento",
-    "x": 67.3,
-    "y": 64.7,
+    "x": 66.75,
+    "y": 65.2,
     "name": "Cópia citada — casa de praia na Sunset Dr, Key Lento",
     "task": "Outro guia cita uma cópia (Issue 99) na ponta da mesa de jantar de uma casa de praia na Sunset Dr, perto da Christmas House (suba as escadas externas).",
-    "altGroup": "copia"
+    "altGroup": "copia",
+    "exact": true
    }
   ]
  }

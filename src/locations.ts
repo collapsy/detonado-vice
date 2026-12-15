@@ -357,8 +357,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   "carta-delights-dancers-1": [
     L("port-gellhorn", 62.0, 53.5, "Starlet Motel — cópia original",
       "Porta em frente à recepção, no chão do banheiro ao lado do vaso. Some após Checking Out no capítulo 2.", false, "copia"),
-    L("vice-city", 23.5, 89.5, "Southside — 2ª cópia recuperável",
-      "Segunda cópia em Southside, Vice City, a leste do Reggie's Family Soul Food — recuperável depois do capítulo 2.", false, "copia"),
+    { ...L("vice-city", 22.51, 89.79, "Southside — 2ª cópia recuperável",
+      "Segunda cópia em Southside, Vice City, a leste do Reggie's Family Soul Food — recuperável depois do capítulo 2.", false, "copia"), exact: true },
   ],
   // Amber: os dois lugares citados pelos guias são caixas amarelas
   // (conteúdo aleatório). A coordenada dos arquivos do jogo
@@ -376,8 +376,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   "carta-vice-city-narcos-7": [
     L("port-gellhorn", 62.1, 53.6, "Starlet Motel — lavanderia (cópia original)",
       "Sobre uma máquina de lavar da lavanderia do Starlet Motel. Some após Checking Out no capítulo 2.", false, "copia"),
-    L("vice-city", 93.1, 41.1, "Ocean Beach — 2ª cópia recuperável",
-      "Segunda cópia em Ocean Beach, Vice City, ao norte do Ocean Beach Refreshments — recuperável depois do capítulo 2.", false, "copia"),
+    { ...L("vice-city", 97.88, 27.72, "Ocean Beach — 2ª cópia recuperável",
+      "Segunda cópia em Ocean Beach, Vice City, ao norte do Ocean Beach Refreshments — recuperável depois do capítulo 2.", false, "copia"), exact: true },
     L("vice-city", 95.1, 11.9, "Alternativa — posto de salva-vidas de Washington Beach",
       "Outro guia sugere uma cópia alternativa numa revista no posto de salva-vidas sul de Washington Beach. Pin aproximado no posto de salva-vidas da praia.", true, "copia"),
   ],
@@ -424,10 +424,10 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Relato: telhado do Big House Storage Inc. em Crosstown, dentro da caixinha telefônica amarela junto à porta da escada. Conteúdo aleatório — sem garantia do Kalvyn. Pin aproximado em Crosstown.", true, "copia"), randomBox: true },
   ],
   "carta-america-s-next-top-hooker-2": [
-    L("vice-city", 52.39, 15.32, "East Salton — fora do Lusting Sensations",
-      "Westbrook Dr, East Salton: fora do clube Lusting Sensations, sobre uma lixeira vermelha sob a mão de um manequim.", false, "copia"),
-    L("vice-city", 51.2, 15.2, "Alternativa — garagem de neon, Decor District",
-      "Alternativa: garagem iluminada de neon cheia de robôs a nordeste do Stockyard Speedshop, no Decor District, sobre uma mesa dos fundos. Pin aproximado no Stockyard.", true, "copia"),
+    { ...L("vice-city", 35.05, 64.32, "East Salton — fora do Lusting Sensations",
+      "Westbrook Dr, East Salton: fora do clube Lusting Sensations, sobre uma lixeira vermelha sob a mão de um manequim.", false, "copia"), exact: true },
+    L("vice-city", 54.9, 9.8, "Alternativa — galpão de robôs, Decor District",
+      "Alternativa: galpão de robôs na NE 17th St, Decor District, nordeste do Stockyard Speedshop — mesa dos fundos, junto ao computador. Só abre à noite (depois das 20h40), como Jason.", true, "copia"),
   ],
   "carta-america-s-next-top-hooker-4": [
     L("vice-city", 36.6, 73.9, "North Tequesta — torre de controle da ponte",
@@ -436,8 +436,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: contêiner junto ao naufrágio nas Featherstone Islands (fora do recorte — pin na borda).", false, "copia"),
   ],
   "carta-the-legends-of-ratface-26": [
-    L("grassrivers", 27.14, 53.42, "South Watson Bay — Randy's Big Gas Mart",
-      "Randy's Big Gas Mart na Seabell Ave: área só de funcionários nos fundos, corredor, dentro do arquivo.", false, "copia"),
+    { ...L("grassrivers", 32.68, 55.61, "South Watson Bay — Randy's Big Gas Mart",
+      "Randy's Big Gas Mart na Seabell Ave: área só de funcionários nos fundos, corredor, dentro do arquivo.", false, "copia"), exact: true },
     L("grassrivers", 28.5, 52.5, "Alternativa — atrás do Guns Aplenty!",
       "Alternativa: atrás do Guns Aplenty!, gaveta aberta contra a parede no térreo.", false, "copia"),
   ],
@@ -454,8 +454,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: canteiro na ponta norte de South Vice-Dale — sobre um sofá gasto em frente a uma das casas. Pin aproximado no sul de Vice-Dale.", true, "copia"),
   ],
   "carta-right-wing-america-s-hero-30": [
-    L("grassrivers", 28.06, 52, "Watson Bay — bar abandonado Beachie's",
-      "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.", false, "copia"),
+    { ...L("grassrivers", 29.7, 54.5, "Watson Bay — bar abandonado Beachie's",
+      "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.", false, "copia"), verified: true },
     L("grassrivers", 28.5, 52.5, "Alternativa — jardim a noroeste do Lori Scott Hair & Beauty",
       "Alternativa: jardim compartilhado de duas casas logo a noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão. Pin aproximado em Watson Bay.", true, "copia"),
   ],

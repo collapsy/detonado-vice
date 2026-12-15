@@ -53,8 +53,9 @@
    "where": "Torre Badger R&D, lado oeste do centro de Key Lento — fim da ruazinha sem saída, píeres a noroeste e loja a sudoeste (começo da cadeia)",
    "how": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (sub-pins 1b a 1m, na ordem da frase LIFEISPASSINGMEBY, cada uma com a letra do interruptor e check próprio) e vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia.",
    "reward": "Camisa havaiana do Tommy Vercetti + a moto dele",
-   "x": 68.4,
-   "y": 62.9
+   "x": 68.35,
+   "y": 62.86,
+   "exact": true
   },
   {
    "id": "kl-torre-topo",
@@ -66,8 +67,9 @@
    "where": "Topo da torre de rádio Badger R&D, lado oeste do centro de Key Lento (ruazinha sem saída, píeres a noroeste)",
    "how": "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa (spawn fixo). Ao lado da SM-69 fica uma caixa telefônica amarela de conteúdo aleatório: já deu o Axel Hughes (conferido no jogo), mas outros jogadores tiraram outras cartas e dinheiro dela — o spawn garantido do Axel é o trailer em West Ambrosia. Guias antigos chamavam a carta do topo de “Danny McLean”, mas o Danny fica em Watson Bay, Grassrivers (pin na camada Colecionáveis).",
    "reward": "Rifle SM-69 grátis + paraquedas + carta Thelma + caixa amarela aleatória",
-   "x": 68.4,
-   "y": 62.9
+   "x": 68.35,
+   "y": 62.86,
+   "exact": true
   },
   {
    "id": "kl-coquette",
@@ -79,8 +81,9 @@
    "where": "Garagem da Party House, Dolphin Drive",
    "how": "Código da garagem: 092319 (a data 09/23/19 numa foto no andar de cima). No andar de cima também tem relógio Novak Laurent, revista Pêche e mapa de colecionador.",
    "reward": "Coquette '64 vermelha com teia dourada — registrar US$ 8.750, vender ~US$ 11.200",
-   "x": 62.4,
-   "y": 73.3
+   "x": 78.24,
+   "y": 48.78,
+   "verified": true
   },
   {
    "id": "kl-papagaio",
@@ -92,8 +95,9 @@
    "where": "Atrás da Three Sheets Liquor",
    "how": "Pula a cerca à esquerda da entrada e fala com o papagaio: ele repete “generator”. O dinheiro está na grade do gerador no quintal, no cofre da sala dos fundos e no caixa da loja.",
    "reward": "~US$ 1.300 no gerador + ~US$ 900 no cofre + US$ 100 no caixa",
-   "x": 69.6,
-   "y": 62
+   "x": 70.75,
+   "y": 61.88,
+   "verified": true
   },
   {
    "id": "kl-dolores",
@@ -105,8 +109,9 @@
    "where": "Casa queimada do Jason, Peach Palm Drive",
    "how": "Olha embaixo da escada dos fundos: a cobra Dolores fez ninho com ovos. No andar de cima, embaixo das tábuas do assoalho, tem um esconderijo de dinheiro. A ilha fica “quente” depois do capítulo 1; a vigilância acalma no meio do capítulo 3.",
    "reward": "Esconderijo de US$ 5.000 + reencontro com a Dolores",
-   "x": 68.2,
-   "y": 60.6
+   "x": 72.13,
+   "y": 52.65,
+   "verified": true
   },
   {
    "id": "kl-cool-dog",
@@ -119,7 +124,8 @@
    "how": "Nada sozinho mar adentro, longe do barco, até ouvir latidos. Um cachorro de óculos de sol chega de jet ski, te leva a uma ilha cheia de cachorros e desenterra uma carteira. Fica na garupa até o fim do passeio.",
    "reward": "Carteira com ~US$ 1.218 + óculos de sol",
    "x": 48.2,
-   "y": 65.6
+   "y": 65.6,
+   "approx": true
   },
   {
    "id": "kl-dexter",
@@ -131,8 +137,9 @@
    "where": "Casa de praia amarela no oeste de Key Lento (Surfside Drive)",
    "how": "Arromba a garagem: é uma sala de matar estilo Dexter, toda forrada de plástico, com mesa, facas e serras.",
    "reward": "Só a referência — rende foto",
-   "x": 65,
-   "y": 68.8
+   "x": 66.82,
+   "y": 72.51,
+   "verified": true
   },
   {
    "id": "kl-sex-dungeon",
@@ -144,8 +151,9 @@
    "where": "Garagem da casa ao sul do The Rusty Anchor",
    "how": "Arromba a garagem residencial logo ao sul do bar. Lá dentro, um calabouço completo, com brinquedos gigantes e correias. É outra garagem, separada da do Dexter.",
    "reward": "Só a curiosidade",
-   "x": 73.5,
-   "y": 49.3
+   "x": 73.54,
+   "y": 49.88,
+   "verified": true
   },
   {
    "id": "kl-mandy",
@@ -157,8 +165,9 @@
    "where": "Quintal dos fundos da Mandy (a do Pipework), Peach Palm Drive",
    "how": "Dá a volta na casa e olha o quintal: uma cova de tamanho humano cavada na terra, com ferramentas ao lado. Curiosidade macabra — e combina com o dedo no encanamento dela.",
    "reward": "Só a curiosidade",
-   "x": 70.6,
-   "y": 60.2
+   "x": 73.96,
+   "y": 51.1,
+   "verified": true
   },
   {
    "id": "kl-tiki",
@@ -170,8 +179,9 @@
    "where": "Bar a sudoeste da casa do Jason",
    "how": "Entra no bar: é um bar nudista, todo mundo pelado, sem missão nem recompensa. Só Leonida sendo Leonida.",
    "reward": "Só a curiosidade",
-   "x": 67.4,
-   "y": 66.9
+   "x": 70.58,
+   "y": 55.27,
+   "verified": true
   },
   {
    "id": "kl-vidente",
@@ -183,8 +193,9 @@
    "where": "Oeste de Key Lento, na Sunbelt Hwy depois do Wonder Whale",
    "how": "Arromba a casa da vidente e abre o cofrinho na sala dos fundos.",
    "reward": "Dinheiro do cofrinho",
-   "x": 63.2,
-   "y": 72.2
+   "x": 64.52,
+   "y": 72.67,
+   "verified": true
   },
   {
    "id": "kl-gun-nut",
@@ -196,8 +207,9 @@
    "where": "Casa no sul da ilha",
    "how": "O rifle único fica no balcão da cozinha — mas o dono está armado e atira. Entra pronto pra briga ou pega e sai correndo.",
    "reward": "Rifle único Shrewsbury Gun Nut SMS-01",
-   "x": 61.6,
-   "y": 76.1
+   "x": 66.81,
+   "y": 72.33,
+   "verified": true
   },
   {
    "id": "kl-christmas",
@@ -209,8 +221,9 @@
    "where": "Casa na orla oeste da ilha (Sunset Drive)",
    "how": "Casa de palafita rosa e branca com decoração de Natal o ano todo: Papais Noéis, bonecos de neve, bengalas de açúcar e o trenó no telhado.",
    "reward": "Só a curiosidade",
-   "x": 67.3,
-   "y": 64.7
+   "x": 66.75,
+   "y": 65.2,
+   "exact": true
   },
   {
    "id": "kl-fatal",
@@ -222,8 +235,9 @@
    "where": "Sul de Key Lento, na beira da água",
    "how": "Procura a placa memorial do Fooligans na ponta sudoeste da ilha, homenagem ao Fatal Incursion.",
    "reward": "Só a referência",
-   "x": 58.9,
-   "y": 79.4
+   "x": 58.94,
+   "y": 79.53,
+   "exact": true
   },
   {
    "id": "kl-codigos",
@@ -233,10 +247,11 @@
    "category": "Recompensa",
    "status": "disponivel",
    "where": "Três fechaduras espalhadas por Key Lento",
-   "how": "Brian's Lockup: 7700. Escritório de canoas/caiaques: 8953. Depósito da Keyline Painters: 5035. Os três pontos ainda não têm pin individual mapeado nos guias — o pin marca a área sul da ilha; os códigos são estes.",
+   "how": "Brian's Lockup: 7700. Escritório de canoas/caiaques: 8953. Depósito da Keyline Painters: 5035. Os três pontos têm pin próprio no mapa (sub-pins 15a, 15b e 15c, na ordem acima).",
    "reward": "Acesso aos três locais e ao loot deles",
-   "x": 61.4,
-   "y": 74.3
+   "x": 60.72,
+   "y": 73.53,
+   "exact": true
   },
   {
    "id": "kl-kenton",
@@ -245,11 +260,12 @@
    "title": "Naufrágios do Kenton Rees",
    "category": "Colecionável",
    "status": "disponivel",
-   "where": "7 sítios de mergulho nas Leonida Keys",
+   "where": "Contato do Kenton em Key Lento — 7 sítios de mergulho nas Leonida Keys",
    "how": "Depois de Island Dreams; os últimos sítios abrem no capítulo 3. Leva barco com equipamento de mergulho e detector de metais e vasculha cada naufrágio. As 41 relíquias dos 7 conjuntos estão mapeadas uma a uma em Colecionáveis > Conjuntos do Kenton.",
    "reward": "Tesouros de mergulho para vender / coleção",
-   "x": 69.2,
-   "y": 57.8
+   "x": 76.51,
+   "y": 56.29,
+   "exact": true
   },
   {
    "id": "kl-skunk-panfleto",
@@ -261,8 +277,9 @@
    "where": "Caixa eletrônico ao sul da Nifty Threads Island Wear",
    "how": "Lê o panfleto do Kirk no caixa eletrônico: isso inicia a caçada ao Pé-Grande (Skunk Ape) nos pântanos de Mariana County, em três etapas noturnas.",
    "reward": "Abre a linha do Kirk — no fim, fuzil Laird 350 camuflado",
-   "x": 62,
-   "y": 76.3
+   "x": 67.78,
+   "y": 65.18,
+   "exact": true
   },
   {
    "id": "kl-final-flush",
@@ -274,8 +291,9 @@
    "where": "Banheiro público em Corsair Key",
    "how": "Escaneia o QR code do pôster dentro do banheiro com o WAiNK.",
    "reward": "Registro no WAiNK / curiosidade",
-   "x": 90.5,
-   "y": 20.6
+   "x": 89.67,
+   "y": 21.88,
+   "verified": true
   },
   {
    "id": "kl-shirley",
@@ -287,8 +305,9 @@
    "where": "Casa da Shirley, vizinha do Jason",
    "how": "Get Shirley's Rum e Steal the Scooter somem depois de Tourist Trap. Se não fez no capítulo 1, já era — mas são só duas tarefinhas, e tarefa opcional tem de sobra.",
    "reward": "Duas missões secundárias pequenas",
-   "x": 68.5,
-   "y": 61
+   "x": 72.8,
+   "y": 52.59,
+   "verified": true
   },
   {
    "id": "kl-donnie-revolver",
@@ -300,8 +319,9 @@
    "where": "Trailer do Donnie, durante Don Gone",
    "how": "Estava no porta-malas do carro vermelho dele, depois da briga fora do trailer. É a única arma única perdível do capítulo 1 — e não conta para o 100% nem para troféus.",
    "reward": "Revólver único H&L .38",
-   "x": 72.8,
-   "y": 52.8
+   "x": 68.04,
+   "y": 63.33,
+   "exact": true
   },
   {
    "id": "kl-colar",
@@ -313,8 +333,9 @@
    "where": "The Siren's Chest, sudoeste de Key Lento",
    "how": "Custava US$ 475 e só dava pra comprar antes de Coming Home. Afetava o relacionamento e reaparece no capítulo 2 — se perdeu, perdeu o item, não o jogo.",
    "reward": "Colar para a Lucia (relacionamento)",
-   "x": 62.8,
-   "y": 74.2
+   "x": 61.72,
+   "y": 75.82,
+   "exact": true
   },
   {
    "id": "kl-revistas",
@@ -326,8 +347,9 @@
    "where": "Dentro da casa do Jason (queimou no fim do capítulo 1)",
    "how": "Ashes of Glory, Lethal by Design, Orca, Body Copy e Off the Hook queimaram com a casa. Consolo: cópias em outros lugares contam, e 100% pede 30 de 34 revistas.",
    "reward": "5 leituras da coleção",
-   "x": 68.3,
-   "y": 60.9
+   "x": 72.13,
+   "y": 52.65,
+   "verified": true
   },
   {
    "id": "kl-oculos-charutos",
@@ -336,11 +358,12 @@
    "title": "Óculos da Lucia e charutos Macizo",
    "category": "Colecionável",
    "status": "talvez-perdido",
-   "where": "Iate em Day Release / quintal em Pipework",
+   "where": "Quintal da Mandy, Peach Palm Drive (charutos) / iate em Day Release (óculos, sem pin)",
    "how": "Os óculos de sol estavam no nível do meio do iate, com o casal na grade. Os charutos Macizo, na caixa que a Mandy joga no chão em Pipework. Os dois só existiam durante as missões.",
    "reward": "Óculos de sol + 3 charutos",
-   "x": 70.8,
-   "y": 60.8
+   "x": 73.96,
+   "y": 51.1,
+   "verified": true
   },
   {
    "id": "kl-family-savings",
@@ -350,10 +373,11 @@
    "category": "Recompensa",
    "status": "talvez-perdido",
    "where": "Caixa eletrônico / app BuckMe, no capítulo 1",
-   "how": "Era o único dinheiro que atravessava o fim do capítulo 1: dinheiro no bolso e na conta queimavam junto. Se não guardou, o capítulo 2 começou do zero mesmo.",
+   "how": "Era o único dinheiro que atravessava o fim do capítulo 1: dinheiro no bolso e na conta queimavam junto. Se não guardou, o capítulo 2 começou do zero mesmo. O pin é só referência de área: vale qualquer caixa eletrônico ou o app BuckMe.",
    "reward": "Até US$ 5.000 atravessando o capítulo",
    "x": 71.8,
-   "y": 59.4
+   "y": 59.4,
+   "approx": true
   },
   {
    "id": "pg-ovni",
@@ -365,8 +389,9 @@
    "where": "Estrada a noroeste do Starlet Motel, Kelly County",
    "how": "Depois das 2h da manhã, sozinho. Procura um carro abandonado com luzes piscando e roupas espalhadas, segue a trilha mato adentro até o feixe de luz, liberta a mulher e volta buscar o carro dela — quem é abduzido é você. Depois dorme para os pesadelos e liberta o alienígena no South Point Airfield.",
    "reward": "Troféu The Truth Is Out There + bônus permanentes de Vida, Fôlego e Foco",
-   "x": 42.8,
-   "y": 36.7
+   "x": 55.87,
+   "y": 41.98,
+   "verified": true
   },
   {
    "id": "pg-satanas",
@@ -378,8 +403,9 @@
    "where": "Garagem Hell Hole, norte de Port Gellhorn, perto do Hank's Waffles",
    "how": "Entre meia-noite e 4h, sozinho: garagem aberta com luz vermelha e heavy metal no talo. Fala com os dois metaleiros, diz que está se divertindo, vai à fogueira e olha pras chamas segurando o botão. Na saliência vermelha da entrada tem a revista de tatuagem de caveira.",
    "reward": "Escopeta única Hellspawn Comshot 12 + tatuagem + top + vida máxima permanente",
-   "x": 45.8,
-   "y": 37.8
+   "x": 43.64,
+   "y": 39.32,
+   "verified": true
   },
   {
    "id": "pg-chapeu",
@@ -391,8 +417,9 @@
    "where": "Brechó de quintal na Calvary St, sul de Port Gellhorn",
    "how": "Casa com balões e coisas espalhadas no quintal. O Genuine Cowboy Hat fica sobre uma capa de violão no sofá branco. Compra e ele vai pro guarda-roupa.",
    "reward": "Chapéu do Arthur (RDR2) — US$ 5 como Jason / US$ 35 como Lucia",
-   "x": 41.5,
-   "y": 60.5
+   "x": 40.23,
+   "y": 61.78,
+   "exact": true
   },
   {
    "id": "pg-creepy",
@@ -404,8 +431,9 @@
    "where": "Cadeia completa: pôsteres → armazém → 3 corpos → encontro final",
    "how": "1) Lê os pôsteres na recepção do Starlet Motel (ou no 24/7 ao sul do Delights). 2) Armazém coberto de hera na Cavalry St, ao lado da Burnout Scooters e em frente à loja do Moses: entra rastejando pelo buraco baixo na lateral direita, atravessa a sala vermelha e examina os 3 armários — as fotos vão para o álbum Creepy Photos. 3) Acha os 3 corpos em qualquer ordem e reporta cada um na tip line: Susanne no porta-malas do carro rosa PRTYGRL do ferro-velho atrás do Pay 'n' Spray (em frente ao drive-in); Patrick sob o assoalho do trailer azul ao norte da torre de água; Donald no carro submerso do laguinho em U a oeste da cidade, junto à árvore morta. 4) Volta ao armazém para o encontro final — salva antes; com o parceiro rende os óculos Square Specs, sozinho leva à mina em Lummox (o jogo marca no mapa).",
    "reward": "Linha do serial killer de Port Gellhorn + óculos Square Specs (final em dupla)",
-   "x": 42,
-   "y": 55.8
+   "x": 42.15,
+   "y": 56,
+   "verified": true
   },
   {
    "id": "pg-cofres",
@@ -417,8 +445,9 @@
    "where": "La Cascara Motel, Brooks Boatworks e Kingpin Bowling",
    "how": "La Cascara Motel: 6969 (US$ 3–7 mil, quarto do tenente no último andar). Brooks Boatworks: 6823 — o mapa na parede do escritório de segurança lista os códigos. Kingpin Bowling: 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás.",
    "reward": "Três cofres de dinheiro",
-   "x": 35.7,
-   "y": 47.1
+   "x": 33.7,
+   "y": 45.9,
+   "exact": true
   },
   {
    "id": "pg-elegy",
@@ -430,8 +459,9 @@
    "where": "Garagens do miolo do Gellhorn International Raceway",
    "how": "Skyline de drift grátis, esperando nas garagens internas do autódromo. Pega e registra se quiser ficar com ele.",
    "reward": "Elegy de drift grátis",
-   "x": 34,
-   "y": 71.4
+   "x": 36.04,
+   "y": 69.06,
+   "verified": true
   },
   {
    "id": "pg-eclipse",
@@ -443,8 +473,9 @@
    "where": "Contêiner no circuito de corrida do sul de Kelly County",
    "how": "Penumbra FF verde num contêiner, placa HAD YOU — e uma cobra no porta-malas, cuidado ao abrir.",
    "reward": "Maibatsu Penumbra FF '97 verde",
-   "x": 35.8,
-   "y": 76.2
+   "x": 37.66,
+   "y": 66.37,
+   "verified": true
   },
   {
    "id": "pg-hermes",
@@ -456,8 +487,9 @@
    "where": "Contêiner amarelo trancado nos Draper Island Docks",
    "how": "Albany Hermes 1950 com chamas, referência direta ao carro dos cubanos de Vice City 2002. Conta para o conjunto Throwback de Standouts — escaneia com o WAiNK antes de qualquer decisão.",
    "reward": "Standout do conjunto Throwback",
-   "x": 22.6,
-   "y": 31
+   "x": 15.17,
+   "y": 34.08,
+   "verified": true
   },
   {
    "id": "pg-hovercraft",
@@ -466,11 +498,12 @@
    "title": "Hovercraft naufragado",
    "category": "Curiosidade",
    "status": "disponivel",
-   "where": "Ilha sul dos Sandbars, ao largo de Port Gellhorn",
-   "how": "Vai de barco até a ilha sul dos Sandbars: um hovercraft destruído encalhado na areia.",
+   "where": "Costa oeste, ao largo de Port Gellhorn (ponto de escaneamento WAiNK)",
+   "how": "Vai de barco até o hovercraft destruído encalhado — é o ponto de escaneamento WAiNK. Há outro hovercraft relatado mais ao norte, na ponta de uma ilha perto de uma loja e de um acampamento.",
    "reward": "Só a curiosidade",
-   "x": -6,
-   "y": 58.5
+   "x": -8.75,
+   "y": 80.24,
+   "exact": true
   },
   {
    "id": "pg-ponte",
@@ -482,8 +515,9 @@
    "where": "Embaixo da ponte em Kelly County",
    "how": "Perto de um acampamento de tendas embaixo da ponte, a revista de tatuagem espera no chão.",
    "reward": "Revista de tatuagem da coleção",
-   "x": 59.8,
-   "y": 44.9
+   "x": 67.21,
+   "y": 47,
+   "verified": true
   },
   {
    "id": "pg-fun-fair",
@@ -495,8 +529,9 @@
    "where": "Parque de diversões de Port Gellhorn",
    "how": "Explora o parque: bilhetes memoriais, um cachorro esperando alguém e loot espalhado pelos brinquedos parados.",
    "reward": "Loot + curiosidade",
-   "x": 42.3,
-   "y": 57.8
+   "x": 40.04,
+   "y": 57.41,
+   "exact": true
   },
   {
    "id": "pg-rodgers",
@@ -508,8 +543,9 @@
    "where": "Rodgers Ranch, arredores de Port Gellhorn",
    "how": "Desafios Alien Range e outros — são 12 desafios nos dois estandes de tiro do jogo. Medalhas de ouro contam para o troféu Shootist.",
    "reward": "Medalhas de tiro (troféu Shootist)",
-   "x": 57.2,
-   "y": 30
+   "x": 50.6,
+   "y": 36.59,
+   "exact": true
   },
   {
    "id": "pg-scrumpy",
@@ -521,8 +557,9 @@
    "where": "Red Apple Orchard, North Kelly Highlands",
    "how": "Código da garagem: 360782 — sai da revista ManlyGaze no celeiro (sobe pelo trator azul; edição 36, julho de 1982). Lá dentro, a Declasse Applesauce Bobcat. O pomar ainda tem corrida de drone e uma Rancher Standout.",
    "reward": "Bobcat temática de maçã + corrida de drone",
-   "x": 65,
-   "y": 26.5
+   "x": 53.11,
+   "y": 24.71,
+   "exact": true
   },
   {
    "id": "pg-wild-hog",
@@ -534,8 +571,9 @@
    "where": "Wild Hog Point, oeste de Kelly County",
    "how": "Aviões pequenos parados no aeródromo podem ser pegos sem chamado policial. Passeio grátis pelo condado.",
    "reward": "Avião emprestado sem estrela",
-   "x": 24.8,
-   "y": 57.1
+   "x": 24.81,
+   "y": 57.11,
+   "verified": true
   },
   {
    "id": "pg-moses-entregas",
@@ -547,8 +585,9 @@
    "where": "Watkins Auto Parts / loja do Moses, centro de Port Gellhorn",
    "how": "Depois de conhecer o Moses, entregas de carros limpos pagam bem e são repetíveis. Boa grana enquanto revisita a cidade.",
    "reward": "US$ 1.000–3.000+ por entrega",
-   "x": 41.7,
-   "y": 56.8
+   "x": 41.64,
+   "y": 56.59,
+   "exact": true
   },
   {
    "id": "pg-joysystem",
@@ -560,8 +599,9 @@
    "where": "Game Horde, Port Gellhorn",
    "how": "O “PS5” do jogo nas prateleiras, com paródias: Glory Souls 2 (Dark Souls 2), Desolate Rim (Death Stranding) e We Came Together: Remasters of the Remakes (The Last of Us).",
    "reward": "Só a referência",
-   "x": 42,
-   "y": 54.5
+   "x": 43.06,
+   "y": 47.14,
+   "exact": true
   },
   {
    "id": "pg-cartas-starlet",
@@ -573,8 +613,9 @@
    "where": "Starlet Motel (fechou depois de Checking Out)",
    "how": "Vicki no banheiro do escritório, Bryson Powers na lavanderia, Victor Maravilla na geladeira da cozinha; revistas na recepção e na cozinha. Consolo: o 100% de cartas só exige 15 dos 18 conjuntos, e cópias das revistas em outros lugares contam.",
    "reward": "3 cartas + 2 leituras",
-   "x": 62,
-   "y": 53.5
+   "x": 61.96,
+   "y": 53.56,
+   "verified": true
   },
   {
    "id": "pg-ambulance",
@@ -587,7 +628,8 @@
    "how": "Tinha que destruir a ambulância roubada escondida no celeiro antes de Slam Dunk. Passou do ponto, a missão secundária some.",
    "reward": "Missão secundária pontual",
    "x": 50.4,
-   "y": 38.1
+   "y": 38.1,
+   "approx": true
   },
   {
    "id": "pg-vicki-show",
@@ -599,8 +641,9 @@
    "where": "Delights, Port Gellhorn",
    "how": "Voltar ao Delights como Lucia entre 15h e 18h no mesmo dia de Girls' Trip para assistir ao show. Janela de um dia só.",
    "reward": "Cena opcional",
-   "x": 43,
-   "y": 52
+   "x": 42.96,
+   "y": 51.95,
+   "exact": true
   },
   {
    "id": "pg-linda",
@@ -612,8 +655,9 @@
    "where": "Starlet Motel, recepção da Linda",
    "how": "US$ 900 de aluguel que sobem com o tempo; ela segura o colar até pagar. Pagar cedo saía mais barato.",
    "reward": "Colar de volta / economia no aluguel",
-   "x": 62,
-   "y": 53.5
+   "x": 61.96,
+   "y": 53.56,
+   "verified": true
   },
   {
    "id": "pg-moses-registro",
@@ -625,8 +669,9 @@
    "where": "Loja do Moses, Port Gellhorn",
    "how": "O primeiro registro de veículo no Moses era grátis. Se foi gasto num sedã qualquer, o desconto se foi — era pra ter guardado pra um Standout.",
    "reward": "Um registro de veículo grátis",
-   "x": 41.7,
-   "y": 56.8
+   "x": 41.64,
+   "y": 56.59,
+   "exact": true
   },
   {
    "id": "c3-snapmatic",
@@ -742,8 +787,9 @@
    "where": "Marbelle Hotel, NW 8th Street, sul de Crosstown, perto do Nine1Nine",
    "how": "A frente é bloqueada: entra pela porta dos fundos e sobe explorando (manequins, sussurros, números vermelhos). Pega o cano de aço e a carta no armário em frente à escada. No telhado, o bilhete traz o código do cofre: 955214. A neblina só some depois de abrir o cofre. ⚠️ Guias divergem se o cofre fica no térreo ou no porão.",
    "reward": "Dinheiro + relógio Crowex Ambassador “Breakfast” + carta",
-   "x": 44.6,
-   "y": 41.1
+   "x": 44.66,
+   "y": 38.35,
+   "exact": true
   },
   {
    "id": "vc-dexter",
@@ -755,8 +801,9 @@
    "where": "Trinity Apartments, ponta norte de Washington Island, Vice Beach",
    "how": "Entra pelo lado sul, passarela do 2º andar até a última unidade de esquina (porta trancada — é a do Dexter). Sobe a escada metálica até o telhado: kit do assassino e caixa de ferramentas com faca e dinheiro. No píer a oeste, o barco Lure Predator é o “Slice of Life” da série.",
    "reward": "Faca + US$ 68 + barco para roubar",
-   "x": 84.3,
-   "y": 9
+   "x": 83.45,
+   "y": 9.07,
+   "verified": true
   },
   {
    "id": "vc-ovo",
@@ -768,8 +815,9 @@
    "where": "Bluegrass Antenna Mast, torre vermelha e branca ao sul do aeroporto, norte de Hamlet (coordenadas do jogo X -2543, Y -2346)",
    "how": "Salva antes, pula a cerca e sobe as escadas internas (5–8 min). No caminho, a caixa amarela pode dar uma carta (conteúdo aleatório: carta, dinheiro ou joia — relato de Delights Dancer, sem garantia). No topo, pega um ovo do ninho, mira para fora da grade e joga com força máxima em direção à estrada: cutscene secreta do ovo no para-brisa. Paraquedas grátis e BASE jump para descer. ⚠️ Divergência: alguns guias apontam uma torre em Vice City (pin 3b); o ponto mais consistente é o mastro de Bluegrass, ao sul — o pin principal fica nele.",
    "reward": "Cutscene secreta + carta Delights Dancer + BASE jump",
-   "x": 9.4,
-   "y": 95.6
+   "x": 9.31,
+   "y": 95.3,
+   "exact": true
   },
   {
    "id": "vc-scarface",
@@ -781,8 +829,9 @@
    "where": "Sunlite Motel, Shore Drive, Ocean Beach (quarto 3C)",
    "how": "Por volta do meio-dia (12h–13h funciona em todos os relatos ⚠️; alguns dizem que vai até 15h): sobe, tenta a primeira porta do andar de cima (trancada), sai pela escada do outro lado e volta à rua — toca a emboscada do filme. Volta ao quarto, que agora abre: banheiro da cena da motosserra.",
    "reward": "SMG única Little Friend W-10 + dinheiro e cocaína",
-   "x": 92.3,
-   "y": 43
+   "x": 92.66,
+   "y": 43.08,
+   "verified": true
   },
   {
    "id": "vc-pennywise",
@@ -794,8 +843,9 @@
    "where": "Prédio Haymarket, Portside Lane, oeste de Ocean Beach",
    "how": "À noite (⚠️ depois da meia-noite ou 22h–2h): no saguão, o elevador com placa “Sorry, Out of Order” e balão vermelho indica que está ativo. Chama o outro elevador, entra e escolhe um andar alto. Luzes apagam, música de circo, balões estouram…",
    "reward": "O susto (+ ingresso rosa relatado)",
-   "x": 84.5,
-   "y": 41.5
+   "x": 80.07,
+   "y": 41.2,
+   "exact": true
   },
   {
    "id": "vc-bonecas",
@@ -807,8 +857,9 @@
    "where": "Galpão sob a placa Vice Noveltease, NE 17th Street, Decor District",
    "how": "À noite, com o interior brilhando rosa: agacha e passa sob a porta meio aberta (ela fecha atrás de você). As bonecas defeituosas rastejam até você — usa os prompts para se soltar e atravessa o galpão.",
    "reward": "Carta colecionável dentro do galpão",
-   "x": 54.1,
-   "y": 8.2
+   "x": 53.07,
+   "y": 12.34,
+   "verified": true
   },
   {
    "id": "vc-eclipse",
@@ -820,8 +871,9 @@
    "where": "Garagem de villa na Neptune Circle, Vespucci Island (Rialto Islands)",
    "how": "Pula a cerca viva; a portinha lateral dispara alarme — desativa no painel do fundo. Quebra o vidro e faz ligação direta (ou Slim Jim). Cuidado ao abrir o porta-malas: tem uma cobra. Registra num Pay 'n' Spray para ficar com ele.",
    "reward": "Maibatsu Penumbra FF '97 verde, placa HAD YOU",
-   "x": 66.5,
-   "y": 27
+   "x": 66.74,
+   "y": 26.2,
+   "verified": true
   },
   {
    "id": "vc-russo",
@@ -833,8 +885,9 @@
    "where": "Começa no memorial Friends of Freedom, Catalan Boulevard, leste de Downtown",
    "how": "De dia, fala com Jose Bermudez no memorial e vai ao apartamento dele em Little Cuba (pin 31). Bunker 1 em Sharktooth Island: código 010317; cofre 2975 (rádio 5297 reordenado por “2341”). Bunker 2 perto de Big Pine: escotilha 085355, botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612.",
    "reward": "Russo's 1922 + Cold War 556 + tanque Hauners Ridgway (reaparece depois de um tempo e não dá para registrar) + Focus máximo",
-   "x": 50,
-   "y": 52.5
+   "x": 50.02,
+   "y": 52.55,
+   "exact": true
   },
   {
    "id": "vc-radio-vault",
@@ -846,8 +899,9 @@
    "where": "Boate The Vault, Downtown, a oeste do Nine1Nine",
    "how": "Entra e escaneia com o WAiNK o pôster vermelho com máscara de gás perto das escadas.",
    "reward": "Estação permanente The Vault (24 faixas) — conta p/ 100%",
-   "x": 42.4,
-   "y": 42.1
+   "x": 42.35,
+   "y": 42,
+   "exact": true
   },
   {
    "id": "vc-radio-sniper",
@@ -859,8 +913,9 @@
    "where": "Pôsteres em La Perle/Crosstown (pin no primeiro)",
    "how": "Escaneia os 4 pôsteres com QR: Aunt Zola's Soul Food (La Perle), TWA Ponya Tattoo e Drip Drops (Del Rio Blvd) e o estúdio no 2º andar do Jack of Hearts (Crosstown, só do capítulo 3 em diante).",
    "reward": "Playlist secreta permanente (22 faixas) — conta p/ 100%",
-   "x": 41,
-   "y": 20.6
+   "x": 39.27,
+   "y": 25.95,
+   "exact": true
   },
   {
    "id": "vc-atiradores",
@@ -872,8 +927,9 @@
    "where": "Estacionamento ao lado dos Aichi Condominiums, Northside Avenue",
    "how": "À noite: sobe ao último andar do estacionamento e mantém distância do homem de colete branco ao telefone. Depois do tiro e do OVNI, investiga os telhados Crimson Palms, The Wash Haus e Aichi — cada atirador eliminou o anterior.",
    "reward": "3 rifles únicos (FF-SR, FIB SM-69, IAA SMS-01) + ~US$ 4.000 no conversível",
-   "x": 89.5,
-   "y": 10.5
+   "x": 81.92,
+   "y": 3.38,
+   "verified": true
   },
   {
    "id": "vc-tunel",
@@ -886,72 +942,78 @@
    "how": "O mural pinta uma estrada sob uma ponte — mas é parede sólida. Dirige contra ela para bater igual ao Coiote. Danifica o carro, cuidado.",
    "reward": "Só a piada",
    "x": 51.6,
-   "y": 9.6
+   "y": 9.6,
+   "approx": true
   },
   {
    "id": "vc-tulip",
    "area": "vice-city",
    "pin": 13,
-   "title": "Pink Gin Tulip",
+   "title": "Pink Gin Tulip (teu plano: vender)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Janjak's Garage, La Perle (operação San4San)",
-   "how": "Donk rosa único. Escaneia com o WAiNK antes de decidir: vende por US$ 6.325; registrar custaria US$ 2.450 e repinta, apagando o rosa. Vendido, some para sempre.",
+   "how": "Donk rosa único. No teu plano: escaneia com o WAiNK e vende por US$ 6.325 (registrar custaria US$ 2.450 e repinta, apagando o rosa). Vendido, some para sempre.",
    "reward": "Venda US$ 6.325 (plano da garagem)",
-   "x": 39.1,
-   "y": 22.5
+   "x": 33.15,
+   "y": 28.04,
+   "exact": true
   },
   {
    "id": "vc-nightlight",
    "area": "vice-city",
    "pin": 14,
-   "title": "Nightlight Schafter",
+   "title": "Nightlight Schafter (teu plano: registrar)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Quintal da Casa Guardia, Little Cuba",
-   "how": "Sedã Standout laranja com nitro. Registrar custa US$ 3.650. Escaneia antes — Standout registrado perde o nome especial na lista.",
+   "how": "Sedã Standout laranja com nitro. No teu plano: registrar por US$ 3.650 com a grana do Chino/Tulip. Escaneia antes — Standout registrado perde o nome especial na lista.",
    "reward": "Registro US$ 3.650 (venda seria ~US$ 8.500)",
-   "x": 31.7,
-   "y": 44.4
+   "x": 35.9,
+   "y": 43.04,
+   "exact": true
   },
   {
    "id": "vc-windsor",
    "area": "vice-city",
    "pin": 15,
-   "title": "Windsor Bourbon",
+   "title": "Windsor Bourbon (teu plano: registrar)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Sound4Sound Studio, Stockyard",
-   "how": "Conversível Standout parcialmente blindado. Não entrega ao Randy (ele pede um Windsor Drop comum). Registrar custa US$ 9.500.",
+   "how": "Conversível Standout parcialmente blindado. Não entrega ao Randy (ele pede um Windsor Drop comum). No teu plano: registrar por US$ 9.500.",
    "reward": "Registro US$ 9.500 (venda seria ~US$ 24.000)",
-   "x": 51.2,
-   "y": 15.2
+   "x": 49.18,
+   "y": 14.28,
+   "exact": true
   },
   {
    "id": "vc-kamacho",
    "area": "vice-city",
    "pin": 16,
-   "title": "Gunrunner Kamacho",
+   "title": "Gunrunner Kamacho (teu plano: registrar)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Leonida Carrier Warehouse, Balsero (Criollo Way)",
-   "how": "SUV off-road blindado com guincho — é o carro dos roubos de ATM (só depois do Dye Pack Jammer, capítulo 3 após Credit Check). Registrar repinta e apaga o camo e custa US$ 6.700.",
+   "how": "SUV off-road blindado com guincho — é o carro dos roubos de ATM (só depois do Dye Pack Jammer, capítulo 3 após Credit Check). Registrar repinta e apaga o camo. No teu plano: registrar por US$ 6.700.",
    "reward": "Registro US$ 6.700 (venda seria US$ 16.140)",
-   "x": 14.3,
-   "y": 38.8
+   "x": 13.63,
+   "y": 38.02,
+   "exact": true
   },
   {
    "id": "vc-chino",
    "area": "vice-city",
    "pin": 17,
-   "title": "Cherry Bomb Chino",
+   "title": "Cherry Bomb Chino (teu plano: vender)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Saber Shipping, Little Cuba",
-   "how": "Escaneia com o WAiNK antes de decidir: vende por US$ 13.695. Junto com a Tulip, são US$ 20.020 — o bastante para registrar Nightlight + Kamacho + Windsor.",
+   "how": "No teu plano: escaneia com o WAiNK e vende por US$ 13.695. Junto com a Tulip, são os US$ 20.020 que pagam Nightlight + Kamacho + Windsor.",
    "reward": "Venda US$ 13.695 (plano da garagem)",
-   "x": 30.8,
-   "y": 45.2
+   "x": 30.84,
+   "y": 47.81,
+   "exact": true
   },
   {
    "id": "c3-laptop",
@@ -963,8 +1025,9 @@
    "where": "Apartamento 201, Bayside (laptop no quarto)",
    "how": "Você já pegou o Growler da Vanessa — garagem Del Rio liberada. Para registro: respostas Muffins / Queen / 15; o WhatUp “Unknown” passa o código 92665. Depois da mudança para o Y Hotel o laptop some, por isso era perdível do capítulo 3.",
    "reward": "Growler rosa + garagem Del Rio grátis (resolvido)",
-   "x": 51,
-   "y": 25.7
+   "x": 47.9,
+   "y": 27.74,
+   "verified": true
   },
   {
    "id": "vc-del-rio",
@@ -974,10 +1037,11 @@
    "category": "Recompensa",
    "status": "disponivel",
    "where": "Del Rio Boulevard, La Perle, em frente ao Twa Ponya Tattoo",
-   "how": "Porta cinza com laço rosa sobre o teclado: código 92665. Vaga grátis e permanente — é ela que adia a compra da Mitchell Auto Center. Libera junto com o Growler da Vanessa.",
+   "how": "Porta cinza com laço rosa sobre o teclado: código 92665. Vaga grátis e permanente — é ela que adia a compra da Mitchell Auto Center. Já é tua: resolvido junto com o Growler da Vanessa.",
    "reward": "1 vaga grátis permanente",
-   "x": 41.5,
-   "y": 20.9
+   "x": 38.58,
+   "y": 24.68,
+   "exact": true
   },
   {
    "id": "vc-mural-rockridge",
@@ -989,8 +1053,9 @@
    "where": "Telhado dos Parlor Apartments, Northbrook Drive, Rockridge",
    "how": "Loophole Architecture. Lê o post 1010 antes (ver alertas) e fotografa com a câmera do celular, de pé sobre o marcador preto e branco, enquadrando o prédio redondo a oeste.",
    "reward": "1/5 murais do Cheetah 1010",
-   "x": 33.7,
-   "y": 35.2
+   "x": 32.01,
+   "y": 36.86,
+   "exact": true
   },
   {
    "id": "vc-mural-piker",
@@ -1002,8 +1067,9 @@
    "where": "Torre/antena do Piker Financial Center, SE 2nd Avenue, Downtown",
    "how": "Compliance Theater. Usa uma snap gun na porta lateral para evitar o alarme e sobe até a antena sul. Fotografa do marcador 1010.",
    "reward": "2/5 murais do Cheetah 1010",
-   "x": 43.7,
-   "y": 44.4
+   "x": 47.58,
+   "y": 60,
+   "exact": true
   },
   {
    "id": "vc-mural-newquay",
@@ -1015,8 +1081,9 @@
    "where": "Telhado da New Quay Plaza, Catalan Boulevard / SE 1st Avenue",
    "how": "Extraction Service, no canto noroeste do telhado. Fotografa do marcador 1010 com a câmera do celular.",
    "reward": "3/5 murais do Cheetah 1010",
-   "x": 52.5,
-   "y": 44.5
+   "x": 47.8,
+   "y": 53.27,
+   "exact": true
   },
   {
    "id": "vc-mural-crosstown",
@@ -1028,8 +1095,9 @@
    "where": "Estação de bonde na NE 2nd Avenue, Crosstown",
    "how": "You Signed the Terms & Conditions. Espera o bonde pintado parar na estação para a foto registrar.",
    "reward": "4/5 murais do Cheetah 1010",
-   "x": 46.6,
-   "y": 32.8
+   "x": 44.43,
+   "y": 32.62,
+   "exact": true
   },
   {
    "id": "vc-mural-ocean",
@@ -1041,8 +1109,9 @@
    "where": "Barlow Street, perto do Effluvia Bar, Ocean Beach",
    "how": "Privatized Pains Socialized Gains. Fotografa a parte inferior do estacionamento, do marcador 1010.",
    "reward": "5/5 murais — libera a garagem Southside (pin 25)",
-   "x": 92,
-   "y": 46.5
+   "x": 82.59,
+   "y": 24.92,
+   "exact": true
   },
   {
    "id": "vc-southside",
@@ -1054,8 +1123,9 @@
    "where": "Southside Storage, Salton, ao norte da Slator Towing",
    "how": "Depois dos 5 murais, espera a mensagem do 1010 e digita o código 1010. Sua decisão, pendente: vender o Cheetah sem registrar por US$ 16.775 a US$ 22.950 ⚠️ (guias divergem no valor) ou registrar por até US$ 32.750. A vaga grátis fica de qualquer jeito.",
    "reward": "Grotti Cheetah '95 1010 + 1 vaga grátis",
-   "x": 24.2,
-   "y": 50.9
+   "x": 30.52,
+   "y": 75.3,
+   "exact": true
   },
   {
    "id": "vc-infernus",
@@ -1067,8 +1137,9 @@
    "where": "7º andar do estacionamento da delegacia de Crosstown (NW 9th St)",
    "how": "Atenção: este Infernus é o modelo comum, em ponto fixo da lista do Randy — não é um Standout. Entradas: código 5270 na porta sul da escada (dica do Randy), entrar quando um policial abre o portão ou cherry picker na parede. Rastreador avançado — o Randy paga US$ 15.600; registrar (US$ 34.750) só após o Mamba GT. O Standout equivalente é o Gold Rope Infernus (conjunto Blinged Up), em Ambrosia, na Reservoir St — precisa do Key Cloner.",
    "reward": "Pegassi '96 Infernus (modelo comum) — venda de US$ 17.160 ⚠️ (valor relatado)",
-   "x": 43.5,
-   "y": 34.5
+   "x": 41.27,
+   "y": 36.06,
+   "exact": true
   },
   {
    "id": "vc-lmg6",
@@ -1080,8 +1151,9 @@
    "where": "Área de carga do Porto de Vice City, contêiner amarelo da Scoop no lado norte",
    "how": "Entra na área vigiada e abre o contêiner amarelo do lado norte.",
    "reward": "Metralhadora leve única Mercenary LMG 6",
-   "x": 72.9,
-   "y": 60.1
+   "x": 73.18,
+   "y": 55.13,
+   "verified": true
   },
   {
    "id": "vc-thrax",
@@ -1093,8 +1165,9 @@
    "where": "Grafites por Vice Beach; carro na mansão de Andrew Node, Starfish Island",
    "how": "Escaneia 10 das 15 tags No Flusher (grafites de privada azul em Vice Beach, mapeadas em Colecionáveis > Escaneamentos WAiNK) para abrir a missão secundária que passa pelo esconderijo (código 8554013) e termina na mansão; pega o carro na garagem. Relatado como o mais rápido do jogo — vale ficar com ele (registro de cerca de US$ 70.000).",
    "reward": "Truffade Thrax customizado",
-   "x": 71.5,
-   "y": 40.5
+   "x": 71.96,
+   "y": 42.81,
+   "exact": true
   },
   {
    "id": "vc-toros",
@@ -1106,8 +1179,9 @@
    "where": "Mansão clara atrás de portão de ferro, lado sul de Casanova Island",
    "how": "Entra na garagem à esquerda da mansão e pega o SUV dourado.",
    "reward": "Gold Lustrous Toros (SUV único)",
-   "x": 72,
-   "y": 27.2
+   "x": 73.3,
+   "y": 26.56,
+   "verified": true
   },
   {
    "id": "vc-royal-ruby",
@@ -1119,8 +1193,9 @@
    "where": "Garagem aberta no lado sul da Vespucci Mansion, Vespucci Island",
    "how": "Pega o supercarro na garagem aberta. Guias de keep-or-sell sugerem vender (~US$ 33 mil) em vez de registrar — o Purple Drank Emerus é o de ficar.",
    "reward": "Progen Royal Ruby Emerus",
-   "x": 66.8,
-   "y": 29.5
+   "x": 66.15,
+   "y": 27.91,
+   "exact": true
   },
   {
    "id": "vc-jose",
@@ -1132,8 +1207,9 @@
    "where": "NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas)",
    "how": "Parte da linha dos bunkers (pin 8): escada da direita, segunda porta à direita. Planta do abrigo, gravador com o aniversário do Russo e foto “Sharktooth Island”.",
    "reward": "Pistas dos códigos 010317 / 2975",
-   "x": 30.8,
-   "y": 46.2
+   "x": 35.14,
+   "y": 55.13,
+   "verified": true
   },
   {
    "id": "vc-no-flushers",
@@ -1145,8 +1221,9 @@
    "where": "Pôsteres “Stop! Don't Flush” em banheiros (pin em La Perle; há um no Nine1Nine)",
    "how": "Escaneia um pôster com o WAiNK para ser recrutado e segue a trilha: contato em Tequesta, câmara escondida sob a estação de esgoto em Hamlet.",
    "reward": "Fôlego (stamina) máximo permanente",
-   "x": 40.8,
-   "y": 20.3
+   "x": 34.26,
+   "y": 74.09,
+   "exact": true
   },
   {
    "id": "vc-peewees",
@@ -1158,8 +1235,9 @@
    "where": "Entroncamento US-35/US-10, Balsero (1 de 4 outdoors)",
    "how": "Escaneia os 4 outdoors Peewees pelo lado certo (este: lado oeste). As letras cobertas formam BELVILLE; resgata o prêmio na Peewees de Belville.",
    "reward": "Boné + camiseta Mr Enigma x Peewees (os dois)",
-   "x": 4.5,
-   "y": 32.4
+   "x": 4.53,
+   "y": 32.38,
+   "exact": true
   },
   {
    "id": "vc-kraken",
@@ -1171,8 +1249,9 @@
    "where": "Águas profundas a sudeste de Gloriana Key",
    "how": "Mergulha com scuba até o navio afundado envolto nos tentáculos de aço. É escultura, não criatura — sem luta.",
    "reward": "1 das 33 Underwater Discoveries (100%)",
-   "x": 70.9,
-   "y": 83.6
+   "x": 101.99,
+   "y": 84.28,
+   "exact": true
   },
   {
    "id": "gr-skunk",
@@ -1184,8 +1263,9 @@
    "where": "Estrada ao sul de Hamlet / Pelican Valley (marcador KK)",
    "how": "Lê um folheto “Have You Seen Skunk Ape?” (Skeeter's em Hamlet, pin 5; também no caixa eletrônico de Key Lento), liga para o Kirk e faz as 3 missões noturnas: ninho e marcas, efígies de árvore e o Mr. Mangrove no Cottonmouth Lake. Não atira na perseguição. ⚠️ Recompensa da 1ª: US$ 1.000 ou US$ 500 conforme o guia; final só-Lucia segundo a maioria.",
    "reward": "Laird 350 camuflado + US$ 10.000 se sedar o Mr. Mangrove",
-   "x": 72.5,
-   "y": 59.2
+   "x": 78.69,
+   "y": 63.42,
+   "exact": true
   },
   {
    "id": "gr-caranguejo",
@@ -1197,8 +1277,9 @@
    "where": "Pelican Valley Outpost, ilha de lama no Gullet Marsh (vai de barco)",
    "how": "Liga a energia atrás do prédio, senha do computador CLEAVES (a palavra não riscada no assoalho). O experimento de sucesso é o 0036; dobro = cofre 0072. Galpão de barcos: 0212. ⚠️ Guias antigos trocavam os dois códigos.",
    "reward": "~US$ 1.100 + SMG Crabshack VF5 + ~US$ 10.000 em notas marcadas",
-   "x": 67.8,
-   "y": 44.5
+   "x": 50.53,
+   "y": 66.62,
+   "exact": true
   },
   {
    "id": "gr-alien",
@@ -1210,8 +1291,9 @@
    "where": "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake",
    "how": "Depois da abdução OVNI (Port Gellhorn) e do sonho na nave: conte os grupos de linhas para montar o código de 4 dígitos do seu save ⚠️ (muda a cada save). No laboratório, porta do meio é radiação mortal; esquerda pega o leite, direita coloca na câmara. Cura-te antes: alarme e gás drenam vida na saída.",
    "reward": "Vida + fôlego + Focus máximos permanentes",
-   "x": 68,
-   "y": 71.2
+   "x": 77.57,
+   "y": 67.44,
+   "verified": true
   },
   {
    "id": "gr-portal",
@@ -1223,8 +1305,9 @@
    "where": "Reator 2 da T.H. Power Station",
    "how": "Fim da cadeia do portal que começa na torre Badger (Key Lento pin 1): depois das 12 subestações LPL (LIFEISPASSINGMEBY), vem ao Reator 2 entre 19h e 6h, dirigindo e com save feito — morrer ou viagem rápida reinicia.",
    "reward": "Camisa havaiana do Tommy + moto dele",
-   "x": 99.3,
-   "y": 59
+   "x": 99.29,
+   "y": 58.97,
+   "exact": true
   },
   {
    "id": "gr-skeeters",
@@ -1236,8 +1319,9 @@
    "where": "Bar Skeeter's, Hamlet",
    "how": "É aqui o folheto do Skunk Ape mais citado — lê para o Kirk entrar nos contatos. É uma referência a South Park.",
    "reward": "Inicia a linha do Kirk (pin 1)",
-   "x": 78.7,
-   "y": 63.3
+   "x": 78.53,
+   "y": 63.47,
+   "exact": true
   },
   {
    "id": "gr-peewees",
@@ -1249,8 +1333,9 @@
    "where": "Canteiro da rodovia a leste da Richardson Hunting Supplies, curva da US-82",
    "how": "Escaneia pelo lado oeste com o WAiNK. É 1 dos 4 outdoors; as letras cobertas formam BELVILLE. Os 4 outdoors + o resgate em Belville estão como sub-pins no pin 33 de Vice City (Outdoors Peewees) e um a um em Colecionáveis > Escaneamentos WAiNK.",
    "reward": "Parte do conjunto Mr Enigma x Peewees",
-   "x": 37.9,
-   "y": 29.2
+   "x": 37.88,
+   "y": 29.15,
+   "exact": true
   },
   {
    "id": "gr-leviata",
@@ -1262,47 +1347,51 @@
    "where": "~1 km a oeste-sudoeste da faixa de areia sul de Bobcat Key (fora do recorte ←)",
    "how": "Barco com scuba, mergulha reto ~20 m. Cuidado com tubarões. Nadar perto registra a descoberta.",
    "reward": "1 das 33 Underwater Discoveries (100%)",
-   "x": 2.9,
-   "y": 53.8
+   "x": -14.49,
+   "y": 51.91,
+   "verified": true
   },
   {
    "id": "gr-ecto",
    "area": "grassrivers",
-   "pin": 0,
+   "pin": 8,
    "title": "Ecto-1 — Halloween House (Capri)",
    "category": "Carro",
    "status": "disponivel",
    "where": "Garagem da Halloween House, Fortuna St × Viola St, sudeste de Capri",
    "how": "Perua Parkland '71 preta/turquesa “LET'S HAUNT”, destravada. Escanear libera a pintura Spooked Out na Vice Vinyl. Para ficar: registrar US$ 10.500 (repintar apaga o tema; reaplica na Vice Vinyl). ⚠️ Aparece a partir do capítulo 2; se a garagem estiver vazia, volte por volta do meio-dia.",
    "reward": "Standout do conjunto Leonida Man (venda de US$ 2.850 a 3.135 ⚠️ — guias divergem no valor)",
-   "x": 0,
-   "y": 0
+   "x": -5.06,
+   "y": 3.64,
+   "exact": true
   },
   {
    "id": "gr-ritual",
    "area": "grassrivers",
-   "pin": 0,
+   "pin": 9,
    "title": "Ritual do pentagrama (Capri)",
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Galpão “TO LET” na margem noroeste do Tortoise Lake, norte de Capri",
    "how": "Nocauteia um NPC (operários ao lado), carrega e solta exatamente no contorno humano do pentagrama. Sobe ao andar de cima quando ouvir o parceiro. O possuído só morre com fogo: Molotovs do prédio ou galão de gasolina do altar. De longe ele pode te fazer mirar a própria cabeça.",
    "reward": "⚠️ Guias divergem: +5% de Cardio (um guia) ou nenhuma recompensa (outros)",
-   "x": 0,
-   "y": 0
+   "x": -3.37,
+   "y": -3.15,
+   "verified": true
   },
   {
    "id": "gr-gentrifier",
    "area": "grassrivers",
-   "pin": 0,
+   "pin": 10,
    "title": "The Gentrifier — luta de quintal (Hamlet)",
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Quintal B.A.M. na Grisette Ave, oeste de Hamlet (vai como Jason)",
    "how": "Salva antes e come proteína/café. Pega a carta Chico Bonez nas arquibancadas, bate na porta do trailer duas vezes (⚠️ ou joga latas nele). QTEs de reversão; no Swanton Bomb, para de apertar e esquiva. Não atira na porta.",
    "reward": "Máscara de luchador (esconde o rosto em crimes)",
-   "x": 0,
-   "y": 0
+   "x": 74.08,
+   "y": 55.3,
+   "verified": true
   },
   {
    "id": "am-spaceship",
@@ -1314,8 +1403,9 @@
    "where": "Esquina da Maple Lane com a Cedar Street, lado oeste de Ambrosia",
    "how": "Casa com ônibus espacial no telhado e bulldog de roupinha alien. Revista de tatuagem no quintal e carta no telhado. Evento: depois das 2h ⚠️ (guias dizem 23h/meia-noite/2h; capítulo 2+ segundo um guia), senta na cadeira vermelha do telhado e olha para as luzes do outro lado da rua até o apagão e o UFO passar.",
    "reward": "Tatuagem Men From Mars/Women From Venus + talvez o troféu The Truth Is Out There ⚠️ (não confirmado)",
-   "x": 42.5,
-   "y": 40.7
+   "x": 42.63,
+   "y": 40.09,
+   "exact": true
   },
   {
    "id": "am-goliath",
@@ -1327,8 +1417,9 @@
    "where": "Noroeste do cruzamento Magnolia × Sycamore, Ambrosia",
    "how": "Iniciais J+L relatadas neste ponto. ⚠️ Pouco documentado até agora — vale a visita e escanear com o WAiNK se brilhar.",
    "reward": "Curiosidade / referência",
-   "x": 36.5,
-   "y": 33.1
+   "x": 35.83,
+   "y": 32.57,
+   "exact": true
   },
   {
    "id": "am-refinaria",
@@ -1340,8 +1431,9 @@
    "where": "Allied Crystal, Ambrosia",
    "how": "Local industrial. ⚠️ Nenhum segredo confirmado aqui até agora — trate como ponto de exploração e saque, e como operação de gangue se houver ícone amarelo.",
    "reward": "Exploração / loot",
-   "x": 61.9,
-   "y": 62.4
+   "x": 59.6,
+   "y": 44.51,
+   "verified": true
   },
   {
    "id": "am-centro",
@@ -1350,37 +1442,40 @@
    "title": "Centro de Ambrosia — derby e serviços",
    "category": "Recompensa",
    "status": "disponivel",
-   "where": "Centro de Ambrosia (Ambrosia Raceway nas redondezas)",
+   "where": "Ambrosia Raceway, ao norte do centro de Ambrosia (derby) — serviços no centro",
    "how": "Demolition derby no Ambrosia Raceway: ~US$ 3.800–6.300 por vitória, sem nível de procurado, repetível — bom dinheiro do capítulo 2. No centro também fica o estúdio Blood Sugar Tattoo.",
    "reward": "Dinheiro repetível do derby",
-   "x": 52.2,
-   "y": 39.2
+   "x": 52.83,
+   "y": 11.42,
+   "exact": true
   },
   {
    "id": "am-belville",
    "area": "ambrosia",
-   "pin": 0,
+   "pin": 6,
    "title": "Casa da foto do San Andreas (Belville)",
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Fileira norte de casas em Belville, a oeste da casa do Andy",
    "how": "A casa do teaser de 2021 do Lil' Probe'Inn. Portas trancadas: levanta a porta da garagem pelo prompt. Dentro, o esconderijo do teórico da simulação (quadro com barbante vermelho, “J” e “L” acima das regras).",
    "reward": "Carta Illuminaughty + revista + meteorito sob a cama",
-   "x": 0,
-   "y": 0
+   "x": 111.42,
+   "y": 88.23,
+   "exact": true
   },
   {
    "id": "am-arthur",
    "area": "ambrosia",
-   "pin": 0,
+   "pin": 7,
    "title": "Arthur Morgan miniatura (Waning Sands)",
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Frontier Adventure Golf, sul de Waning Sands (Valentine Drive)",
    "how": "Pula a bilheteria de graça e procura o chihuahua com bonequinho de cowboy perto da entrada. Interage e estuda (R1): conta como animal estudado.",
    "reward": "Registro Ride 'Em Chihuahua (100 animais)",
-   "x": 0,
-   "y": 0
+   "x": 160.69,
+   "y": 55.18,
+   "exact": true
   },
   {
    "id": "am-farol",
@@ -1392,8 +1487,9 @@
    "where": "St. Lucia Lighthouse, ponta norte de Little Hardin Island",
    "how": "À noite no deck da lanterna (⚠️ janela 22h–4h divergente): fantasmas brigam, pega a foto, lê o diário na casa do faroleiro, navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado. Volta ao topo antes do amanhecer e olha para nordeste com binóculos.",
    "reward": "Cursed Knife (arma única) + navio fantasma",
-   "x": 198.7,
-   "y": -59.3
+   "x": 198.74,
+   "y": -59.34,
+   "exact": true
   },
   {
    "id": "ka-evergreen",
@@ -1405,8 +1501,9 @@
    "where": "Tallaloko Lakeside Resort, margem oeste do Lake Tallaloko",
    "how": "Depois do capítulo 2. Fotografa (ler não basta) os e-mails da Zanda Burg (instalação BURG, Key Lento) e do Marcus Fielding (Poppers, Watson Bay). Código do teclado: 7304 (monumentos 7-3-0-4). Vai à noite, com menos seguranças.",
    "reward": "Tallaloko Knife + joias que valem de US$ 19.200 (vendendo ao Dunk) a US$ 76.800 (vendendo à Yasmani)",
-   "x": 72.8,
-   "y": 51.9
+   "x": 83.5,
+   "y": 28.99,
+   "verified": true
   },
   {
    "id": "ka-backrooms",
@@ -1418,8 +1515,9 @@
    "where": "Contêiner laranja na margem sudeste do Lake Tallaloko, norte de Millport",
    "how": "Salva antes, interage com a caixa “???” e ignora o “Give Up”. Rota: alavanca no beco (interruptor esquerdo), sala dos troncos, corredor rosa, direita no corredor vermelho, escala até o buraco de luz azul, esquerda para o EXIT, túnel inundado. Repete com o outro personagem.",
    "reward": "Fôlego máximo permanente + tatuagem Mind Maze",
-   "x": 75.3,
-   "y": 55.3
+   "x": 92.42,
+   "y": 27.3,
+   "verified": true
   },
   {
    "id": "ka-mario",
@@ -1431,8 +1529,9 @@
    "where": "Ruínas da Lawton Co. Paper Mill, sul de Moreau (ao sul do recorte ↓)",
    "how": "Acha o bong sobre a lona roxa junto ao muro com grafite e dá um trago: o bloco “?” aparece sobre as ruínas. Escala e pula nele por baixo (⚠️ alguns guias atiraram). Cuidado: cap derrubado pode voar longe e se perder.",
    "reward": "Bonés “J” (Jason) e “L” (Lucia) ⚠️ (guias divergem nas cores)",
-   "x": 56.1,
-   "y": 90.4
+   "x": 41.81,
+   "y": 12.41,
+   "exact": true
   },
   {
    "id": "ka-gato",
@@ -1444,8 +1543,9 @@
    "where": "Grayson, sudoeste de Lummox (fora do recorte ↙)",
    "how": "Avista o gato preto duas vezes (loja de iscas; loja de motos), entra no Benson Real Estate e escaneia a revista sob a mesa com velas (como Jason). Segue o gato pela Ghost Trail até o cemitério de animais, escaneia o altar e, à noite, acende a vela apagada.",
    "reward": "Tatuagem Zombie Deer + gato Gomez (buff de Focus)",
-   "x": 8.8,
-   "y": 84.1
+   "x": 9.81,
+   "y": 42.06,
+   "exact": true
   },
   {
    "id": "ka-charger",
@@ -1457,8 +1557,9 @@
    "where": "Atrás da casa de Sid Thompson, nordeste de Grayson, junto aos trilhos (↙)",
    "how": "Muscle azul-claro enferrujado com blower. Escaneia com o WAiNK antes de tocar. ⚠️ A maioria dos guias diz que está destravado; um vídeo mostra “Smash Window” (quebrar a janela). Registra no Pay 'n' Spray de Grayson ou no Moses.",
    "reward": "Bravado DriveShaft Gauntlet (set DriveShaft Famous)",
-   "x": 12.7,
-   "y": 86.3
+   "x": 16.88,
+   "y": 30.51,
+   "verified": true
   },
   {
    "id": "ka-llorona",
@@ -1468,10 +1569,11 @@
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Estradas de Lummox — mais citado: ao norte da Killtelligence Provisions do Bret",
-   "how": "Sozinho, devagar, 1h–4h da manhã ⚠️ (um guia diz 21h–5h). Motor morre, névoa verde, ela engatinha sobre o capô. O carro usado fica assombrado e depois pega fogo — leva um carro descartável. Ponto exato é aleatório; pode exigir várias noites.",
+   "how": "Sozinho, devagar, 1h–4h da manhã ⚠️ (um guia diz 21h–5h). Motor morre, névoa verde, ela engatinha sobre o capô. O carro usado fica assombrado e depois pega fogo — leva um carro descartável. Ponto exato é aleatório; pode exigir várias noites. O pin marca a Killtelligence como referência — o encontro é nas estradas ao norte dela.",
    "reward": "Só o encontro (e um carro assombrado)",
-   "x": 15.4,
-   "y": 78.7
+   "x": 66.27,
+   "y": 13.32,
+   "approx": true
   },
   {
    "id": "ka-wick",
@@ -1483,8 +1585,9 @@
    "where": "Celeiro vermelho no leste de Frogswater, perto da McKittrick Farm (ao sul do recorte de Kalaga)",
    "how": "Entra pela porta lateral junto ao contêiner azul e escala a divisória. Sem rastreador: dirige direto para registrar (US$ 23.750; 1º registro do Moses é grátis) — some se sair a pé sem registrar. ⚠️ Descrição no jogo diz “barn in Ambrosia”, mas é Frogswater.",
    "reward": "Bravado Revenant Gauntlet (Standout)",
-   "x": 47.4,
-   "y": 148.3
+   "x": 47.41,
+   "y": 148.31,
+   "exact": true
   },
   {
    "id": "ka-hulk",
@@ -1496,8 +1599,9 @@
    "where": "McKittrick Farm, Frogswater (oeste de Ambrosia)",
    "how": "Folheto “Pilot Wanted” no Starlet Motel (capítulo 2): pulveriza os campos (US$ 400), busca a van de químicos em Belville (US$ 1.000) e, no capítulo 3, decide: matar o Kyle mutante = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️.",
    "reward": "Até US$ 6.400 + linha Strangers & Freaks",
-   "x": 43.6,
-   "y": 158.7
+   "x": 43.58,
+   "y": 158.68,
+   "exact": true
   },
   {
    "id": "ka-hyde",
@@ -1509,8 +1613,9 @@
    "where": "Ilha crescente no topo do mapa, foz do Moreau River (↑)",
    "how": "Vai sozinho de barco e vague até o dardo. Acorda sem equipamento e com coleira explosiva: pistola de 2 balas na clareira, shotgun nos contêineres a noroeste. Mata o cachorro e o caçador blindado no Focus. ⚠️ Pega o rifle do corpo antes de sair da ilha, senão perde.",
    "reward": "Island Poacher FF-50 + dinheiro de US$ 10 mil a US$ 30 mil ⚠️ (guias divergem no valor)",
-   "x": 63.8,
-   "y": 8
+   "x": 70.92,
+   "y": -33.81,
+   "verified": true
   },
   {
    "id": "ka-white-lady",
@@ -1523,7 +1628,8 @@
    "how": "Outro ponto relatado da aparição (ver pin 6): sozinho, 1h–4h, devagar, carro descartável. ⚠️ Nenhum ponto fixo provado — é aleatório.",
    "reward": "Só o encontro",
    "x": 83.6,
-   "y": 45.4
+   "y": 45.4,
+   "approx": true
   },
   {
    "id": "ka-trex",
@@ -1535,8 +1641,9 @@
    "where": "Ferro-velho no norte de Lummox",
    "how": "Dinossauro gigante no ferro-velho — curiosidade de estrada, vale o scan WAiNK se brilhar e a foto.",
    "reward": "Curiosidade",
-   "x": 83.6,
-   "y": 23.1
+   "x": 68.86,
+   "y": 6.03,
+   "exact": true
   },
   {
    "id": "ka-cume",
@@ -1548,8 +1655,9 @@
    "where": "Kalaga Lookout / cume do Mount Kalaga",
    "how": "Pedras em pé, cratera e meteorito colecionável no cume. Bônus: acha o trilheiro com a bandeira americana na Cycling Trail, nocauteia, carrega a bandeira até a rocha do cume e usa Place para o show de fogos. O enigma Morse do monumento segue sem solução ⚠️.",
    "reward": "Meteorito vendível + fogos no cume",
-   "x": 34.8,
-   "y": 62.2
+   "x": 41.2,
+   "y": 54.12,
+   "exact": true
   },
   {
    "id": "ka-martha",
@@ -1561,8 +1669,9 @@
    "where": "Galpão ao sul de Bonanza + cabana ao norte de Moreau",
    "how": "Ordem que não perde nada: abre o porta-malas do Vamos primeiro e pega o revólver do Lyle — registrar/vender antes pode apagar a arma para sempre ⚠️. Lê o scrapbook (mesa, banco ou porta-malas ⚠️). Na cabana, escotilha dos fundos: pistola da Martha na lareira.",
    "reward": "Martha's Vamos + Lyle's H&L .38 + Martha's 1922",
-   "x": 38.6,
-   "y": 21.2
+   "x": 43.18,
+   "y": -26.82,
+   "verified": true
   },
   {
    "id": "ka-torres",
@@ -1574,8 +1683,9 @@
    "where": "Quatro torres do Mount Kalaga National Park",
    "how": "Diários nas torres Switchback, Kalaga e Stone Hills contam o mistério não resolvido. Na Stone Hills, o bilhete no topo traz o código do galpão: ⚠️ 69185 ou 691865 conforme o guia.",
    "reward": "Dinheiro + carta (Kalaga Tower) + lore",
-   "x": 42,
-   "y": 59.3
+   "x": 70.83,
+   "y": 60.37,
+   "verified": true
   },
   {
    "id": "ka-millport",
@@ -1587,8 +1697,9 @@
    "where": "Jacob's Tavern e ruas de Millport",
    "how": "Na taverna, o romance The Cowboy's Prayer Is to Die Young (referência a RDR) conta como leitura colecionável. Na rua, o SUV amarelo-e-verde placa RAWWRR estilo Jurassic Park pode ser pego. Ao norte, bueiro com tartarugas e rato com pizzas.",
    "reward": "Leitura colecionável + SUV temático",
-   "x": 98.5,
-   "y": 52
+   "x": 98.44,
+   "y": 52.13,
+   "exact": true
   },
   {
    "id": "kl-mile-zero",
@@ -1600,8 +1711,9 @@
    "where": "Base aérea restrita em Goose Key, junto a Southwind",
    "how": "Tanques Hauners Rhino no sul da base, acessíveis pelo salto do monte de terra no perímetro sudeste — entrar num tanque dá 3 estrelas na hora. Jatos sob resposta de 5 estrelas. Salva antes.",
    "reward": "Tanque/jato emprestado (com perseguição)",
-   "x": 12,
-   "y": 77.6
+   "x": 13.85,
+   "y": 70.47,
+   "verified": true
   },
   {
    "id": "kl-spy-vessel",
@@ -1613,8 +1725,9 @@
    "where": "Barco encalhado na ponta sul da ilha sudeste das Permit Keys",
    "how": "Chega de barco ou helicóptero, escaneia com o WAiNK, sobe a bordo e abre a escotilha no chão perto do meio do barco.",
    "reward": "Assassin Nipper .38 única + nota do Agent Trogon",
-   "x": 30,
-   "y": 85.7
+   "x": 31.61,
+   "y": 76.92,
+   "exact": true
   },
   {
    "id": "kl-herbie",
@@ -1626,8 +1739,9 @@
    "where": "Dirigível sobre Maroon Key — escaneia de Abismo Key",
    "how": "Não dá para escanear de Maroon Key: vai ao estacionamento da Sunbelt Hwy no Abismo Key State Park (ou guard-rail da ponte) e escaneia do outro lado da água.",
    "reward": "1 dos 31 WAiNK Landmarks",
-   "x": 44.9,
-   "y": 89.8
+   "x": 39.68,
+   "y": 86.12,
+   "exact": true
   },
   {
    "id": "kl-radome",
@@ -1639,8 +1753,9 @@
    "where": "Cúpula de radar na instalação sul das Riquezas Keys",
    "how": "Vai de barco, anda até a torre e escaneia a cúpula branca. Perto dali: KZ-59 num barco afundado na costa norte e shotgun Smuggler Gorse 425 nas Permit Keys.",
    "reward": "WAiNK Landmark + armas únicas das Keys",
-   "x": -0.5,
-   "y": 63.6
+   "x": -0.42,
+   "y": 78.63,
+   "exact": true
   },
   {
    "id": "kl-burg",
@@ -1652,8 +1767,9 @@
    "where": "Sob a boia amarela a oeste da Mile Zero Air Station",
    "how": "Mergulha com scuba do barco do Kenton. No computador, fotografa o e-mail da Zanda Burg — pré-requisito da Evergreen Cabin (Kalaga pin 1). ⚠️ Guias divergem no código do cofre: 80085 ou 880585, sem confirmação.",
    "reward": "E-mail da Burg + meteorito relatado",
-   "x": 6,
-   "y": 78
+   "x": -9.15,
+   "y": 77.63,
+   "exact": true
   },
   {
    "id": "kl-mermaid",
@@ -1665,8 +1781,9 @@
    "where": "Prédio de armazenamento no leste de Catalan Key",
    "how": "“Sereia” ruiva ao lado de um peixe com cabeça humana — Ariel e Linguado versão sombria. Perto dali, mar adentro, um homem finge ser tritão.",
    "reward": "Só a curiosidade",
-   "x": 100.5,
-   "y": -11
+   "x": 104.23,
+   "y": -26.71,
+   "exact": true
   },
   {
    "id": "kl-tenebrae",
@@ -1678,8 +1795,9 @@
    "where": "JoySystem embaixo da TV (casa do Jason; etapa final relatada ao sul ↓)",
    "how": "Puzzle preto-e-branco de 2–3h: pranchas deslizantes, código do telefone do bunker (muda a cada save ⚠️ — código copiado de outro jogador não funciona), ponte de símbolos e portas do farol. Final secreto pede as 11 páginas do caderno. Rejogável em casa; pode render o troféu Stick Fiddler.",
    "reward": "Troféu Stick Fiddler (se for o 1º jogo interno)",
-   "x": 68.1,
-   "y": 60.4
+   "x": 72.13,
+   "y": 52.65,
+   "verified": true
   }
  ]
 }

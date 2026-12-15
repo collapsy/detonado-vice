@@ -6,7 +6,7 @@
    "group": "Backyard Wrestling",
    "title": "Axel Hughes",
    "area": "ambrosia",
-   "where": "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos",
+   "where": "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite)",
    "x": 47.73,
    "y": 42.12,
    "exact": true
@@ -7102,10 +7102,10 @@
    "type": "flamingos",
    "group": "Leonard County",
    "title": "Flamingo #107 — Little Hardin Island",
-   "area": "ambrosia",
+   "area": "kalaga",
    "where": "Num buraquinho rochoso junto à água, ao sul do farol do norte",
-   "x": 197.94,
-   "y": -50.58,
+   "x": 132,
+   "y": 67.6,
    "exact": true
   },
   {
@@ -13394,10 +13394,10 @@
    "type": "waink",
    "group": "Landmarks",
    "title": "Unidentified Building",
-   "area": "ambrosia",
+   "area": "kalaga",
    "where": "Porta para túnel subterrâneo na ilha sul da cadeia Little Hardin Island.",
-   "x": 177.41,
-   "y": -13.89,
+   "x": 122,
+   "y": 103.6,
    "exact": true
   },
   {
@@ -14298,9 +14298,9 @@
    "title": "Vice-Dale Billboard",
    "area": "vice-city",
    "where": "Outdoor sobre a rampa da US-10 no oeste de Balsero.",
-   "x": 15.5,
-   "y": 39.2,
-   "exact": false
+   "x": 4.53,
+   "y": 32.36,
+   "exact": true
   },
   {
    "id": "waink-peewees-billboards-2",
@@ -14309,9 +14309,9 @@
    "title": "Mariana County Billboard",
    "area": "grassrivers",
    "where": "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers.",
-   "x": 51.5,
-   "y": 63.8,
-   "exact": false
+   "x": 37.88,
+   "y": 29.16,
+   "exact": true
   },
   {
    "id": "waink-peewees-billboards-3",
@@ -14320,8 +14320,8 @@
    "title": "Lummox County Billboard",
    "area": "kalaga",
    "where": "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP.",
-   "x": 32.01,
-   "y": 64.37,
+   "x": 23.88,
+   "y": 50.65,
    "exact": true
   },
   {
@@ -14329,11 +14329,11 @@
    "type": "waink",
    "group": "Peewees Billboards",
    "title": "Leonard County Billboard",
-   "area": "ambrosia",
-   "where": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands.",
-   "x": 178.4,
-   "y": 31.2,
-   "exact": false
+   "area": "kalaga",
+   "where": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport.",
+   "x": 89.76,
+   "y": 95.27,
+   "exact": true
   },
   {
    "id": "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-1",

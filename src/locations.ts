@@ -31,6 +31,11 @@ export interface ItemLocation {
   // Pin aproximado: a fonte dá a referência (bairro/prédio vizinho),
   // não o ponto exato — o selo sai tracejado.
   approx?: boolean;
+  // Pin exato: coordenada dos arquivos do jogo (selo na ficha).
+  exact?: boolean;
+  // Chave de progresso estável quando lugares novos entram no meio da
+  // cadeia (a posição muda, o check salvo não pode remapar).
+  progressKey?: string;
   // Lugares do mesmo grupo alternativo são cópias/começos equivalentes:
   // marcar UM deles satisfaz o grupo (ex.: 2ª cópia de carta, pôster
   // reserva). Sem grupo, o lugar é obrigatório na cadeia.
@@ -89,13 +94,13 @@ const SHIRLEY: ItemLocation[] = [
 ];
 
 const RUMBA: ItemLocation[] = [
-  L("vice-city", 45.1, 45.2, "Memorial Friends of Freedom",
+  L("vice-city", 50.0, 52.5, "Memorial Friends of Freedom",
     "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."),
   L("vice-city", 30.8, 46.2, "Apartamento do Jose Bermudez",
-    "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers."),
-  L("key-lento", 58.5, 78.1, "Bunker 1 — Sharktooth Island",
-    "Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."),
-  L("grassrivers", 34.5, 36, "Bunker 2 — Big Pine / Project Rumba",
+    "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.", true),
+  L("kalaga", 122.0, 103.6, "Bunker 1 — Sharktooth Island",
+    "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."),
+  L("grassrivers", 16.4, 28.8, "Bunker 2 — Big Pine / Project Rumba",
     "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."),
 ];
 
@@ -108,13 +113,21 @@ const FINAL_FLUSH: ItemLocation[] = [
     "Câmara escondida sob a estação de esgoto em Hamlet: é o fim da cadeia The Final Flush. Pin aproximado em Hamlet — a entrada fica sob a estação de esgoto.", true),
 ];
 
+// McKittrick Farm: um único lugar físico, mesma região e posição em
+// todos os itens que a citam (coordenada dos arquivos do jogo:
+// -3985, 4024 — Frogswater, Kelly County, oeste de Ambrosia).
+const MCKITTRICK_FARM: ItemLocation = L("ambrosia", 10.7, 42.3,
+  "McKittrick Farm — Frogswater",
+  "Vai à McKittrick Farm, em Frogswater (Kelly County, oeste de Ambrosia), pulveriza os campos (US$ 400) e conhece o Kyle. No capítulo 3 vem a decisão com o Kyle mutante: matar = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️ — para o bônus, escolhe Eat no morango gigante.");
+const VAN_BELVILLE: ItemLocation = L("vice-city", 31.0, -3.8,
+  "Van de químicos — Belville",
+  "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville, ao norte de Vice City — sem coordenada publicada.", true);
+
 const KYLE: ItemLocation[] = [
   L("port-gellhorn", 62.0, 53.5, "Pôster Pilot Wanted — Starlet Motel",
     "Capítulo 2, como Lucia: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."),
-  L("ambrosia", 118.3, 89.5, "McKittrick Farm",
-    "Vai à McKittrick Farm, ao norte de Belville (fora do recorte de Ambrosia — o pin fica na borda, na direção da fazenda), pulveriza os campos e conhece o Kyle."),
-  L("ambrosia", 119.3, 89.5, "Van de químicos — Belville",
-    "Busca a van de químicos em Belville e leva de volta à fazenda. No capítulo 3 vem a decisão com o Kyle mutante — para o bônus, escolhe Eat no morango gigante.", true),
+  MCKITTRICK_FARM,
+  VAN_BELVILLE,
 ];
 
 const UFO: ItemLocation[] = [
@@ -136,10 +149,38 @@ const SKUNK: ItemLocation[] = [
 export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   /* ---------------- Segredos ---------------- */
   "kl-portal": [
-    L("key-lento", 68.1, 62.2, "Torre Badger R&D",
-      "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL pelo estado apertando o interruptor da letra certa (a frase é LIFEISPASSINGMEBY) — os locais das subestações ainda não foram publicados de forma completa nos guias, então elas não têm pin aqui para não inventar posição."),
-    L("grassrivers", 99, 59.5, "Reator 2 — T.H. Power Station",
-      "Depois das 12 subestações, vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia."),
+    L("key-lento", 68.4, 62.9, "Torre Badger R&D",
+      "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (Locais 2 a 13) apertando o interruptor da letra certa de cada uma — a frase é LIFEISPASSINGMEBY."),
+    // 12 subestações LPL: coordenadas dos arquivos do jogo (GTA6Help
+    // CC BY 4.0), conferidas no satélite sobre a estrutura elétrica.
+    // Chave de progresso própria: o Reator 2 mantém a chave antiga
+    // (loc-2) para o check já salvo não remapar.
+    { ...L("vice-city", 39.3, 63.3, "Subestação 01 — letra L",
+      "Aperta o interruptor da letra L nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-01" },
+    { ...L("vice-city", 6.3, 32.5, "Subestação 02 — letra iF",
+      "Aperta o interruptor da letra iF nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-02" },
+    { ...L("key-lento", 75.8, 54.6, "Subestação 03 — letra Ei",
+      "Aperta o interruptor da letra Ei nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-03" },
+    { ...L("vice-city", 76.2, 7.9, "Subestação 04 — letra S",
+      "Aperta o interruptor da letra S nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-04" },
+    { ...L("vice-city", 45.5, 21.7, "Subestação 05 — letra P",
+      "Aperta o interruptor da letra P nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-05" },
+    { ...L("port-gellhorn", 40.6, 53.6, "Subestação 06 — letra A",
+      "Aperta o interruptor da letra A nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-06" },
+    { ...L("grassrivers", 86.9, 55.9, "Subestação 07 — letra Ss",
+      "Aperta o interruptor da letra Ss nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-07" },
+    { ...L("vice-city", 70.4, 76.8, "Subestação 08 — letra iN",
+      "Aperta o interruptor da letra iN nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-08" },
+    { ...L("grassrivers", 70.5, 52.5, "Subestação 09 — letra G",
+      "Aperta o interruptor da letra G nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-09" },
+    { ...L("port-gellhorn", 40.8, 65.5, "Subestação 10 — letra Me",
+      "Aperta o interruptor da letra Me nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-10" },
+    { ...L("grassrivers", 74.0, 58.9, "Subestação 11 — letra B",
+      "Aperta o interruptor da letra B nesta subestação. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-11" },
+    { ...L("grassrivers", 54.9, 30.4, "Subestação 12 — letra Y",
+      "Aperta o interruptor da letra Y nesta subestação — fecha a frase LIFEISPASSINGMEBY. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--lpl-12" },
+    { ...L("grassrivers", 99.3, 59.0, "Reator 2 — T.H. Power Station",
+      "Depois das 12 subestações, vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia. Pin exato (coordenadas do jogo)."), exact: true, progressKey: "kl-portal--loc-2" },
   ],
   "kl-shirley": SHIRLEY,
   "kl-final-flush": FINAL_FLUSH,
@@ -182,16 +223,16 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   ],
   "vc-no-flushers": FINAL_FLUSH,
   "vc-peewees": [
-    L("vice-city", 15.5, 39.2, "Outdoor 1 — Vice-Dale/Balsero",
+    L("vice-city", 4.5, 32.4, "Outdoor 1 — Vice-Dale/Balsero",
       "Escaneia o outdoor Peewees sobre a rampa da US-10 no oeste de Balsero, pelo lado certo (lado oeste), com o WAiNK."),
-    L("grassrivers", 51.5, 63.8, "Outdoor 2 — Mariana County",
+    L("grassrivers", 37.9, 29.2, "Outdoor 2 — Mariana County",
       "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers: escaneia pelo lado certo com o WAiNK."),
-    L("kalaga", 30.5, 63.5, "Outdoor 3 — Lummox County",
+    L("kalaga", 23.9, 50.7, "Outdoor 3 — Lummox County",
       "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP: escaneia pelo lado certo com o WAiNK."),
-    L("ambrosia", 178.4, 31.2, "Outdoor 4 — Leonard County/Waning Sands",
-      "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands (fora do recorte de Ambrosia — pin na borda): escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE."),
-    L("ambrosia", 119.3, 89.5, "Resgate do prêmio — Peewees de Belville",
-      "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Pin aproximado em Belville.", true),
+    L("kalaga", 89.8, 95.3, "Outdoor 4 — Leonard County/Waning Sands",
+      "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport: escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE."),
+    L("vice-city", 31.0, -3.8, "Resgate do prêmio — Peewees de Belville",
+      "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Belville fica ao norte de Vice City."),
   ],
   "gr-skunk": SKUNK,
   "gr-caranguejo": [
@@ -213,10 +254,8 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   "ka-hulk": [
     L("port-gellhorn", 62.0, 53.5, "Folheto Pilot Wanted — Starlet Motel",
       "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."),
-    L("kalaga", 49.5, 89.5, "McKittrick Farm — Frogswater",
-      "Pulveriza os campos da McKittrick Farm (US$ 400) e conhece o Kyle. No capítulo 3, a decisão: matar o Kyle mutante = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️."),
-    L("ambrosia", 119.3, 89.5, "Van de químicos — Belville",
-      "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville.", true),
+    MCKITTRICK_FARM,
+    VAN_BELVILLE,
   ],
   "ka-martha": [
     L("kalaga", 38.6, 21.2, "Galpão ao sul de Bonanza",
@@ -241,12 +280,12 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Ao norte da cidade, bueiro com tartarugas e um rato com pizzas. Pin aproximado no norte de Millport.", true),
   ],
   "am-farol": [
-    L("ambrosia", 193.9, -51.8, "Farol St. Lucia — deck da lanterna",
-      "Ponta norte de Little Hardin Island (fora do recorte — pin na borda): à noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto."),
-    L("ambrosia", 193.9, -51.8, "Casa do faroleiro",
-      "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio.", true),
-    L("ambrosia", 193.9, -46, "Naufrágio a leste — Cursed Knife",
-      "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos.", true),
+    L("kalaga", 132.1, 59.0, "Farol St. Lucia — deck da lanterna",
+      "Ponta norte de Little Hardin Island, a leste de Millport. À noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto."),
+    L("kalaga", 129.4, 54.8, "Casa do faroleiro",
+      "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio."),
+    L("kalaga", 136.7, 58.5, "Naufrágio a leste — Cursed Knife",
+      "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos."),
   ],
 
   /* ---------------- Catálogo: bônus, strangers, Standouts, pesca ---------------- */
@@ -378,7 +417,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
       "Alternativa: canteiro na ponta norte de South Vice-Dale — sobre um sofá gasto em frente a uma das casas. Pin aproximado no sul de Vice-Dale.", true, "copia"),
   ],
   "carta-right-wing-america-s-hero-30": [
-    L("grassrivers", 28.06, 52.0, "Watson Bay — bar abandonado Beachie's",
+    L("grassrivers", 28.06, 52, "Watson Bay — bar abandonado Beachie's",
       "Bar abandonado Beachie's em Watson Bay: sobre um barril no pátio dos fundos.", false, "copia"),
     L("grassrivers", 28.5, 52.5, "Alternativa — jardim a noroeste do Lori Scott Hair & Beauty",
       "Alternativa: jardim compartilhado de duas casas logo a noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão. Pin aproximado em Watson Bay.", true, "copia"),
@@ -483,7 +522,10 @@ export function locationCount(itemId: string): number {
 // Chave de progresso de um lugar: item + posição na lista. Itens de um
 // lugar só continuam usando o id puro, como sempre.
 export function placeProgressId(itemId: string, index: number): string {
-  return `${itemId}--loc-${index + 1}`;
+  return (
+    ITEM_LOCATIONS[itemId]?.[index]?.progressKey ??
+    `${itemId}--loc-${index + 1}`
+  );
 }
 
 // Letra do sub-pin pela posição global do lugar no item (a, b, c…).

@@ -328,7 +328,7 @@
    "area": "ambrosia",
    "x": 123.44,
    "y": 55.4,
-   "where": "Norte de Belville (McKittrick Farm)",
+   "where": "Norte de Belville (oficina Farm Fix — não é a McKittrick Farm, que fica em Frogswater)",
    "detail": "O que fazer: Invada o local e pegue todos os 3 itens-chave (veja a lista abaixo). Só matar os guardas não completa, e não precisa ser numa visita só — procure uma entrada discreta (cerca, telhado, fundos ou água) para chamar menos polícia.\nRecompensa: Saque de US$ 22.500–US$ 37.600 mais os itens-chave.\nSegurança: alta.\n100%: Conta — precisa limpar as 39 operações, sem folga.",
    "meta": "Gangue Final Chapter · segurança alta",
    "subitems": [
@@ -2556,10 +2556,10 @@
    "layer": "armas-unicas",
    "title": "Russo's 1922",
    "group": "Escondidas no mundo",
-   "area": "key-lento",
-   "x": 58.5,
-   "y": 78.1,
-   "where": "Bunker do Presidente Russo, Sharktooth Island",
+   "area": "kalaga",
+   "x": 122,
+   "y": 103.6,
+   "where": "Bunker do Presidente Russo, Sharktooth Island (nordeste de Millport)",
    "detail": "O que fazer: Pegue esta arma única escondida neste local. É grátis.\nRecompensa: Arma única permanente (nome amarelo), não dá para modificar.\n100%: Não conta para as 50 armas padrão do 100% — é coleção opcional.",
    "meta": "Pistolas · escondida, grátis"
   },
@@ -2928,12 +2928,12 @@
    "layer": "armas-unicas",
    "title": "Cursed Knife",
    "group": "Escondidas no mundo",
-   "where": "Segredo do Ghost Ship, Little Hardin Island — fora do recorte: o pin fica na borda, na direção da ilha",
+   "where": "Segredo do Ghost Ship, Little Hardin Island — naufrágio a leste do farol St. Lucia",
    "detail": "O que fazer: Pegue esta arma única escondida neste local. É grátis.\nRecompensa: Arma única permanente (nome amarelo), não dá para modificar.\n100%: Não conta para as 50 armas padrão do 100% — é coleção opcional.",
    "meta": "Melee únicas · escondida, grátis",
-   "area": "ambrosia",
-   "x": 193.9,
-   "y": -46,
+   "area": "kalaga",
+   "x": 136.7,
+   "y": 58.5,
    "pinKind": "zona"
   },
   {
@@ -11095,8 +11095,8 @@
    "detail": "O que fazer: Capítulo 2+. Precisa escolher Eat no morango gigante (morangos seguintes = efeito temporário). Roubar o morango rende cerca de US$ 1.000 ⚠️ (valor relatado) em vez do bônus.\nRecompensa: Aumento permanente de Stamina.\n100%: Não conta para o 100% e não bloqueia troféus — é bônus opcional.",
    "meta": "+Stamina permanente",
    "area": "ambrosia",
-   "x": 52.2,
-   "y": 36.3
+   "x": 10.7,
+   "y": 42.3
   },
   {
    "id": "bonus-ufo-alien-rescue-alien-dreams",
@@ -11218,12 +11218,12 @@
    "layer": "strangers",
    "title": "Kyle McKittrick",
    "group": "Capítulo 2 · Lucia",
-   "where": "Ícone ? de Kyle McKittrick no mapa do jogo, em Ambrosia — aparece no capítulo 2, jogando como Lucia",
+   "where": "McKittrick Farm, Frogswater (oeste de Ambrosia) — ícone ? no mapa do jogo, aparece no capítulo 2, jogando como Lucia",
    "detail": "O que fazer: Complete a cadeia do Kyle como Lucia: Check Out McKittrick Farm, Collect Chemicals for Kyle e Buddy? (ficar do lado da polícia paga US$ 5.000).\nRecompensa: Stamina permanente, se comer o morango gigante (escolha Eat).\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
    "meta": "Personagem secundário · capítulo 2 · Lucia",
    "area": "ambrosia",
-   "x": 53.2,
-   "y": 36.3
+   "x": 10.7,
+   "y": 42.3
   },
   {
    "id": "stranger-alvan-west-missing-persons",

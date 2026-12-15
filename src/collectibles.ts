@@ -2,8 +2,11 @@
 // (pesquisa-colecionaveis-cartas.md, -flamingos-stunts.md, -agua-drone.md).
 // Pins: itens casados com o dataset aberto GTA6Help (CC BY 4.0, dados
 // dos arquivos do jogo via GTAVIMap) usam a coordenada do jogo convertida
-// para o recorte (pin exato); os demais seguem aproximados pela referência
-// de lugar da ficha, com selo de aproximado.
+// para o recorte (pin exato); os conferidos visualmente sobre o marco na
+// reauditoria satélite × foto do local (15/12/2026) ganham o selo
+// "Pin verificado no marco" (VERIFIED_PIN_IDS); os demais seguem
+// aproximados pela referência de lugar da ficha, com selo de aproximado
+// e borda tracejada no mapa.
 import type { MapArea } from "./data";
 
 export type CollectibleType =
@@ -28,7 +31,11 @@ export interface CollectibleAltPin {
 
 export interface Collectible {
   id: string; type: CollectibleType; group: string; title: string;
-  area: MapArea; where: string; x: number; y: number; exact?: boolean; verified?: boolean;
+  area: MapArea; where: string; x: number; y: number; exact?: boolean;
+  // Pin principal conferido visualmente sobre o prédio/marco da foto do
+  // local (reauditoria satélite × foto, 15/12/2026), sem coordenada dos
+  // arquivos do jogo: selo "Pin verificado no marco", borda sólida.
+  verified?: boolean;
   // Segunda cópia recuperável em outra região (cartas do Starlet Motel):
   // mesmo id/checklist, pin extra no mapa da outra região.
   altPins?: CollectibleAltPin[];
@@ -41,7 +48,7 @@ export interface Collectible {
 // [id, tipo, grupo, título, área do mapa, referência exata, x%, y%, pinExato?]
 type Row = [string, CollectibleType, string, string, MapArea, string, number, number, (1 | undefined)?];
 const ROWS: Row[] = [
-  ["carta-backyard-wrestling-1", "cartas", "Backyard Wrestling", "Axel Hughes", "ambrosia", "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos", 47.73, 42.12, 1],
+  ["carta-backyard-wrestling-1", "cartas", "Backyard Wrestling", "Axel Hughes", "ambrosia", "Ambrosia — West Ambrosia: trailer verde e branco; no sofá preto do quintal dos fundos (no modo Mapa o lote parece vazio — o trailer e o ringue só aparecem no Satélite)", 47.73, 42.12, 1],
   ["carta-backyard-wrestling-2", "cartas", "Backyard Wrestling", "Blood Smith", "port-gellhorn", "Port Gellhorn — Manifest Canyon, logo ao sul do rio estreito: casa na árvore sob lona vermelha; no chão, ao lado de uma pilha de revistas", 59.98, 31.78, 1],
   ["carta-backyard-wrestling-3", "cartas", "Backyard Wrestling", "Cherry O'Glade", "grassrivers", "Grassrivers — Breakwater Quarry, norte de Mariana County: vagão de trem amarelo abandonado nos trilhos no canto sul da pedreira; dentro", 51.59, 36.42, 1],
   ["carta-backyard-wrestling-4", "cartas", "Backyard Wrestling", "Chico Bonez", "grassrivers", "Vice City (Hamlet) — Hamlet: atrás da casa branca e verde na Grisette Ave com ringue de luta no quintal; nas arquibancadas de madeira ao lado do ringue", 74.12, 55.14, 1],
@@ -156,7 +163,7 @@ const ROWS: Row[] = [
   ["carta-liberty-city-swingers-11", "cartas", "Liberty City Swingers", "Duke King vermelho profundo (#11)", "ambrosia", "Ambrosia — Ambrosia: casa de motoqueiro de tijolos na Lakewood Way; na garagem, sobre o balcão junto à parede", 55.35, 35.81],
   ["carta-liberty-city-swingers-12", "cartas", "Liberty City Swingers", "Duke King azul-marinho (#12)", "grassrivers", "Vice City (Hamlet) — East Hamlet: prédio Pollo Diablo perto da Palmetto Ave; no telhado, sobre uma caixa elétrica", 74.4, 54.19],
   ["carta-liberty-city-swingers-13", "cartas", "Liberty City Swingers", "Christian Freeman prata (#13)", "port-gellhorn", "Port Gellhorn — Placa grande Gellhorn Drive-In junto à I-404 e Gellhorn Ave; escada à direita até as passarelas de manutenção; na de cima, ao lado de uma cadeira", 43.72, 45.71, 1],
-  ["carta-liberty-city-swingers-14", "cartas", "Liberty City Swingers", "Christian Freeman vermelho profundo (#14)", "vice-city", "Vice City — West Downtown: estação Vice Civic Center; na ponta do banco do lado sul", 34.1, 39.0],
+  ["carta-liberty-city-swingers-14", "cartas", "Liberty City Swingers", "Christian Freeman vermelho profundo (#14)", "vice-city", "Vice City — West Downtown: estação Vice Civic Center; na ponta do banco do lado sul", 34.1, 39],
   ["carta-liberty-city-swingers-15", "cartas", "Liberty City Swingers", "Christian Freeman azul-marinho (#15)", "grassrivers", "Grassrivers — Sudoeste de Watson Bay: bloco de apartamentos azul na Longship Dr; nos fundos, na borda sob o muro de privacidade", 28.97, 51.2],
   ["carta-liberty-city-swingers-16", "cartas", "Liberty City Swingers", "Blake Balls bronze (#16)", "kalaga", "Kalaga/Lummox — Lake Tallaloko: casa cinza na margem leste, junto à água; contorne até a porta dos fundos; na sapateira ao lado", 97.18, 23.09, 1],
   ["carta-liberty-city-swingers-17", "cartas", "Liberty City Swingers", "Blake Balls prata (#17)", "port-gellhorn", "Grassrivers — Noroeste de Capri: casa rosa na Clovis Way; na garagem, segunda prateleira do armário contra a parede", 28.08, 101.49, 1],
@@ -198,7 +205,7 @@ const ROWS: Row[] = [
   ["carta-liberty-city-wrath-5", "cartas", "Liberty City Wrath", "Bruce Goosen (#5)", "vice-city", "Vice City — Port Vice City: Fire Rescue Station No. 35 na Gulf St; passe a recepção, corredor dos funcionários, sobre as prateleiras de uniformes no canto", 67.08, 61.62, 1],
   ["carta-liberty-city-wrath-6", "cartas", "Liberty City Wrath", "Tayson Briggs (#6)", "vice-city", "Vice City — South Salton: loja de bebidas Partytown U.S.A. na SW 17th St com SW 7th Ave; no corrimão de pedra do pátio dos fundos no andar de cima", 31.68, 63.8, 1],
   ["carta-liberty-city-wrath-7", "cartas", "Liberty City Wrath", "Christian Yee prata (#7)", "grassrivers", "Grassrivers — Sudeste de Capri: campo Jackals perto da US-183; fileira de cima das arquibancadas do leste", 2.08, 7.48, 1],
-  ["carta-liberty-city-wrath-8", "cartas", "Liberty City Wrath", "Christian Yee vermelho profundo (#8)", "grassrivers", "Vice City (Hamlet) — East Hamlet: loja 247 na Emory Ave com US-82; num canto do quadro de cortiça do depósito dos fundos", 73.0, 54.18],
+  ["carta-liberty-city-wrath-8", "cartas", "Liberty City Wrath", "Christian Yee vermelho profundo (#8)", "grassrivers", "Vice City (Hamlet) — East Hamlet: loja 247 na Emory Ave com US-82; num canto do quadro de cortiça do depósito dos fundos", 73, 54.18],
   ["carta-liberty-city-wrath-9", "cartas", "Liberty City Wrath", "Christian Yee azul-marinho (#9)", "vice-city", "Vice City — Ocean Beach: bloco vermelho e branco na Spirea Ln; contorne os fundos, sob as escadas entre dois patamares", 91.39, 43.5],
   ["carta-liberty-city-wrath-10", "cartas", "Liberty City Wrath", "Anthony Poke II prata (#10)", "vice-city", "Vice City — Nordeste de Washington Beach: prédio de salva-vidas na praia; sobre o balcão dentro", 93.67, 8.56, 1],
   ["carta-liberty-city-wrath-11", "cartas", "Liberty City Wrath", "Anthony Poke II vermelho profundo (#11)", "vice-city", "Vice City — Oldby Island: Ajax Gym na Vickery Dr; 3º andar, porta atrás das esteiras, na lateral do quadro de cortiça do corredor dos funcionários", 83.2, 17.4],
@@ -478,7 +485,7 @@ const ROWS: Row[] = [
   ["carta-right-wing-america-s-hero-27", "cartas", "Right Wing: America's Hero", "Right Wing's Truck azul (#27)", "ambrosia", "Ambrosia — Ambrosia Raceway Park: dugout pequeno sob a faixa HALT; sobre uma revista na prateleira de baixo da estante", 50.77, 14.65, 1],
   ["carta-right-wing-america-s-hero-28", "cartas", "Right Wing: America's Hero", "Right Wing vs Left Wing vermelho (#28)", "port-gellhorn", "Port Gellhorn — South Port Gellhorn: feira abandonada junto à roda-gigante antiga (ponto WAiNK Gellhorn Fun Fair); num carrinho de bate-bate amarelo enferrujado, no assento ao lado de um gnomo", 45, 46],
   ["carta-right-wing-america-s-hero-29", "cartas", "Right Wing: America's Hero", "Right Wing vs Left Wing branco (#29)", "kalaga", "Kalaga/Lummox — North Millport: canteiro; dentro da cabana pequena, no chão junto ao vaso", 94.71, 54.86],
-  ["carta-right-wing-america-s-hero-30", "cartas", "Right Wing: America's Hero", "Right Wing vs Left Wing azul (#30)", "grassrivers", "Grassrivers — Watson Bay: bar abandonado Beachie's; sobre um barril no pátio dos fundos (alternativa: jardim compartilhado de duas casas logo noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão)", 28.06, 52.0],
+  ["carta-right-wing-america-s-hero-30", "cartas", "Right Wing: America's Hero", "Right Wing vs Left Wing azul (#30)", "grassrivers", "Grassrivers — Watson Bay: bar abandonado Beachie's; sobre um barril no pátio dos fundos (alternativa: jardim compartilhado de duas casas logo noroeste do salão Lori Scott Hair & Beauty — sob a varanda da casa da direita, no corrimão)", 28.06, 52],
   ["carta-right-wing-america-s-hero-31", "cartas", "Right Wing: America's Hero", "Burning Desire vermelho (#31)", "port-gellhorn", "Grassrivers — Nordeste de Capri, logo oeste da corrida de drones Top Fun: prédio de escritórios abandonado grande; suba as duas escadas e desça à borda sob a placa sobre a entrada; junto à cadeira", 38.28, 100.89, 1],
   ["carta-right-wing-america-s-hero-32", "cartas", "Right Wing: America's Hero", "Burning Desire branco (#32)", "ambrosia", "Ambrosia — South Waning Sands: casa branca com garagem; dentro da garagem, sobre o porta-chaves", 169.43, 58.27, 1],
   ["carta-right-wing-america-s-hero-33", "cartas", "Right Wing: America's Hero", "Burning Desire azul (#33)", "ambrosia", "Ambrosia — Nordeste de Ambrosia: Xero Food Mart; no escritório dos fundos, sobre a mesa", 64.33, 36.02, 1],
@@ -679,7 +686,7 @@ const ROWS: Row[] = [
   ["flamingo-104", "flamingos", "Leonard County", "Flamingo #104 — Norte de Leonard", "ambrosia", "Ao lado de um barco virado na ilhotinha redonda no Lago Leonida", 38.18, 42.7, 1],
   ["flamingo-105", "flamingos", "Leonard County", "Flamingo #105 — Richard Barebone State Park", "vice-city", "Numa pedra logo ao norte do naufrágio na margem leste", 42.1, 44.5],
   ["flamingo-106", "flamingos", "Leonard County", "Flamingo #106 — Richard Barebone State Park", "vice-city", "Dentro do naufrágio na margem leste", 33.02, 51.39, 1],
-  ["flamingo-107", "flamingos", "Leonard County", "Flamingo #107 — Little Hardin Island", "ambrosia", "Num buraquinho rochoso junto à água, ao sul do farol do norte", 197.94, -50.58, 1],
+  ["flamingo-107", "flamingos", "Leonard County", "Flamingo #107 — Little Hardin Island", "kalaga", "Num buraquinho rochoso junto à água, ao sul do farol do norte", 132.0, 67.6, 1],
   ["flamingo-108", "flamingos", "Leonard County", "Flamingo #108 — Little Hardin Island", "ambrosia", "No próximo buraco rochoso um pouco mais ao norte", 197.69, -50.18, 1],
   ["flamingo-109", "flamingos", "Lummox County", "Flamingo #109 — Mount Kalaga National Park", "kalaga", "Canto nordeste da caverna sob a ponte, a noroeste do início da trilha de ciclismo; pule do lado sul e nade para dentro", 46.86, 10.46, 1],
   ["flamingo-110", "flamingos", "Lummox County", "Flamingo #110 — Grayson", "kalaga", "Jardim da casa logo a nordeste da Ledford Motorcycle Workshop", 14.71, 30.56, 1],
@@ -1251,7 +1258,7 @@ const ROWS: Row[] = [
   ["waink-landmarks-5", "waink", "Landmarks", "Lawton Co. Paper Mill", "kalaga", "Ruínas da fábrica de papel no sudoeste de Moreau, perto do rio.", 41.81, 12.41, 1],
   ["waink-landmarks-6", "waink", "Landmarks", "Farmer Scrumpy's Apple Orchard", "port-gellhorn", "Celeiro grande no centro da colina do pomar, Manifest Canyon.", 53.11, 24.71, 1],
   ["waink-landmarks-7", "waink", "Landmarks", "IAA's Friends of Freedom", "vice-city", "Dedicatória na parede da área IAA's Friends of Freedom, pracinha no centro de Downtown.", 49.89, 52.55, 1],
-  ["waink-landmarks-8", "waink", "Landmarks", "Unidentified Building", "ambrosia", "Porta para túnel subterrâneo na ilha sul da cadeia Little Hardin Island.", 177.41, -13.89, 1],
+  ["waink-landmarks-8", "waink", "Landmarks", "Unidentified Building", "kalaga", "Porta para túnel subterrâneo na ilha sul da cadeia Little Hardin Island.", 122.0, 103.6, 1],
   ["waink-landmarks-9", "waink", "Landmarks", "Thicc Herbie", "key-lento", "Dirigível grande em Maroon Key, visto do estacionamento da Sunbelt Hwy em Abismo Key.", 39.68, 86.12, 1],
   ["waink-landmarks-10", "waink", "Landmarks", "Riquezas Keys Radome", "key-lento", "Radome numa instalação pequena no lado sul da ilha sul de Riquezas Keys.", -0.42, 78.63, 1],
   ["waink-landmarks-11", "waink", "Landmarks", "Gellhorn Fun Fair", "port-gellhorn", "Meio da roda-gigante no parque abandonado Gellhorn Fun Fair, sul de Port Gellhorn.", 40.04, 57.41, 1],
@@ -1333,10 +1340,10 @@ const ROWS: Row[] = [
   ["waink-sculptures-21", "waink", "Sculptures", "The Wonder Whale", "key-lento", "Estátua grande de baleia na Sunbelt Hwy com Lemon St, sul de Key Lento.", 64.72, 70.96, 1],
   ["waink-sculptures-22", "waink", "Sculptures", "Princess Robot Bubblegum Statue", "vice-city", "Três estátuas em frente ao Y Hotel, junto ao estacionamento, sudeste de Washington Beach.", 93.8, 21.24, 1],
   ["waink-sculptures-23", "waink", "Sculptures", "Monument of Leonidan Supremacy", "port-gellhorn", "Monólito segurando a Terra cercado de estátuas de cavalos, perto da SR-73, oeste de Manifest Canyon.", 51.4, 51.73, 1],
-  ["waink-peewees-billboards-1", "waink", "Peewees Billboards", "Vice-Dale Billboard", "vice-city", "Outdoor sobre a rampa da US-10 no oeste de Balsero.", 15.5, 39.2],
-  ["waink-peewees-billboards-2", "waink", "Peewees Billboards", "Mariana County Billboard", "grassrivers", "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers.", 51.5, 63.8],
-  ["waink-peewees-billboards-3", "waink", "Peewees Billboards", "Lummox County Billboard", "kalaga", "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP.", 32.01, 64.37, 1],
-  ["waink-peewees-billboards-4", "waink", "Peewees Billboards", "Leonard County Billboard", "ambrosia", "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands.", 178.4, 31.2],
+  ["waink-peewees-billboards-1", "waink", "Peewees Billboards", "Vice-Dale Billboard", "vice-city", "Outdoor sobre a rampa da US-10 no oeste de Balsero.", 4.53, 32.36, 1],
+  ["waink-peewees-billboards-2", "waink", "Peewees Billboards", "Mariana County Billboard", "grassrivers", "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers.", 37.88, 29.16, 1],
+  ["waink-peewees-billboards-3", "waink", "Peewees Billboards", "Lummox County Billboard", "kalaga", "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP.", 23.88, 50.65, 1],
+  ["waink-peewees-billboards-4", "waink", "Peewees Billboards", "Leonard County Billboard", "kalaga", "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport.", 89.76, 95.27, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-1", "waink", "No Flusher Tags", "No Flusher Tag #1", "vice-city", "Calçada em rua lateral da Shorebeach Rd, em frente ao High Tide Hotel, leste de Washington Beach.", 94.32, 15.7, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-2", "waink", "No Flusher Tags", "No Flusher Tag #2", "vice-city", "Calçada junto ao cul-de-sac da Harborside Ave, em frente ao Maritime Court Luxury Apartments, noroeste de Ocean Beach.", 92.98, 41.77, 1],
   ["waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-3", "waink", "No Flusher Tags", "No Flusher Tag #3", "vice-city", "Portside Ln, na curva em torno do conjunto azul e branco, oeste de Ocean Beach.", 89.48, 38.52, 1],
@@ -1380,65 +1387,37 @@ const NO_LOCATION_IDS = new Set([
   "carta-ed-comics-universe-36",
 ]);
 
-
-/** Cartas sem coordenada de arquivo cujo pin foi conferido no marco visual
- * (auditoria satélite × foto do local, 15/12/2026). */
-const VERIFIED_IDS = new Set<string>([
+// Pins principais verificados no marco — reauditoria completa das
+// cartas (satélite × foto do local, 15/12/2026): 45 cartas sem
+// coordenada de arquivo (37 movidas para cima do prédio/marco da foto
+// e 8 já corretas) + varredura dos demais tipos sem coordenada
+// (flamingo do Oceanarium e 3 tags No Flusher de Ocean Beach).
+// Onde existe coordenada dos arquivos do jogo ela prevalece, então
+// nenhum id daqui é exact. Detalhes em "Precisão dos pins".
+const VERIFIED_PIN_IDS = new Set([
+  "carta-america-s-next-top-hooker-2", "carta-delights-dancers-1", "carta-delights-dancers-2",
+  "carta-delights-dancers-9", "carta-jack-of-hearts-dancers-16", "carta-jack-of-hearts-dancers-34",
+  "carta-jack-of-hearts-dancers-35", "carta-jack-of-hearts-dancers-4", "carta-jack-of-hearts-dancers-5",
+  "carta-liberty-city-penetrators-12", "carta-liberty-city-penetrators-14", "carta-liberty-city-penetrators-8",
+  "carta-liberty-city-penetrators-9", "carta-liberty-city-swingers-11", "carta-liberty-city-swingers-12",
+  "carta-liberty-city-swingers-14", "carta-liberty-city-swingers-15", "carta-liberty-city-swingers-8",
+  "carta-liberty-city-wrath-11", "carta-liberty-city-wrath-14", "carta-liberty-city-wrath-8",
+  "carta-liberty-city-wrath-9", "carta-los-santos-corkers-11", "carta-los-santos-corkers-12",
+  "carta-los-santos-corkers-14", "carta-los-santos-pounders-11", "carta-los-santos-pounders-8",
+  "carta-nine1nine-dancers-1", "carta-nine1nine-dancers-25", "carta-right-wing-america-s-hero-29",
+  "carta-right-wing-america-s-hero-30", "carta-the-legends-of-ratface-11", "carta-the-legends-of-ratface-14",
+  "carta-the-legends-of-ratface-17", "carta-the-legends-of-ratface-20", "carta-the-legends-of-ratface-24",
+  "carta-the-legends-of-ratface-26", "carta-the-legends-of-ratface-29", "carta-the-legends-of-ratface-32",
+  "carta-vice-city-club-de-futbol-15", "carta-vice-city-club-de-futbol-18", "carta-vice-city-club-de-futbol-24",
+  "carta-vice-city-manatees-8", "carta-vice-city-manatees-9", "carta-vice-city-narcos-7",
+  "flamingo-48", "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15", "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-5",
   "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-9",
-  "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-5",
-  "waink-no-flusher-tags-15-pelo-ign-powerpyx-lista-23-15",
-  "flamingo-48",
-  "carta-america-s-next-top-hooker-2",
-  "carta-delights-dancers-1",
-  "carta-delights-dancers-2",
-  "carta-delights-dancers-9",
-  "carta-jack-of-hearts-dancers-16",
-  "carta-jack-of-hearts-dancers-34",
-  "carta-jack-of-hearts-dancers-35",
-  "carta-jack-of-hearts-dancers-4",
-  "carta-jack-of-hearts-dancers-5",
-  "carta-liberty-city-penetrators-12",
-  "carta-liberty-city-penetrators-14",
-  "carta-liberty-city-penetrators-8",
-  "carta-liberty-city-penetrators-9",
-  "carta-liberty-city-swingers-11",
-  "carta-liberty-city-swingers-12",
-  "carta-liberty-city-swingers-14",
-  "carta-liberty-city-swingers-15",
-  "carta-liberty-city-swingers-8",
-  "carta-liberty-city-wrath-11",
-  "carta-liberty-city-wrath-14",
-  "carta-liberty-city-wrath-8",
-  "carta-liberty-city-wrath-9",
-  "carta-los-santos-corkers-11",
-  "carta-los-santos-corkers-12",
-  "carta-los-santos-corkers-14",
-  "carta-los-santos-pounders-11",
-  "carta-los-santos-pounders-8",
-  "carta-nine1nine-dancers-1",
-  "carta-nine1nine-dancers-25",
-  "carta-right-wing-america-s-hero-29",
-  "carta-right-wing-america-s-hero-30",
-  "carta-the-legends-of-ratface-11",
-  "carta-the-legends-of-ratface-14",
-  "carta-the-legends-of-ratface-17",
-  "carta-the-legends-of-ratface-20",
-  "carta-the-legends-of-ratface-24",
-  "carta-the-legends-of-ratface-26",
-  "carta-the-legends-of-ratface-29",
-  "carta-the-legends-of-ratface-32",
-  "carta-vice-city-club-de-futbol-15",
-  "carta-vice-city-club-de-futbol-18",
-  "carta-vice-city-club-de-futbol-24",
-  "carta-vice-city-manatees-8",
-  "carta-vice-city-manatees-9",
-  "carta-vice-city-narcos-7",
 ]);
 
 export const COLLECTIBLE_ITEMS: Collectible[] = ROWS.map(
   ([id, type, group, title, area, where, x, y, exact]) => ({
     id, type, group, title, area, where, x, y, exact: exact === 1,
-    verified: VERIFIED_IDS.has(id) || undefined,
+    verified: VERIFIED_PIN_IDS.has(id) || undefined,
     altPins: STARLET_SECOND_COPIES[id],
     noLocation: NO_LOCATION_IDS.has(id) || undefined,
     note: STARLET_SECOND_COPIES[id] ? STARLET_NOTE : undefined,

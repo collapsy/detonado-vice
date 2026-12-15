@@ -51,10 +51,10 @@
    "category": "Easter egg",
    "status": "disponivel",
    "where": "Torre Badger R&D, lado oeste do centro de Key Lento — fim da ruazinha sem saída, píeres a noroeste e loja a sudoeste (começo da cadeia)",
-   "how": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL pelo estado apertando o interruptor da letra certa (a frase é LIFEISPASSINGMEBY) e vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia.",
+   "how": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (sub-pins 1b a 1m, na ordem da frase LIFEISPASSINGMEBY, cada uma com a letra do interruptor e check próprio) e vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia.",
    "reward": "Camisa havaiana do Tommy Vercetti + a moto dele",
-   "x": 68.1,
-   "y": 62.2
+   "x": 68.4,
+   "y": 62.9
   },
   {
    "id": "kl-torre-topo",
@@ -66,8 +66,8 @@
    "where": "Topo da torre de rádio Badger R&D, lado oeste do centro de Key Lento (ruazinha sem saída, píeres a noroeste)",
    "how": "Sobe até o topo para o rifle e o paraquedas. Na sala de controle, pega a carta “Thelma” sobre a mesa; na cabine telefônica amarela, a carta “Danny McLean”.",
    "reward": "Rifle SM-69 grátis + paraquedas + 2 cartas",
-   "x": 68.1,
-   "y": 62.2
+   "x": 68.4,
+   "y": 62.9
   },
   {
    "id": "kl-coquette",
@@ -833,8 +833,8 @@
    "where": "Começa no memorial Friends of Freedom, Catalan Boulevard, leste de Downtown",
    "how": "De dia, fala com Jose Bermudez no memorial e vai ao apartamento dele em Little Cuba (pin 31). Bunker 1 em Sharktooth Island: código 010317; cofre 2975 (rádio 5297 reordenado por “2341”). Bunker 2 perto de Big Pine: escotilha 085355, botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612.",
    "reward": "Russo's 1922 + Cold War 556 + tanque Hauners Ridgway (reaparece depois de um tempo e não dá para registrar) + Focus máximo",
-   "x": 45.1,
-   "y": 45.2
+   "x": 50,
+   "y": 52.5
   },
   {
    "id": "vc-radio-vault",
@@ -1158,8 +1158,8 @@
    "where": "Entroncamento US-35/US-10, Balsero (1 de 4 outdoors)",
    "how": "Escaneia os 4 outdoors Peewees pelo lado certo (este: lado oeste). As letras cobertas formam BELVILLE; resgata o prêmio na Peewees de Belville.",
    "reward": "Boné + camiseta Mr Enigma x Peewees (os dois)",
-   "x": 14,
-   "y": 38.6
+   "x": 4.5,
+   "y": 32.4
   },
   {
    "id": "vc-kraken",
@@ -1223,8 +1223,8 @@
    "where": "Reator 2 da T.H. Power Station",
    "how": "Fim da cadeia do portal que começa na torre Badger (Key Lento pin 1): depois das 12 subestações LPL (LIFEISPASSINGMEBY), vem ao Reator 2 entre 19h e 6h, dirigindo e com save feito — morrer ou viagem rápida reinicia.",
    "reward": "Camisa havaiana do Tommy + moto dele",
-   "x": 99,
-   "y": 59.5
+   "x": 99.3,
+   "y": 59
   },
   {
    "id": "gr-skeeters",
@@ -1243,14 +1243,14 @@
    "id": "gr-peewees",
    "area": "grassrivers",
    "pin": 6,
-   "title": "Outdoor Peewees nº 1 (Mariana)",
+   "title": "Outdoor Peewees (Mariana)",
    "category": "Colecionável",
    "status": "disponivel",
    "where": "Canteiro da rodovia a leste da Richardson Hunting Supplies, curva da US-82",
    "how": "Escaneia pelo lado oeste com o WAiNK. É 1 dos 4 outdoors; as letras cobertas formam BELVILLE. Os 4 outdoors + o resgate em Belville estão como sub-pins no pin 33 de Vice City (Outdoors Peewees) e um a um em Colecionáveis > Escaneamentos WAiNK.",
    "reward": "Parte do conjunto Mr Enigma x Peewees",
-   "x": 37.8,
-   "y": 18.6
+   "x": 37.9,
+   "y": 29.2
   },
   {
    "id": "gr-leviata",
@@ -1392,8 +1392,8 @@
    "where": "St. Lucia Lighthouse, ponta norte de Little Hardin Island",
    "how": "À noite no deck da lanterna (⚠️ janela 22h–4h divergente): fantasmas brigam, pega a foto, lê o diário na casa do faroleiro, navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado. Volta ao topo antes do amanhecer e olha para nordeste com binóculos.",
    "reward": "Cursed Knife (arma única) + navio fantasma",
-   "x": 193.9,
-   "y": -51.8
+   "x": 198.7,
+   "y": -59.3
   },
   {
    "id": "ka-evergreen",
@@ -1480,11 +1480,11 @@
    "title": "Carro do John Wick (Frogswater)",
    "category": "Carro",
    "status": "disponivel",
-   "where": "Celeiro vermelho no leste de Frogswater, perto da McKittrick Farm (↓)",
+   "where": "Celeiro vermelho no leste de Frogswater, perto da McKittrick Farm (ao sul do recorte de Kalaga)",
    "how": "Entra pela porta lateral junto ao contêiner azul e escala a divisória. Sem rastreador: dirige direto para registrar (US$ 23.750; 1º registro do Moses é grátis) — some se sair a pé sem registrar. ⚠️ Descrição no jogo diz “barn in Ambrosia”, mas é Frogswater.",
    "reward": "Bravado Revenant Gauntlet (Standout)",
-   "x": 45.1,
-   "y": 91.8
+   "x": 47.4,
+   "y": 148.3
   },
   {
    "id": "ka-hulk",
@@ -1493,11 +1493,11 @@
    "title": "Red Hulk — Kyle McKittrick",
    "category": "Easter egg",
    "status": "disponivel",
-   "where": "McKittrick Farm, Frogswater (↓)",
+   "where": "McKittrick Farm, Frogswater (oeste de Ambrosia)",
    "how": "Folheto “Pilot Wanted” no Starlet Motel (capítulo 2): pulveriza os campos (US$ 400), busca a van de químicos em Belville (US$ 1.000) e, no capítulo 3, decide: matar o Kyle mutante = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️.",
    "reward": "Até US$ 6.400 + linha Strangers & Freaks",
-   "x": 49.5,
-   "y": 89.5
+   "x": 43.6,
+   "y": 158.7
   },
   {
    "id": "ka-hyde",

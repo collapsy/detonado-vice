@@ -3,17 +3,127 @@
   "kl-portal": [
    {
     "area": "key-lento",
-    "x": 68.1,
-    "y": 62.2,
+    "x": 68.4,
+    "y": 62.9,
     "name": "Torre Badger R&D",
-    "task": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL pelo estado apertando o interruptor da letra certa (a frase é LIFEISPASSINGMEBY) — os locais das subestações ainda não foram publicados de forma completa nos guias, então elas não têm pin aqui para não inventar posição."
+    "task": "Sobe na torre, puxa a alavanca e aperta o botão até aparecer o logo do Malibu Club na TV. Depois visita as 12 subestações LPL (Locais 2 a 13) apertando o interruptor da letra certa de cada uma — a frase é LIFEISPASSINGMEBY."
+   },
+   {
+    "area": "vice-city",
+    "x": 39.3,
+    "y": 63.3,
+    "name": "Subestação 01 — letra L",
+    "task": "Aperta o interruptor da letra L nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-01"
+   },
+   {
+    "area": "vice-city",
+    "x": 6.3,
+    "y": 32.5,
+    "name": "Subestação 02 — letra iF",
+    "task": "Aperta o interruptor da letra iF nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-02"
+   },
+   {
+    "area": "key-lento",
+    "x": 75.8,
+    "y": 54.6,
+    "name": "Subestação 03 — letra Ei",
+    "task": "Aperta o interruptor da letra Ei nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-03"
+   },
+   {
+    "area": "vice-city",
+    "x": 76.2,
+    "y": 7.9,
+    "name": "Subestação 04 — letra S",
+    "task": "Aperta o interruptor da letra S nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-04"
+   },
+   {
+    "area": "vice-city",
+    "x": 45.5,
+    "y": 21.7,
+    "name": "Subestação 05 — letra P",
+    "task": "Aperta o interruptor da letra P nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-05"
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 40.6,
+    "y": 53.6,
+    "name": "Subestação 06 — letra A",
+    "task": "Aperta o interruptor da letra A nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-06"
    },
    {
     "area": "grassrivers",
-    "x": 99,
-    "y": 59.5,
+    "x": 86.9,
+    "y": 55.9,
+    "name": "Subestação 07 — letra Ss",
+    "task": "Aperta o interruptor da letra Ss nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-07"
+   },
+   {
+    "area": "vice-city",
+    "x": 70.4,
+    "y": 76.8,
+    "name": "Subestação 08 — letra iN",
+    "task": "Aperta o interruptor da letra iN nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-08"
+   },
+   {
+    "area": "grassrivers",
+    "x": 70.5,
+    "y": 52.5,
+    "name": "Subestação 09 — letra G",
+    "task": "Aperta o interruptor da letra G nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-09"
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 40.8,
+    "y": 65.5,
+    "name": "Subestação 10 — letra Me",
+    "task": "Aperta o interruptor da letra Me nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-10"
+   },
+   {
+    "area": "grassrivers",
+    "x": 74,
+    "y": 58.9,
+    "name": "Subestação 11 — letra B",
+    "task": "Aperta o interruptor da letra B nesta subestação. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-11"
+   },
+   {
+    "area": "grassrivers",
+    "x": 54.9,
+    "y": 30.4,
+    "name": "Subestação 12 — letra Y",
+    "task": "Aperta o interruptor da letra Y nesta subestação — fecha a frase LIFEISPASSINGMEBY. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--lpl-12"
+   },
+   {
+    "area": "grassrivers",
+    "x": 99.3,
+    "y": 59,
     "name": "Reator 2 — T.H. Power Station",
-    "task": "Depois das 12 subestações, vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia."
+    "task": "Depois das 12 subestações, vai ao Reator 2 da T.H. Power Station entre 19h e 6h. Salva antes e vai dirigindo: morrer ou usar viagem rápida reinicia a cadeia. Pin exato (coordenadas do jogo).",
+    "exact": true,
+    "progressKey": "kl-portal--loc-2"
    }
   ],
   "kl-shirley": [
@@ -175,8 +285,8 @@
   "vc-russo": [
    {
     "area": "vice-city",
-    "x": 45.1,
-    "y": 45.2,
+    "x": 50,
+    "y": 52.5,
     "name": "Memorial Friends of Freedom",
     "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
    },
@@ -185,19 +295,20 @@
     "x": 30.8,
     "y": 46.2,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers."
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
+    "approx": true
    },
    {
-    "area": "key-lento",
-    "x": 58.5,
-    "y": 78.1,
+    "area": "kalaga",
+    "x": 122,
+    "y": 103.6,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
    },
    {
     "area": "grassrivers",
-    "x": 34.5,
-    "y": 36,
+    "x": 16.4,
+    "y": 28.8,
     "name": "Bunker 2 — Big Pine / Project Rumba",
     "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
    }
@@ -292,39 +403,38 @@
   "vc-peewees": [
    {
     "area": "vice-city",
-    "x": 15.5,
-    "y": 39.2,
+    "x": 4.5,
+    "y": 32.4,
     "name": "Outdoor 1 — Vice-Dale/Balsero",
     "task": "Escaneia o outdoor Peewees sobre a rampa da US-10 no oeste de Balsero, pelo lado certo (lado oeste), com o WAiNK."
    },
    {
     "area": "grassrivers",
-    "x": 51.5,
-    "y": 63.8,
+    "x": 37.9,
+    "y": 29.2,
     "name": "Outdoor 2 — Mariana County",
     "task": "Outdoor no canteiro central da US-82, entre o norte de Mariana e Grassrivers: escaneia pelo lado certo com o WAiNK."
    },
    {
     "area": "kalaga",
-    "x": 30.5,
-    "y": 63.5,
+    "x": 23.9,
+    "y": 50.7,
     "name": "Outdoor 3 — Lummox County",
     "task": "Outdoor sobre a US-628, na fronteira entre o sudoeste de Lummox e o Mount Kalaga NP: escaneia pelo lado certo com o WAiNK."
    },
    {
-    "area": "ambrosia",
-    "x": 178.4,
-    "y": 31.2,
+    "area": "kalaga",
+    "x": 89.8,
+    "y": 95.3,
     "name": "Outdoor 4 — Leonard County/Waning Sands",
-    "task": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands (fora do recorte de Ambrosia — pin na borda): escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE."
+    "task": "Outdoor entre a ferrovia e a SR-27, noroeste de Waning Sands, ao sul de Millport: escaneia pelo lado certo com o WAiNK. As letras cobertas dos 4 formam BELVILLE."
    },
    {
-    "area": "ambrosia",
-    "x": 119.3,
-    "y": 89.5,
+    "area": "vice-city",
+    "x": 31,
+    "y": -3.8,
     "name": "Resgate do prêmio — Peewees de Belville",
-    "task": "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Pin aproximado em Belville.",
-    "approx": true
+    "task": "Com os 4 outdoors escaneados, resgata o prêmio na Peewees de Belville, em frente ao Druthers State Bank. Belville fica ao norte de Vice City."
    }
   ],
   "gr-skunk": [
@@ -410,18 +520,18 @@
     "task": "Capítulo 2: lê o folheto “Pilot Wanted” no Starlet Motel para abrir a cadeia do Kyle."
    },
    {
-    "area": "kalaga",
-    "x": 49.5,
-    "y": 89.5,
+    "area": "ambrosia",
+    "x": 10.7,
+    "y": 42.3,
     "name": "McKittrick Farm — Frogswater",
-    "task": "Pulveriza os campos da McKittrick Farm (US$ 400) e conhece o Kyle. No capítulo 3, a decisão: matar o Kyle mutante = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️."
+    "task": "Vai à McKittrick Farm, em Frogswater (Kelly County, oeste de Ambrosia), pulveriza os campos (US$ 400) e conhece o Kyle. No capítulo 3 vem a decisão com o Kyle mutante: matar = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️ — para o bônus, escolhe Eat no morango gigante."
    },
    {
-    "area": "ambrosia",
-    "x": 119.3,
-    "y": 89.5,
+    "area": "vice-city",
+    "x": 31,
+    "y": -3.8,
     "name": "Van de químicos — Belville",
-    "task": "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville.",
+    "task": "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville, ao norte de Vice City — sem coordenada publicada.",
     "approx": true
    }
   ],
@@ -493,27 +603,25 @@
   ],
   "am-farol": [
    {
-    "area": "ambrosia",
-    "x": 193.9,
-    "y": -51.8,
+    "area": "kalaga",
+    "x": 132.1,
+    "y": 59,
     "name": "Farol St. Lucia — deck da lanterna",
-    "task": "Ponta norte de Little Hardin Island (fora do recorte — pin na borda): à noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto."
+    "task": "Ponta norte de Little Hardin Island, a leste de Millport. À noite no deck da lanterna (⚠️ janela 22h–4h divergente), os fantasmas brigam — pega a foto."
    },
    {
-    "area": "ambrosia",
-    "x": 193.9,
-    "y": -51.8,
+    "area": "kalaga",
+    "x": 129.4,
+    "y": 54.8,
     "name": "Casa do faroleiro",
-    "task": "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio.",
-    "approx": true
+    "task": "Lê o diário na casa do faroleiro, junto ao farol, antes de sair para o naufrágio."
    },
    {
-    "area": "ambrosia",
-    "x": 193.9,
-    "y": -46,
+    "area": "kalaga",
+    "x": 136.7,
+    "y": 58.5,
     "name": "Naufrágio a leste — Cursed Knife",
-    "task": "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos.",
-    "approx": true
+    "task": "Navega ~210u para leste chegando 1h–1h30 e mergulha com detector de metais até o barquinho afundado (Cursed Knife). Volta ao topo do farol antes do amanhecer e olha para nordeste com binóculos."
    }
   ],
   "bonus-shirley-s-rum-get-shirley-s-rum": [
@@ -551,8 +659,8 @@
   "bonus-project-rumba-brainwashing-presidente-russo": [
    {
     "area": "vice-city",
-    "x": 45.1,
-    "y": 45.2,
+    "x": 50,
+    "y": 52.5,
     "name": "Memorial Friends of Freedom",
     "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
    },
@@ -561,19 +669,20 @@
     "x": 30.8,
     "y": 46.2,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers."
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
+    "approx": true
    },
    {
-    "area": "key-lento",
-    "x": 58.5,
-    "y": 78.1,
+    "area": "kalaga",
+    "x": 122,
+    "y": 103.6,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
    },
    {
     "area": "grassrivers",
-    "x": 34.5,
-    "y": 36,
+    "x": 16.4,
+    "y": 28.8,
     "name": "Bunker 2 — Big Pine / Project Rumba",
     "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
    }
@@ -581,8 +690,8 @@
   "stranger-jose-bermudez": [
    {
     "area": "vice-city",
-    "x": 45.1,
-    "y": 45.2,
+    "x": 50,
+    "y": 52.5,
     "name": "Memorial Friends of Freedom",
     "task": "De dia, fala com o Jose Bermudez no memorial Friends of Freedom, na Catalan Boulevard, leste de Downtown."
    },
@@ -591,19 +700,20 @@
     "x": 30.8,
     "y": 46.2,
     "name": "Apartamento do Jose Bermudez",
-    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers."
+    "task": "Apartamento do Jose na NW 4th Avenue, sul de Little Cuba (prédio salmão, bandeiras cubanas): continua a conversa e pega as pistas dos bunkers. Pin aproximado no quarteirão — sem coordenada publicada nos arquivos do jogo.",
+    "approx": true
    },
    {
-    "area": "key-lento",
-    "x": 58.5,
-    "y": 78.1,
+    "area": "kalaga",
+    "x": 122,
+    "y": 103.6,
     "name": "Bunker 1 — Sharktooth Island",
-    "task": "Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
+    "task": "Sharktooth Island fica a nordeste de Millport, na ilhazinha ao sul de Little Hardin Island. Código da porta: 010317. Cofre: 2975 (o rádio 5297 reordenado por “2341”). A Russo's 1922 fica aqui."
    },
    {
     "area": "grassrivers",
-    "x": 34.5,
-    "y": 36,
+    "x": 16.4,
+    "y": 28.8,
     "name": "Bunker 2 — Big Pine / Project Rumba",
     "task": "Escotilha perto de Big Pine: 085355; botões vermelhos abrem o hangar. Simulação Project Rumba: teclado 090607, login President/Russo/0612. Cold War 556 e Brainwasher 1922 saem daqui."
    }
@@ -668,17 +778,17 @@
    },
    {
     "area": "ambrosia",
-    "x": 118.3,
-    "y": 89.5,
-    "name": "McKittrick Farm",
-    "task": "Vai à McKittrick Farm, ao norte de Belville (fora do recorte de Ambrosia — o pin fica na borda, na direção da fazenda), pulveriza os campos e conhece o Kyle."
+    "x": 10.7,
+    "y": 42.3,
+    "name": "McKittrick Farm — Frogswater",
+    "task": "Vai à McKittrick Farm, em Frogswater (Kelly County, oeste de Ambrosia), pulveriza os campos (US$ 400) e conhece o Kyle. No capítulo 3 vem a decisão com o Kyle mutante: matar = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️ — para o bônus, escolhe Eat no morango gigante."
    },
    {
-    "area": "ambrosia",
-    "x": 119.3,
-    "y": 89.5,
+    "area": "vice-city",
+    "x": 31,
+    "y": -3.8,
     "name": "Van de químicos — Belville",
-    "task": "Busca a van de químicos em Belville e leva de volta à fazenda. No capítulo 3 vem a decisão com o Kyle mutante — para o bônus, escolhe Eat no morango gigante.",
+    "task": "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville, ao norte de Vice City — sem coordenada publicada.",
     "approx": true
    }
   ],
@@ -692,17 +802,17 @@
    },
    {
     "area": "ambrosia",
-    "x": 118.3,
-    "y": 89.5,
-    "name": "McKittrick Farm",
-    "task": "Vai à McKittrick Farm, ao norte de Belville (fora do recorte de Ambrosia — o pin fica na borda, na direção da fazenda), pulveriza os campos e conhece o Kyle."
+    "x": 10.7,
+    "y": 42.3,
+    "name": "McKittrick Farm — Frogswater",
+    "task": "Vai à McKittrick Farm, em Frogswater (Kelly County, oeste de Ambrosia), pulveriza os campos (US$ 400) e conhece o Kyle. No capítulo 3 vem a decisão com o Kyle mutante: matar = US$ 5.000; poupar = sem dinheiro, mas abre um encontro oculto relatado por um único guia ⚠️ — para o bônus, escolhe Eat no morango gigante."
    },
    {
-    "area": "ambrosia",
-    "x": 119.3,
-    "y": 89.5,
+    "area": "vice-city",
+    "x": 31,
+    "y": -3.8,
     "name": "Van de químicos — Belville",
-    "task": "Busca a van de químicos em Belville e leva de volta à fazenda. No capítulo 3 vem a decisão com o Kyle mutante — para o bônus, escolhe Eat no morango gigante.",
+    "task": "Busca a van de químicos em Belville (US$ 1.000) e leva de volta à fazenda. Pin aproximado em Belville, ao norte de Vice City — sem coordenada publicada.",
     "approx": true
    }
   ],

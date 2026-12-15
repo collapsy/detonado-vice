@@ -1,48 +1,48 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  AlarmClock,
-  ArrowLeft,
-  BookOpen,
-  Car,
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  CircleHelp,
-  Crosshair,
-  Dumbbell,
-  Ellipsis,
-  EyeOff,
-  Flag,
-  Gift,
-  Heart,
-  Home,
-  Layers,
-  Landmark,
-  LayoutGrid,
-  LocateFixed,
-  Lock,
-  Map as MapIcon,
-  MapPin,
-  Maximize,
-  Minus,
-  Moon,
-  PawPrint,
-  PiggyBank,
-  Play,
-  Plus,
-  Route,
-  Search,
-  Shirt,
-  Sparkles,
-  TriangleAlert,
-  Trophy,
-  Users,
-  Wallet,
-  X,
-  Undo2,
+AlarmClock,
+ArrowLeft,
+BookOpen,
+Car,
+Check,
+ChevronDown,
+ChevronLeft,
+ChevronRight,
+ChevronUp,
+CircleHelp,
+Crosshair,
+Dumbbell,
+Ellipsis,
+EyeOff,
+Flag,
+Gift,
+Heart,
+Home,
+Layers,
+Landmark,
+LayoutGrid,
+LocateFixed,
+Lock,
+Map as MapIcon,
+MapPin,
+Maximize,
+Minus,
+Moon,
+PawPrint,
+PiggyBank,
+Play,
+Plus,
+Route,
+Search,
+Shirt,
+Sparkles,
+TriangleAlert,
+Trophy,
+Users,
+Wallet,
+X,
+Undo2,
 } from "lucide-react";
 import { api } from "./api";
 import keyLentoMapImg from "./assets/key-lento-map.webp";
@@ -53,40 +53,39 @@ import ambrosiaMapImg from "./assets/ambrosia-map.webp";
 import kalagaMapImg from "./assets/kalaga-map.webp";
 import { MAP_TILES } from "./tiles";
 import { SAT_TILES } from "./sat-tiles";
+import { EXT_CROPS } from "./ext-tiles";
 import { PLACE_LABELS } from "./places";
 import {
-  AREAS,
-  ITEMS,
-  MAP_AREAS,
-  STATUS_LABEL,
-  type Category,
-  type Item,
-  type MapArea,
-  type Status,
+AREAS,
+ITEMS,
+MAP_AREAS,
+STATUS_LABEL,
+type Category,
+type Item,
+type MapArea,
+type Status,
 } from "./data";
 import { CHAPTERS, COLLECTIBLES, COMPLETION, ENDINGS, MONEY } from "./guide";
 import { CATALOG_ITEMS, type CatalogItem, type CatalogLayer } from "./catalog";
 import { EXPANSION_ITEMS } from "./expansion";
-import type { Actions } from "../../server/src/actions";
-
 import {
-  COLLECTIBLE_ITEMS,
-  type Collectible,
-  type CollectibleType,
+COLLECTIBLE_ITEMS,
+type Collectible,
+type CollectibleType,
 } from "./collectibles";
 import {
-  GENERIC_PHOTOS,
-  ITEM_PHOTOS,
-  type ItemPhoto,
+GENERIC_PHOTOS,
+ITEM_PHOTOS,
+type ItemPhoto,
 } from "./photos";
 import {
-  ITEM_LOCATIONS,
-  locationCount,
-  placeLetter,
-  placeProgressId,
-  placeStillNeeded,
-  placesComplete,
-  type ItemLocation,
+ITEM_LOCATIONS,
+locationCount,
+placeLetter,
+placeProgressId,
+placeStillNeeded,
+placesComplete,
+type ItemLocation,
 } from "./locations";
 
 type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
@@ -211,7 +210,12 @@ function maxScale(area: MapArea) {
 function minScale(size: { w: number; h: number }, ratio: number) {
   return Math.min(1, size.h / (size.w * ratio));
 }
-function clampView(v: View, size: { w: number; h: number }, area: MapArea): View {
+function clampView(
+  v: View,
+  size: { w: number; h: number },
+  area: MapArea,
+  focusPoint?: { x: number; y: number },
+): View {
   const ratio = MAP_RATIO[area];
   const s = Math.min(maxScale(area), Math.max(minScale(size, ratio), v.s));
   const planeW = size.w * s;
@@ -223,9 +227,44 @@ function clampView(v: View, size: { w: number; h: number }, area: MapArea): View
   // recorte vizinho desenhado por baixo (ou o oceano, na borda do
   // mundo). A margem antiga de 90px impedia centralizar pin de borda
   // e deixava uma faixa azul sólida de 90px na lateral.
-  const clampAxis = (o: number, plane: number, box: number) =>
-    Math.min(box / 2, Math.max(box - plane - box / 2, o));
-  return { s, ox: clampAxis(v.ox, planeW, size.w), oy: clampAxis(v.oy, planeH, size.h) };
+  // Pin em foco FORA do recorte (Farol St. Lucia, Sharktooth, Belville:
+  // nenhum recorte cobre o lugar): a margem expande até o ponto real
+  // poder ir ao centro da área visível — antes o foco centrava o selo
+  // prensado na borda, a quilômetros do lugar de verdade.
+  const clampAxis = (o: number, plane: number, box: number, pct?: number) => {
+    let lo = box - plane - box / 2;
+    let hi = box / 2;
+    if (pct != null && (pct < 0 || pct > 100)) {
+      const c = (pct / 100) * plane;
+      lo = Math.min(lo, -c);
+      hi = Math.max(hi, box - c);
+    }
+    return Math.min(hi, Math.max(lo, o));
+  };
+  return {
+    s,
+    ox: clampAxis(v.ox, planeW, size.w, focusPoint?.x),
+    oy: clampAxis(v.oy, planeH, size.h, focusPoint?.y),
+  };
+}
+
+// Distância (m) do ponto até a borda do recorte; 0 se dentro.
+function offCropDistM(area: MapArea, x: number, y: number): number {
+  const dx = Math.max(0, -x, x - 100) / 100 * MAP_WIDTH_M[area];
+  const dy = Math.max(0, -y, y - 100) / 100 * MAP_WIDTH_M[area] * MAP_RATIO[area];
+  return Math.hypot(dx, dy);
+}
+
+// Ponto fora do recorte mas dentro de uma extensão de cobertura
+// (farol St. Lucia, Sharktooth, Belville): tem imagem de verdade ao
+// redor, então o foco usa o zoom normal e não mostra selo de borda.
+function coveredByExt(area: MapArea, x: number, y: number): boolean {
+  const gx = MAP_CROP[area].gx + (x / 100) * MAP_WIDTH_M[area];
+  const gy =
+    MAP_CROP[area].gyTop - (y / 100) * MAP_WIDTH_M[area] * MAP_RATIO[area];
+  return EXT_CROPS.some(
+    (e) => gx >= e.gx && gx <= e.gx + e.wM && gy <= e.gyTop && gy >= e.gyTop - e.hM,
+  );
 }
 function regionView(
   region: { x1: number; x2: number; y1: number; y2: number },
@@ -265,20 +304,26 @@ function focusScale(area: MapArea, zone = false) {
 
 // Pin fora do recorte da região: o selo fica preso na borda com seta
 // apontando para onde o local continua.
-function edgeClamp(entry: PinEntry): PinEntry {
-  const outX = entry.x < 0 ? -1 : entry.x > 100 ? 1 : 0;
-  const outY = entry.y < 0 ? -1 : entry.y > 100 ? 1 : 0;
-  if (!outX && !outY) return entry;
+function offCropArrow(x: number, y: number): string | undefined {
+  const outX = x < 0 ? -1 : x > 100 ? 1 : 0;
+  const outY = y < 0 ? -1 : y > 100 ? 1 : 0;
+  if (!outX && !outY) return undefined;
   const arrows: Record<string, string> = {
     "-1,-1": "↖", "0,-1": "↑", "1,-1": "↗",
     "-1,0": "←", "1,0": "→",
     "-1,1": "↙", "0,1": "↓", "1,1": "↘",
   };
+  return arrows[`${outX},${outY}`];
+}
+
+function edgeClamp(entry: PinEntry): PinEntry {
+  const arrow = offCropArrow(entry.x, entry.y);
+  if (!arrow) return entry;
   return {
     ...entry,
     x: Math.min(98.5, Math.max(1.5, entry.x)),
     y: Math.min(98.5, Math.max(1.5, entry.y)),
-    arrow: entry.arrow ?? arrows[`${outX},${outY}`],
+    arrow: entry.arrow ?? arrow,
   };
 }
 
@@ -395,6 +440,8 @@ function GameMap({
   focusZoom = true,
   onPick,
   onExitFocus,
+  onShowAll,
+  showAllWhenFocused = false,
   smallPins = false,
   dense = false,
 }: {
@@ -412,6 +459,13 @@ function GameMap({
   focusZoom?: boolean;
   onPick: (id: string, key: string) => void;
   onExitFocus?: () => void;
+  // Botão "Todos" sobre o mapa: alterna para a vista com todos os pins
+  // SEM sair do mapa (preserva região, centro, zoom e foco quando a
+  // superfície suporta) — nunca rola para a lista nem troca de aba.
+  onShowAll?: () => void;
+  // Camada "Tudo": mesmo em foco, todos os pins da região continuam
+  // visíveis ao redor do pin focado.
+  showAllWhenFocused?: boolean;
   smallPins?: boolean;
   // Camada "Tudo" (centenas de pins): o ponto exato de cada pin é
   // desenhado no canvas do mapa, não como botão no DOM — pan/zoom não
@@ -432,6 +486,10 @@ function GameMap({
   // Pan/zoom de antes do foco: sair do foco restaura a vista anterior
   // em vez de descartar onde o jogador estava olhando.
   const preFocusView = useRef<{ area: MapArea; view: View } | null>(null);
+  const lastFocusOffCrop = useRef(false);
+  // Saída pelo botão "Todos": mantém centro/zoom atuais em vez de
+  // restaurar a vista de antes do foco.
+  const keepViewOnExit = useRef(false);
   const [areaNotice, setAreaNotice] = useState<string | null>(null);
   // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
   // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
@@ -491,8 +549,20 @@ function GameMap({
   const imgRatio = MAP_RATIO[area];
   const focused = selectedId !== null;
   const entries = useMemo(
-    () => (focused ? pins.filter((p) => p.id === selectedId) : pins).map(edgeClamp),
-    [pins, focused, selectedId],
+    () =>
+      (focused && !showAllWhenFocused
+        ? pins.filter((p) => p.id === selectedId)
+        : pins
+      ).map((p) =>
+        // No foco, o pin selecionado fica na posição REAL mesmo fora
+        // do recorte (com a seta de direção): o foco centra nele e o
+        // zoom de contexto mostra a borda coberta mais próxima. Os
+        // irmãos e a vista geral seguem com o selo prensado na borda.
+        focused && (selectedKey ? p.key === selectedKey : p.id === selectedId)
+          ? { ...p, arrow: p.arrow ?? offCropArrow(p.x, p.y) }
+          : edgeClamp(p),
+      ),
+    [pins, focused, selectedId, selectedKey, showAllWhenFocused],
   );
   useEffect(() => {
     setClusterChooser(null);
@@ -502,6 +572,14 @@ function GameMap({
   const selectedEntry = () =>
     entries.find((e) => e.key === selectedKey) ??
     entries.find((e) => e.id === selectedId);
+  // Pan/zoom/teclado dentro do foco respeitam o ponto real do pin
+  // selecionado, mesmo fora do recorte (senão o primeiro arrasto
+  // puxava a vista de volta para a borda).
+  const clampHere = (v: View): View => {
+    if (!size) return v;
+    const entry = focused ? selectedEntry() : undefined;
+    return clampView(v, size, area, entry ? { x: entry.x, y: entry.y } : undefined);
+  };
 
   useEffect(() => {
     const el = boxRef.current;
@@ -524,7 +602,7 @@ function GameMap({
     if (size && !view) setView(regionView(INITIAL_REGION[area], size, area));
   }, [size, view, area]);
   useEffect(() => {
-    if (size) setView((v) => (v ? clampView(v, size, area) : v));
+    if (size) setView((v) => (v ? clampHere(v) : v));
   }, [size]);
 
   // Altura do painel de foco sobreposta ao mapa (no celular ele é fixo
@@ -599,7 +677,6 @@ function GameMap({
         y: Math.max(64, (size.h - panelInset) / 2),
       }
     : null;
-
 
   const planeW = size && view ? size.w * view.s : 0;
   const planeH = planeW * imgRatio;
@@ -696,6 +773,54 @@ function GameMap({
       // Fatias satélite de 512 m (grade própria, mesma projeção).
       if (mapLayer === "satelite") collect(SAT_TILES[a], visibleSatTiles);
     }
+    // Extensões de cobertura (nordeste de Kalaga: Little Hardin/farol
+    // St. Lucia e Sharktooth; norte de Vice City: Belville) — mesma
+    // projeção por coordenadas do jogo, desenhadas como vizinhas.
+    for (const ext of EXT_CROPS) {
+      const pw = ext.wM * pxPerM;
+      const ph = ext.hM * pxPerM;
+      const ox = view.ox + (ext.gx - MAP_CROP[area].gx) * pxPerM;
+      const oy = view.oy + (MAP_CROP[area].gyTop - ext.gyTop) * pxPerM;
+      if (ox + pw > 0 && oy + ph > 0 && ox < size.w && oy < size.h) {
+        baseRects.push({
+          url: ext.base,
+          left: ox,
+          top: oy,
+          width: pw,
+          height: ph,
+          current: false,
+        });
+        preloadUrls.push(ext.base);
+      }
+      if (!showTiles) continue;
+      const collectExt = (
+        native: (typeof MAP_TILES)[MapArea],
+        out: TileRect[],
+      ) => {
+        const marginX = Math.min((native.tile / native.w) * pw, size.w * 0.6);
+        const marginY = Math.min((native.tile / native.h) * ph, size.h * 0.6);
+        for (let r = 0; r < native.rows; r++) {
+          for (let c = 0; c < native.cols; c++) {
+            const url = native.urls[r * native.cols + c];
+            if (!url) continue;
+            const tw = Math.min(native.tile, native.w - c * native.tile);
+            const th = Math.min(native.tile, native.h - r * native.tile);
+            const left = ox + ((c * native.tile) / native.w) * pw;
+            const top = oy + ((r * native.tile) / native.h) * ph;
+            const width = (tw / native.w) * pw;
+            const height = (th / native.h) * ph;
+            if (left + width >= -marginX && top + height >= -marginY && left <= size.w + marginX && top <= size.h + marginY) {
+              preloadUrls.push(url);
+            }
+            if (left + width > 0 && top + height > 0 && left < size.w && top < size.h) {
+              out.push({ url, left, top, width, height, current: false });
+            }
+          }
+        }
+      };
+      collectExt(ext.day, visibleTiles);
+      if (mapLayer === "satelite") collectExt(ext.sat, visibleSatTiles);
+    }
   }
   const visibleReady = visibleTiles
     .filter((t) => t.current)
@@ -717,7 +842,9 @@ function GameMap({
     .every((t) => cachedMapImage(t.url).state !== "loading");
   const satPending = satActive && !satReady;
   const tilesPending =
-    showTiles && visibleTiles.length > 0 && (!visibleReady || satPending);
+    showTiles &&
+    visibleTiles.some((t) => t.current) &&
+    (!visibleReady || satPending);
   const preloadKey = preloadUrls.join("|");
 
   // Redesenha quando alguma imagem da vista/margem termina de carregar.
@@ -1336,7 +1463,7 @@ function GameMap({
       if (!v) return v;
       const s = Math.min(maxScale(area), Math.max(minScale(size, imgRatio), v.s * factor));
       const ratio = s / v.s;
-      return clampView({ s, ox: px - (px - v.ox) * ratio, oy: py - (py - v.oy) * ratio }, size, area);
+      return clampHere({ s, ox: px - (px - v.ox) * ratio, oy: py - (py - v.oy) * ratio });
     });
   }
 
@@ -1365,7 +1492,7 @@ function GameMap({
         const dy = e.clientY - prev.y;
         gesture.current.moved += Math.abs(dx) + Math.abs(dy);
         if (gesture.current.moved > 6) {
-          setView((v) => (v ? clampView({ ...v, ox: v.ox + dx, oy: v.oy + dy }, size, area) : v));
+          setView((v) => (v ? clampHere({ ...v, ox: v.ox + dx, oy: v.oy + dy }) : v));
         }
       } else if (pts.size === 2) {
         const [p1, p2] = [...pts.values()];
@@ -1433,13 +1560,17 @@ function GameMap({
   // arrastar/zoom manual dentro do foco seja desfeito a cada render.
   useEffect(() => {
     if (!selectedId) {
-      if (prevSelected.current && size) {
+      if (prevSelected.current && size && !keepViewOnExit.current) {
         const saved = preFocusView.current;
         setView(
           saved && saved.area === area
             ? clampView(saved.view, size, area)
             : fitView(size, area),
         );
+      }
+      if (!prevSelected.current || keepViewOnExit.current) {
+        // "Todos" no lugar (ou troca de camada): enquadramento fica.
+        keepViewOnExit.current = false;
         preFocusView.current = null;
       }
       prevSelected.current = null;
@@ -1463,7 +1594,22 @@ function GameMap({
     if (!entry) return;
     if (!preFocusView.current) preFocusView.current = { area, view };
     appliedFocus.current = key;
-    const s = focusZoom ? Math.max(view.s, focusScale(area, entry.zone)) : view.s;
+    let s = focusZoom ? Math.max(view.s, focusScale(area, entry.zone)) : view.s;
+    // Lugar fora de todos os recortes (Farol, Sharktooth, Belville):
+    // centra o pin na posição real e afasta até a borda coberta mais
+    // próxima entrar na vista — contexto de direção/distância em vez
+    // de azul sólido ao redor do pin. Ao voltar para um lugar dentro
+    // do recorte, retoma o zoom de foco (~200 m).
+    const offDist = coveredByExt(area, entry.x, entry.y)
+      ? 0
+      : offCropDistM(area, entry.x, entry.y);
+    if (offDist > 0) {
+      const targetWidthM = Math.min(4600, Math.max(420, offDist * 2.6));
+      s = Math.min(s, MAP_WIDTH_M[area] / targetWidthM);
+    } else if (lastFocusOffCrop.current) {
+      s = Math.max(s, focusScale(area, entry.zone));
+    }
+    lastFocusOffCrop.current = offDist > 0;
     setView(
       clampView(
         {
@@ -1473,6 +1619,7 @@ function GameMap({
         },
         size,
         area,
+        { x: entry.x, y: entry.y },
       ),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1492,7 +1639,7 @@ function GameMap({
       e.preventDefault();
       const dx = e.key === "ArrowLeft" ? step : e.key === "ArrowRight" ? -step : 0;
       const dy = e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
-      setView((v) => (v ? clampView({ ...v, ox: v.ox + dx, oy: v.oy + dy }, size, area) : v));
+      setView((v) => (v ? clampHere({ ...v, ox: v.ox + dx, oy: v.oy + dy }) : v));
     }
   }
 
@@ -1963,11 +2110,15 @@ function GameMap({
             </ul>
           </div>
         )}
-        {focused && onExitFocus && (
+        {focused && (onShowAll || onExitFocus) && (
           <button
             type="button"
             data-map-control
-            onClick={onExitFocus}
+            aria-label="Mostrar todos os pins sem sair do mapa"
+            onClick={() => {
+              keepViewOnExit.current = true;
+              (onShowAll ?? onExitFocus)?.();
+            }}
             className="absolute left-2.5 top-2.5 z-10 flex h-10 min-h-10 items-center gap-1 rounded-full border border-white/25 bg-black/65 px-2.5 text-[11px] font-extrabold text-white backdrop-blur-sm"
           >
             <Layers className="h-4 w-4" aria-hidden />
@@ -1989,7 +2140,14 @@ function GameMap({
               if (!size) return;
               const entry = selectedId ? selectedEntry() : undefined;
               if (entry && view && focusCenter) {
-                const s = Math.max(view.s, focusScale(area, entry.zone));
+                let s = Math.max(view.s, focusScale(area, entry.zone));
+                const offDist = coveredByExt(area, entry.x, entry.y)
+                  ? 0
+                  : offCropDistM(area, entry.x, entry.y);
+                if (offDist > 0) {
+                  const targetWidthM = Math.min(4600, Math.max(420, offDist * 2.6));
+                  s = Math.min(s, MAP_WIDTH_M[area] / targetWidthM);
+                }
                 setView(
                   clampView(
                     {
@@ -1999,6 +2157,7 @@ function GameMap({
                     },
                     size,
                     area,
+                    { x: entry.x, y: entry.y },
                   ),
                 );
               } else {
@@ -2069,8 +2228,13 @@ function GameMap({
               pin e confere a referência na ficha. Seta no selo = o local continua
               fora do recorte (cada pin fica individual na borda, com a seta e
               a cor do grupo; os do mesmo canto abrem em leque com linha guia).
-              Arrasta para mover; pinça ou Zoom para
-              aproximar até as casas; no zoom fundo entra o satélite. Os{" "}
+              No foco, lugar fora do recorte da região centra o pin na
+              posição real — farol St. Lucia, Sharktooth e Belville têm
+              cobertura própria de mapa/satélite além da borda; onde não
+              há imagem, um selo mostra distância/direção da borda.
+              Arrasta para
+              mover; pinça ou Zoom para aproximar até as casas; no zoom
+              fundo entra o satélite. Os{" "}
               <strong>nomes de lugares</strong> (cidade/bairro no zoom afastado;
               ruas, marcos e lojas no fundo) valem nas duas camadas — o botão{" "}
               <strong>Aa</strong> liga e desliga.
@@ -2092,6 +2256,35 @@ function GameMap({
             </button>
           </div>
         )}
+        {focused &&
+          (() => {
+            const entry = selectedEntry();
+            if (!entry) return null;
+            const dist = coveredByExt(area, entry.x, entry.y)
+              ? 0
+              : offCropDistM(area, entry.x, entry.y);
+            if (dist <= 0) return null;
+            const dirWord: Record<string, string> = {
+              "↖": "noroeste", "↑": "norte", "↗": "nordeste",
+              "←": "oeste", "→": "leste",
+              "↙": "sudoeste", "↓": "sul", "↘": "sudeste",
+            };
+            const distLabel =
+              dist >= 1000
+                ? `${(dist / 1000).toFixed(1).replace(".", ",")} km`
+                : `${Math.round(dist)} m`;
+            return (
+              <span
+                role="status"
+                className="absolute left-2.5 top-[92px] z-10 max-w-[72%] rounded-2xl border border-[var(--amber)] bg-black/75 px-2.5 py-1 text-[11px] font-extrabold leading-snug text-white backdrop-blur-sm"
+              >
+                Fora do recorte do mapa · ~{distLabel} a{" "}
+                {entry.arrow ? dirWord[entry.arrow] ?? "" : ""} da borda de{" "}
+                {AREAS[area].label} — pin na posição real, sem imagem do
+                lugar neste mapa
+              </span>
+            );
+          })()}
         {areaNotice && (
           <span
             role="status"
@@ -2512,8 +2705,8 @@ const ALERT_IDS = [
   "c3-snapmatic", "c3-laptop", "c3-revistas-bayside", "c3-yago", "c3-shayna",
   "c3-monty", "c3-gil", "c3-halifax", "c3-cartel",
 ];
-const DEFAULT_DONE_IDS: string[] = [];
-const DEFAULT_LOST_IDS: string[] = [];
+const DEFAULT_DONE_IDS = ["c3-laptop", "vc-del-rio"];
+const DEFAULT_LOST_IDS = ["bonus-shirley-s-rum-get-shirley-s-rum"];
 const POST_1010_WARNING_IDS = new Set([
   "vc-mural-rockridge", "vc-mural-piker", "vc-mural-newquay",
   "vc-mural-crosstown", "vc-mural-ocean", "vc-southside",
@@ -2684,18 +2877,20 @@ interface CollectibleLocation extends ItemLocation {
 // alternativas relatadas — senão o pin principal (+ altPins legados).
 function collectibleLocations(item: Collectible): CollectibleLocation[] {
   if (item.noLocation) return [];
+  // Precisão do pin principal, alinhada ao selo da ficha: coordenada
+  // dos arquivos do jogo (exact) ou conferido no marco (verified) =
+  // borda sólida; sem nenhum dos dois = aproximado, borda tracejada.
+  // Cópias alternativas mantêm a marcação de aproximado que já têm.
+  const mainApprox = !item.exact && !item.verified;
   const registered = ITEM_LOCATIONS[item.id];
   if (registered) {
     return registered.map((loc, index) => ({
       ...loc,
+      ...(index === 0 ? { approx: mainApprox || undefined } : {}),
       index,
       alt: index > 0,
       label: index === 0 ? "pin principal" : "cópia alternativa",
       place: loc.name,
-      approx:
-        index === 0
-          ? (loc.approx ?? !(item.exact || item.verified))
-          : loc.approx,
     }));
   }
   return [
@@ -2705,11 +2900,11 @@ function collectibleLocations(item: Collectible): CollectibleLocation[] {
       y: item.y,
       name: AREAS[item.area].label,
       task: item.where,
+      approx: mainApprox || undefined,
       index: 0,
       label: "pin principal",
       place: AREAS[item.area].label,
       alt: false,
-      approx: !(item.exact || item.verified),
     },
     ...(item.altPins ?? []).map((pin, i) => ({
       area: pin.area,
@@ -2752,6 +2947,15 @@ function secretLocations(item: Item): ItemLocation[] {
 // Índice do lugar a partir da chave do sub-pin ("item--loc-2" -> 1).
 function parsePlaceKey(key: string | null, itemId: string): number | null {
   if (!key) return null;
+  // Lugar com chave de progresso estável (subestações LPL): a chave do
+  // sub-pin é a progressKey, não "item--loc-N" — resolve pela lista.
+  const locations = ITEM_LOCATIONS[itemId];
+  if (locations) {
+    const idx = locations.findIndex(
+      (loc, i) => placeProgressId(itemId, i) === key,
+    );
+    if (idx >= 0) return idx;
+  }
   const prefix = `${itemId}--loc-`;
   if (!key.startsWith(prefix)) return null;
   const n = Number(key.slice(prefix.length));
@@ -3609,7 +3813,7 @@ function PlacesList({
                 type="button"
                 onClick={() => onPick(i)}
                 aria-pressed={current}
-                aria-label={`Focar no mapa: local ${i + 1} de ${locations.length}, ${loc.name}, em ${AREAS[loc.area].label}${loc.approx ? " (pin aproximado)" : ""}${st === "feito" ? " (feito)" : ""}`}
+                aria-label={`Focar no mapa: local ${i + 1} de ${locations.length}, ${loc.name}, em ${AREAS[loc.area].label}${loc.approx ? " (pin aproximado)" : loc.exact ? " (pin exato, coordenadas do jogo)" : ""}${st === "feito" ? " (feito)" : ""}`}
                 className="min-w-0 flex-1 text-left"
               >
                 <span className="flex flex-wrap items-baseline gap-x-2">
@@ -3629,7 +3833,11 @@ function PlacesList({
                   </span>
                   <span className="text-xs font-bold text-[var(--dim)]">
                     {AREAS[loc.area].label}
-                    {loc.approx ? " · pin aproximado" : ""}
+                    {loc.approx
+                      ? " · pin aproximado"
+                      : loc.exact
+                        ? " · Pin exato (coordenadas do jogo)"
+                        : ""}
                     {current ? " · você está aqui" : ""}
                   </span>
                 </span>
@@ -4757,6 +4965,10 @@ function CatalogSection({
                   focusNonce={focus.nonce}
                   focusZoom={focus.zoom}
                   onExitFocus={exitFocus}
+                  onShowAll={() => {
+                    clearFocusLocal();
+                    resetRoute();
+                  }}
                   smallPins
                   onPick={(id, key) => {
                     const item = unlocked.find((i) => i.id === id);
@@ -5344,7 +5556,6 @@ function SavingsTracker({ onNavigateTab }: { onNavigateTab: (tab: Tab) => void }
         <label className="flex min-w-52 flex-1 flex-col gap-1 text-sm font-bold text-[var(--dim)]">
           Atualizar saldo (US$)
           <input
-            min={0} max={100000000} step={1}
             type="number"
             inputMode="numeric"
             value={draft}
@@ -7117,10 +7328,18 @@ export function App() {
       openDetail(item);
       return;
     }
-    setArea(item.area);
+    // Item cujos lugares ficam fora da região dele (farol St. Lucia:
+    // item de Ambrosia, lugares em Kalaga; Red Hulk: item de Kalaga,
+    // lugares em Port Gellhorn/Ambrosia/Belville) abre já na região
+    // do primeiro lugar — senão o foco não tinha pin para centrar.
+    const locations = secretLocations(item);
+    const loc =
+      locations.find((l) => l.area === item.area) ?? locations[0];
+    const targetArea = loc?.area ?? item.area;
+    setArea(targetArea);
     prepareDestination("mapa");
     enterFocusNav(
-      { surface: "mapa", itemId: item.id, area: item.area },
+      { surface: "mapa", itemId: item.id, area: targetArea },
       "mapa",
     );
     setSearchOpen(false);
@@ -7134,7 +7353,11 @@ export function App() {
     setCategory("todas");
     setMapQuery("");
     setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
-    setMapPinKey(null);
+    setMapPinKey(
+      locations.length > 1 && loc
+        ? placeProgressId(item.id, locations.indexOf(loc))
+        : null,
+    );
     setSelectedId(item.id);
     setModalId(null);
     setQuery("");
@@ -7237,12 +7460,72 @@ export function App() {
   }
   function changeMapMode(mode: "segredos" | "tudo") {
     if (mode === mapMode) return;
-    // Trocar de camada sai do foco das duas (consome a entrada do
-    // histórico): nada de foco órfão nem voltar morto.
-    clearMapFocus();
-    clearTudoFocus();
+    // Alternar Segredos|Tudo acontece NO LUGAR: mesma região, centro
+    // e zoom (o GameMap não remonta), e o item/lugar em foco atravessa
+    // a troca — segredo focado continua focado no Tudo (com todos os
+    // pins ao redor) e volta focado para Segredos. Nunca rola para a
+    // lista nem troca de aba.
+    if (mode === "tudo" && selectedId) {
+      const placeIndex = parsePlaceKey(mapPinKey, selectedId) ?? 0;
+      const entry =
+        allTudoEntries.find(
+          (e) =>
+            e.kind === "segredo" &&
+            e.id === selectedId &&
+            (e.subIndex ?? 0) === placeIndex &&
+            e.area === area,
+        ) ??
+        allTudoEntries.find(
+          (e) => e.kind === "segredo" && e.id === selectedId && e.area === area,
+        );
+      if (entry) {
+        enterFocusNav(
+          { surface: "mapa", itemId: entry.id, area: entry.area, tudo: true },
+          "mapa",
+        );
+        setTudoSelectedId(entry.id);
+        setTudoSelectedKey(entry.key);
+        setTudoFocus((f) => ({ nonce: f.nonce + 1, zoom: false }));
+        setSelectedId(null);
+        setMapPinKey(null);
+      } else {
+        clearMapFocus();
+      }
+    } else if (mode === "segredos" && tudoSelected) {
+      if (tudoSelected.kind === "segredo") {
+        enterFocusNav(
+          { surface: "mapa", itemId: tudoSelected.id, area: tudoSelected.area },
+          "mapa",
+        );
+        setSelectedId(tudoSelected.id);
+        setMapPinKey(
+          (tudoSelected.subCount ?? 1) > 1
+            ? placeProgressId(tudoSelected.id, tudoSelected.subIndex ?? 0)
+            : null,
+        );
+        setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: false }));
+        setTudoSelectedId(null);
+        setTudoSelectedKey(null);
+        setTudoPendingCross(null);
+        setTudoRouteHistory([]);
+      } else {
+        // Item focado não é segredo: sai do foco, mas fica no mapa,
+        // no mesmo enquadramento.
+        clearTudoFocus();
+      }
+    }
     setMapMode(mode);
     setTudoListLimit(80);
+  }
+  // Botão "Todos" sobre o mapa (camada Tudo): sai do foco no lugar,
+  // mostrando todos os pins no mesmo enquadramento — sem rolar para
+  // a lista. (O "Voltar à lista" do painel mantém o comportamento.)
+  function showAllInPlace() {
+    if (mapMode === "segredos") {
+      changeMapMode("tudo");
+      return;
+    }
+    clearTudoFocus();
   }
   function pickTudo(entry: TudoEntry, opts?: { keepZoom?: boolean }) {
     const keepZoom =
@@ -7786,7 +8069,8 @@ export function App() {
             className="mt-3 flex items-start gap-2 rounded-lg border border-[var(--accent)] bg-[var(--surface-2)] px-3 py-2.5 text-sm font-bold text-[var(--accent)]"
           >
             <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
-            Marcado como feito por padrão neste guia{st === "feito" ? " — marcado como feito por padrão" : ""}. As
+            Resolvido para você: o Growler já é teu e a garagem Del Rio está
+            liberada{st === "feito" ? " — marcado como feito por padrão" : ""}. As
             instruções abaixo ficam para referência; dá para desmarcar nos botões.
           </p>
         )}
@@ -8823,7 +9107,7 @@ export function App() {
                 {[
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
-                  { label: "Garagem", sub: "carros, garagens e plano", icon: Car, open: () => goTab("garagem") },
+                  { label: "Garagem", sub: "plano de carros", icon: Car, open: () => goTab("garagem") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
                 ].map(({ label, sub, icon: Icon, open }) => (
                   <button
@@ -9042,8 +9326,12 @@ export function App() {
                       e atividades) ficam ancorados no marco mais provável do bairro —
                       sem coordenada publicada não dá para garantir ≤50 m um a um, e a
                       ficha traz a referência exata (rua, prédio, andar) para a
-                      orientação fina; pins fora do recorte da região ficam na borda com
-                      seta; as 3 cartas Ed Comics sem local publicado seguem sem pin.
+                      orientação fina; pins fora do recorte ficam na borda com
+                      seta na vista geral e, no foco, centram na posição real
+                      (farol St. Lucia, Sharktooth e Belville têm cobertura
+                      própria além da borda; onde não há imagem, selo de
+                      distância/direção);
+                      as 3 cartas Ed Comics sem local publicado seguem sem pin.
                       Itens de água (subaquáticas com coordenada exata, pontes, knife
                       flights, Kraken, naufrágios) ficam na água de propósito.
                     </p>
@@ -9084,12 +9372,17 @@ export function App() {
                       coordenada de arquivo: 37 pins foram movidos para cima do
                       prédio/marco da foto (mediana de 118 m, máximo de 580 m) e 8
                       já estavam corretos — essas 45 ganham o selo &quot;Pin
-                      verificado no marco&quot;. Seguem aproximadas, com a referência
-                      exata na ficha: 18 cartas dentro do recorte cujo prédio não
-                      foi identificável com segurança (13 de marco genérico, 3 fora
-                      do enquadramento mesmo em recorte amplo, 2 de item pequeno ou
-                      subterrâneo), 13 cartas fora do recorte (borda com seta) e as
-                      3 Ed Comics #4–#6 sem local publicado. As cópias alternativas
+                      verificado no marco&quot;. Seguem aproximadas, com a
+                      referência exata na ficha: 18 cartas dentro do recorte cujo
+                      prédio não foi identificável com segurança (13 de marco
+                      genérico, 3 fora do enquadramento mesmo em recorte amplo, 2
+                      de item pequeno ou subterrâneo), 13 cartas fora do recorte
+                      (borda com seta) e as 3 Ed Comics #4–#6 sem local publicado.
+                      Na varredura dos demais tipos sem coordenada, 4 pins foram
+                      verificados e movidos para o marco (flamingo do Oceanarium e
+                      3 tags No Flusher de Ocean Beach, que estavam na areia em vez
+                      da calçada da esquina); os demais seguem aproximados e
+                      listados para uma passada fina futura. As cópias alternativas
                       (sub-pins) não foram reauditadas nesta passada. Pin inventado
                       não entra: onde o prédio não dá para identificar, o selo de
                       aproximado fica.
@@ -9102,6 +9395,9 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — &quot;Todos&quot; não sai mais do mapa:</strong> alternar Segredos|Tudo (seletor ou botão &quot;Todos&quot; sobre o mapa) agora acontece no lugar — mesma região, centro e zoom, e o item/lugar em foco atravessa a troca: no Tudo o pin focado continua centrado com todos os pins da região ao redor, e voltar para Segredos restaura a camada no mesmo enquadramento. Nas outras camadas, &quot;Todos&quot; sai do foco mostrando todos os pins sem rolar para a lista (&quot;Voltar à lista&quot; do painel continua levando à linha do item).</li>
+                <li><strong className="text-[var(--text)]">15/12/2026 — As 12 subestações LPL ganharam pin:</strong> a cadeia do Portal 2002 agora tem 14 lugares com check próprio: torre Badger → <strong className="text-[var(--text)]">12 subestações LPL</strong> na ordem da frase LIFEISPASSINGMEBY (cada ficha diz a letra do interruptor — 01 L, 02 iF, 03 Ei, 04 S, 05 P, 06 A, 07 Ss, 08 iN, 09 G, 10 Me, 11 B, 12 Y — com selo &quot;Pin exato (coordenadas do jogo)&quot;, conferidas no satélite sobre a estrutura elétrica) → Reator 2, que também foi ajustado para a coordenada do jogo (~86 m). A navegação &quot;Local X de 14&quot; cruza regiões sozinha (Vice City, Key Lento, Port Gellhorn e Grassrivers). Quem já tinha torre/Reator marcados mantém os checks — as subestações entram pendentes, sem remapar nada.</li>
+                <li><strong className="text-[var(--text)]">15/12/2026 — Foco multi-lugar e lugares repetidos corrigidos:</strong> navegar entre os lugares de um item (Peewees 1–5, Presidente Russo 1–4, Kyle, Farol St. Lucia, Portal) agora centra cada pin na área visível do mapa, descontando o painel, inclusive trocando de região. Vários lugares estavam a quilômetros do ponto real e foram movidos para a coordenada dos arquivos do jogo: outdoors Peewees de Mariana (~2,4 km), Leonard (agora ao sul de Millport, em Kalaga) e Lummox; memorial Friends of Freedom e bunker de Big Pine do Russo; e o bunker de Sharktooth Island, que estava em Key Lento e fica a nordeste de Millport. A <strong className="text-[var(--text)]">McKittrick Farm</strong> aparecia em duas regiões e duas posições diferentes (ambas erradas): agora é um lugar só — Frogswater, oeste de Ambrosia — em todos os itens que a citam (segredo, bônus e stranger do Kyle), e a oficina Farm Fix deixou de ser atribuída à fazenda. O farol St. Lucia (deck, casa do faroleiro e naufrágio) usa as coordenadas do jogo na região de Kalaga, igual ao WAiNK do farol. Lugar fora do recorte da região (farol, Sharktooth, resgate/van em Belville) ganhou cobertura própria de mapa e satélite além da borda (nordeste de Kalaga e norte de Vice City, tiles GTADB na mesma projeção): o foco centra o pin na posição real, com a ilha/cidade ao redor, em vez de selo prensado na borda a quilômetros do lugar. Carta Axel Hughes conferida: o pin está exato (coordenada do jogo, conversão de Ambrosia sem desvio — 24 pins exatos da região casados a ≤0,1 m); no modo Mapa o lote parece vazio porque o mapa do jogo não desenha o trailer/ringue — no Satélite eles aparecem, e a ficha avisa. Checklist, ids e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Reauditoria completa dos pins das cartas:</strong> as 408 cartas com pin no recorte foram conferidas visualmente no satélite contra a foto do local, com verificação em zoom fino de cada movimento. Onde há coordenada dos arquivos do jogo ela prevalece (13 divergências conferidas uma a uma — a coordenada estava certa em todas, inclusive a Perla no pátio ferroviário). Nas cartas sem coordenada de arquivo: 37 pins movidos para cima do prédio da foto (mediana de 118 m, máximo de 580 m) e 8 confirmados — selo novo &quot;Pin verificado no marco&quot;. Restam aproximadas 18 cartas de prédio não identificável com segurança, 13 fora do recorte e as 3 Ed Comics sem local. Detalhes em &quot;Precisão dos pins&quot;. Checklist, ids e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Renderização do mapa corrigida:</strong> no foco do Portal (Local 2, Reator 2), o pin caía no canto inferior direito, cortado pelo painel, com o lado direito da tela em azul sólido — o pin fica em x=99% do recorte de Grassrivers e o limite de pan impedia centralizar pin de borda. Agora o foco centra o ponto exato na área visível do mapa, descontando a altura do painel (recolhido ou expandido) e a coluna de controles, em qualquer zoom; além da borda do recorte da região o mapa continua com os recortes vizinhos (base, fatias e satélite posicionados pelas coordenadas do jogo), sem faixa vazia; trocar de lugar em item multi-lugar cruzando regiões (torre em Key Lento ↔ Reator 2 em Grassrivers) mantém o zoom em metros e recentraliza; e os nomes de lugares encolhem no zoom afastado e nunca renderizam cortados pela borda. Nenhum pin mudou de lugar; checklist, rota e spoilers intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins migrados para coordenadas dos arquivos do jogo:</strong> com o dataset aberto GTA6Help (CC BY 4.0, dados GTAVIMap/GTADB), <strong className="text-[var(--text)]">1.047 colecionáveis e 53 itens do catálogo</strong> passaram a usar a coordenada exata do jogo (cartas por conjunto+nome+variante, flamingos/pontes/stunts por proximidade conferida, WAiNK/drones/subaquáticas por nome) — a Perla, por exemplo, estava ~735 m ao sul do prédio de controle do pátio ferroviário. Quem não casou com segurança mantém selo de aproximado e a referência da ficha; detalhes em &quot;Precisão dos pins&quot;. Créditos da base no rodapé.</li>
@@ -9431,10 +9727,10 @@ export function App() {
               ref={mapRef}
             >
               <GameMap
-                // Sem a região na chave: trocar de região no foco
-                // (Local 1↔2 cruzando recortes) mantém zoom e
+                // Chave fixa: trocar de região OU de camada
+                // (Segredos|Tudo) no foco mantém centro, zoom e
                 // centralização em vez de remontar na visão da região.
-                key={mapMode}
+                key="mapa"
                 area={area}
                 pins={mapMode === "tudo" ? tudoPins : secretPins}
                 selectedId={mapMode === "tudo" ? tudoSelectedId : selectedId}
@@ -9442,6 +9738,8 @@ export function App() {
                 focusNonce={mapMode === "tudo" ? tudoFocus.nonce : mapFocus.nonce}
                 focusZoom={mapMode === "tudo" ? tudoFocus.zoom : mapFocus.zoom}
                 onExitFocus={mapMode === "tudo" ? exitTudoFocus : exitMapFocus}
+                onShowAll={showAllInPlace}
+                showAllWhenFocused={mapMode === "tudo"}
                 smallPins={mapMode === "tudo"}
                 dense={mapMode === "tudo"}
                 onPick={(id, key) => {
@@ -10089,6 +10387,7 @@ export function App() {
                 focusNonce={colFocus.nonce}
                 focusZoom={colFocus.zoom}
                 onExitFocus={exitColFocus}
+                onShowAll={() => clearColFocus()}
                 smallPins
                 onPick={(id, key) => {
                   const item = COLLECTIBLE_ITEMS.find((i) => i.id === id);
@@ -10273,7 +10572,11 @@ export function App() {
                       className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                       style={{ background: colTypeInfo.color }}
                     >
-                      {colSelected.exact ? "Pin exato (coordenadas do jogo)" : colSelected.verified ? "Pin verificado no marco" : "Pin aproximado"}
+                      {colSelected.exact
+                        ? "Pin exato (coordenadas do jogo)"
+                        : colSelected.verified
+                          ? "Pin verificado no marco"
+                          : "Pin aproximado"}
                     </span>
                   </div>
                   <FichaFoto
@@ -10286,7 +10589,9 @@ export function App() {
                     text={`O que fazer: ${COLLECTIBLE_FICHA[colSelected.type].fazer}\n100%: ${COLLECTIBLE_FICHA[colSelected.type].cem}`}
                     onde={colSelected.where}
                   />
-                  {!colSelected.exact && !colSelected.noLocation && (
+                  {!colSelected.exact &&
+                    !colSelected.verified &&
+                    !colSelected.noLocation && (
                     <p className="mt-2 text-sm text-[var(--dim)]">
                       O pin marca a área; quem te coloca no item é a referência
                       do campo Onde (rua, prédio, andar).

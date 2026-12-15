@@ -6781,8 +6781,8 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "detail": "O que fazer: Capítulo 2+. Precisa escolher Eat no morango gigante (morangos seguintes = efeito temporário). Roubar o morango rende cerca de US$ 1.000 ⚠️ (valor relatado) em vez do bônus.\nRecompensa: Aumento permanente de Stamina.\n100%: Não conta para o 100% e não bloqueia troféus — é bônus opcional.",
   "meta": "+Stamina permanente",
   "area": "ambrosia",
-  "x": 52.2,
-  "y": 36.3
+  "x": 10.7,
+  "y": 42.3
  },
  {
   "id": "bonus-ufo-alien-rescue-alien-dreams",
@@ -6904,12 +6904,12 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "layer": "strangers",
   "title": "Kyle McKittrick",
   "group": "Capítulo 2 · Lucia",
-  "where": "Ícone ? de Kyle McKittrick no mapa do jogo, em Ambrosia — aparece no capítulo 2, jogando como Lucia",
+  "where": "McKittrick Farm, Frogswater (oeste de Ambrosia) — ícone ? no mapa do jogo, aparece no capítulo 2, jogando como Lucia",
   "detail": "O que fazer: Complete a cadeia do Kyle como Lucia: Check Out McKittrick Farm, Collect Chemicals for Kyle e Buddy? (ficar do lado da polícia paga US$ 5.000).\nRecompensa: Stamina permanente, se comer o morango gigante (escolha Eat).\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
   "meta": "Personagem secundário · capítulo 2 · Lucia",
   "area": "ambrosia",
-  "x": 53.2,
-  "y": 36.3
+  "x": 10.7,
+  "y": 42.3
  },
  {
   "id": "stranger-alvan-west-missing-persons",

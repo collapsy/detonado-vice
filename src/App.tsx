@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-AlarmClock,
 ArrowLeft,
 BookOpen,
 Car,
@@ -16,7 +15,6 @@ Dumbbell,
 Ellipsis,
 EyeOff,
 Flag,
-Gift,
 Heart,
 Home,
 Layers,
@@ -37,7 +35,6 @@ Plus,
 Route,
 Search,
 Shirt,
-Sparkles,
 TriangleAlert,
 Trophy,
 Users,
@@ -80,6 +77,13 @@ ITEM_PHOTOS,
 type ItemPhoto,
 } from "./photos";
 import {
+TypeIcon,
+iconForCategory,
+iconForCollectible,
+iconForLayer,
+type TypeIconKind,
+} from "./icons";
+import {
 ITEM_LOCATIONS,
 locationCount,
 placeLetter,
@@ -105,13 +109,13 @@ function statusChipStyle(status: Status): React.CSSProperties {
 }
 
 function CategoryIcon({ category }: { category: Category }) {
-  const cls = "h-4 w-4 shrink-0";
-  if (category === "Easter egg") return <Sparkles className={cls} aria-hidden />;
-  if (category === "Recompensa") return <Gift className={cls} aria-hidden />;
-  if (category === "Alerta") return <AlarmClock className={cls} aria-hidden />;
-  if (category === "Colecionável") return <MapPin className={cls} aria-hidden />;
-  if (category === "Carro") return <Car className={cls} aria-hidden />;
-  return <CircleHelp className={cls} aria-hidden />;
+  return (
+    <TypeIcon
+      kind={iconForCategory(category)}
+      className="h-4 w-4 shrink-0"
+      style={{ color: "var(--accent)" }}
+    />
+  );
 }
 
 const MAP_IMAGE: Record<MapArea, string> = {
@@ -196,6 +200,10 @@ interface PinEntry {
   // do pin é a do grupo e o cluster de um grupo só herda essa cor;
   // cluster misto fica neutro. Sem grupo, comportamento de sempre.
   group?: string;
+  // Ícone próprio do tipo (carta, flamingo, operação…): aparece no
+  // selo em zoom médio/foco e no cluster homogêneo. O número continua
+  // como selo pequeno ao lado — é a referência da lista da camada.
+  icon?: TypeIconKind;
 }
 interface View {
   s: number;
@@ -2180,7 +2188,17 @@ function GameMap({
                       zIndex: 3,
                     }}
                   >
-                    <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    {(() => {
+                      const firstIcon = cluster.entries[0]?.icon;
+                      const homogeneous =
+                        firstIcon !== undefined &&
+                        cluster.entries.every((e) => e.icon === firstIcon);
+                      return homogeneous && firstIcon ? (
+                        <TypeIcon kind={firstIcon} className="h-4 w-4 shrink-0" />
+                      ) : (
+                        <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      );
+                    })()}
                     {allDone ? <Check className="h-3.5 w-3.5" aria-hidden /> : cluster.entries.length}
                     {arrows && <span aria-hidden>{arrows}</span>}
                   </button>
@@ -2193,7 +2211,14 @@ function GameMap({
               const isSel = isSelectedPin(entry);
               const dimmed = focused && entry.id === selectedId && !isSel;
               const arrow = entry.arrow ?? "";
-              const badgeSize = isSel ? 34 : dimmed ? 21 : 26;
+              // Zoom médio (largura visível até ~2,6 km) e foco: o selo
+              // mostra o ícone do tipo com o número pequeno ao lado.
+              // No zoom aberto da região fica só o número — ícone em
+              // centenas de selos viraria confete ilegível.
+              const showIcon =
+                entry.icon !== undefined &&
+                (isSel || (visibleWidthM > 0 && visibleWidthM <= 2600));
+              const badgeSize = isSel ? 36 : dimmed ? 21 : showIcon ? 29 : 26;
               return (
                 <button
                   key={cluster.key}
@@ -2204,7 +2229,7 @@ function GameMap({
                   }}
                   aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}${arrow ? ` (fora do recorte, direção ${arrow})` : ""}${done ? " (feito)" : lost ? " (perdido)" : ""}`}
                   aria-pressed={isSel}
-                  className="absolute flex items-center justify-center gap-0.5 rounded-full border-2 px-1 font-black shadow-lg"
+                  className="absolute flex items-center justify-center gap-1 rounded-full border-2 px-1.5 font-black shadow-lg"
                   style={{
                     ...badgeStyle,
                     // Largura automática: rótulo de 3+ caracteres (ex.:
@@ -2224,6 +2249,16 @@ function GameMap({
                     <Check className="h-3.5 w-3.5" aria-hidden />
                   ) : lost ? (
                     <X className="h-4 w-4" aria-hidden />
+                  ) : showIcon && entry.icon ? (
+                    <>
+                      <TypeIcon
+                        kind={entry.icon}
+                        className={isSel ? "h-5 w-5 shrink-0" : "h-4 w-4 shrink-0"}
+                      />
+                      <span className={isSel ? "text-xs" : "text-[10px] leading-none"}>
+                        {entry.label}
+                      </span>
+                    </>
                   ) : (
                     <>{entry.label}</>
                   )}
@@ -2302,6 +2337,15 @@ function GameMap({
                       )}
                       {entry.arrow ?? ""}
                     </span>
+                    {entry.icon && (
+                      <span
+                        aria-hidden
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20"
+                        style={{ color: entry.color }}
+                      >
+                        <TypeIcon kind={entry.icon} className="h-4.5 w-4.5" />
+                      </span>
+                    )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-bold text-white">
                         {entry.title}
@@ -2439,9 +2483,12 @@ function GameMap({
             <p>
               O <strong>pontinho com anel branco</strong> é o local do item; o{" "}
               <strong>selo redondo colorido</strong> é o rótulo dele (número =
-              posição na lista da camada). A{" "}
-              <strong>pílula escura com ícone de camadas</strong> é um grupo de
-              pins: o número é a contagem — toca para aproximar e separar, ou,
+              posição na lista da camada). Aproximando o zoom, o selo ganha o{" "}
+              <strong>ícone do tipo</strong> (carta, flamingo, operação, animal…)
+              com o número pequeno ao lado — o mesmo ícone dos chips, da lista e
+              da ficha. A{" "}
+              <strong>pílula escura</strong> é um grupo de
+              pins (com o ícone do tipo quando o grupo é de um tipo só): o número é a contagem — toca para aproximar e separar, ou,
               quando os pins estão no mesmo ponto, para escolher um da lista.
             </p>
             <p className="mt-1.5">
@@ -3283,14 +3330,19 @@ type TudoGroup =
   | "atividades"
   | "outros";
 
-const TUDO_GROUPS: Array<{ key: TudoGroup; label: string; color: string }> = [
-  { key: "segredos", label: "Segredos", color: "#2ee6a8" },
-  { key: "colecionaveis", label: "Colecionáveis", color: "#ffd166" },
-  { key: "operacoes", label: "Operações", color: "#ff5a4e" },
-  { key: "armas", label: "Armas", color: "#7ac7ff" },
-  { key: "animais", label: "Animais", color: "#a3e635" },
-  { key: "atividades", label: "Atividades", color: "#c792ff" },
-  { key: "outros", label: "Outros", color: "#f472b6" },
+const TUDO_GROUPS: Array<{
+  key: TudoGroup;
+  label: string;
+  color: string;
+  icon: TypeIconKind;
+}> = [
+  { key: "segredos", label: "Segredos", color: "#2ee6a8", icon: "segredo" },
+  { key: "colecionaveis", label: "Colecionáveis", color: "#ffd166", icon: "colecionavel" },
+  { key: "operacoes", label: "Operações", color: "#ff5a4e", icon: "operacao" },
+  { key: "armas", label: "Armas", color: "#7ac7ff", icon: "arma-unica" },
+  { key: "animais", label: "Animais", color: "#a3e635", icon: "animal" },
+  { key: "atividades", label: "Atividades", color: "#c792ff", icon: "atividade" },
+  { key: "outros", label: "Outros", color: "#f472b6", icon: "pin" },
 ];
 
 const TUDO_GROUP_COLOR: Record<TudoGroup, string> = Object.fromEntries(
@@ -3378,6 +3430,9 @@ interface TudoEntry {
   // Referência sem checklist (loja de armas): só mapa e ficha.
   reference?: boolean;
   genericKey?: string;
+  // Ícone específico do tipo (carta, banco, animal…), não só o grupo:
+  // é ele que vai no pin, na lista e na ficha do Tudo.
+  icon: TypeIconKind;
   // Texto da ficha já montado nos campos curtos do padrão.
   detail: string;
   meta?: string;
@@ -3702,6 +3757,9 @@ function FocusBar({
   shareId,
   detail,
   overlaySheet = false,
+  icon,
+  iconColor,
+  cover,
 }: {
   title?: string;
   summary?: string;
@@ -3756,6 +3814,12 @@ function FocusBar({
   // ficha fica visível no painel lateral em qualquer estado.
   detail?: React.ReactNode;
   overlaySheet?: boolean;
+  // Ícone do tipo ao lado do nome (mesmo do pin/lista/chip) e capa
+  // (foto em destaque ou ícone grande) no topo do estado meio: clicar
+  // no pin já mostra imagem, nome e ações, sem expandir o sheet.
+  icon?: TypeIconKind;
+  iconColor?: string;
+  cover?: React.ReactNode;
 }) {
   // Bottom sheet de três estados: recolhido (barra fina, mapa livre),
   // meio (onde + navegação + feito) e expandido (rota, ajuda, tudo).
@@ -3763,11 +3827,16 @@ function FocusBar({
   // guardada; valores antigos ("expandido"/"recolhido") migram direto.
   type SheetState = "recolhido" | "meio" | "expandido";
   const [sheet, setSheet] = useState<SheetState>(() => {
+    // Clicar num pin/item abre a ficha já no meio: foto em destaque,
+    // nome e ações visíveis sem precisar expandir. Só o "expandido"
+    // salvo é respeitado; recolher continua sendo escolha do toque,
+    // e avançar pela rota não reabre o painel (mesmo componente).
     try {
-      const saved = window.localStorage.getItem(FOCUS_PANEL_KEY);
-      return saved === "expandido" || saved === "meio" ? saved : "recolhido";
+      return window.localStorage.getItem(FOCUS_PANEL_KEY) === "expandido"
+        ? "expandido"
+        : "meio";
     } catch {
-      return "recolhido";
+      return "meio";
     }
   });
   const expanded = sheet !== "recolhido";
@@ -3968,6 +4037,7 @@ function FocusBar({
             )}
           </span>
         </button>
+        {cover && sheet === "meio" && <div className="-mt-1">{cover}</div>}
         {!expanded ? (
           <>
           <div className="flex items-center gap-2">
@@ -3980,6 +4050,15 @@ function FocusBar({
             >
               <ChevronLeft className="h-5 w-5" aria-hidden />
             </button>
+            {icon && (
+              <span
+                aria-hidden
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)]"
+                style={{ color: iconColor ?? "var(--accent)" }}
+              >
+                <TypeIcon kind={icon} className="h-5.5 w-5.5" />
+              </span>
+            )}
             <span className="min-w-0 flex-1">
               <span
                 className="block truncate text-sm font-extrabold leading-tight"
@@ -4051,10 +4130,19 @@ function FocusBar({
           </>
         ) : (
           <>
-            <div className="flex items-center gap-2">
+            <div className="mt-1 flex items-center gap-2">
+              {icon && (
+                <span
+                  aria-hidden
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-2)]"
+                  style={{ color: iconColor ?? "var(--accent)" }}
+                >
+                  <TypeIcon kind={icon} className="h-5 w-5" />
+                </span>
+              )}
               {title && (
                 <p
-                  className="min-w-0 flex-1 truncate text-sm font-extrabold"
+                  className="min-w-0 flex-1 truncate text-base font-extrabold"
                   title={title}
                 >
                   {title}
@@ -4537,10 +4625,22 @@ function FichaFoto({
   itemId,
   genericKey,
   title,
+  icon,
+  iconColor,
+  coverLabel,
+  variant = "ficha",
 }: {
   itemId: string;
   genericKey?: string;
   title: string;
+  // Ícone do tipo: capa da ficha quando não há foto publicada (nunca
+  // buraco nem imagem quebrada) e selo sobre a foto quando há.
+  icon?: TypeIconKind;
+  iconColor?: string;
+  coverLabel?: string;
+  // "cover" = topo do painel de foco (estado meio): foto em destaque
+  // sem precisar expandir o sheet. "ficha" = foto completa no artigo.
+  variant?: "ficha" | "cover";
 }) {
   const entry = ITEM_PHOTOS[itemId];
   const photos: ItemPhoto[] = entry
@@ -4566,19 +4666,41 @@ function FichaFoto({
     return () => window.removeEventListener("keydown", onKey);
   }, [open ]);
   const visible = photos.filter((p) => !failed.has(p.src));
-  if (visible.length === 0) return null;
+  if (visible.length === 0) {
+    if (!icon) return null;
+    // Sem foto publicada: o ícone grande do tipo vira a capa da ficha,
+    // na cor da camada/grupo — o item continua reconhecível de relance.
+    return (
+      <div
+        aria-hidden
+        className={`mt-3 flex flex-col items-center justify-center gap-1.5 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface-2)] ${
+          variant === "cover" ? "h-28" : "h-40"
+        }`}
+        style={{ color: iconColor ?? "var(--accent)" }}
+      >
+        <TypeIcon kind={icon} className={variant === "cover" ? "h-14 w-14" : "h-[72px] w-[72px]"} />
+        {coverLabel && (
+          <span className="px-3 text-center text-xs font-extrabold uppercase tracking-wide text-[var(--dim)]">
+            {coverLabel}
+          </span>
+        )}
+      </div>
+    );
+  }
   return (
     <>
       <div
-        className={`mt-3 grid gap-2 ${visible.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
+        className={`mt-3 grid gap-2 ${
+          visible.length > 1 ? "grid-cols-[1.55fr_1fr]" : "grid-cols-1"
+        }`}
       >
-        {visible.map((photo) => (
+        {visible.map((photo, photoIndex) => (
           <figure key={photo.src} className="min-w-0">
             <button
               type="button"
               onClick={() => setOpen(photo)}
               aria-label={`Ampliar foto: ${photo.label} — ${title}`}
-              className="block w-full overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-black/40"
+              className="relative block w-full overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-black/40"
             >
               <img
                 src={photo.src}
@@ -4588,8 +4710,23 @@ function FichaFoto({
                 onError={() =>
                   setFailed((prev) => new Set(prev).add(photo.src))
                 }
-                className="aspect-[4/3] w-full object-contain"
+                className={`w-full object-contain ${
+                  variant === "cover"
+                    ? photoIndex === 0
+                      ? "h-28 sm:h-36"
+                      : "h-28 sm:h-36"
+                    : "aspect-[4/3]"
+                }`}
               />
+              {icon && photoIndex === 0 && (
+                <span
+                  aria-hidden
+                  className="absolute left-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/70"
+                  style={{ color: iconColor ?? "#fff" }}
+                >
+                  <TypeIcon kind={icon} className="h-5 w-5" />
+                </span>
+              )}
             </button>
             <figcaption className="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 text-xs font-semibold text-[var(--dim)]">
               <span>{photo.label} · toque para ampliar</span>
@@ -4638,22 +4775,32 @@ function FichaFoto({
   );
 }
 
-// Miniatura da lista (foto do item; na falta, a do local). Caixa de
-// tamanho fixo: se a imagem falhar, a caixa fica vazia sem deslocar a
-// linha. Item sem foto não ganha caixa nenhuma. object-contain (não
+// Miniatura da lista: foto do item (na falta, a do local); sem foto
+// publicada — ou se a imagem falhar — o ícone do tipo ocupa a caixa,
+// na cor da camada/grupo. Caixa de tamanho fixo em todos os casos:
+// nenhuma linha desloca nem fica com buraco. object-contain (não
 // cover): a arte da carta é retrato e o cover cortava nome e rosto,
 // fazendo a miniatura parecer outra carta.
-function PhotoThumb({ itemId }: { itemId: string }) {
-  const entry = ITEM_PHOTOS[itemId];
+function PhotoThumb({
+  itemId,
+  icon,
+  iconColor,
+}: {
+  itemId?: string;
+  icon?: TypeIconKind;
+  iconColor?: string;
+}) {
+  const entry = itemId ? ITEM_PHOTOS[itemId] : undefined;
   const photo = entry?.item ?? entry?.place;
   const [failed, setFailed] = useState(false);
-  if (!photo) return null;
+  if (!photo && !icon) return null;
   return (
     <span
       aria-hidden
-      className="block h-14 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border)] bg-black/40"
+      className="flex h-14 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-black/40"
+      style={{ color: iconColor ?? "var(--accent)" }}
     >
-      {!failed && (
+      {photo && !failed ? (
         <img
           src={photo.src}
           alt=""
@@ -4662,7 +4809,9 @@ function PhotoThumb({ itemId }: { itemId: string }) {
           onError={() => setFailed(true)}
           className="h-full w-full object-contain"
         />
-      )}
+      ) : icon ? (
+        <TypeIcon kind={icon} className="h-7 w-7" />
+      ) : null}
     </span>
   );
 }
@@ -5056,6 +5205,7 @@ function CatalogSection({
                 ? "perdi"
                 : placeStateOf(item.id, index),
             zone: item.pinKind === "zona",
+            icon: iconForLayer(item.layer),
             subIndex: index,
             subCount: locations.length,
             placeName: loc.name,
@@ -5418,10 +5568,10 @@ function CatalogSection({
                 }`}
                 style={active ? { background: l.color } : undefined}
               >
-                <span
-                  aria-hidden
-                  className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle"
-                  style={{ background: active ? "#00000055" : l.color }}
+                <TypeIcon
+                  kind={iconForLayer(l.key)}
+                  className="mr-1.5 inline-block h-4.5 w-4.5 align-[-3px]"
+                  style={{ color: active ? "#111111" : l.color }}
                 />
                 {l.label}{" "}
                 <span className={active ? "font-bold" : "font-semibold text-[var(--dim)]"}>
@@ -5450,7 +5600,14 @@ function CatalogSection({
         <>
           <section className={`${CARD_CLASS} mt-4`} aria-label={`Progresso: ${layer.label}`}>
             <div className="flex flex-wrap items-start justify-between gap-2">
-              <h3 className="text-xl font-black">{layer.label}</h3>
+              <h3 className="flex items-center gap-2 text-xl font-black">
+                <TypeIcon
+                  kind={iconForLayer(layer.key)}
+                  className="h-6 w-6 shrink-0"
+                  style={{ color: layer.color }}
+                />
+                {layer.label}
+              </h3>
               <span
                 className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                 style={{ background: layer.color }}
@@ -5619,6 +5776,19 @@ function CatalogSection({
             <FocusBar
               shareId={selected.id}
               title={selected.title}
+              icon={iconForLayer(selected.layer)}
+              iconColor={layer.color}
+              cover={
+                <FichaFoto
+                  itemId={selected.id}
+                  genericKey={selected.layer}
+                  title={selected.title}
+                  icon={iconForLayer(selected.layer)}
+                  iconColor={layer.color}
+                  coverLabel={layer.label}
+                  variant="cover"
+                />
+              }
               summary={
                 selectedLocations.length > 1 && selectedLoc
                   ? `Local ${selectedPlaceIndex + 1} de ${selectedLocations.length} — ${selectedLoc.name}: ${selectedLoc.task}`
@@ -5740,7 +5910,12 @@ function CatalogSection({
             <article className={`${CARD_CLASS} mt-4`} aria-label={`Ficha: ${selected.title}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[var(--dim)]">
+                  <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--dim)]">
+                    <TypeIcon
+                      kind={iconForLayer(selected.layer)}
+                      className="h-4.5 w-4.5 shrink-0"
+                      style={{ color: layer.color }}
+                    />
                     {layer.label} · {selected.group}
                     {selected.area ? ` · ${AREAS[selected.area].label}` : ""}
                     {pinLabel.get(selected.id) ? ` · pin ${pinLabel.get(selected.id)}` : ""}
@@ -5758,6 +5933,9 @@ function CatalogSection({
                 itemId={selected.id}
                 genericKey={selected.layer}
                 title={selected.title}
+                icon={iconForLayer(selected.layer)}
+                iconColor={layer.color}
+                coverLabel={layer.label}
               />
               <p className="mt-2 text-sm font-bold" style={{ color: layer.color }}>
                 {selected.meta}
@@ -6054,7 +6232,11 @@ function CatalogSection({
                             (label ?? "•")
                           )}
                         </span>
-                        <PhotoThumb itemId={item.id} />
+                        <PhotoThumb
+                          itemId={item.id}
+                          icon={iconForLayer(item.layer)}
+                          iconColor={layer.color}
+                        />
                         <span className="min-w-0 flex-1">
                           <span
                             className={`block break-words text-base font-bold leading-snug ${
@@ -7078,6 +7260,7 @@ export function App() {
               : String(item.pin),
           title: item.title, place: loc.name,
           color: STATUS_COLOR[item.status],
+          icon: iconForCategory(item.category),
           state: placeStateOf(item.id, index),
           subIndex: index,
           subCount: locations.length,
@@ -7103,6 +7286,7 @@ export function App() {
                 : String(item.pin),
             title: item.title, place: loc.name,
             color: STATUS_COLOR[item.status],
+            icon: iconForCategory(item.category),
             state: placeStateOf(item.id, index),
             subIndex: index,
             subCount: locations.length,
@@ -7165,6 +7349,7 @@ export function App() {
           where:
             locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
           sub: `Segredos · ${item.category}`,
+          icon: iconForCategory(item.category),
           area: loc.area,
           x: loc.x,
           y: loc.y,
@@ -7206,6 +7391,7 @@ export function App() {
           where:
             locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
           sub: `${typeLabel} · ${item.group}`,
+          icon: iconForCollectible(item.type),
           area: loc.area,
           x: loc.x,
           y: loc.y,
@@ -7256,6 +7442,7 @@ export function App() {
           where:
             locations.length > 1 ? `${loc.name} — ${item.where}` : item.where,
           sub: `${CATALOG_LAYER_LABEL[item.layer]} · ${item.group}`,
+          icon: iconForLayer(item.layer),
           area: loc.area,
           x: loc.x,
           y: loc.y,
@@ -7383,6 +7570,7 @@ export function App() {
       state: tudoEntryState(entry),
       zone: entry.zone,
       group: entry.group,
+      icon: entry.icon,
       subIndex: entry.subIndex,
       subCount: entry.subCount,
       placeName: entry.placeName,
@@ -7632,6 +7820,7 @@ export function App() {
               ? `${item.group} · ${loc.name}`
               : item.group,
           color: colTypeInfo.color,
+          icon: iconForCollectible(item.type),
           state: placeStateOf(item.id, loc.index),
           subIndex: loc.index,
           subCount: locations.length,
@@ -8526,6 +8715,11 @@ export function App() {
     section: string;
     group: string;
     state: ItemState;
+    // Mesmo ícone do tipo usado no pin/lista/ficha; itemId traz a
+    // miniatura com foto quando existe (fallback: o ícone).
+    icon: TypeIconKind;
+    iconColor?: string;
+    itemId?: string;
     open: () => void;
   }
   // Linha do 100% -> seção que ajuda nela (link, não texto morto).
@@ -8562,6 +8756,7 @@ export function App() {
           sub: `${c.region} · ${c.missions.length} missões`,
           section: "Capítulos",
           group: "Capítulos e missões",
+          icon: "missao",
           state: "pendente",
           open: () => goToAnchor("capitulos", `capitulo-${c.num}`),
         });
@@ -8575,6 +8770,7 @@ export function App() {
             sub: `Missão ${idx + 1} de ${c.missions.length} · Capítulo ${c.num} (${c.region})`,
             section: "Capítulos · missões",
             group: "Capítulos e missões",
+          icon: "missao",
             state: "pendente",
             open: () => goToAnchor("capitulos", `missao-${c.num}-${idx}`),
           });
@@ -8588,6 +8784,7 @@ export function App() {
             sub: `Perdível · Capítulo ${c.num} · prazo: ${mb.prazo}`,
             section: "Capítulos · itens perdíveis",
             group: "Capítulos e missões",
+          icon: "alerta",
             state: "pendente",
             open: () => goToAnchor("capitulos", `capitulo-${c.num}`),
           });
@@ -8602,6 +8799,9 @@ export function App() {
           sub: `${AREAS[item.area].label} · ${item.where}`,
           section: "Mapa · segredos",
           group: "Mapa · segredos",
+          icon: iconForCategory(item.category),
+          iconColor: STATUS_COLOR[item.status],
+          itemId: item.id,
           state: stateOf(item.id),
           open: () => openItem(item),
         });
@@ -8629,6 +8829,10 @@ export function App() {
           sub: `${item.group} · ${item.where}`,
           section: `Colecionáveis · ${typeLabel}`,
           group: "Colecionáveis",
+          icon: iconForCollectible(item.type),
+          iconColor:
+            COLLECTIBLE_TYPES.find((t) => t.key === item.type)?.color,
+          itemId: item.id,
           state: stateOf(item.id),
           open: () => openCollectibleFromSearch(item),
         });
@@ -8646,6 +8850,8 @@ export function App() {
           sub: `${item.group} · ${item.where}`,
           section: target ? tabInfo(target).label : item.layer,
           group: "Catálogos",
+          icon: iconForLayer(item.layer),
+          itemId: item.id,
           state: stateOf(item.id),
           open: () => openCatalogFromSearch(item),
         });
@@ -8661,6 +8867,7 @@ export function App() {
             sub: `100% · precisa ${r.need} · ${r.note}`,
             section: `100% → ${tabInfo(target).label}`,
             group: "100%",
+            icon: "desafio",
             state: "pendente",
             open: () =>
               target === "cem"
@@ -8682,6 +8889,7 @@ export function App() {
           sub: `${m.best} · ${m.pay}`,
           section: "Dinheiro",
           group: "Dinheiro",
+          icon: "dinheiro",
           state: "pendente",
           open: () => goToAnchor("dinheiro", `dinheiro-${mi}`),
         });
@@ -8821,7 +9029,11 @@ export function App() {
               {st === "feito" ? <Check className="h-4 w-4" aria-hidden /> : st === "perdi" ? <X className="h-4 w-4" aria-hidden /> : item.pin}
             </span>
           )}
-          <PhotoThumb itemId={item.id} />
+          <PhotoThumb
+            itemId={item.id}
+            icon={iconForCategory(item.category)}
+            iconColor={STATUS_COLOR[item.status]}
+          />
           <span className="min-w-0 flex-1">
             <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
               {item.title}
@@ -8902,7 +9114,13 @@ export function App() {
             instruções abaixo ficam para referência; dá para desmarcar nos botões.
           </p>
         )}
-        <FichaFoto itemId={item.id} title={item.title} />
+        <FichaFoto
+          itemId={item.id}
+          title={item.title}
+          icon={iconForCategory(item.category)}
+          iconColor={STATUS_COLOR[item.status]}
+          coverLabel={item.category}
+        />
         <FichaTexto
           className="mt-3"
           text={`O que fazer: ${item.how}\nRecompensa: ${item.reward}`}
@@ -9041,7 +9259,7 @@ export function App() {
           >
             {st === "feito" ? <Check className="h-4 w-4" aria-hidden /> : st === "perdi" ? <X className="h-4 w-4" aria-hidden /> : entry.label}
           </span>
-          <PhotoThumb itemId={entry.id} />
+          <PhotoThumb itemId={entry.id} icon={entry.icon} iconColor={color} />
           <span className="min-w-0 flex-1">
             <span className={`block break-words text-base font-bold leading-snug ${st !== "pendente" ? "text-[var(--dim)] line-through" : ""}`}>
               {entry.title}
@@ -9121,7 +9339,12 @@ export function App() {
       <article className={`${card} mt-4`} aria-label={`Ficha: ${entry.title}`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-sm font-bold text-[var(--dim)]">
+            <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--dim)]">
+              <TypeIcon
+                kind={entry.icon}
+                className="h-4.5 w-4.5 shrink-0"
+                style={{ color }}
+              />
               {entry.sub} · {AREAS[entry.area].label} · pin {entry.label}
             </p>
             <h2 className="mt-1 text-2xl font-black leading-tight">{entry.title}</h2>
@@ -9134,7 +9357,14 @@ export function App() {
             {entry.zone ? " · pin de área" : ""}
           </span>
         </div>
-        <FichaFoto itemId={entry.id} genericKey={entry.genericKey} title={entry.title} />
+        <FichaFoto
+          itemId={entry.id}
+          genericKey={entry.genericKey}
+          title={entry.title}
+          icon={entry.icon}
+          iconColor={color}
+          coverLabel={entry.sub}
+        />
         {entry.meta && (
           <p className="mt-2 text-sm font-bold" style={{ color }}>
             {entry.meta}
@@ -10403,6 +10633,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                <li><strong className="text-[var(--text)]">15/12/2026 — Ícone próprio por tipo e foto ao clicar:</strong> cada tipo de coisa ganhou um <strong className="text-[var(--text)]">ícone próprio desenhado para o detonado</strong> — carta, flamingo, revista, revista de tatuagem, salto, voo sob ponte, knife flight, base jump, drone, meditação, tesouro do Kenton, WAiNK, cartão do Bret, descoberta subaquática, caixa amarela, segredo, operação, banco, cofre, receptador, arma única, loja de armas, animal, corrida, atividade, stranger, garagem, Standout, bônus e missão. O mesmo ícone aparece no <strong className="text-[var(--text)]">selo do pin</strong> ao aproximar o zoom (com o número pequeno ao lado), no grupo homogêneo, nos chips de filtro e legenda, na lista, na busca e no cabeçalho da ficha. Clicar num pin ou item abre o painel já no meio, com a <strong className="text-[var(--text)]">foto em destaque no topo</strong> (toque amplia), nome e ações — sem precisar expandir; item sem foto publicada mostra o ícone grande do tipo como capa, e a miniatura da lista usa o ícone quando não há foto. Cores por grupo, selos de precisão, foco um-a-um, zoom/camada ao voltar, spoilers e checklist intactos.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Migração final de pins: pontes, stunts, knife e base fechados:</strong> a auditoria nome + coordenada achou o estrago da migração por proximidade: nas categorias sem nome no ponto, os pins estavam <strong className="text-[var(--text)]">trocados entre si</strong> — 187 pontes, 108 stunt jumps, 34 knife flights e 21 base jumps estavam no ponto de outro item. Agora <strong className="text-[var(--text)]">pontes 202/202, stunts 130/130, knife 40/40 e base 25/25</strong> têm pin exato dos arquivos do jogo, conferido no satélite (o stunt do portão do VCIA saiu de Key Lento para Vice City; o The Hog House ganhou o ponto publicado e a ficha parou de dizer que ninguém tinha publicado). Junto: <strong className="text-[var(--text)]">34 cartas</strong> aproximadas viraram exatas (475/480; só restam as cópias do Starlet verificadas e as 3 Ed Comics sem local), as <strong className="text-[var(--text)]">15 tags No Flusher</strong> foram reatribuídas pelo prédio da ficha (WAiNK 108/108), <strong className="text-[var(--text)]">tattoo 17/17 e meditações 18/18</strong> fecharam, as <strong className="text-[var(--text)]">40 caixas amarelas de Kalaga</strong> tiveram o bug de conversão do y corrigido, revistas Orca/Remote Strike foram para cima do Chicky&apos;s Tiki Bar e a Off the Hook para o expositor do 247 (selo verificado — sem coordenada de arquivo nesses lugares), e <strong className="text-[var(--text)]">45 pins do catálogo</strong> (garagens, lojas de armas, operações, academias, vaults de Downtown, strangers Randy/Tyrone/Yasmani e as armas únicas Redneck W-22 e Smuggler Gorse 425) foram para a coordenada do jogo. Flamingos: 120 exatos + 5 verificados — os guias contam 125 e a base tem 123 pontos, divergência registrada nas fichas. Restam aproximados só decks do Bret, 11 relíquias Kenton e a revista Outback. Detalhes em &quot;Precisão dos pins&quot;. Checklist, ids, checks por lugar, spoilers e fotos preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Gun Nut House são quatro casas:</strong> o segredo <strong className="text-[var(--text)]">Gun Nut House</strong> (Key Lento, pin 12) tratava o rifle como se ficasse numa casa só no sul da ilha — na verdade a <strong className="text-[var(--text)]">Gun Nut SMS-01</strong> pode estar em <strong className="text-[var(--text)]">quatro casas Gun Nut</strong> com a mesma maleta preta no balcão da cozinha: a casa de palafita creme da costa sudeste de Key Lento (sudeste do Wonder Whale, carport embaixo, parabólica na parede, placa Beware of the Dog), a casa de Gambit Bay logo ao sul do Rusty Anchor, a casa da rua em loop no nordeste de Watson Bay e a casa no oeste de Ambrosia, perto da Spaceship House (entrada pela porta lateral). Agora são <strong className="text-[var(--text)]">sub-pins 12a a 12d</strong>, cada um sobre o telhado da casa no satélite com selo &quot;Pin verificado no marco&quot; — e os mesmos lugares na arma única, na aba Armas. O rifle só aparece com o dono armado em casa: a ficha explica conferir com o Focus na porta (vermelha = dono fora, maleta vazia) antes de arrombar, o loot extra da casa sudeste (cofre, colete, espingarda, LMG 6 no quarto, H-AT na banheira) e que dá pra pegar desde o capítulo 1. Marcar a casa onde pegou fecha o item — as outras não viram pendência, e quem já tinha marcado mantém o check.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Pins de 39 cartas corrigidos com as coordenadas do jogo:</strong> a conferência por foto tinha posto vários pins no prédio errado — a <strong className="text-[var(--text)]">Brianna Blue</strong>, por exemplo, estava num complexo industrial a ~360 m da ilha certa em Pelican Valley (o galpão da caçada do Mr. Mangrove). Agora <strong className="text-[var(--text)]">39 cartas têm pin exato</strong> dos arquivos do jogo, conferido no satélite. A <strong className="text-[var(--text)]">Chastity</strong> separou os dois lugares possíveis — fora do Lusting Sensations, em East Salton, e o galpão de robôs no Decor District, que só abre à noite — e as segundas cópias da <strong className="text-[var(--text)]">Vicki</strong> (Southside) e do <strong className="text-[var(--text)]">Bryson Powers</strong> (Ocean Beach) foram ajustadas para o ponto exato. Checklist preservado.</li>
@@ -10803,13 +11034,10 @@ export function App() {
                         onClick={() => toggleTudoGroup(g.key)}
                         className="flex min-h-9 items-center gap-1.5 py-1 pl-2.5 pr-1.5"
                       >
-                        <span
-                          aria-hidden
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{
-                            background: on ? g.color : "transparent",
-                            border: `2px solid ${g.color}`,
-                          }}
+                        <TypeIcon
+                          kind={g.icon}
+                          className="h-4.5 w-4.5 shrink-0"
+                          style={{ color: g.color, opacity: on ? 1 : 0.45 }}
                         />
                         {g.label}
                         <span className="font-semibold text-[var(--dim)]">{tudoGroupCounts[g.key]}</span>
@@ -10893,6 +11121,19 @@ export function App() {
                   detail={<TudoDetail entry={tudoSelected} />}
                   shareId={tudoSelected.id}
                   title={tudoSelected.title}
+                  icon={tudoSelected.icon}
+                  iconColor={TUDO_GROUP_COLOR[tudoSelected.group]}
+                  cover={
+                    <FichaFoto
+                      itemId={tudoSelected.id}
+                      genericKey={tudoSelected.genericKey}
+                      title={tudoSelected.title}
+                      icon={tudoSelected.icon}
+                      iconColor={TUDO_GROUP_COLOR[tudoSelected.group]}
+                      coverLabel={tudoSelected.sub}
+                      variant="cover"
+                    />
+                  }
                   summary={
                     tudoSelected.subCount && tudoSelected.subCount > 1
                       ? `Local ${(tudoSelected.subIndex ?? 0) + 1} de ${tudoSelected.subCount} — ${tudoSelected.placeName ?? ""}: ${tudoSelected.placeTask ?? tudoSelected.where}`
@@ -11049,6 +11290,18 @@ export function App() {
                   detail={<ItemDetail item={selected} />}
                   shareId={selected.id}
                   title={selected.title}
+                  icon={iconForCategory(selected.category)}
+                  iconColor={STATUS_COLOR[selected.status]}
+                  cover={
+                    <FichaFoto
+                      itemId={selected.id}
+                      title={selected.title}
+                      icon={iconForCategory(selected.category)}
+                      iconColor={STATUS_COLOR[selected.status]}
+                      coverLabel={selected.category}
+                      variant="cover"
+                    />
+                  }
                   summary={
                     locations.length > 1 && loc
                       ? `Local ${placeIndex + 1} de ${locations.length} — ${loc.name}: ${loc.task}`
@@ -11279,6 +11532,16 @@ export function App() {
                             : "border-[var(--border)] bg-transparent text-[var(--dim)]"
                         }`}
                       >
+                        {c !== "todas" && (
+                          <TypeIcon
+                            kind={iconForCategory(c)}
+                            className="mr-1.5 inline-block h-4 w-4 align-[-2px]"
+                            style={{
+                              color:
+                                category === c ? "var(--bg)" : "var(--accent)",
+                            }}
+                          />
+                        )}
                         {c === "todas" ? "Todas as categorias" : c}
                       </button>
                     ))}
@@ -11389,10 +11652,10 @@ export function App() {
                     }`}
                     style={active ? { background: t.color } : undefined}
                   >
-                    <span
-                      aria-hidden
-                      className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle"
-                      style={{ background: active ? "#00000055" : t.color }}
+                    <TypeIcon
+                      kind={iconForCollectible(t.key)}
+                      className="mr-1.5 inline-block h-4.5 w-4.5 align-[-3px]"
+                      style={{ color: active ? "#111111" : t.color }}
                     />
                     {t.label}{" "}
                     <span className={active ? "font-bold" : "font-semibold text-[var(--dim)]"}>
@@ -11405,7 +11668,14 @@ export function App() {
 
             <section className={`${card} mt-4`} aria-label={`Progresso: ${colTypeInfo.label}`}>
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <h3 className="text-xl font-black">{colTypeInfo.label}</h3>
+                <h3 className="flex items-center gap-2 text-xl font-black">
+                  <TypeIcon
+                    kind={iconForCollectible(colTypeInfo.key)}
+                    className="h-6 w-6 shrink-0"
+                    style={{ color: colTypeInfo.color }}
+                  />
+                  {colTypeInfo.label}
+                </h3>
                 <span
                   className="rounded-full px-3 py-1 text-sm font-extrabold text-black"
                   style={{ background: colTypeInfo.color }}
@@ -11589,6 +11859,19 @@ export function App() {
               <FocusBar
                 shareId={colSelected.id}
                 title={colSelected.title}
+                icon={iconForCollectible(colSelected.type)}
+                iconColor={colTypeInfo.color}
+                cover={
+                  <FichaFoto
+                    itemId={colSelected.id}
+                    genericKey={colSelected.type}
+                    title={colSelected.title}
+                    icon={iconForCollectible(colSelected.type)}
+                    iconColor={colTypeInfo.color}
+                    coverLabel={colTypeInfo.label}
+                    variant="cover"
+                  />
+                }
                 summary={
                   colSelectedLocations.length > 1 && colSelectedLoc
                     ? `Local ${colSelectedPlaceIndex + 1} de ${colSelectedLocations.length} — ${colSelectedLoc.name}: ${colSelectedLoc.task}`
@@ -11736,7 +12019,12 @@ export function App() {
                 <article className={`${card} mt-4`} aria-label={`Ficha: ${colSelected.title}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[var(--dim)]">
+                      <p className="flex items-center gap-1.5 text-sm font-bold text-[var(--dim)]">
+                        <TypeIcon
+                          kind={iconForCollectible(colSelected.type)}
+                          className="h-4.5 w-4.5 shrink-0"
+                          style={{ color: colTypeInfo.color }}
+                        />
                         {colTypeInfo.label} · {colSelected.group} ·{" "}
                         {collectibleLocations(colSelected)
                           .map((l) => AREAS[l.area].label)
@@ -11764,6 +12052,9 @@ export function App() {
                     itemId={colSelected.id}
                     genericKey={colSelected.type}
                     title={colSelected.title}
+                    icon={iconForCollectible(colSelected.type)}
+                    iconColor={colTypeInfo.color}
+                    coverLabel={colTypeInfo.label}
                   />
                   <FichaTexto
                     className="mt-3"
@@ -11939,7 +12230,11 @@ export function App() {
                             (label ?? "•")
                           )}
                         </span>
-                        <PhotoThumb itemId={item.id} />
+                        <PhotoThumb
+                          itemId={item.id}
+                          icon={iconForCollectible(item.type)}
+                          iconColor={colTypeInfo.color}
+                        />
                         <span className="min-w-0 flex-1">
                           <span
                             className={`block break-words text-base font-bold leading-snug ${
@@ -12062,7 +12357,10 @@ export function App() {
             />
 
             <section className={card} aria-label="Receptadores">
-              <h2 className="text-2xl font-black">Receptadores — onde o saque vira dinheiro</h2>
+              <h2 className="flex items-center gap-2 text-2xl font-black">
+                <TypeIcon kind="fence" className="h-7 w-7 shrink-0 text-[var(--amber)]" />
+                Receptadores — onde o saque vira dinheiro
+              </h2>
               <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
                 Não existe lavagem separada nem renda passiva: narcóticos, joias e notas
                 marcadas só viram dinheiro vendendo a um dos 7 receptadores (5 de mercadorias +
@@ -13227,6 +13525,11 @@ export function App() {
                               onClick={hit.open}
                               className="flex min-h-[60px] w-full items-center gap-3 py-2.5 text-left"
                             >
+                              <PhotoThumb
+                                itemId={hit.itemId}
+                                icon={hit.icon}
+                                iconColor={hit.iconColor}
+                              />
                               <span className="min-w-0 flex-1">
                                 <span
                                   className={`block break-words text-base font-bold leading-snug ${

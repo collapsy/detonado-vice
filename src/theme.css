@@ -74,3 +74,16 @@
     padding-top: env(safe-area-inset-top, 0px);
   }
 }
+
+/* Offsets sobre as safe areas (mapa fullscreen + sheet): distância =
+   safe-area + N×0,25rem, igual às utilidades do plugin na versão com
+   servidor. */
+@layer utilities {
+  .bottom-safe-offset-15 { bottom: calc(env(safe-area-inset-bottom, 0px) + 3.75rem); }
+  .bottom-safe-offset-17 { bottom: calc(env(safe-area-inset-bottom, 0px) + 4.25rem); }
+  .bottom-safe-offset-19 { bottom: calc(env(safe-area-inset-bottom, 0px) + 4.75rem); }
+  .bottom-safe-offset-24 { bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem); }
+  .top-safe-offset-2 { top: calc(env(safe-area-inset-top, 0px) + 0.5rem); }
+  .top-safe-offset-36 { top: calc(env(safe-area-inset-top, 0px) + 9rem); }
+  .top-safe-offset-44 { top: calc(env(safe-area-inset-top, 0px) + 11rem); }
+}

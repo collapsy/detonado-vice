@@ -89,6 +89,7 @@ placesComplete,
 type ItemLocation,
 } from "./locations";
 
+
 type Tab = "geral" | "capitulos" | "mapa" | "colecionaveis" | "operacoes" | "armas" | "garagem" | "dinheiro" | "atividades" | "animais" | "eventos" | "personagem" | "trofeus" | "cem" | "final";
 type ItemState = "pendente" | "feito" | "perdi";
 type StateFilter = "todos" | ItemState | Status;
@@ -267,23 +268,35 @@ function coveredByExt(area: MapArea, x: number, y: number): boolean {
     (e) => gx >= e.gx && gx <= e.gx + e.wM && gy <= e.gyTop && gy >= e.gyTop - e.hM,
   );
 }
+interface MapInsets {
+  top: number;
+  bottom: number;
+  right: number;
+}
+
 function regionView(
   region: { x1: number; x2: number; y1: number; y2: number },
   size: { w: number; h: number },
   area: MapArea,
+  insets: MapInsets = { top: 0, bottom: 0, right: 0 },
 ): View {
   const ratio = MAP_RATIO[area];
+  const visibleW = Math.max(240, size.w - insets.right);
+  const visibleH = Math.max(240, size.h - insets.top - insets.bottom);
   const s = Math.min(
-    100 / (region.x2 - region.x1),
-    size.h / (size.w * ratio * ((region.y2 - region.y1) / 100)),
+    (100 / (region.x2 - region.x1)) * (visibleW / size.w),
+    visibleH / (size.w * ratio * ((region.y2 - region.y1) / 100)),
   );
   const planeW = size.w * s;
   const planeH = planeW * ratio;
   return clampView(
     {
       s,
-      ox: size.w / 2 - (planeW * ((region.x1 + region.x2) / 2)) / 100,
-      oy: size.h / 2 - (planeH * ((region.y1 + region.y2) / 2)) / 100,
+      ox: visibleW / 2 - (planeW * ((region.x1 + region.x2) / 2)) / 100,
+      oy:
+        insets.top +
+        visibleH / 2 -
+        (planeH * ((region.y1 + region.y2) / 2)) / 100,
     },
     size,
     area,
@@ -291,9 +304,14 @@ function regionView(
 }
 
 // Enquadramento completo do recorte ("Mostrar todos"): cabe a região
-// inteira na vista, incluindo pins na borda leste (Ocean Beach).
-function fitView(size: { w: number; h: number }, area: MapArea): View {
-  return regionView({ x1: 0, x2: 100, y1: 0, y2: 100 }, size, area);
+// inteira na área visível entre controles e sheet, incluindo pins na
+// borda leste (Ocean Beach).
+function fitView(
+  size: { w: number; h: number },
+  area: MapArea,
+  insets?: MapInsets,
+): View {
+  return regionView({ x1: 0, x2: 100, y1: 0, y2: 100 }, size, area, insets);
 }
 
 // Zoom do modo foco: abre mostrando ~200 m ao redor do pin — casas
@@ -448,6 +466,7 @@ function GameMap({
   showAllWhenFocused = false,
   smallPins = false,
   dense = false,
+  fill = false,
 }: {
   area: MapArea;
   pins: PinEntry[];
@@ -485,6 +504,10 @@ function GameMap({
   // desenhado no canvas do mapa, não como botão no DOM — pan/zoom não
   // arrasta centenas de nós. O clique continua no selo/cluster.
   dense?: boolean;
+  // Aba Mapa: o mapa preenche o shell fullscreen/lateral e mede os
+  // overlays (controles no topo, sheet/painel embaixo) para enquadrar
+  // a região e posicionar os controles na área realmente visível.
+  fill?: boolean;
 }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -516,6 +539,11 @@ function GameMap({
   // Safari também) preserva a escala em m/px e a posição do mapa na
   // tela — nunca reenquadra a região nem puxa o centro via clamp.
   const prevSize = useRef<{ w: number; h: number } | null>(null);
+  // Enquadramento automático inicial/"região inteira": acompanha os
+  // insets dos overlays só até o primeiro gesto manual ou foco. Depois
+  // disso, abrir/fechar sheet nunca mexe em zoom/centro escolhidos.
+  const autoFrame = useRef<"initial" | "fit" | null>("initial");
+  const autoFrameKey = useRef("");
   const [areaNotice, setAreaNotice] = useState<string | null>(null);
   // Camada do zoom fundo: "satelite" (padrão; entra a ≤~430 m de largura
   // de tela, com telhados/quintais/entradas reais a 4 px/m) ou "jogo"
@@ -645,61 +673,83 @@ function GameMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [size]);
 
-  // Altura do painel de foco sobreposta ao mapa (no celular ele é fixo
-  // sobre a base da caixa; recolhido e expandido têm alturas bem
-  // diferentes). Medida no DOM porque o estado recolhido/expandido e o
-  // conteúdo (placeNav, contexto) vivem no FocusBar: o foco centra o
-  // pin na área VISÍVEL, descontando essa sobreposição — antes o pin
-  // centrava na caixa inteira e caía atrás do painel.
+  // Insets dos overlays sobre o mapa fullscreen: controles flutuantes
+  // no topo e, embaixo, o bottom sheet da lista (fora do foco) ou o
+  // painel do foco. Medidos no DOM porque alturas/estados vivem nos
+  // componentes irmãos; enquadramento, centro do foco, selos, rótulos
+  // e controles internos usam só a área realmente visível.
   const [panelInset, setPanelInset] = useState(0);
+  const [topInset, setTopInset] = useState(0);
+  const [controlsTopInset, setControlsTopInset] = useState(0);
   useEffect(() => {
-    if (!focused) {
-      setPanelInset(0);
-      return;
-    }
     let ro: ResizeObserver | null = null;
     let raf = 0;
     const measure = () => {
       const box = boxRef.current;
-      const panel = document.querySelector(
-        '[aria-label="Modo foco: navegação entre itens"]',
-      );
-      if (!box || !panel) return;
+      if (!box) return;
       const b = box.getBoundingClientRect();
-      const p = panel.getBoundingClientRect();
-      const overlap =
-        p.left < b.right && p.right > b.left
-          ? Math.min(b.height * 0.72, Math.max(0, b.bottom - p.top))
-          : 0;
-      // Arredonda para não recentralizar a cada pixel de rolagem.
-      const rounded = Math.round(overlap / 4) * 4;
+      const overlapX = (r: DOMRect) => r.left < b.right && r.right > b.left;
+      const controls = fill && !focused
+        ? document.querySelector("[data-map-controls]")
+        : null;
+      const searchRow = fill && !focused
+        ? document.querySelector("[data-map-search-row]")
+        : null;
+      const bottomPanel = focused
+        ? document.querySelector('[aria-label="Modo foco: navegação entre itens"]')
+        : fill
+          ? document.querySelector("[data-map-list-sheet]")
+          : null;
+      const top = controls
+        ? (() => {
+            const r = controls.getBoundingClientRect();
+            return overlapX(r)
+              ? Math.min(280, Math.max(0, r.bottom - b.top))
+              : 0;
+          })()
+        : 0;
+      const bottom = bottomPanel
+        ? (() => {
+            const r = bottomPanel.getBoundingClientRect();
+            return overlapX(r)
+              ? Math.min(b.height * 0.86, Math.max(0, b.bottom - r.top))
+              : 0;
+          })()
+        : 0;
+      const controlsTop = searchRow
+        ? Math.max(0, searchRow.getBoundingClientRect().bottom - b.top)
+        : 0;
+      const roundedControlsTop = Math.round(controlsTop / 4) * 4;
+      setControlsTopInset((prev) =>
+        Math.abs(prev - roundedControlsTop) < 4 ? prev : roundedControlsTop,
+      );
+      const roundedTop = Math.round(top / 4) * 4;
+      const roundedBottom = Math.round(bottom / 4) * 4;
+      setTopInset((prev) => (Math.abs(prev - roundedTop) < 4 ? prev : roundedTop));
       setPanelInset((prev) =>
-        Math.abs(prev - rounded) < 4 ? prev : rounded,
+        Math.abs(prev - roundedBottom) < 4 ? prev : roundedBottom,
       );
     };
-    // O painel entra no mesmo commit que o foco: medir depois da
-    // pintura e seguir mudanças de altura (recolher/expandir, trocar
-    // de item/lugar com placeNav) com ResizeObserver.
     raf = requestAnimationFrame(() => {
       measure();
+      ro = new ResizeObserver(measure);
+      const controls = document.querySelector("[data-map-controls]");
+      const searchRow = document.querySelector("[data-map-search-row]");
+      const sheet = document.querySelector("[data-map-list-sheet]");
       const panel = document.querySelector(
         '[aria-label="Modo foco: navegação entre itens"]',
       );
-      if (panel) {
-        ro = new ResizeObserver(measure);
-        ro.observe(panel);
-      }
+      if (controls) ro.observe(controls);
+      if (searchRow) ro.observe(searchRow);
+      if (sheet) ro.observe(sheet);
+      if (panel) ro.observe(panel);
+      if (boxRef.current) ro.observe(boxRef.current);
     });
     window.addEventListener("resize", measure);
-    // A sobreposição também muda quando a página rola até o mapa
-    // (o painel é fixo, a caixa se move) — ResizeObserver sozinho
-    // não pega isso e o inset ficava defasado, pin acima do centro.
     window.addEventListener("scroll", measure, {
       passive: true,
       capture: true,
     });
-    // A rolagem até o mapa pode terminar antes de o listener existir
-    // ou depois do rAF: medições tardias pegam a posição final.
     const timers = [120, 400].map((ms) => setTimeout(measure, ms));
     return () => {
       cancelAnimationFrame(raf);
@@ -708,15 +758,43 @@ function GameMap({
       window.removeEventListener("resize", measure);
       window.removeEventListener("scroll", measure, { capture: true });
     };
-  }, [focused, selectedId, selectedKey]);
-  // Centro da área visível no foco: desconta o painel embaixo e a
-  // coluna de controles à direita (+/−/centro/ajuda/Aa).
+  }, [fill, focused, selectedId, selectedKey]);
+  const mapInsets: MapInsets = {
+    top: topInset,
+    bottom: panelInset,
+    right: fill ? 52 : 0,
+  };
+  // Centro da área visível no foco: desconta overlays e a coluna de
+  // controles à direita (+/−/centro/ajuda/Aa).
   const focusCenter = size
     ? {
         x: (size.w - 48) / 2,
-        y: Math.max(64, (size.h - panelInset) / 2),
+        y: Math.max(
+          topInset + 64,
+          topInset + Math.max(160, size.h - topInset - panelInset) / 2,
+        ),
       }
     : null;
+
+  // Primeira vista (ou "região inteira") enquadrada entre controles e
+  // sheet. Qualquer pan/zoom manual ou entrada em foco desliga o
+  // auto-enquadramento: daí em diante sheet abre/fecha sem tocar na
+  // vista, e sair do foco preserva zoom/centro exatamente.
+  useEffect(() => {
+    if (!fill || focused || !size || !autoFrame.current) return;
+    const key = `${autoFrame.current}:${area}:${Math.round(size.w)}x${Math.round(size.h)}:${topInset}:${panelInset}`;
+    if (autoFrameKey.current === key) return;
+    autoFrameKey.current = key;
+    setView(
+      autoFrame.current === "fit"
+        ? fitView(size, area, mapInsets)
+        : regionView(INITIAL_REGION[area], size, area, mapInsets),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fill, focused, size, area, topInset, panelInset]);
+  useEffect(() => {
+    if (focused) autoFrame.current = null;
+  }, [focused]);
 
   const planeW = size && view ? size.w * view.s : 0;
   const planeH = planeW * imgRatio;
@@ -1347,7 +1425,7 @@ function GameMap({
           : rawX;
       const by =
         cluster.offCrop || (rawY >= 0 && rawY <= size.h)
-          ? Math.min(size.h - 16, Math.max(16, rawY))
+          ? Math.min(size.h - panelInset - 16, Math.max(topInset + 16, rawY))
           : rawY;
       if (cluster.entries.length > 1) {
         // Pílula de grupo: min-w 44 + ícone + contagem (+ setas).
@@ -1378,16 +1456,25 @@ function GameMap({
     // Todos do foco, barra de escala, alternância Satélite/Mapa e a
     // faixa do crédito no rodapé esquerdo.
     const controlCount = focused ? 5 : 6;
-    obstacles.push({ x: size.w - 52, y: 6, w: 48, h: controlCount * 46 + 6 });
+    const controlsTop = focused ? 6 : controlsTopInset + 6;
+    obstacles.push({
+      x: size.w - 52,
+      y: controlsTop,
+      w: 48,
+      h: controlCount * 46 + 6,
+    });
+    if (topInset > 0) obstacles.push({ x: 0, y: 0, w: size.w, h: topInset });
+    if (panelInset > 0)
+      obstacles.push({ x: 0, y: size.h - panelInset, w: size.w, h: panelInset });
     if (focused) obstacles.push({ x: 6, y: 6, w: 96, h: 48 });
     obstacles.push({
       x: 6,
-      y: focused ? 48 : 6,
+      y: focused ? 48 : size.h - panelInset - 112,
       w: 132,
       h: 34,
     }); // escala
-    obstacles.push({ x: 6, y: size.h - 72, w: 158, h: 42 }); // Satélite/Mapa
-    obstacles.push({ x: 6, y: size.h - 28, w: 252, h: 24 }); // crédito GTADB
+    obstacles.push({ x: 6, y: size.h - panelInset - 72, w: 158, h: 42 }); // Satélite/Mapa
+    obstacles.push({ x: 6, y: size.h - panelInset - 28, w: 252, h: 24 }); // crédito GTADB
     const hitsObstacle = (box: Box) =>
       obstacles.some(
         (o) =>
@@ -1468,8 +1555,8 @@ function GameMap({
           Math.min(size.w - w / 2 - 4, Math.max(w / 2 + 4, x));
         const clampY = (y: number) =>
           Math.min(
-            size.h - h / 2 - (focused ? Math.max(104, panelInset + 8) : 32),
-            Math.max(h / 2 + 4, y),
+            size.h - h / 2 - Math.max(32, panelInset + 8),
+            Math.max(topInset + h / 2 + 4, y),
           );
         spots.push(
           [clampX(l.sx), clampY(l.sy)],
@@ -1478,7 +1565,7 @@ function GameMap({
           // Desvia da faixa esquerda (alternância + crédito): entra à
           // direita dela, ainda na altura do lugar.
           [Math.max(clampX(l.sx), 168 + w / 2), clampY(l.sy)],
-          [clampX(l.sx), size.h - h / 2 - 80],
+          [clampX(l.sx), size.h - panelInset - h / 2 - 80],
         );
       }
       for (const [cx, cy] of spots) {
@@ -1488,8 +1575,8 @@ function GameMap({
         // painel (recolhido ou expandido, altura medida) cobre ainda
         // mais — rótulo não entra aí nem cortado pela borda.
         if (
-          box.y < 2 ||
-          box.y + h > size.h - (focused ? Math.max(96, panelInset + 4) : 26)
+          box.y < topInset + 2 ||
+          box.y + h > size.h - Math.max(26, panelInset + 4)
         )
           continue;
         if (
@@ -1523,7 +1610,7 @@ function GameMap({
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [labelsOn, area, size, view, visibleWidthM, focused, entries, clusters, badgeOffsets, panelInset]);
+  }, [labelsOn, area, size, view, visibleWidthM, focused, entries, clusters, badgeOffsets, panelInset, topInset, controlsTopInset]);
 
   // Selo nunca sai do mapa: pin de borda prensado no canto era empurrado
   // pelo leque de separação para fora da caixa (selo cortado/inalcançável
@@ -1534,13 +1621,17 @@ function GameMap({
     size
       ? {
           x: Math.min(size.w - 19, Math.max(19, x)),
-          // No foco, o selo também não cai atrás do painel.
-          y: Math.min(size.h - panelInset - 16, Math.max(16, y)),
+          // Selo nunca cai atrás de controles/sheet/painel.
+          y: Math.min(
+            size.h - panelInset - 16,
+            Math.max(topInset + 16, y),
+          ),
         }
       : { x, y };
 
   function zoomAt(px: number, py: number, factor: number) {
     if (!size) return;
+    autoFrame.current = null;
     setView((v) => {
       if (!v) return v;
       const s = Math.min(maxScale(area), Math.max(minScale(size, imgRatio), v.s * factor));
@@ -1574,6 +1665,7 @@ function GameMap({
         const dy = e.clientY - prev.y;
         gesture.current.moved += Math.abs(dx) + Math.abs(dy);
         if (gesture.current.moved > 6) {
+          autoFrame.current = null;
           setView((v) => (v ? clampHere({ ...v, ox: v.ox + dx, oy: v.oy + dy }) : v));
         }
       } else if (pts.size === 2) {
@@ -1632,8 +1724,13 @@ function GameMap({
     // Troca de região nunca é silenciosa: aviso visível sobre o mapa.
     setAreaNotice(AREAS[area].label);
     const t = setTimeout(() => setAreaNotice(null), 2600);
-    if (!selectedId && size) setView(regionView(INITIAL_REGION[area], size, area));
+    if (!selectedId && size) {
+      autoFrame.current = "initial";
+      autoFrameKey.current = "";
+      setView(regionView(INITIAL_REGION[area], size, area, mapInsets));
+    }
     return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [area, selectedId, size]);
 
   // Modo foco: ao selecionar, centra no pin aproximando (ou mantendo o
@@ -1664,7 +1761,7 @@ function GameMap({
           setView(
             saved && saved.area === area
               ? clampView(saved.view, size, area)
-              : fitView(size, area),
+              : fitView(size, area, mapInsets),
           );
         }
       }
@@ -1744,6 +1841,7 @@ function GameMap({
       e.preventDefault();
       const dx = e.key === "ArrowLeft" ? step : e.key === "ArrowRight" ? -step : 0;
       const dy = e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
+      autoFrame.current = null;
       setView((v) => (v ? clampHere({ ...v, ox: v.ox + dx, oy: v.oy + dy }) : v));
     }
   }
@@ -1763,11 +1861,11 @@ function GameMap({
         y: view.oy + (entry.y / 100) * planeH,
       };
     }
-    return { x: size.w / 2, y: size.h / 2 };
+    return { x: (size.w - (fill ? 52 : 0)) / 2, y: topInset + Math.max(160, size.h - topInset - panelInset) / 2 };
   };
 
   return (
-    <div>
+    <div className={fill ? "h-full w-full" : undefined}>
       <div
         ref={boxRef}
         role="application"
@@ -1794,15 +1892,14 @@ function GameMap({
           const rect = boxRef.current?.getBoundingClientRect();
           if (rect) zoomAt(e.clientX - rect.left, e.clientY - rect.top, 1.5);
         }}
-        className={`relative w-full cursor-grab touch-none select-none overflow-hidden rounded-[var(--radius)] border border-[var(--border)] bg-[#1d6f8e] active:cursor-grabbing ${
-          focused
-            ? // No foco o mapa ganha a tela: topo logo abaixo do cabeçalho
-              // fixo e base logo acima da barra recolhida do painel.
-              "h-[calc(100svh-262px)] min-h-[340px] sm:h-[68svh] sm:max-h-[720px]"
-            : // Fora do foco o mapa é a superfície principal da aba:
-              // ocupa quase toda a altura útil (cabeçalho + seletores
-              // compactos acima, lista/filtros abaixo da dobra).
-              "h-[calc(100svh-268px)] max-h-[800px] min-h-[440px] sm:h-[74svh]"
+        className={`relative w-full cursor-grab touch-none select-none overflow-hidden bg-[#1d6f8e] active:cursor-grabbing ${
+          fill
+            ? "h-full min-h-0 rounded-none border-0 sm:rounded-[var(--radius)] sm:border sm:border-[var(--border)]"
+            : `rounded-[var(--radius)] border border-[var(--border)] ${
+                focused
+                  ? "h-[calc(100svh-262px)] min-h-[340px] sm:h-[68svh] sm:max-h-[720px]"
+                  : "h-[calc(100svh-268px)] max-h-[800px] min-h-[440px] sm:h-[74svh]"
+              }`
         }`}
       >
         {view && size && (
@@ -1821,7 +1918,8 @@ function GameMap({
             {showPending && (
               <span
                 role="status"
-                className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm"
+                className="absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/25 bg-black/65 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-sm"
+                style={{ bottom: panelInset + 40 }}
               >
                 {satPending ? "Carregando satélite…" : "Carregando mapa nítido…"}
               </span>
@@ -2140,7 +2238,11 @@ function GameMap({
             data-map-control
             role="dialog"
             aria-label={clusterChooser.title}
-            className="absolute inset-x-2.5 bottom-14 z-30 flex max-h-[58%] flex-col overflow-hidden rounded-[var(--radius)] border border-white/25 bg-black/85 backdrop-blur-sm"
+            className="absolute inset-x-2.5 z-30 flex flex-col overflow-hidden rounded-[var(--radius)] border border-white/25 bg-black/85 backdrop-blur-sm"
+            style={{
+              bottom: panelInset + 8,
+              maxHeight: `calc(100% - ${topInset + panelInset + 16}px)`,
+            }}
           >
             <div className="flex items-center gap-2 px-3 py-2">
               <Layers className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden />
@@ -2237,7 +2339,11 @@ function GameMap({
             {showAllLabel}
           </button>
         )}
-        <div className="absolute right-2.5 top-2.5 z-10 flex flex-col items-end gap-1.5" data-map-control>
+        <div
+          className="absolute right-2.5 z-10 flex flex-col items-end gap-1.5"
+          style={{ top: focused ? 10 : controlsTopInset + 8 }}
+          data-map-control
+        >
           <button type="button" aria-label="Aproximar o mapa" className={controlBtn} onClick={() => { const a = zoomAnchor(); if (a) zoomAt(a.x, a.y, 1.6); }}>
             <Plus className="h-5 w-5" aria-hidden />
           </button>
@@ -2273,14 +2379,26 @@ function GameMap({
                   ),
                 );
               } else {
-                setView(regionView(INITIAL_REGION[area], size, area));
+                autoFrame.current = "initial";
+                autoFrameKey.current = "";
+                setView(regionView(INITIAL_REGION[area], size, area, mapInsets));
               }
             }}
           >
             <LocateFixed className="h-5 w-5" aria-hidden />
           </button>
           {!focused && (
-            <button type="button" aria-label="Mostrar todos os pins da região inteira" className={controlBtn} onClick={() => size && setView(fitView(size, area))}>
+            <button
+              type="button"
+              aria-label="Mostrar todos os pins da região inteira"
+              className={controlBtn}
+              onClick={() => {
+                if (!size) return;
+                autoFrame.current = "fit";
+                autoFrameKey.current = "";
+                setView(fitView(size, area, mapInsets));
+              }}
+            >
               <Maximize className="h-5 w-5" aria-hidden />
             </button>
           )}
@@ -2315,7 +2433,8 @@ function GameMap({
           <div
             role="note"
             data-map-control
-            className="absolute left-2.5 right-[92px] top-2.5 z-20 rounded-[var(--radius)] border border-white/25 bg-black/85 p-3 text-xs leading-relaxed text-white backdrop-blur-sm"
+            className="absolute left-2.5 right-[60px] z-20 max-h-[70%] overflow-y-auto rounded-[var(--radius)] border border-white/25 bg-black/85 p-3 text-xs leading-relaxed text-white backdrop-blur-sm"
+            style={{ top: focused ? 10 : controlsTopInset + 8 }}
           >
             <p>
               O <strong>pontinho com anel branco</strong> é o local do item; o{" "}
@@ -2354,7 +2473,7 @@ function GameMap({
             {dense && (
               <p className="mt-1.5">
                 Na camada <strong>Tudo</strong>, a cor do selo redondo é o grupo
-                (legenda nos chips acima do mapa) e o número é o item dentro da
+                (legenda nos chips sobre o mapa) e o número é o item dentro da
                 camada dele. A pílula escura é contagem de grupo: borda branca
                 mistura grupos, borda colorida é de um grupo só.
               </p>
@@ -2400,13 +2519,16 @@ function GameMap({
         {areaNotice && (
           <span
             role="status"
-            className="absolute left-1/2 top-14 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--accent)] bg-black/75 px-3.5 py-1.5 text-sm font-extrabold text-white backdrop-blur-sm"
+            className="absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--accent)] bg-black/75 px-3.5 py-1.5 text-sm font-extrabold text-white backdrop-blur-sm"
+            style={{ top: focused ? 56 : topInset + 8 }}
           >
             Região: {areaNotice}
           </span>
         )}
+        {(!size || panelInset < size.h * 0.55) && (
         <div
-          className="absolute bottom-8 left-2.5 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/65 backdrop-blur-sm"
+          className="absolute left-2.5 z-10 flex overflow-hidden rounded-full border border-white/25 bg-black/65 backdrop-blur-sm"
+          style={{ bottom: panelInset + 32 }}
           data-map-control
           role="group"
           aria-label="Camada do mapa no zoom fundo"
@@ -2432,13 +2554,23 @@ function GameMap({
             </button>
           ))}
         </div>
-        <span className="absolute bottom-2 left-2.5 z-10 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold text-white/85">
+        )}
+        {(!size || panelInset < size.h * 0.55) && (
+        <span
+          className="absolute left-2.5 z-10 rounded bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold text-white/85"
+          style={{ bottom: panelInset + 8 }}
+        >
           {satActive
             ? "Satélite: tiles GTADB · map.gtadb.org"
             : "Mapa: tiles GTADB · map.gtadb.org"}
         </span>
-        {view && size && pxPerM > 0 && (
-          <span aria-hidden className={`absolute left-2.5 z-10 flex flex-col items-start gap-0.5 text-[9px] font-bold text-white/95 ${focused ? "top-[58px]" : "top-2.5"}`}>
+        )}
+        {view && size && pxPerM > 0 && panelInset < size.h * 0.55 && (
+          <span
+            aria-hidden
+            className="absolute left-2.5 z-10 flex flex-col items-start gap-0.5 text-[9px] font-bold text-white/95"
+            style={focused ? { top: 58 } : { bottom: panelInset + 76 }}
+          >
             <span className="rounded bg-black/55 px-1.5 py-px">{scaleBarM >= 1000 ? `${scaleBarM / 1000} km` : `${scaleBarM} m`}</span>
             <span className="block h-[5px] rounded-sm border border-white/90 bg-black/40" style={{ width: Math.max(18, scaleBarM * pxPerM) }} />
           </span>
@@ -2788,19 +2920,33 @@ function scrollPageTo(top: number, smooth = false) {
   }
 }
 
-function scrollToAnchor(anchor: string) {
-  requestAnimationFrame(() =>
+function scrollToAnchor(anchor: string, delayMs = 0) {
+  window.setTimeout(() => requestAnimationFrame(() =>
     requestAnimationFrame(() => {
       const els = document.querySelectorAll(`[data-anchor="${anchor}"]`);
       for (const el of Array.from(els)) {
-        if ((el as HTMLElement).offsetParent !== null || el === document.body) {
+        const node = el as HTMLElement;
+        // Lista dentro do bottom sheet: rola só o sheet até a linha,
+        // sem rolar a página/mapa fullscreen por trás.
+        const scroller = node.closest<HTMLElement>("[data-map-list-scroll]");
+        if (scroller && scroller.offsetParent !== null) {
+          const top =
+            scroller.scrollTop +
+            node.getBoundingClientRect().top -
+            scroller.getBoundingClientRect().top -
+            scroller.clientHeight / 2 +
+            node.clientHeight / 2;
+          scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          return;
+        }
+        if (node.offsetParent !== null || el === document.body) {
           el.scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
       }
       els[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
     }),
-  );
+  ), delayMs);
 }
 
 function tabInfo(key: Tab) {
@@ -3387,6 +3533,147 @@ function StateSegmented({
   );
 }
 
+type MapSheetState = "recolhido" | "meio" | "expandido";
+const MAP_LIST_SHEET_KEY = "detonado-vice-mapa-lista";
+
+// Bottom sheet da lista fora do foco: recolhido mostra contadores e o
+// filtro de estado sem tirar o mapa da tela; meio/expandido revelam a
+// lista rolável. Arrastar a alça sobe/desce um estado; tocar cicla.
+// No desktop vira painel lateral/abaixo do mapa, sempre com a lista.
+function MapListSheet({
+  state,
+  onStateChange,
+  title,
+  subtitle,
+  headerExtra,
+  children,
+}: {
+  state: MapSheetState;
+  onStateChange: (next: MapSheetState) => void;
+  title: string;
+  subtitle: string;
+  headerExtra?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const dragRef = useRef<{ y: number; dragged: boolean } | null>(null);
+  const order: MapSheetState[] = ["recolhido", "meio", "expandido"];
+  function step(dir: 1 | -1) {
+    const idx = Math.min(2, Math.max(0, order.indexOf(state) + dir));
+    onStateChange(order[idx] ?? "recolhido");
+  }
+  function cycle() {
+    onStateChange(
+      state === "recolhido" ? "meio" : state === "meio" ? "expandido" : "recolhido",
+    );
+  }
+  const heightClass =
+    state === "expandido"
+      ? "h-[82svh]"
+      : state === "meio"
+        ? "h-[48svh]"
+        : "h-[136px]";
+  return (
+    <section
+      data-map-list-sheet
+      aria-label={`Lista de itens do mapa: ${title}. ${subtitle}`}
+      className={`fixed inset-x-0 bottom-safe-offset-15 z-30 flex flex-col overflow-hidden rounded-t-[20px] border-t border-[var(--border)] bg-[var(--surface)]/97 shadow-2xl backdrop-blur transition-[height] duration-300 ease-out sm:static sm:mt-4 sm:h-auto sm:max-h-none sm:rounded-[var(--radius)] sm:border sm:shadow-none lg:mt-0 lg:max-h-[calc(100svh-170px)] ${heightClass}`}
+    >
+      <div className="shrink-0 px-3 pb-2 pt-1.5">
+        <button
+          type="button"
+          aria-expanded={state !== "recolhido"}
+          aria-label={
+            state === "recolhido"
+              ? "Abrir lista de itens do mapa"
+              : state === "meio"
+                ? "Expandir lista de itens do mapa"
+                : "Recolher lista de itens do mapa"
+          }
+          onClick={() => {
+            if (dragRef.current?.dragged) {
+              dragRef.current = null;
+              return;
+            }
+            cycle();
+          }}
+          onPointerDown={(e) => {
+            dragRef.current = { y: e.clientY, dragged: false };
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const drag = dragRef.current;
+            if (!drag || drag.dragged) return;
+            const dy = e.clientY - drag.y;
+            if (Math.abs(dy) > 24) {
+              drag.dragged = true;
+              step(dy < 0 ? 1 : -1);
+            }
+          }}
+          onPointerUp={() => {
+            if (!dragRef.current?.dragged) dragRef.current = null;
+          }}
+          onPointerCancel={() => {
+            dragRef.current = null;
+          }}
+          className="flex w-full touch-none flex-col items-center gap-1 pb-1 pt-0.5 text-[11px] font-extrabold text-[var(--dim)] sm:hidden"
+          style={{ minHeight: 28 }}
+        >
+          <span aria-hidden className="h-1 w-10 rounded-full bg-[var(--border)]" />
+          <span className="flex items-center gap-0.5">
+            {state === "expandido" ? (
+              <>Recolher lista <ChevronDown className="h-3.5 w-3.5" aria-hidden /></>
+            ) : state === "meio" ? (
+              <>Expandir lista <ChevronUp className="h-3.5 w-3.5" aria-hidden /></>
+            ) : (
+              <>Lista <ChevronUp className="h-3.5 w-3.5" aria-hidden /></>
+            )}
+          </span>
+        </button>
+        <div className="flex items-center gap-2">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-black leading-tight">
+              {title}
+            </span>
+            <span className="block truncate text-xs font-semibold leading-tight text-[var(--dim)]">
+              {subtitle}
+            </span>
+          </span>
+          <button
+            type="button"
+            aria-expanded={state !== "recolhido"}
+            aria-label={
+              state === "recolhido"
+                ? "Mostrar lista de itens"
+                : state === "meio"
+                  ? "Expandir lista de itens"
+                  : "Recolher lista de itens"
+            }
+            onClick={cycle}
+            className="flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-[13px] font-extrabold sm:hidden"
+          >
+            {state === "recolhido" ? "Lista" : state === "meio" ? "Expandir" : "Recolher"}
+            {state === "expandido" ? (
+              <ChevronDown className="h-4 w-4" aria-hidden />
+            ) : (
+              <ChevronUp className="h-4 w-4" aria-hidden />
+            )}
+          </button>
+        </div>
+        {headerExtra && <div className="mt-2">{headerExtra}</div>}
+      </div>
+      <div
+        data-map-list-scroll
+        className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4 sm:block lg:max-h-[calc(100svh-300px)] ${
+          state === "recolhido" ? "hidden" : "block"
+        }`}
+        style={{ touchAction: "pan-y" }}
+      >
+        {children}
+      </div>
+    </section>
+  );
+}
+
 // Painel do modo foco: recolhido é uma barra fina fixa sobre o mapa
 // (nome, contador, Anterior/Próximo, Feito); expandido mostra avanço,
 // próximo pendente e ficha resumida. A preferência fica no aparelho.
@@ -3413,6 +3700,8 @@ function FocusBar({
   placeNav,
   layerToggle,
   shareId,
+  detail,
+  overlaySheet = false,
 }: {
   title?: string;
   summary?: string;
@@ -3462,6 +3751,11 @@ function FocusBar({
   // Deep link do pin em foco (#item=<id>): botão "Copiar link" na
   // ficha/painel abre direto neste item para quem recebe.
   shareId?: string;
+  // Ficha completa dentro do próprio sheet (aba Mapa fullscreen):
+  // expandido mostra tudo sem tirar o mapa da tela; no desktop a
+  // ficha fica visível no painel lateral em qualquer estado.
+  detail?: React.ReactNode;
+  overlaySheet?: boolean;
 }) {
   // Bottom sheet de três estados: recolhido (barra fina, mapa livre),
   // meio (onde + navegação + feito) e expandido (rota, ajuda, tudo).
@@ -3599,7 +3893,17 @@ function FocusBar({
   return (
     <>
       <div
-        className={`fixed inset-x-3 bottom-[76px] z-40 overflow-y-auto rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] px-3 pb-2.5 shadow-2xl sm:static sm:mt-3 sm:max-h-none sm:overflow-visible sm:shadow-none ${sheet === "expandido" ? "max-h-[72svh]" : "max-h-[56svh]"}`}
+        className={`${
+          overlaySheet
+            ? "fixed inset-x-2 bottom-safe-offset-17 z-40 rounded-[20px] shadow-2xl sm:static sm:mt-0 sm:shadow-none lg:max-h-[calc(100svh-170px)] lg:overflow-y-auto"
+            : "fixed inset-x-3 bottom-safe-offset-19 z-40 rounded-[var(--radius)] shadow-2xl sm:static sm:mt-3 sm:shadow-none"
+        } overflow-y-auto border border-[var(--accent)] bg-[var(--surface)] px-3 pb-2.5 sm:max-h-none sm:overflow-visible lg:overflow-y-auto ${
+          sheet === "expandido"
+            ? overlaySheet
+              ? "max-h-[calc(100svh-150px)]"
+              : "max-h-[72svh]"
+            : "max-h-[56svh]"
+        }`}
         aria-label="Modo foco: navegação entre itens"
       >
         <button
@@ -3947,11 +4251,22 @@ function FocusBar({
             </div>
           </>
         )}
+        {detail && (
+          <div
+            className={
+              sheet !== "recolhido" ? "mt-3 block" : "mt-3 hidden sm:block"
+            }
+          >
+            {detail}
+          </div>
+        )}
       </div>
+      {!overlaySheet && (
       <div
         aria-hidden
         className={`${layerToggle ? (sheet === "expandido" ? (placeNav ? "h-[348px]" : "h-[288px]") : sheet === "meio" ? (placeNav ? "h-[300px]" : "h-[240px]") : placeNav ? "h-[244px]" : "h-[184px]") : sheet === "expandido" ? (placeNav ? "h-[300px]" : "h-[240px]") : sheet === "meio" ? (placeNav ? "h-[252px]" : "h-[192px]") : placeNav ? "h-[196px]" : "h-[136px]"} sm:hidden`}
       />
+      )}
     </>
   );
 }
@@ -5856,6 +6171,7 @@ function SavingsTracker({ onNavigateTab }: { onNavigateTab: (tab: Tab) => void }
         <label className="flex min-w-52 flex-1 flex-col gap-1 text-sm font-bold text-[var(--dim)]">
           Atualizar saldo (US$)
           <input
+            
             type="number"
             inputMode="numeric"
             value={draft}
@@ -5954,6 +6270,41 @@ export function App() {
     Array<{ id: string; area: MapArea; key?: string }>
   >([]);
   const [tudoListLimit, setTudoListLimit] = useState(80);
+  // Bottom sheet da lista do Mapa fora do foco (recolhido/meio/
+  // expandido), com preferência guardada no aparelho.
+  const [mapSheet, setMapSheetState] = useState<MapSheetState>(() => {
+    try {
+      const saved = window.localStorage.getItem(MAP_LIST_SHEET_KEY);
+      return saved === "meio" || saved === "expandido" ? saved : "recolhido";
+    } catch {
+      return "recolhido";
+    }
+  });
+  const [mapFiltersOpen, setMapFiltersOpen] = useState(false);
+  function setMapSheet(next: MapSheetState) {
+    setMapSheetState(next);
+    try {
+      window.localStorage.setItem(MAP_LIST_SHEET_KEY, next);
+    } catch {
+      // preferência é conveniência
+    }
+  }
+  // Chip da região atual sempre visível na faixa rolável de regiões.
+  useEffect(() => {
+    if (tab !== "mapa") return;
+    const nav = regionNavRef.current;
+    const chip = nav?.querySelector<HTMLElement>(
+      `[data-region-chip="${area}"]`,
+    );
+    if (!nav || !chip) return;
+    nav.scrollTo({
+      left: Math.max(
+        0,
+        chip.offsetLeft - nav.clientWidth / 2 + chip.clientWidth / 2,
+      ),
+      behavior: "smooth",
+    });
+  }, [tab, area, mapMode, selectedId, tudoSelectedId]);
   // Sinal para o GameMap manter centro/zoom ao sair do foco pela
   // troca de camada (item focado não é segredo).
   const [keepViewSignal, setKeepViewSignal] = useState(0);
@@ -6072,7 +6423,8 @@ export function App() {
     Array<{ id: string; area: MapArea; placeIndex?: number }>
   >([]);
   const colMapRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLElement>(null);
+  const regionNavRef = useRef<HTMLElement>(null);
   // Navegação mobile: menu "Mais", busca global em tela cheia e pilha de
   // navegação própria sincronizada com o botão voltar do navegador.
   const [maisOpen, setMaisOpen] = useState(false);
@@ -6374,6 +6726,7 @@ export function App() {
     if (entry.kind === "section") {
       const focus = entry.focus ?? null;
       if (focus?.surface === "mapa") {
+        setMapSheet("recolhido");
         if (focus.area) setArea(focus.area);
         if (focus.tudo) {
           setMapMode("tudo");
@@ -6390,6 +6743,7 @@ export function App() {
       } else if (entry.tab === "mapa" && tudoSelectedIdRef.current) {
         // Voltar do navegador sai do foco para todos os pins da camada
         // atual no mapa — não para a lista.
+        setMapSheet("recolhido");
         setTudoSelectedId(null);
         setTudoSelectedKey(null);
         setTudoPendingCross(null);
@@ -6399,6 +6753,7 @@ export function App() {
           mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
         );
       } else if (entry.tab === "mapa" && selectedIdRef.current) {
+        setMapSheet("recolhido");
         setSelectedId(null);
         setMapPinKey(null);
         setShowAllSignal((n) => n + 1);
@@ -7679,6 +8034,7 @@ export function App() {
     );
     setSearchOpen(false);
     setMaisOpen(false);
+    setMapSheet("recolhido");
     setTab("mapa");
     // Segredo abre na camada Segredos, mesmo se o Mapa estava no Tudo.
     setMapMode("segredos");
@@ -7739,6 +8095,7 @@ export function App() {
         ? placeProgressId(item.id, locations.indexOf(loc))
         : (opts?.pinKey ?? null),
     );
+    setMapSheet("recolhido");
     setSelectedId(item.id);
     requestAnimationFrame(() =>
       mapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -7746,8 +8103,16 @@ export function App() {
   }
   function exitMapFocus() {
     const itemId = selectedIdRef.current;
+    // Voltar à lista abre o sheet no meio já na linha do item; se um
+    // filtro escondia a linha, limpa só o necessário para ela existir.
+    if (itemId && !visible.some((i) => i.id === itemId)) {
+      setStateFilter("todos");
+      setCategory("todas");
+      setMapQuery("");
+    }
+    setMapSheet("meio");
     clearMapFocus();
-    if (itemId) scrollToAnchor(`row-mapa-${itemId}`);
+    if (itemId) scrollToAnchor(`row-mapa-${itemId}`, 340);
   }
   function doneAndAdvanceSecret(item: Item) {
     const locations = secretLocations(item);
@@ -7825,6 +8190,7 @@ export function App() {
         setMapPinKey(null);
       } else {
         setKeepViewSignal((n) => n + 1);
+        setMapSheet("recolhido");
         clearMapFocus();
       }
     } else if (mode === "segredos" && tudoSelected) {
@@ -7849,6 +8215,7 @@ export function App() {
         // o mapa de Segredos na mesma região, centro e zoom — nunca
         // para a lista.
         setKeepViewSignal((n) => n + 1);
+        setMapSheet("recolhido");
         clearTudoFocus();
       }
     }
@@ -7863,6 +8230,7 @@ export function App() {
   // da camada voltam a ser desenhados. Trocar de camada é só pelo
   // seletor Segredos|Tudo.
   function showAllInPlace() {
+    setMapSheet("recolhido");
     if (mapMode === "segredos") {
       clearMapFocus();
       return;
@@ -7880,6 +8248,7 @@ export function App() {
     );
     setMapMode("tudo");
     setTudoFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
+    setMapSheet("recolhido");
     setTudoSelectedKey(entry.key);
     setTudoSelectedId(entry.id);
     if (entry.area !== area) setArea(entry.area);
@@ -7889,11 +8258,20 @@ export function App() {
   }
   function exitTudoFocus() {
     const itemId = tudoSelectedIdRef.current;
-    // A linha de destino precisa existir na lista (ela é paginada).
+    // A linha de destino precisa existir na lista (ela é paginada e
+    // filtrada): expande a página ou limpa o filtro que a escondia.
     const idx = tudoList.findIndex((e) => e.id === itemId);
-    if (idx >= tudoListLimit) setTudoListLimit(idx + 20);
+    if (idx < 0) {
+      setTudoState("todos");
+      setTudoQuery("");
+      setTudoGroups(new Set(TUDO_GROUPS.map((g) => g.key)));
+      setTudoListLimit(400);
+    } else if (idx >= tudoListLimit) {
+      setTudoListLimit(idx + 20);
+    }
+    setMapSheet("meio");
     clearTudoFocus();
-    if (itemId) scrollToAnchor(`row-tudo-${itemId}`);
+    if (itemId) scrollToAnchor(`row-tudo-${itemId}`, 340);
   }
   function navigateTudo(
     entry: TudoEntry,
@@ -9120,10 +9498,28 @@ export function App() {
   const maisActive = !BOTTOM_NAV.some((b) => b.key === tab);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      <main className="mx-auto w-full max-w-5xl px-4 pb-32 sm:pb-10">
-        {/* Topo fixo: seção atual sempre visível + busca de qualquer tela */}
-        <header className="sticky top-0 z-40 -mx-4 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 backdrop-blur">
+    <div
+      className={`bg-[var(--bg)] text-[var(--text)] ${
+        tab === "mapa"
+          ? "h-[100svh] overflow-hidden sm:h-auto sm:min-h-screen sm:overflow-visible"
+          : "min-h-screen"
+      }`}
+    >
+      <main
+        className={`mx-auto w-full ${
+          tab === "mapa"
+            ? "max-w-none px-0 pb-0 sm:max-w-[1400px] sm:px-4 sm:pb-10"
+            : "max-w-5xl px-4 pb-32 sm:pb-10"
+        }`}
+      >
+        {/* Topo fixo: seção atual sempre visível + busca de qualquer tela.
+            Na aba Mapa do celular ele sai: o mapa é fullscreen e busca/
+            seletores flutuam sobre ele. */}
+        <header
+          className={`sticky top-0 z-40 -mx-4 border-b border-[var(--border)] bg-[var(--bg)]/95 px-4 backdrop-blur ${
+            tab === "mapa" ? "hidden sm:block" : ""
+          }`}
+        >
           <div className="flex min-h-14 items-center gap-2.5 py-1.5">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent)]">
               <CurrentIcon className="h-5 w-5" aria-hidden />
@@ -9177,7 +9573,16 @@ export function App() {
         </nav>
 
         {notice && (
-          <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">{notice}</p>
+          <p
+            role="status"
+            className={
+              tab === "mapa"
+                ? "fixed inset-x-3 top-safe-offset-36 z-[60] rounded-[var(--radius)] border border-[var(--coral)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold text-[var(--coral)] shadow-2xl sm:static sm:mt-3 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"
+                : "mt-3 text-sm font-semibold text-[var(--coral)]"
+            }
+          >
+            {notice}
+          </p>
         )}
         {undoToast && (
           <UndoToast
@@ -9192,7 +9597,14 @@ export function App() {
           />
         )}
         {progress.isError && (
-          <p role="status" className="mt-3 text-sm font-semibold text-[var(--coral)]">
+          <p
+            role="status"
+            className={
+              tab === "mapa"
+                ? "fixed inset-x-3 top-safe-offset-36 z-[60] rounded-[var(--radius)] border border-[var(--coral)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold text-[var(--coral)] shadow-2xl sm:static sm:mt-3 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none"
+                : "mt-3 text-sm font-semibold text-[var(--coral)]"
+            }
+          >
             Não consegui carregar teu checklist salvo. O detonado continua utilizável; recarrega para tentar de novo.
           </p>
         )}
@@ -9201,7 +9613,7 @@ export function App() {
           <div
             role="dialog"
             aria-label={`Tour do mapa, passo ${tourStep + 1} de 4`}
-            className="fixed inset-x-3 bottom-safe-offset-24 z-50 mx-auto max-w-md rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4 shadow-2xl sm:bottom-6"
+            className="fixed inset-x-3 top-safe-offset-44 z-50 mx-auto max-w-md rounded-[var(--radius)] border border-[var(--accent)] bg-[var(--surface)] p-4 shadow-2xl sm:inset-x-auto sm:right-6 sm:top-auto sm:bottom-6 sm:w-[420px]"
           >
             <p className="text-xs font-black text-[var(--accent)]">
               Tour do mapa · {tourStep + 1}/4
@@ -9209,9 +9621,9 @@ export function App() {
             <p className="mt-1 text-base font-extrabold leading-snug">
               {
                 [
-                  "O mapa é a tela principal: arrasta, pinça e toca num pin para focar só nele, com satélite no zoom fundo.",
-                  "Acima do mapa, “Só o que falta” filtra num toque. No Tudo, o botão “Só” de um grupo isola aquele tipo.",
-                  "No foco, arrasta a alça do painel: recolhido, meio e expandido. “Ver todos os segredos/pins” volta sem mexer no zoom.",
+                  "O mapa ocupa a tela: arrasta, pinça e toca num pin para focar só nele, com satélite no zoom fundo.",
+                  "Busca, Segredos|Tudo e região flutuam sobre o mapa. No sheet embaixo, “Só o que falta” filtra num toque; no Tudo, “Só” isola um grupo.",
+                  "Arrasta a alça do sheet para abrir a lista; tocar num item foca o pin e o sheet vira o painel do foco. “Ver todos os segredos/pins” volta sem mexer no zoom.",
                   "A busca abre direto no pin, e “Copiar link” no painel compartilha o item exato. Bom jogo!",
                 ][tourStep]
               }
@@ -10209,20 +10621,96 @@ export function App() {
         )}
 
         {tab === "mapa" && (
-          <div className="mt-6">
-            {/* Camada do Mapa: Segredos (de sempre) ou Tudo (todos os
-                pins da região, de todas as categorias). A última
-                escolhida fica guardada. */}
-            <div className="sticky top-[69px] z-30 -mx-4 flex gap-2 bg-[var(--bg)]/95 px-4 py-2 backdrop-blur" role="group" aria-label="Camada do mapa">
+          <div className="relative sm:mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-4">
+            {/* Mapa fullscreen no celular (toda a altura útil acima da
+                barra inferior), grande no desktop com lista lateral.
+                Busca/camada/região/grupos flutuam sobre o mapa; a
+                lista vive no bottom sheet fora do foco. */}
+            <section
+              aria-label={
+                mapMode === "tudo"
+                  ? `Mapa Tudo de ${AREAS[area].label}: todos os pins da região`
+                  : `Mapa do jogo de ${AREAS[area].label}`
+              }
+              className="fixed inset-x-0 top-0 bottom-safe-offset-15 z-20 overflow-hidden bg-[#1d6f8e] sm:relative sm:inset-auto sm:h-[calc(100svh-210px)] sm:min-h-[540px] sm:rounded-[var(--radius)] lg:sticky lg:top-[150px] lg:h-[calc(100svh-170px)]"
+              ref={mapRef}
+            >
+              {!(mapMode === "tudo" ? tudoSelectedId : selectedId) && (
+                <div
+                  data-map-controls
+                  className="pointer-events-none absolute inset-x-2 top-safe-offset-2 z-30 flex flex-col gap-1.5 sm:inset-x-3 sm:top-3"
+                >
+                  <div data-map-search-row className="pointer-events-auto flex items-center gap-1.5">
+                    <div className="relative min-w-0 flex-1">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
+                      <input
+                        type="search"
+                        value={mapMode === "tudo" ? tudoQuery : mapQuery}
+                        onChange={(e) => {
+                          const next = e.target.value;
+                          if (mapMode === "tudo") {
+                            setTudoQuery(next);
+                            clearTudoFocus();
+                            setTudoListLimit(80);
+                          } else {
+                            setMapQuery(next);
+                            clearMapFocus();
+                          }
+                          if (next.trim().length >= 2) setMapSheet("meio");
+                        }}
+                        aria-label={
+                          mapMode === "tudo"
+                            ? `Buscar pins de todas as categorias em ${AREAS[area].label} por nome, categoria ou local`
+                            : `Buscar pins em ${AREAS[area].label} por nome ou local`
+                        }
+                        placeholder={
+                          mapMode === "tudo"
+                            ? `Buscar no Tudo em ${AREAS[area].label}…`
+                            : `Buscar pins em ${AREAS[area].label}…`
+                        }
+                        className="min-h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)]/95 py-2.5 pl-11 pr-10 text-base text-[var(--text)] shadow-lg backdrop-blur placeholder:text-[var(--dim)]"
+                      />
+                      {(mapMode === "tudo" ? tudoQuery : mapQuery) && (
+                        <button
+                          type="button"
+                          aria-label="Limpar busca do mapa"
+                          onClick={() => {
+                            if (mapMode === "tudo") {
+                              setTudoQuery("");
+                              setTudoListLimit(80);
+                            } else {
+                              setMapQuery("");
+                            }
+                          }}
+                          className="absolute right-1 top-1/2 flex h-9 min-h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-[var(--dim)]"
+                        >
+                          <X className="h-5 w-5" aria-hidden />
+                        </button>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={openSearch}
+                      aria-label="Buscar item em todo o detonado e abrir direto no pin"
+                      className="flex h-11 min-h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)]/95 shadow-lg backdrop-blur"
+                    >
+                      <Search className="h-5 w-5" aria-hidden />
+                    </button>
+                  </div>
+                  <div
+                    className="pointer-events-auto flex w-[calc(100%-60px)] gap-1.5"
+                    role="group"
+                    aria-label="Camada do mapa"
+                  >
               <button
                 type="button"
                 aria-pressed={mapMode === "segredos"}
                 aria-label="Camada Segredos: só os segredos e easter eggs da região"
                 onClick={() => changeMapMode("segredos")}
-                className={`min-h-11 flex-1 rounded-full border px-3 py-2 text-sm font-extrabold ${
+                className={`min-h-10 flex-1 rounded-full border px-2.5 py-2 text-[13px] font-extrabold shadow-lg backdrop-blur ${
                   mapMode === "segredos"
                     ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
-                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                    : "border-[var(--border)] bg-[var(--surface)]/95 text-[var(--text)]"
                 }`}
               >
                 Segredos{" "}
@@ -10235,20 +10723,24 @@ export function App() {
                 aria-pressed={mapMode === "tudo"}
                 aria-label="Camada Tudo: todos os pins da região, de todas as categorias"
                 onClick={() => changeMapMode("tudo")}
-                className={`min-h-11 flex-1 rounded-full border px-3 py-2 text-sm font-extrabold ${
+                className={`min-h-10 flex-1 rounded-full border px-2.5 py-2 text-[13px] font-extrabold shadow-lg backdrop-blur ${
                   mapMode === "tudo"
                     ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]"
-                    : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                    : "border-[var(--border)] bg-[var(--surface)]/95 text-[var(--text)]"
                 }`}
               >
-                Tudo · todos os pins{" "}
+                Tudo{" "}
                 <span className={mapMode === "tudo" ? "font-bold" : "font-semibold text-[var(--dim)]"}>
-                  {allTudoEntries.filter((e) => e.area === area).length} em {AREAS[area].label}
+                  {allTudoEntries.filter((e) => e.area === area).length}
                 </span>
               </button>
             </div>
 
-            <nav aria-label="Região do mapa" className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <nav
+              ref={regionNavRef}
+              aria-label="Região do mapa"
+              className="pointer-events-auto flex w-[calc(100%-60px)] gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
               {MAP_AREAS.map((a) => {
                 const active = area === a;
                 const seg = areaCounts[a];
@@ -10260,6 +10752,7 @@ export function App() {
                   <button
                     key={a}
                     type="button"
+                    data-region-chip={a}
                     onClick={() => { setArea(a); clearMapFocus(); clearTudoFocus(); setTudoListLimit(80); }}
                     aria-pressed={active}
                     aria-label={
@@ -10267,8 +10760,8 @@ export function App() {
                         ? `${AREAS[a].label}: ${tudo.total} pins visíveis no Tudo, ${tudo.done} feitos`
                         : `${AREAS[a].label}: ${seg.done} de ${segBase} feitos${seg.lost ? `, ${seg.lost} perdido(s)` : ""}`
                     }
-                    className={`h-[52px] min-h-[52px] shrink-0 rounded-full border px-3.5 py-1.5 text-left transition-colors ${
-                      active ? "border-[var(--accent)] bg-[var(--surface-2)]" : "border-[var(--border)] bg-[var(--surface)]"
+                    className={`h-10 min-h-10 shrink-0 rounded-full border px-3 py-1.5 text-left shadow-lg backdrop-blur transition-colors ${
+                      active ? "border-[var(--accent)] bg-[var(--surface-2)]/95" : "border-[var(--border)] bg-[var(--surface)]/95"
                     }`}
                   >
                     <span className="flex items-baseline gap-1.5 whitespace-nowrap">
@@ -10277,7 +10770,7 @@ export function App() {
                       {mapMode === "segredos" && seg.lost > 0 && <span className="text-[10px] font-bold text-[var(--dim)]">· {seg.lost} perdido(s)</span>}
                       {mapMode === "tudo" && <span className="text-[10px] font-bold text-[var(--dim)]">pins</span>}
                     </span>
-                    <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-[var(--border)]">
+                    <span className="mt-0.5 hidden h-1 w-full overflow-hidden rounded-full bg-[var(--border)] sm:block">
                       <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: base ? `${(done / base) * 100}%` : "0%" }} />
                     </span>
                   </button>
@@ -10287,7 +10780,7 @@ export function App() {
 
             {mapMode === "tudo" && (
               <div
-                className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className="pointer-events-auto flex w-[calc(100%-60px)] gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                 role="group"
                 aria-label="Grupos visíveis no mapa Tudo (legenda e filtro)"
               >
@@ -10297,10 +10790,10 @@ export function App() {
                   return (
                     <span
                       key={g.key}
-                      className={`flex min-h-10 shrink-0 items-center overflow-hidden rounded-full border text-[13px] font-extrabold ${
+                      className={`flex min-h-9 shrink-0 items-center overflow-hidden rounded-full border text-[12px] font-extrabold shadow-lg backdrop-blur ${
                         on
-                          ? "border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]"
-                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--dim)] opacity-55"
+                          ? "border-[var(--border)] bg-[var(--surface-2)]/95 text-[var(--text)]"
+                          : "border-[var(--border)] bg-[var(--surface)]/95 text-[var(--dim)] opacity-70"
                       }`}
                     >
                       <button
@@ -10308,7 +10801,7 @@ export function App() {
                         aria-pressed={on}
                         aria-label={`${on ? "Esconder" : "Mostrar"} ${g.label} no mapa Tudo (${tudoGroupCounts[g.key]} pins em ${AREAS[area].label})`}
                         onClick={() => toggleTudoGroup(g.key)}
-                        className="flex min-h-10 items-center gap-1.5 py-1.5 pl-3 pr-1.5"
+                        className="flex min-h-9 items-center gap-1.5 py-1 pl-2.5 pr-1.5"
                       >
                         <span
                           aria-hidden
@@ -10333,7 +10826,7 @@ export function App() {
                             : `Mostrar só ${g.label} no mapa Tudo`
                         }
                         onClick={() => isolateTudoGroup(g.key)}
-                        className={`min-h-10 shrink-0 border-l border-[var(--border)] px-2.5 py-1.5 text-[12px] font-black ${
+                        className={`min-h-9 shrink-0 border-l border-[var(--border)] px-2 py-1 text-[12px] font-black ${
                           isolated
                             ? "bg-[var(--accent)] text-[var(--on-accent)]"
                             : "text-[var(--accent)]"
@@ -10347,56 +10840,7 @@ export function App() {
               </div>
             )}
 
-            <section
-              aria-label={
-                mapMode === "tudo"
-                  ? `Mapa Tudo de ${AREAS[area].label}: todos os pins da região`
-                  : `Mapa do jogo de ${AREAS[area].label}`
-              }
-              // scroll-mt desconta o cabeçalho fixo E o seletor
-              // Segredos|Tudo fixo (69 + ~74 px): com 76 px o topo do
-              // mapa — e o botão "Ver todos os segredos/pins" — ficava
-              // escondido atrás do seletor ao entrar no foco.
-              className="relative mt-2 scroll-mt-[148px]"
-              ref={mapRef}
-            >
-              {!(mapMode === "tudo" ? tudoSelectedId : selectedId) && (
-                <>
-              {/* Estado de um toque + busca global sobrepostos ao mapa
-                  (controles sobre o mapa, mapa em tela cheia útil):
-                  "só o que falta" sem rolar até os filtros da lista.
-                  Some no foco, onde o painel e "Ver todos" mandam. */}
-              <div className="absolute inset-x-2 bottom-[72px] z-20 flex items-center gap-2 sm:inset-x-auto sm:left-1/2 sm:w-[min(560px,80%)] sm:-translate-x-1/2">
-                <div className="min-w-0 flex-1 opacity-95 shadow-lg">
-                  <StateSegmented
-                    label={
-                      mapMode === "tudo"
-                        ? "Filtrar pins do Tudo por estado"
-                        : "Filtrar segredos por estado"
-                    }
-                    value={mapMode === "tudo" ? tudoState : stateFilter}
-                    onChange={(next) => {
-                      if (mapMode === "tudo") {
-                        setTudoState(next);
-                        clearTudoFocus();
-                        setTudoListLimit(80);
-                      } else {
-                        setStateFilter(next);
-                        clearMapFocus();
-                      }
-                    }}
-                  />
                 </div>
-                <button
-                  type="button"
-                  onClick={openSearch}
-                  aria-label="Buscar item em todo o detonado e abrir direto no pin"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] opacity-95 shadow-lg"
-                >
-                  <Search className="h-5 w-5" aria-hidden />
-                </button>
-              </div>
-                </>
               )}
               <GameMap
                 // Chave fixa: trocar de região OU de camada
@@ -10421,6 +10865,7 @@ export function App() {
                 showAllWhenFocused={mapMode === "tudo"}
                 smallPins={mapMode === "tudo"}
                 dense={mapMode === "tudo"}
+                fill
                 onPick={(id, key) => {
                   if (mapMode === "tudo") {
                     const entry =
@@ -10438,24 +10883,14 @@ export function App() {
                   if (item) pick(item, { pinKey: key });
                 }}
               />
-              {mapMode === "tudo" && !tudoSelected && (
-                <p className="mt-1.5 text-xs font-semibold text-[var(--dim)]" aria-live="polite">
-                  {tudoPins.length} de {allTudoEntries.filter((e) => e.area === area).length} pins (sub-pins contam) em {AREAS[area].label}
-                  {tudoGroups.size < TUDO_GROUPS.length
-                    ? ` · só ${TUDO_GROUPS.filter((g) => tudoGroups.has(g.key)).map((g) => g.label).join(", ")}`
-                    : ""}
-                  {tudoState !== "todos"
-                    ? ` · só ${tudoState === "pendente" ? "pendentes" : tudoState === "feito" ? "feitos" : "perdidos"}`
-                    : ` · ${tudoVisible.filter((e) => tudoEntryNeeded(e)).length} lugares pendentes`}
-                  {tudoQuery.trim().length >= 2 ? " · busca ativa" : ""}
-                  {" · selo colorido = item (número na camada dele); pílula escura com ícone = grupo de pins, toca para aproximar ou escolher"}
-                </p>
-              )}
             </section>
 
+            <aside className="relative z-30 lg:sticky lg:top-[150px]">
             {mapMode === "tudo" && tudoSelected && (
               <>
                 <FocusBar
+                  overlaySheet
+                  detail={<TudoDetail entry={tudoSelected} />}
                   shareId={tudoSelected.id}
                   title={tudoSelected.title}
                   summary={
@@ -10595,7 +11030,6 @@ export function App() {
                             : undefined
                   }
                 />
-                <TudoDetail entry={tudoSelected} />
               </>
             )}
 
@@ -10611,6 +11045,8 @@ export function App() {
                 return (
               <>
                 <FocusBar
+                  overlaySheet
+                  detail={<ItemDetail item={selected} />}
                   shareId={selected.id}
                   title={selected.title}
                   summary={
@@ -10705,25 +11141,57 @@ export function App() {
                           : undefined
                   }
                 />
-                <ItemDetail item={selected} className="mt-4" />
               </>
                 );
               })()}
 
+            {(mapMode === "tudo"
+              ? !tudoSelected
+              : !(
+                  selected &&
+                  secretLocations(selected).some((l) => l.area === area)
+                )) && (
+              <MapListSheet
+                state={mapSheet}
+                onStateChange={setMapSheet}
+                title={`${AREAS[area].label} · ${mapMode === "tudo" ? "Tudo" : "Segredos"}`}
+                subtitle={
+                  mapMode === "tudo"
+                    ? `${tudoPins.length} pins · ${tudoList.length} ${tudoList.length === 1 ? "item" : "itens"} · ${tudoVisible.filter((e) => tudoEntryNeeded(e)).length} lugares pendentes${tudoQuery.trim().length >= 2 ? " · busca ativa" : ""}`
+                    : `${secretPins.length} pins · ${visible.length} ${visible.length === 1 ? "item" : "itens"} · ${areaCounts[area].done}/${areaCounts[area].total - areaCounts[area].lost} feitos${mapQuery.trim().length >= 2 ? " · busca ativa" : ""}`
+                }
+                headerExtra={
+                  <StateSegmented
+                    label={
+                      mapMode === "tudo"
+                        ? "Filtrar pins do Tudo por estado"
+                        : "Filtrar segredos por estado"
+                    }
+                    value={mapMode === "tudo" ? tudoState : stateFilter}
+                    onChange={(next) => {
+                      if (mapMode === "tudo") {
+                        setTudoState(next);
+                        setTudoListLimit(80);
+                      } else {
+                        setStateFilter(next);
+                      }
+                    }}
+                  />
+                }
+              >
             {mapMode === "tudo" ? (
               <>
-                <section aria-label="Filtros do mapa Tudo" className="mt-6">
-                  <div className="relative mb-3">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
-                    <input
-                      type="search"
-                      value={tudoQuery}
-                      onChange={(e) => { setTudoQuery(e.target.value); clearTudoFocus(); setTudoListLimit(80); }}
-                      aria-label={`Buscar pins de todas as categorias em ${AREAS[area].label} por nome, categoria ou local`}
-                      placeholder={`Buscar no Tudo em ${AREAS[area].label}: nome, categoria, local…`}
-                      className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
-                    />
-                  </div>
+                <button
+                  type="button"
+                  onClick={() => setMapFiltersOpen((v) => !v)}
+                  aria-expanded={mapFiltersOpen}
+                  className="mt-1 flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-extrabold"
+                >
+                  Filtros{tudoState !== "todos" ? " · ativo" : ""}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${mapFiltersOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {mapFiltersOpen && (
+                <section aria-label="Filtros do mapa Tudo" className="mt-2">
                   <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar pins do Tudo por estado">
                     {(
                       [
@@ -10745,8 +11213,9 @@ export function App() {
                     ))}
                   </div>
                 </section>
+                )}
 
-                <section aria-label={`Todos os itens de ${AREAS[area].label}`} className="mt-4">
+                <section aria-label={`Todos os itens de ${AREAS[area].label}`} className="mt-3">
                   <h2 className="text-lg font-extrabold">
                     Tudo em {AREAS[area].label}{" "}
                     <span className="text-sm font-semibold text-[var(--dim)]">
@@ -10755,7 +11224,7 @@ export function App() {
                   </h2>
                   {tudoList.length === 0 ? (
                     <p className={`mt-3 ${card} text-[var(--dim)]`}>
-                      Nenhum pin com esses filtros. Liga um grupo acima do mapa ou troca o estado/busca para ver o resto.
+                      Nenhum pin com esses filtros. Liga um grupo sobre o mapa ou troca o estado/busca para ver o resto.
                     </p>
                   ) : (
                     <>
@@ -10779,18 +11248,17 @@ export function App() {
               </>
             ) : (
               <>
-                <section aria-label="Filtros do mapa" className="mt-6">
-                  <div className="relative mb-3">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--dim)]" aria-hidden />
-                    <input
-                      type="search"
-                      value={mapQuery}
-                      onChange={(e) => { setMapQuery(e.target.value); clearMapFocus(); }}
-                      aria-label={`Buscar pins em ${AREAS[area].label} por nome ou local`}
-                      placeholder={`Buscar pins em ${AREAS[area].label}: nome, local, recompensa…`}
-                      className="w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] py-3 pl-11 pr-3 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
-                    />
-                  </div>
+                <button
+                  type="button"
+                  onClick={() => setMapFiltersOpen((v) => !v)}
+                  aria-expanded={mapFiltersOpen}
+                  className="mt-1 flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-3.5 text-sm font-extrabold"
+                >
+                  Filtros{stateFilter !== "todos" || category !== "todas" ? " · ativo" : ""}
+                  <ChevronDown className={`h-4 w-4 transition-transform ${mapFiltersOpen ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {mapFiltersOpen && (
+                <section aria-label="Filtros do mapa" className="mt-2">
                   <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por estado">
                     {stateChips.map((chip) => (
                       <button key={chip.key} type="button" onClick={() => { setStateFilter(chip.key); clearMapFocus(); }} aria-pressed={stateFilter === chip.key} className={chipBtn(stateFilter === chip.key)}>
@@ -10816,8 +11284,9 @@ export function App() {
                     ))}
                   </div>
                 </section>
+                )}
 
-                <section aria-label={`Itens de ${AREAS[area].label}`} className="mt-4">
+                <section aria-label={`Itens de ${AREAS[area].label}`} className="mt-3">
                   <h2 className="text-lg font-extrabold">
                     {AREAS[area].label}{" "}
                     <span className="text-sm font-semibold text-[var(--dim)]">
@@ -10840,6 +11309,9 @@ export function App() {
                 </section>
               </>
             )}
+              </MapListSheet>
+            )}
+            </aside>
           </div>
         )}
 

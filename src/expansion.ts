@@ -6974,7 +6974,7 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "title": "Yago",
   "group": "Capítulo 3 · Jason",
   "where": "Ícone ? de Yago no mapa do jogo, em Vice City — aparece no capítulo 3, jogando como Jason",
-  "detail": "O que fazer: Complete as 4 corridas do Yago como Jason: Join a Street Race, Bumper to Bumper, Race Against Yago e Brother to Brother.\nRecompensa: Até US$ 3.000 por corrida.\nPrazo: Race Against Yago é cronometrada (ícone de ampulheta) e some se você ignorar — faça quando aparecer, senão pode travar o resto da cadeia.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
+  "detail": "O que fazer: Complete as 4 missões do Yago como Jason: Join a Street Race, Bumper to Bumper, Race Against Yago e Brother to Brother.\nRecompensa: Join a Street Race até US$ 3.000 · Bumper to Bumper US$ 500 · Race Against Yago até US$ 3.800 · Brother to Brother: o Yago's Elegy (Standout único, sem respawn — registre na hora, US$ 4.250) + mala de notas marcadas que rende US$ 9.000 na Yasmani (Little Cuba). A escolha final da missão não muda o carro nem a mala; “Save Yago” evita marca negativa no Criminal Profile.\nPrazo: Race Against Yago é cronometrada (ícone de ampulheta) e some se você ignorar — faça quando aparecer, senão pode travar o resto da cadeia.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
   "meta": "Personagem secundário · capítulo 3 · Jason",
   "area": "vice-city",
   "x": 33.6,

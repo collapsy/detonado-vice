@@ -2687,6 +2687,7 @@ const LAYER_TAB: Record<CatalogLayer, Tab> = {
   "lojas-armas": "armas",
   standouts: "carros",
   randy: "carros",
+  especiais: "carros",
   album: "carros",
   garagens: "garagem",
   corridas: "atividades",
@@ -2747,7 +2748,7 @@ const PERSISTED_LAYER_KEYS = new Set<string>([
   "lojas-armas", "standouts", "garagens", "corridas", "race-challenges",
   "tiro", "sinuca", "campos", "fliperamas", "academias", "pesca",
   "challenges", "animais", "snapmatic", "trofeus", "cheats", "bonus",
-  "strangers", "styles", "randy", "album",
+  "strangers", "styles", "randy", "especiais", "album",
 ]);
 const PERSISTED_CATEGORY_KEYS = new Set<string>([
   "todas", "Easter egg", "Curiosidade", "Recompensa", "Colecionável", "Carro",
@@ -3383,6 +3384,7 @@ function tudoGroupOfLayer(layer: CatalogLayer): TudoGroup {
       return "animais";
     case "randy":
     case "standouts":
+    case "especiais":
       return "carros";
     case "corridas":
     case "race-challenges":
@@ -3425,6 +3427,7 @@ const CATALOG_LAYER_LABEL: Record<CatalogLayer, string> = {
   trofeus: "Troféus",
   cheats: "Cheats",
   randy: "Lista do Randy",
+  especiais: "Veículos especiais",
   album: "Álbum WAiNK",
 };
 
@@ -7751,7 +7754,7 @@ export function App() {
       operacoes: byLayers(["operacoes", "bancos", "vaults"]),
       armas: byLayers(["armas-padrao", "armas-unicas"]),
       garagem: byLayers(["garagens"]),
-      carros: byLayers(["randy", "standouts", "album"]),
+      carros: byLayers(["randy", "standouts", "especiais", "album"]),
       atividades: byLayers([
         "corridas", "race-challenges", "tiro", "sinuca", "campos",
         "fliperamas", "academias", "pesca", "challenges",
@@ -10283,7 +10286,7 @@ export function App() {
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
                   { label: "Garagem", sub: "teu plano de carros", icon: Car, open: () => goTab("garagem") },
-                  { label: "Carros raros", sub: tabCounters.carros ? `${tabCounters.carros} marcados` : "Randy · Standouts · álbum", icon: KeyRound, open: () => goTab("carros") },
+                  { label: "Carros raros", sub: tabCounters.carros ? `${tabCounters.carros} marcados` : "Randy · Standouts · especiais · álbum", icon: KeyRound, open: () => goTab("carros") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
                 ].map(({ label, sub, icon: Icon, open }) => (
                   <button
@@ -10705,6 +10708,7 @@ export function App() {
                   sub="Histórico do que mudou, com data"
                 >
                   <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--dim)]">
+                                <li><strong className="text-[var(--text)]">16/12/2026 — Correção: as picapes &quot;indestrutíveis&quot; não são Standouts:</strong> você tinha razão — nasceu a camada <strong className="text-[var(--text)]">Carros raros &gt; Veículos especiais</strong> para spawns kitados de modelo base. Entrou a <strong className="text-[var(--text)]">Karin Contender da garagem de porta vermelha</strong> na estação de tratamento de água de Gloriana Key (pin verificado sobre o galpão a oeste dos tanques redondos, foto dela dentro da garagem): Key Cloner + alarme, tracker padrão na filmada (varia ⚠️), registrar <strong className="text-[var(--text)]">US$ 29.150</strong>, vel. 4.5 / acel. 5.5 / off-road 6.7, variante com snorkel nem sempre aparece (salvar e recarregar troca) e spawns alternativos na ficha (Sunrise RV Park, casa do Jason cap. 1, Griffin Shooting Range em Balsero, Thrillbilly Mud Club em Frogswater e outros). E a picape teal da casa sobre palafitas saiu dos Standouts para a mesma camada, identificada como <strong className="text-[var(--text)]">Vapid Sandking XT kitada</strong> (sem chave, com alarme, registro US$ 21.000, guincho US$ 1.795–1.995 ⚠️) — mesmo id e mesmo pin, o link já enviado continua válido. Checklist intacto.</li>
                                 <li><strong className="text-[var(--text)]">16/12/2026 — Picape com snorkel da casa sobre palafitas:</strong> entrou em Carros raros &gt; Standouts (grupo Fora dos conjuntos ⚠️) a picape verde-azulada dos vídeos &quot;anda até debaixo d&apos;água&quot;, sob o deck da casa sobre palafitas no oeste de Port Gellhorn (Ignatius Rd × Gellhorn Ave) — pule a cerca pelo barco, leve o Key Cloner (fontes divergem se está trancada), tracker padrão registra no Pay &apos;n&apos; Spray e o guincho da Wasteland Off-Road (US$ 1.995) arranca ATM. ⚠️ Sem nome de Standout publicado: o dataset comunitário registra um Vapid Sandking XT no ponto e os vídeos chamam de Sandking XL — confirma no WAiNK. Pin aproximado sobre a casa conferida no satélite, com foto da casa e da picape. Checklist e demais pins intactos.</li>
 <li><strong className="text-[var(--text)]">15/12/2026 — Auditoria dos pins de carros raros:</strong> você perguntou se os pins estavam certos — conferimos os <strong className="text-[var(--text)]">305</strong> (Lista do Randy + Standouts) um a um no satélite e <strong className="text-[var(--text)]">203 estavam deslocados</strong> (mediana de 120 m; a conversão da geração errava sistematicamente, e Kalaga tinha o bug de altura do recorte). Agora são <strong className="text-[var(--text)]">73 pins exatos, 162 verificados no marco e 48 aproximados</strong> com motivo registrado, 9 carros ganharam pin novo e 22 seguem sem pin (recompensa ou sem fonte que feche — detalhe em &quot;Precisão dos pins&quot;). O selo da ficha também foi corrigido: carro com pin exato não aparece mais como &quot;Pin aproximado&quot;. Checklist, ids e fotos preservados.</li>
                 <li><strong className="text-[var(--text)]">15/12/2026 — Foto dos carros + auditoria geral de fotos:</strong> a seção Carros raros ganhou foto em tudo: <strong className="text-[var(--text)]">Lista do Randy 22/22</strong> (antes 0), <strong className="text-[var(--text)]">Standouts 283/283 fichas</strong> (281 dos conjuntos + 2 fora dos conjuntos; antes 29 — foto própria de cada Standout; a única exceção é o Lacewing Maverick, sem foto publicada, que mostra o modelo base Buckingham Maverick com o rótulo dizendo isso, sem fingir que é o Standout) e <strong className="text-[var(--text)]">álbum WAiNK 268/277</strong> (antes 0; ficam sem foto os 8 slots de modelo sem nome publicado e o Taxi, que nenhuma fonte publica). A mesma auditoria varreu todas as camadas atrás de foto publicada faltando, com casamento por nome/local exatos e conferência visual de cada imagem: <strong className="text-[var(--text)]">animais 202→213/255, troféus 0→27/55</strong> (ícone oficial de cada troféu com arte publicada), <strong className="text-[var(--text)]">styles 19→44/79, revistas de tatuagem 6→16/17, revistas 3→15/35</strong> (rótulo “Um dos locais da revista”, porque a fonte mostra uma cópia do título), <strong className="text-[var(--text)]">flamingos 105→120/125, Strangers 11→15/25, vaults 6→7/8, operações 29→30/40, stunt jumps 127→129/130</strong>, Kraken subaquático e o bônus Making Gainz com a foto da Ajax Gym. Foto errada continua pior que nenhuma: duas revistas cuja fonte reusava o mesmo screenshot de lojas diferentes e uma tatuagem cuja foto mostrava um interior em vez do contêiner na praia foram descartadas na conferência. Lacunas honestas que seguem sem foto por falta de fonte confiável: 3 cartas Ed Comics sem local, 5 flamingos, 20 revistas, 18 garagens/safehouses, 10 operações, 2 bancos, 1 vault, 4 pontes, 2 knife flights, 3 drones de Moreau, 11 meditações, Kenton/decks/subaquáticas/caixas amarelas sem foto por item, lojas de armas, corridas, trials, tiro, pesca, challenges e cheats (capa de ícone do tipo cobre). Checklist, pins, foco e spoilers intactos.</li>
@@ -12696,9 +12700,11 @@ export function App() {
                 <KeyRound className="h-6 w-6 text-[var(--accent)]" aria-hidden /> Carros raros
               </h2>
               <p className="mt-2 text-base leading-relaxed text-[var(--dim)]">
-                Três coleções num lugar só: a <strong className="text-[var(--text)]">Lista do Randy</strong>{" "}
+                Quatro coleções num lugar só: a <strong className="text-[var(--text)]">Lista do Randy</strong>{" "}
                 (roubar e entregar por dinheiro), os <strong className="text-[var(--text)]">Standouts</strong>{" "}
-                (versões únicas nomeadas, em ponto fixo) e o{" "}
+                (versões únicas nomeadas, em ponto fixo), os{" "}
+                <strong className="text-[var(--text)]">veículos especiais</strong> (spawns kitados de modelo
+                base, tipo as picapes com snorkel dos vídeos — não são Standouts) e o{" "}
                 <strong className="text-[var(--text)]">álbum WAiNK</strong> dos 277 modelos base — é
                 dele que sai a meta de <strong className="text-[var(--text)]">200 scans do 100%</strong>.
                 Pin sólido = coordenada dos arquivos do jogo; pin tracejado = coordenada convertida do
@@ -12721,7 +12727,7 @@ export function App() {
               visitTab="carros"
               onVisit={recordCatalogVisit}
               onOpenItem={openCatalogFromSearch}
-              intro="Lista do Randy para entregar, Standouts para colecionar e o álbum de modelos base para escanear. Marca cada carro quando entregar, descobrir ou escanear — o progresso fica salvo."
+              intro="Lista do Randy para entregar, Standouts para colecionar, veículos especiais para pegar e registrar e o álbum de modelos base para escanear. Marca cada carro quando entregar, descobrir ou escanear — o progresso fica salvo."
               layers={[
                 {
                   key: "randy", label: "Lista do Randy", color: "#fb923c",
@@ -12733,7 +12739,13 @@ export function App() {
                   key: "standouts", label: "Standouts (281)", color: "#c792ff",
                   goal: "coleção: 280 no Progress + 1 GTA+ (sem meta de 100%)",
                   pinNoun: "Standouts",
-                  how: "Como funciona: Standout é a versão única e nomeada de um modelo base, em spawn fixo (garagem, container, telhado, doca) ou como recompensa — nunca aparece no trânsito. São 280 no menu Progress (Map > Progress > Vehicles > Standout) em 25 conjuntos, mais 1 do GTA+ (Venturas BLVD Elegy); 9 são da Ultimate Edition e vêm sinalizados na ficha. Escanear com o WAiNK ou dirigir uma vez já registra na coleção — não precisa ficar com o carro. Para ficar: repinte (respray obrigatório), pague a taxa e tenha vaga livre (máximo de 18 registrados); ao registrar, o nome único some e vira o nome do dono, e a pintura original se perde no respray (restauração ⚠️ incerta entre guias). Barcos e helicópteros não registram; recompensa sem spawn não volta se vender/destruir sem registrar. Não contam para o 100% (a IGN afirma o contrário, sem corroboração ⚠️) nem têm troféu próprio — mas descobrir os 16 Girlypop libera o cheat Neon Jungle. Registro/venda na ficha são os valores publicados; onde falta, está marcado ⚠️ e o scan do WAiNK decide. Três itens ficam fora dos conjuntos ⚠️: o '97 Penumbra FF (homenagem, não é Standout), o Hauners Ridgway (candidato a modelo base militar) e a picape com snorkel da casa sobre palafitas em Port Gellhorn (spawn kitado do modelo base, sem nome de Standout publicado).",
+                  how: "Como funciona: Standout é a versão única e nomeada de um modelo base, em spawn fixo (garagem, container, telhado, doca) ou como recompensa — nunca aparece no trânsito. São 280 no menu Progress (Map > Progress > Vehicles > Standout) em 25 conjuntos, mais 1 do GTA+ (Venturas BLVD Elegy); 9 são da Ultimate Edition e vêm sinalizados na ficha. Escanear com o WAiNK ou dirigir uma vez já registra na coleção — não precisa ficar com o carro. Para ficar: repinte (respray obrigatório), pague a taxa e tenha vaga livre (máximo de 18 registrados); ao registrar, o nome único some e vira o nome do dono, e a pintura original se perde no respray (restauração ⚠️ incerta entre guias). Barcos e helicópteros não registram; recompensa sem spawn não volta se vender/destruir sem registrar. Não contam para o 100% (a IGN afirma o contrário, sem corroboração ⚠️) nem têm troféu próprio — mas descobrir os 16 Girlypop libera o cheat Neon Jungle. Registro/venda na ficha são os valores publicados; onde falta, está marcado ⚠️ e o scan do WAiNK decide. Dois itens ficam fora dos conjuntos ⚠️: o '97 Penumbra FF (homenagem, não é Standout) e o Hauners Ridgway (candidato a modelo base militar). As picapes kitadas de modelo base que os vídeos chamam de indestrutíveis (Karin Contender da garagem de Gloriana Key e Sandking XT da casa sobre palafitas) NÃO são Standouts — ficam na camada Veículos especiais, aqui ao lado.",
+                },
+                {
+                  key: "especiais", label: "Veículos especiais", color: "#2ee6a8",
+                  goal: "pegar e registrar as picapes especiais",
+                  pinNoun: "veículos especiais",
+                  how: "Como funciona: são spawns fixos já kitados de modelo base — os carros que os vídeos chamam de \u201cindestrutíveis\u201d. NÃO são Standouts (sem nome único, fora dos 281) e aparecem também no trânsito/álbum; o que vale aqui é o spawn garantido já com snorkel e preparação. Leva o Key Cloner (capítulo 3), escaneia no WAiNK para ver alarme e tracker daquela cópia (varia ⚠️) e registra no Pay 'n' Spray com vaga livre — sem registrar, o carro some ao se afastar. Com snorkel atravessa água funda; com o guincho da Wasteland Off-Road (Bodywork > Towing) arranca ATM da parede. Nenhuma é literalmente indestrutível: aguentam muita pancada, mas destroem. Escanear conta para o álbum WAiNK (marca lá também).",
                 },
                 {
                   key: "album", label: "Álbum WAiNK (277)", color: "#8be9a8",

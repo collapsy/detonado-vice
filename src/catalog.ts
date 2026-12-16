@@ -33,6 +33,7 @@ export type CatalogLayer =
   | "styles"
   // Carros raros (client/src/cars.ts)
   | "randy"
+  | "especiais"
   | "album";
 
 export interface CatalogSubItem {

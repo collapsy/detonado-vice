@@ -542,6 +542,7 @@ const LAYER_ICON: Record<CatalogLayer, TypeIconKind> = {
   trofeus: "trofeu",
   cheats: "cheat",
   randy: "carro",
+  especiais: "carro",
   album: "waink",
 };
 

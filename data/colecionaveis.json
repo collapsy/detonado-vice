@@ -11697,11 +11697,11 @@
    "id": "deck-bret-5",
    "type": "decks",
    "group": "Target Decks do Bret (caça)",
-   "title": "Deck 5 — Black Fur and Predator Glands",
-   "area": "port-gellhorn",
-   "where": "Animais: Northern Black Coyote, Black Fox, Leonida Black Panther. Áreas de caça: North Kelly County; Big Pine; Gullet Marsh; norte de Watson Bay (Grassrivers). Arma para carcaça perfeita (Pristine): Mediator (coiote/raposa), SM-69 (pantera — ataca; atire de longe). Recompensa: ~US$ 7.250. Só Jason.",
-   "x": 59.4,
-   "y": 13.5,
+   "title": "Deck 5 — Pelagem Preta e Glândulas de Predador (Black Fur and Predator Glands)",
+   "area": "grassrivers",
+   "where": "Distrito Kelly (Norte) — os 3 são variantes raras que VAGAM pela área, não spawn fixo: se não aparecer, afasta, espera/respawna e volta varrendo o campo com o Focus. Coiote-do-norte preto (Northern Black Coyote): áreas úmidas ao norte de Watson Bay, perto da Mill Station Radar Base; também a oeste do Scarlet Hotel, junto ao North Gellhorn Overpass. Raposa-preta (Black Fox): ilha ao norte de Watson Bay, perto da Mill Station Radar Base; também no topo da colina a leste da delegacia de Port Gellhorn, ao norte de Waning Sands, em Little Hardin Island e em Gloriana Key. Coiote e raposa ficam nos campos abertos — arma para carcaça perfeita (Pristine): Hawk & Little Mediator. Pantera-negra-de-Leonida (Leonida Black Panther): ilha de pântano a noroeste do Sunrise RV Park, em Grassrivers, e na mata mais fechada do norte de Kelly — ela ataca, atire de longe com a Shrewsbury SM-69. Áreas do deck: Big Pine, North Kelly County e Gullet Marsh. Recompensa: ~US$ 7.250. Só Jason. Pin aproximado na área ao norte de Watson Bay/Mill Station — é zona de caça, não ponto exato.",
+   "x": 30.6,
+   "y": 40.6,
    "exact": false
   },
   {

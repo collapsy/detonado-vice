@@ -20,6 +20,7 @@
 //   todos os lugares marcados (migração no App).
 import type { MapArea } from "./data";
 import { BLACK_PANTHER_FIRST_STOP } from "./hunting-pins";
+import { PHOTO_STOPS, PHOTO_GUIDE } from "./missing-photos";
 
 export interface ItemLocation {
   area: MapArea;
@@ -86,16 +87,14 @@ const MISSING_PERSONS: ItemLocation[] = [
     "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.", false, "inicio"), verified: true },
   L("port-gellhorn", 43.0, 52.7, "Pôster reserva — 24/7 ao sul do Delights",
     "Os mesmos pôsteres ficam na parede externa do 24/7 ao sul do Delights — mesmo começo, se o Starlet Motel já não estiver acessível. Marcar um dos dois pôsteres basta. Pin aproximado logo ao sul do Delights.", true, "inicio"),
-  { ...L("port-gellhorn", 42.15, 56.0, "Armazém do assassino — sala de troféus",
+  { ...L("port-gellhorn", 42.15, 56.0, "Galpão abandonado — sala das fotos",
     "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."), verified: true },
-  { ...L("port-gellhorn", 39.85, 46.6, "Corpo 1 — Susanne Keeble (ferro-velho)",
-    "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco."), verified: true },
-  { ...L("port-gellhorn", 43.68, 36.38, "Corpo 2 — Patrick Murray (trailer park)",
-    "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line."), verified: true },
-  L("port-gellhorn", 31.6, 52.9, "Corpo 3 — Donald Miller (carro submerso)",
-    "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.", true),
-  { ...L("port-gellhorn", 42.15, 56.0, "Volta ao armazém — encontro final",
-    "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."), verified: true },
+  ...PHOTO_STOPS.map((stop) => ({
+    ...L("port-gellhorn", stop.x, stop.y, stop.name, stop.task, true),
+    sourceUrl: PHOTO_GUIDE,
+  })),
+  { ...L("port-gellhorn", 42.15, 56.0, "Volta ao galpão — próximo marcador",
+    "Após usar Reportar corpo nos três locais, espere o jogo marcar a volta à sala dos armários. Faça um save manual antes de entrar. Esta ficha para aqui para preservar a surpresa."), verified: true },
 ];
 
 const SHIRLEY: ItemLocation[] = [

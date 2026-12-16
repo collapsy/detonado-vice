@@ -7,6 +7,7 @@
 // divergências ⚠️ entre guias. Checklist nos mesmos ids persistentes.
 import type { CatalogItem } from "./catalog";
 import { BLACK_PANTHER_FIRST_STOP } from "./hunting-pins";
+import { MISSING_PHOTOS_INTRO } from "./missing-photos";
 
 export const EXPANSION_ITEMS: CatalogItem[] = [
  {
@@ -6917,7 +6918,7 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "title": "Alvan West (Missing Persons)",
   "group": "Capítulo 2 · ambos",
   "where": "Ícone ? de Alvan West no mapa do jogo, em Port Gellhorn — aparece no capítulo 2",
-  "detail": "O que fazer: Investigue os desaparecidos: Gellhorn's Missing Tourists e Missing Person. Lê os pôsteres no Starlet Motel (ou no 24/7 ao sul do Delights), entra no armazém coberto de hera ao lado da Burnout Scooters (em frente à loja do Moses) e examina os 3 armários; as fotos levam aos 3 corpos — Susanne no carro rosa do ferro-velho atrás do Pay 'n' Spray, Patrick sob o assoalho do trailer ao norte da torre de água, Donald no carro submerso do laguinho em U a oeste da cidade. Reporta cada corpo na tip line e volta ao armazém para o encontro final.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
+  "detail": `O que fazer: ${MISSING_PHOTOS_INTRO}\n100%: Não conta direto para o 100%, mas a cadeia conta para o troféu de atividades secundárias.`,
   "meta": "Personagem secundário · capítulo 2 · ambos",
   "area": "port-gellhorn",
   "x": 42,

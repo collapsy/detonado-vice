@@ -1,3 +1,4 @@
+import { MISSING_PHOTOS_TITLE, MISSING_PHOTOS_SUMMARY, MISSING_PHOTOS_INTRO } from "./missing-photos";
 export type Area =
   | "key-lento"
   | "port-gellhorn"
@@ -251,10 +252,9 @@ export const ITEMS: Item[] = [
     "Brechó de quintal na Calvary St, sul de Port Gellhorn",
     "Casa com balões e coisas espalhadas no quintal. O Genuine Cowboy Hat fica sobre uma capa de violão no sofá branco. Compra e ele vai pro guarda-roupa.",
     "Chapéu do Arthur (RDR2) — US$ 5 como Jason / US$ 35 como Lucia", 40.23, 61.78, "disponivel", "exact"),
-  pg(4, "pg-creepy", "Creepy Photos (Missing Persons)", "Easter egg",
-    "Cadeia completa: pôsteres → armazém → 3 corpos → encontro final",
-    "1) Lê os pôsteres na recepção do Starlet Motel (ou no 24/7 ao sul do Delights). 2) Armazém coberto de hera na Cavalry St, ao lado da Burnout Scooters e em frente à loja do Moses: entra rastejando pelo buraco baixo na lateral direita, atravessa a sala vermelha e examina os 3 armários — as fotos vão para o álbum Creepy Photos. 3) Acha os 3 corpos em qualquer ordem e reporta cada um na tip line: Susanne no porta-malas do carro rosa PRTYGRL do ferro-velho atrás do Pay 'n' Spray (em frente ao drive-in); Patrick sob o assoalho do trailer azul ao norte da torre de água; Donald no carro submerso do laguinho em U a oeste da cidade, junto à árvore morta. 4) Volta ao armazém para o encontro final — salva antes; com o parceiro rende os óculos Square Specs, sozinho leva à mina em Lummox (o jogo marca no mapa).",
-    "Linha do serial killer de Port Gellhorn + óculos Square Specs (final em dupla)", 42.15, 56, "disponivel", "verified"),
+  pg(4, "pg-creepy", MISSING_PHOTOS_TITLE, "Easter egg",
+    MISSING_PHOTOS_SUMMARY, MISSING_PHOTOS_INTRO,
+    "Investigação opcional de Port Gellhorn", 42.15, 56, "disponivel", "verified"),
   pg(5, "pg-cofres", "Cofres dos Kolts", "Recompensa",
     "La Cascara Motel, Brooks Boatworks e Kingpin Bowling",
     "La Cascara Motel: 6969 (US$ 3–7 mil, quarto do tenente no último andar). Brooks Boatworks: 6823 — o mapa na parede do escritório de segurança lista os códigos. Kingpin Bowling: 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás.",

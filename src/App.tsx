@@ -640,8 +640,15 @@ function GameMap({
   useEffect(() => {
     setClusterChooser(null);
   }, [area, focused]);
+  // Chave obsoleta (não existe entre os pins atuais, ex.: travessia de
+  // histórico que restaurou outro item) não pode apagar o destaque:
+  // cai para a seleção por id até a chave certa ser restaurada.
+  const selectedKeyValid =
+    !selectedKey || entries.some((e) => e.key === selectedKey);
   const isSelectedPin = (e: PinEntry) =>
-    selectedKey ? e.key === selectedKey : e.id === selectedId;
+    selectedKey && selectedKeyValid
+      ? e.key === selectedKey
+      : e.id === selectedId;
   const selectedEntry = () =>
     entries.find((e) => e.key === selectedKey) ??
     entries.find((e) => e.id === selectedId);
@@ -1809,8 +1816,16 @@ function GameMap({
     if (appliedFocus.current === key) return;
     // Lugar selecionado ainda em outra região (troca de recorte a
     // caminho): não centrar no sub-pin irmão interpretado neste
-    // recorte — espera a região trocar e o pin certo entrar.
-    if (selectedKey && !entries.some((e) => e.key === selectedKey)) return;
+    // recorte — espera a região trocar e o pin certo entrar. Defesa:
+    // se o item já está nesta região, a chave está obsoleta (não é
+    // trânsito) — centra pelo pin do item em vez de bloquear para
+    // sempre.
+    if (
+      selectedKey &&
+      !entries.some((e) => e.key === selectedKey) &&
+      !entries.some((e) => e.id === selectedId)
+    )
+      return;
     const entry = selectedEntry();
     if (!entry) return;
     if (!preFocusView.current) preFocusView.current = { area, view };
@@ -6656,6 +6671,12 @@ export function App() {
   mapModeRef.current = mapMode;
   const colSelectedIdRef = useRef(colSelectedId);
   colSelectedIdRef.current = colSelectedId;
+  const tudoSelectedKeyRef = useRef(tudoSelectedKey);
+  tudoSelectedKeyRef.current = tudoSelectedKey;
+  const mapPinKeyRef = useRef(mapPinKey);
+  mapPinKeyRef.current = mapPinKey;
+  const colPinKeyRef = useRef(colPinKey);
+  colPinKeyRef.current = colPinKey;
   useEffect(() => {
     tabRef.current = tab;
     try {
@@ -6703,6 +6724,11 @@ export function App() {
     colType?: CollectibleType;
     // Foco na camada "Tudo" do Mapa (item pode ser de qualquer grupo).
     tudo?: boolean;
+    // Chave do pin focado (tudo: entry.key; segredos/colecionáveis:
+    // placeProgressId do lugar). Sem ela, o Voltar restaurava o item
+    // mas mantinha a chave do foco anterior, e o mapa não
+    // recentralizava no pin.
+    key?: string;
   }
   interface NavEntry {
     id: number;
@@ -6769,12 +6795,16 @@ export function App() {
         kind: "section", tab: next,
         focus: {
           surface: "mapa", itemId: tudoSelectedIdRef.current, area, tudo: true,
+          key: tudoSelectedKeyRef.current ?? undefined,
         },
       };
     if (next === "mapa" && selectedIdRef.current)
       return {
         kind: "section", tab: next,
-        focus: { surface: "mapa", itemId: selectedIdRef.current, area },
+        focus: {
+          surface: "mapa", itemId: selectedIdRef.current, area,
+          key: mapPinKeyRef.current ?? undefined,
+        },
       };
     if (next === "colecionaveis" && colSelectedIdRef.current)
       return {
@@ -6784,6 +6814,7 @@ export function App() {
           itemId: colSelectedIdRef.current,
           area: colArea,
           colType,
+          key: colPinKeyRef.current ?? undefined,
         },
       };
     for (const cached of catalogStateCache.values()) {
@@ -6915,6 +6946,7 @@ export function App() {
           surface === "colecionaveis" ||
           surface === "catalogo")
       ) {
+        const key = cleanId(v.focus.key);
         focus = {
           surface,
           itemId,
@@ -6924,10 +6956,45 @@ export function App() {
             PERSISTED_COL_TYPE_KEYS,
           ),
           tudo: v.focus.tudo === true ? true : undefined,
+          // Entradas antigas não têm chave: applyEntry deriva do
+          // item+área. Chave inválida também cai na derivação.
+          key: typeof key === "string" ? key : undefined,
         };
       }
     }
     return { id: v.id, kind: "section", tab, focus };
+  }
+
+  // Chave do pin para restaurar o foco numa travessia: a guardada na
+  // entrada; entradas antigas (sem chave) derivam do item+área.
+  function restoredFocusKey(focus: NavFocus): string | null {
+    if (focus.key) return focus.key;
+    if (focus.surface === "mapa" && focus.tudo) {
+      return (
+        allTudoEntries.find(
+          (e) => e.id === focus.itemId && e.area === focus.area,
+        )?.key ??
+        allTudoEntries.find((e) => e.id === focus.itemId)?.key ??
+        null
+      );
+    }
+    if (focus.surface === "mapa") {
+      const item = ITEMS.find((i) => i.id === focus.itemId);
+      if (!item) return null;
+      const locs = secretLocations(item);
+      if (locs.length <= 1) return null;
+      const idx = locs.findIndex((l) => l.area === focus.area);
+      return placeProgressId(focus.itemId, idx >= 0 ? idx : 0);
+    }
+    if (focus.surface === "colecionaveis") {
+      const item = COLLECTIBLE_ITEMS.find((i) => i.id === focus.itemId);
+      if (!item) return null;
+      const locs = collectibleLocations(item);
+      if (locs.length <= 1) return null;
+      const loc = locs.find((l) => l.area === focus.area) ?? locs[0];
+      return loc ? placeProgressId(focus.itemId, loc.index) : null;
+    }
+    return null;
   }
 
   // Aplica uma entrada do histórico (Voltar/Avançar): seção, overlay,
@@ -6950,10 +7017,12 @@ export function App() {
         if (focus.tudo) {
           setMapMode("tudo");
           setTudoSelectedId(focus.itemId);
+          setTudoSelectedKey(restoredFocusKey(focus));
           setTudoFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
         } else {
           setMapMode("segredos");
           setSelectedId(focus.itemId);
+          setMapPinKey(restoredFocusKey(focus));
           setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
         }
         requestAnimationFrame(() =>
@@ -6984,6 +7053,7 @@ export function App() {
         if (focus.colType) setColType(focus.colType);
         if (focus.area) setColArea(focus.area);
         setColSelectedId(focus.itemId);
+        setColPinKey(restoredFocusKey(focus));
         setColFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
         requestAnimationFrame(() =>
           colMapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -8054,17 +8124,20 @@ export function App() {
   ) {
     const keepZoom =
       opts?.keepZoom ?? (colSelectedId !== null && colSelectedId !== item.id);
+    const pinKey =
+      collectibleLocations(item).length > 1
+        ? placeProgressId(item.id, loc.index)
+        : null;
     enterFocusNav(
-      { surface: "colecionaveis", itemId: item.id, area: loc.area, colType: item.type },
+      {
+        surface: "colecionaveis", itemId: item.id, area: loc.area,
+        colType: item.type, key: pinKey ?? undefined,
+      },
       "colecionaveis",
     );
     setColFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
     setColSelectedId(item.id);
-    setColPinKey(
-      collectibleLocations(item).length > 1
-        ? placeProgressId(item.id, loc.index)
-        : null,
-    );
+    setColPinKey(pinKey);
     if (loc.area !== colArea) setColArea(loc.area);
     requestAnimationFrame(() =>
       colMapRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
@@ -8258,8 +8331,15 @@ export function App() {
     const targetArea = loc?.area ?? item.area;
     setArea(targetArea);
     prepareDestination("mapa");
+    const pinKey =
+      locations.length > 1 && loc
+        ? placeProgressId(item.id, locations.indexOf(loc))
+        : null;
     enterFocusNav(
-      { surface: "mapa", itemId: item.id, area: targetArea },
+      {
+        surface: "mapa", itemId: item.id, area: targetArea,
+        key: pinKey ?? undefined,
+      },
       "mapa",
     );
     setSearchOpen(false);
@@ -8274,11 +8354,7 @@ export function App() {
     setCategory("todas");
     setMapQuery("");
     setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
-    setMapPinKey(
-      locations.length > 1 && loc
-        ? placeProgressId(item.id, locations.indexOf(loc))
-        : null,
-    );
+    setMapPinKey(pinKey);
     setSelectedId(item.id);
     setModalId(null);
     setQuery("");
@@ -8315,16 +8391,19 @@ export function App() {
     const targetArea =
       loc?.area ?? (item.area === "capitulo-3" ? area : item.area);
     if (targetArea !== area) setArea(targetArea);
+    const pinKey =
+      locations.length > 1 && loc
+        ? placeProgressId(item.id, locations.indexOf(loc))
+        : (opts?.pinKey ?? null);
     enterFocusNav(
-      { surface: "mapa", itemId: item.id, area: targetArea },
+      {
+        surface: "mapa", itemId: item.id, area: targetArea,
+        key: pinKey ?? undefined,
+      },
       "mapa",
     );
     setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
-    setMapPinKey(
-      locations.length > 1 && loc
-        ? placeProgressId(item.id, locations.indexOf(loc))
-        : (opts?.pinKey ?? null),
-    );
+    setMapPinKey(pinKey);
     setMapSheet("recolhido");
     setSelectedId(item.id);
     requestAnimationFrame(() =>
@@ -8410,7 +8489,10 @@ export function App() {
         );
       if (entry) {
         enterFocusNav(
-          { surface: "mapa", itemId: entry.id, area: entry.area, tudo: true },
+          {
+            surface: "mapa", itemId: entry.id, area: entry.area, tudo: true,
+            key: entry.key,
+          },
           "mapa",
         );
         setTudoSelectedId(entry.id);
@@ -8425,16 +8507,19 @@ export function App() {
       }
     } else if (mode === "segredos" && tudoSelected) {
       if (tudoSelected.kind === "segredo") {
+        const pinKey =
+          (tudoSelected.subCount ?? 1) > 1
+            ? placeProgressId(tudoSelected.id, tudoSelected.subIndex ?? 0)
+            : null;
         enterFocusNav(
-          { surface: "mapa", itemId: tudoSelected.id, area: tudoSelected.area },
+          {
+            surface: "mapa", itemId: tudoSelected.id, area: tudoSelected.area,
+            key: pinKey ?? undefined,
+          },
           "mapa",
         );
         setSelectedId(tudoSelected.id);
-        setMapPinKey(
-          (tudoSelected.subCount ?? 1) > 1
-            ? placeProgressId(tudoSelected.id, tudoSelected.subIndex ?? 0)
-            : null,
-        );
+        setMapPinKey(pinKey);
         setMapFocus((f) => ({ nonce: f.nonce + 1, zoom: false }));
         setTudoSelectedId(null);
         setTudoSelectedKey(null);
@@ -8473,7 +8558,10 @@ export function App() {
       (tudoSelectedIdRef.current !== null &&
         tudoSelectedIdRef.current !== entry.id);
     enterFocusNav(
-      { surface: "mapa", itemId: entry.id, area: entry.area, tudo: true },
+      {
+        surface: "mapa", itemId: entry.id, area: entry.area, tudo: true,
+        key: entry.key,
+      },
       "mapa",
     );
     setMapMode("tudo");

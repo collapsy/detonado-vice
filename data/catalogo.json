@@ -15810,6 +15810,20 @@
    "exact": true
   },
   {
+   "id": "veiculo-picape-snorkel-palafitas",
+   "layer": "standouts",
+   "title": "Picape com snorkel — casa sobre palafitas ⚠️",
+   "group": "Fora dos conjuntos ⚠️",
+   "where": "Sob o deck da casa sobre palafitas no oeste de Port Gellhorn (Ignatius Rd × Gellhorn Ave, perto da praia) — pule a cerca pelo barco",
+   "detail": "O que fazer: Pule a cerca branca pelo barco no reboque (lado direito da casa) e pegue a picape verde-azulada levantada estacionada sob o deck, à esquerda. Tem gente por perto — entra quieto, sem correr.\nOnde: Casa de madeira cinza sobre palafitas no oeste de Port Gellhorn, esquina de Ignatius Rd com Gellhorn Ave, perto da praia/Draper Bay: escada à esquerda, barco em reboque à direita, cerca branca na frente. É a picape dos vídeos \"anda até debaixo d'água\".\nVisual: Verde-azulada (teal) com pintura de corrida branca/rosa, suspensão levantada, pneus off-road grandes, faróis no teto e snorkel pré-instalado.\nModelo: ⚠️ Spawn kitado do modelo base, sem nome de Standout publicado — o dataset comunitário registra um Vapid Sandking XT neste ponto e os vídeos chamam de Sandking XL; não consta nos 281 Standouts. Confira o nome exato no scan do WAiNK.\nAcesso: ⚠️ As fontes divergem se está trancada ou destrancada — leva o Key Cloner (capítulo 3, com o Randy) para não ter surpresa. Tracker padrão: registra direto num Pay 'n' Spray (um vídeo pagou US$ 21.000 ⚠️ fonte única) e tenha vaga livre; sem registrar, o carro some ao se afastar dele.\nRecompensa: O snorkel já vem instalado — atravessa água funda mantendo a ponta do snorkel acima da superfície (também serve para despistar a polícia, que fica na margem). Na Wasteland Off-Road, no norte de Port Gellhorn, instala o guincho em Bodywork > Towing por US$ 1.995 (⚠️ outra fonte cita US$ 1.795) para arrancar ATM da parede; reforço de para-choque e nitro são opcionais.\n100%: Não conta para os conjuntos de Standouts nem para os 200 do álbum — para o álbum, escaneie o modelo comum do Sandking.\nPrecisão do pin: aproximado — ponto do spawn comunitário convertido e casa conferida no satélite; a referência exata é a casa sobre palafitas com o barco ao lado.",
+   "meta": "⚠️ Fora dos 281 Standouts · Sandking kitado com snorkel · anda debaixo d'água",
+   "area": "port-gellhorn",
+   "x": 31.7,
+   "y": 49.24,
+   "approx": true,
+   "countsForGoal": false
+  },
+  {
    "id": "album-declasse-akane",
    "layer": "album",
    "title": "Declasse Akane",

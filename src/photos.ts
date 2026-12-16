@@ -1846,6 +1846,7 @@ import p_e1fb27b28db569ea from "./assets/photos/e1fb27b28db569ea.webp";
 import p_e20e98d9d4e02eef from "./assets/photos/e20e98d9d4e02eef.webp";
 import p_e217946f16e5cd53 from "./assets/photos/e217946f16e5cd53.webp";
 import p_e22b7c988e62f662 from "./assets/photos/e22b7c988e62f662.webp";
+import p_e22ecd4545a47876 from "./assets/photos/e22ecd4545a47876.webp";
 import p_e26f94dba7657648 from "./assets/photos/e26f94dba7657648.webp";
 import p_e2a0e78620ad67eb from "./assets/photos/e2a0e78620ad67eb.webp";
 import p_e2ad54f8e52193d6 from "./assets/photos/e2ad54f8e52193d6.webp";
@@ -4305,6 +4306,7 @@ export const ITEM_PHOTOS: Record<string, { item?: ItemPhoto; place?: ItemPhoto }
   "vc-toros": { item: { src: p_6ad6cb6faf8204bc, label: "O carro", credit: "Foto: mappulse.gg" } },
   "vc-tulip": { item: { src: p_9ff13d7ad2a3be13, label: "O carro", credit: "Foto: mappulse.gg" } },
   "vc-windsor": { item: { src: p_3f3fe052be9855aa, label: "O carro", credit: "Foto: mappulse.gg" } },
+  "veiculo-picape-snorkel-palafitas": { item: { src: p_e22ecd4545a47876, label: "A casa e a picape", credit: "Foto: gta6-bulgaria.com" } },
   "waink-curiosities-1": { place: { src: p_16cb9a651853ea59, label: "O local", credit: "Foto: mappulse.gg" } },
   "waink-curiosities-10": { place: { src: p_a097320d5669c011, label: "O local", credit: "Foto: mappulse.gg" } },
   "waink-curiosities-11": { place: { src: p_6ccff18f09290083, label: "O local", credit: "Foto: mappulse.gg" } },

@@ -9,16 +9,19 @@ export const PHOTO_STOPS = [
   {
     x: 39.85, y: 46.6,
     name: "Foto do ferro-velho — carro rosa PRTYGRL",
-    task: "Ferro-velho imediatamente a leste do Pay ’n’ Spray na Gellhorn Ave, em frente ao drive-in. Pule a cerca e procure o carro rosa PRTYGRL com um destroço empilhado no teto. Abra o porta-malas e interaja de novo em Reportar corpo.",
+    where: "Ferro-velho imediatamente a leste do Pay ’n’ Spray na Gellhorn Ave, em frente ao drive-in.",
+    action: "Pule a cerca, encontre o carro rosa PRTYGRL com outro carro no teto e abra o porta-malas. Interaja de novo em Reportar corpo.",
   },
   {
     x: 43.68, y: 36.38,
     name: "Foto do trailer — torre d’água",
-    task: "Parque de trailers abandonado a oeste de Hank’s Waffles, ao pé da torre d’água. Contorne o trailer azul pela traseira, entre e examine as tábuas danificadas do piso. Interaja de novo em Reportar corpo.",
+    where: "Parque de trailers abandonado a oeste de Hank’s Waffles, ao pé da torre d’água.",
+    action: "Contorne o trailer azul pela traseira, entre e examine o piso danificado. Interaja de novo em Reportar corpo.",
   },
   {
     x: 31.6, y: 52.7,
     name: "Foto da árvore — carro submerso",
-    task: "Entre a cidade e a pista, a sudeste do hangar de Wild Hog Point, procure a pequena enseada em C/U ligada a Borrachero Sound. Use a árvore torta na margem como referência e vá até o carro quase submerso. De dia fica mais fácil de ver. Examine o carro e interaja de novo em Reportar corpo.",
+    where: "Enseada em C/U entre a cidade e a pista, a sudeste do hangar de Wild Hog Point.",
+    action: "Use a árvore torta na margem pra achar o carro quase submerso. Examine o carro e interaja de novo em Reportar corpo.",
   },
 ] as const;

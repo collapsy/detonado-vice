@@ -1,5 +1,7 @@
-import { MISSING_PHOTOS_ID, FIRST_PHOTO_INDEX } from "./missing-photos";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MISSING_PHOTOS_ID, FIRST_PHOTO_INDEX, PHOTO_STOPS } from "./missing-photos";
+import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PhotoFocus } from "./PhotoFocus";
+import { BLACK_PANTHER_ID, pinSearchIntent, nextPhotoClue } from "./pin-navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
 ArrowLeft,
@@ -3776,6 +3778,8 @@ function MapListSheet({
 // Painel do modo foco: recolhido é uma barra fina fixa sobre o mapa
 // (nome, contador, Anterior/Próximo, Feito); expandido mostra avanço,
 // próximo pendente e ficha resumida. A preferência fica no aparelho.
+const SearchReturnContext = createContext<(() => void) | null>(null);
+
 function FocusBar({
   title,
   summary,
@@ -3883,6 +3887,7 @@ function FocusBar({
       return "meio";
     }
   });
+  const returnToSearch = useContext(SearchReturnContext);
   const expanded = sheet !== "recolhido";
   const [helpOpen, setHelpOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -4081,13 +4086,19 @@ function FocusBar({
             )}
           </span>
         </button>
+        {returnToSearch && (
+          <button type="button" onClick={returnToSearch}
+            className="mb-1 flex min-h-11 w-full items-center gap-2 rounded-xl px-2 text-left text-sm font-bold text-[var(--accent)]">
+            <ArrowLeft className="h-4 w-4" aria-hidden /> Voltar aos resultados
+          </button>
+        )}
         {cover && sheet === "meio" && <div className="-mt-1">{cover}</div>}
         {!expanded ? (
           <>
           <div className="flex items-center gap-2">
             <button
               type="button"
-              aria-label="Item anterior"
+              aria-label="Item anterior da lista"
               disabled={!onPrev}
               onClick={onPrev}
               className={iconBtn}
@@ -4124,7 +4135,7 @@ function FocusBar({
             </span>
             <button
               type="button"
-              aria-label="Próximo item"
+              aria-label="Próximo item da lista"
               disabled={!onNext}
               onClick={onNext}
               className={iconBtn}
@@ -4222,7 +4233,7 @@ function FocusBar({
             <div className="mt-1.5 flex items-center justify-between gap-2">
               <button
                 type="button"
-                aria-label="Item anterior"
+                aria-label="Item anterior da lista"
                 disabled={!onPrev}
                 onClick={onPrev}
                 className={navBtn}
@@ -4243,7 +4254,7 @@ function FocusBar({
               </span>
               <button
                 type="button"
-                aria-label="Próximo item"
+                aria-label="Próximo item da lista"
                 disabled={!onNext}
                 onClick={onNext}
                 className={navBtn}
@@ -6663,6 +6674,19 @@ export function App() {
   // navegação própria sincronizada com o botão voltar do navegador.
   const [maisOpen, setMaisOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchReturn, setSearchReturn] = useState<{
+    query: string; groups: Set<string>; scroll: number;
+  } | null>(null);
+  const searchScroller = useRef<HTMLDivElement>(null);
+  const searchScrollToRestore = useRef<number | null>(null);
+  const [suppressSearchKeyboard, setSuppressSearchKeyboard] = useState(false);
+  useEffect(() => {
+    if (searchOpen && searchScrollToRestore.current != null && searchScroller.current) {
+      searchScroller.current.scrollTop = searchScrollToRestore.current;
+      searchScrollToRestore.current = null;
+    }
+  }, [searchOpen]);
+
   const [catalogFocus, setCatalogFocus] = useState<{
     tab: Tab;
     itemId: string;
@@ -6890,7 +6914,7 @@ export function App() {
     setSearchOpen(false);
     setMaisOpen(true);
   }
-  function openSearch() {
+  function showSearch() {
     if (searchOpen) return;
     const cur = currentEntry.current;
     if (cur?.kind === "overlay")
@@ -6898,6 +6922,21 @@ export function App() {
     else pushNav({ kind: "overlay", tab, overlay: "busca" });
     setMaisOpen(false);
     setSearchOpen(true);
+  }
+  function openSearch() {
+    setSuppressSearchKeyboard(false);
+    showSearch();
+  }
+  function openSearchResult(open: () => void) {
+    setSearchReturn({ query, groups: new Set(expandedSearchGroups), scroll: searchScroller.current?.scrollTop ?? 0 });
+    open();
+  }
+  function returnToSearch(fallback = "") {
+    setSuppressSearchKeyboard(true);
+    setQuery(searchReturn?.query || fallback);
+    setExpandedSearchGroups(new Set(searchReturn?.groups));
+    searchScrollToRestore.current = searchReturn?.scroll ?? 0;
+    showSearch();
   }
   // Fechar overlay/ficha pelo X consome a entrada via Voltar, para o
   // botão voltar do navegador não reabrir o que já foi fechado.
@@ -9118,6 +9157,28 @@ export function App() {
       .filter((g) => g.hits.length > 0);
   }, [globalHits]);
 
+  const directIntent = pinSearchIntent(query);
+  const photoSearchItem = directIntent === "photos"
+    ? ITEMS.find((item) => item.id === MISSING_PHOTOS_ID)
+    : undefined;
+  const pantherSearchEntry = directIntent === "panther"
+    ? allTudoEntries.find((entry) => entry.id === BLACK_PANTHER_ID && entry.subIndex === 0)
+    : undefined;
+  const directPins = photoSearchItem ? PHOTO_STOPS.map((stop, i) => ({
+    title: stop.name, info: "Port Gellhorn · Pista da missão",
+    open: () => openItem(photoSearchItem, FIRST_PHOTO_INDEX + i),
+  })) : pantherSearchEntry ? [{
+    title: "Pantera-negra de Leonida",
+    info: `${pantherSearchEntry.placeName ?? "North Kelly"} · Animal raro`,
+    open: () => {
+      setSearchOpen(false);
+      setMaisOpen(false);
+      prepareDestination("mapa");
+      setTab("mapa");
+      pickTudo(pantherSearchEntry, { keepZoom: false });
+    },
+  }] : [];
+
   const categories: Array<Category | "todas"> = [
     "todas", "Easter egg", "Carro", "Colecionável", "Recompensa", "Curiosidade", "Alerta",
   ];
@@ -9931,6 +9992,7 @@ export function App() {
   const maisActive = !BOTTOM_NAV.some((b) => b.key === tab);
 
   return (
+    <SearchReturnContext.Provider value={searchReturn ? () => returnToSearch() : null}>
     <div
       className={`bg-[var(--bg)] text-[var(--text)] ${
         tab === "mapa"
@@ -11537,6 +11599,21 @@ export function App() {
                   parsePlaceKey(mapPinKey, selected.id) ??
                   Math.max(0, locations.findIndex((l) => l.area === area));
                 const loc = locations[placeIndex];
+                const photoIndex = placeIndex - FIRST_PHOTO_INDEX;
+                const photo = selected.id === MISSING_PHOTOS_ID ? PHOTO_STOPS[photoIndex] : undefined;
+                if (photo) {
+                  const pending = PHOTO_STOPS.map((_, i) => placeStateOf(selected.id, FIRST_PHOTO_INDEX + i) !== "feito");
+                  const next = nextPhotoClue(photoIndex, pending);
+                  const goPhoto = (i: number) => pick(selected, { keepZoom: true, placeIndex: FIRST_PHOTO_INDEX + i });
+                  return <PhotoFocus title={photo.name} where={photo.where} action={photo.action}
+                    index={photoIndex} completed={pending.filter((isPending) => !isPending).length}
+                    done={!pending[photoIndex]} saving={isSaving(selected.id)}
+                    onToggle={() => setState.mutate({ itemId: selected.id, state: pending[photoIndex] ? "feito" : "pendente", placeIndex })}
+                    onNext={next == null ? undefined : () => goPhoto(next)}
+                    onChoose={goPhoto} onResults={() => returnToSearch("investigue as fotos")}
+                    onExit={exitMapFocus} detail={<ItemDetail item={selected} />} />;
+                }
+
                 return (
               <>
                 <FocusBar
@@ -13784,11 +13861,11 @@ export function App() {
               />
               <input
                 type="search"
-                autoFocus
+                autoFocus={!suppressSearchKeyboard}
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setExpandedSearchGroups(new Set()); }}
                 aria-label="Buscar no detonado inteiro"
-                placeholder="OVNI, código, carta, cofre, Cheetah…"
+                placeholder="Pantera, investigue as fotos, carta…"
                 className="min-h-11 w-full rounded-full border border-[var(--border)] bg-[var(--surface)] py-2.5 pl-11 pr-11 text-base text-[var(--text)] placeholder:text-[var(--dim)]"
               />
               {query && (
@@ -13803,7 +13880,21 @@ export function App() {
               )}
             </div>
           </div>
-          <div className="mx-auto w-full max-w-5xl flex-1 overflow-y-auto px-4 pb-safe pt-3">
+          <div ref={searchScroller} className="mx-auto w-full max-w-5xl flex-1 overflow-y-auto px-4 pb-safe pt-3">
+            {directPins.length > 0 && (
+              <section aria-label="Abrir direto no mapa" className="mb-4 rounded-2xl border border-[var(--accent)] bg-[var(--surface)] p-3">
+                <h2 className="mb-1 text-sm font-black text-[var(--accent)]">Abrir direto no mapa</h2>
+                {directPins.map((pin) => (
+                  <button type="button" key={pin.title} onClick={() => openSearchResult(pin.open)}
+                    className="flex min-h-12 w-full items-center gap-3 border-b border-[var(--border)] py-2 text-left last:border-0">
+                    <MapPin className="h-5 w-5 shrink-0 text-[var(--accent)]" aria-hidden />
+                    <span className="min-w-0 flex-1"><strong className="block text-base leading-tight">{pin.title}</strong>
+                      <span className="block text-sm text-[var(--dim)]">{pin.info}</span></span>
+                    <ChevronRight className="h-4 w-4 shrink-0 text-[var(--dim)]" aria-hidden />
+                  </button>
+                ))}
+              </section>
+            )}
             {query.trim().length < 2 ? (
               <>
                 <p className="text-base text-[var(--dim)]">
@@ -13843,7 +13934,7 @@ export function App() {
                   )}
                 </div>
               </>
-            ) : globalHits.length === 0 ? (
+            ) : globalHits.length === 0 && directPins.length ? null : globalHits.length === 0 ? (
               <p className="text-base text-[var(--dim)]">
                 Nada encontrado para “{query}”. Itens atrás de spoiler fechado
                 não aparecem na busca.
@@ -13867,7 +13958,7 @@ export function App() {
                           <li key={hit.key}>
                             <button
                               type="button"
-                              onClick={hit.open}
+                              onClick={() => openSearchResult(hit.open)}
                               className="flex min-h-[60px] w-full items-center gap-3 py-2.5 text-left"
                             >
                               <PhotoThumb
@@ -13917,5 +14008,6 @@ export function App() {
         </div>
       )}
     </div>
+    </SearchReturnContext.Provider>
   );
 }

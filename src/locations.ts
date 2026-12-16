@@ -19,8 +19,6 @@
 //   lugares marcados. Item marcado como feito antes desta base mantém
 //   todos os lugares marcados (migração no App).
 import type { MapArea } from "./data";
-import { BLACK_PANTHER_FIRST_STOP } from "./hunting-pins";
-import { PHOTO_STOPS, PHOTO_GUIDE } from "./missing-photos";
 
 export interface ItemLocation {
   area: MapArea;
@@ -43,9 +41,6 @@ export interface ItemLocation {
   // neste lugar não é garantia — outra visita pode dar outra carta,
   // dinheiro ou joia. Selo próprio na ficha.
   randomBox?: boolean;
-  // Sugestão para abrir a busca; não muda a ordem nem as chaves dos sub-pins.
-  recommended?: boolean;
-  sourceUrl?: string;
   // Chave de progresso estável quando lugares novos entram no meio da
   // cadeia (a posição muda, o check salvo não pode remapar).
   progressKey?: string;
@@ -87,14 +82,16 @@ const MISSING_PERSONS: ItemLocation[] = [
     "Começo (capítulo 2): na recepção do Starlet Motel, lê os 3 pôsteres Missing Persons (Susanne Keeble, Patrick Murray e Donald Miller) e salva a Kelly County Tip Line (555-MISSING) no celular. Alternativa: o pôster reserva do Local 2 — marcar um dos dois basta.", false, "inicio"), verified: true },
   L("port-gellhorn", 43.0, 52.7, "Pôster reserva — 24/7 ao sul do Delights",
     "Os mesmos pôsteres ficam na parede externa do 24/7 ao sul do Delights — mesmo começo, se o Starlet Motel já não estiver acessível. Marcar um dos dois pôsteres basta. Pin aproximado logo ao sul do Delights.", true, "inicio"),
-  { ...L("port-gellhorn", 42.15, 56.0, "Galpão abandonado — sala das fotos",
+  { ...L("port-gellhorn", 42.15, 56.0, "Armazém do assassino — sala de troféus",
     "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem)."), verified: true },
-  ...PHOTO_STOPS.map((stop) => ({
-    ...L("port-gellhorn", stop.x, stop.y, stop.name, stop.task, true),
-    sourceUrl: PHOTO_GUIDE,
-  })),
-  { ...L("port-gellhorn", 42.15, 56.0, "Volta ao galpão — próximo marcador",
-    "Após usar Reportar corpo nos três locais, espere o jogo marcar a volta à sala dos armários. Faça um save manual antes de entrar. Esta ficha para aqui para preservar a surpresa."), verified: true },
+  { ...L("port-gellhorn", 39.85, 46.6, "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco."), verified: true },
+  { ...L("port-gellhorn", 43.68, 36.38, "Corpo 2 — Patrick Murray (trailer park)",
+    "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line."), verified: true },
+  L("port-gellhorn", 31.6, 52.9, "Corpo 3 — Donald Miller (carro submerso)",
+    "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.", true),
+  { ...L("port-gellhorn", 42.15, 56.0, "Volta ao armazém — encontro final",
+    "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta."), verified: true },
 ];
 
 const SHIRLEY: ItemLocation[] = [
@@ -575,30 +572,25 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
   ],
 
   /* ---------------- Animais: pontos de caça alternativos ----------------
-     Pantera-negra (deck 5 do Bret): 3 lugares equivalentes de caça —
-     marcar UM satisfaz o grupo "caca" (não é cadeia). Pins
-     aproximados por referência de fonte (distância/marco), conferidos
-     sobre a mata no satélite em 16/12/2026; o pin antigo (42/55)
-     caía sobre a estrada ao sul do Paradise RV Park e saiu. Item já
-     marcado como estudado mantém o feito (migração herda o estado
-     do item). */
+     Pantera-negra (deck 5 do Bret): 3 lugares alternativos de caça —
+     marcar UM satisfaz o grupo "caca" (não é cadeia). Correção
+     16/12/2026: o ponto principal é a mata de North Kelly (zona
+     roxa a leste de Port Gellhorn, sul do rio) — o achado
+     documentado no jogo e a confirmação em jogo foram lá; o pin
+     antigo de Kelly caía na mata do Monumento, fora da zona
+     documentada, e saiu. Big Pine e Paradise seguem como
+     alternativas citadas por guias. Pins aproximados (variante rara
+     que vaga, sem coordenada de spawn); progressKey fixa a chave
+     antiga de cada lugar para a reordenação não remapar check. */
   "animal-hunting-caca-14": [
-    L("grassrivers", 32.37, 37.30, "Den do Big Pine Creek",
-      "Alternativa em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.", true, "caca"),
-    L("grassrivers", 40.41, 45.76, "Ilha NW do Paradise RV Park",
-      "Alternativa a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.", true, "caca"),
-    { ...L("port-gellhorn", 56.60, 23.02, BLACK_PANTHER_FIRST_STOP.name,
-      `${BLACK_PANTHER_FIRST_STOP.route} ${BLACK_PANTHER_FIRST_STOP.timing}`, true, "caca"),
-      recommended: true, sourceUrl: BLACK_PANTHER_FIRST_STOP.source },
+    { ...L("port-gellhorn", 59.20, 42.60, "Mata de North Kelly (zona roxa)",
+      "Ponto principal: a mata na borda norte da zona roxa de North Kelly, a leste de Port Gellhorn e ao sul do rio. Entra pela bifurcação norte (estrada leste–oeste × trilha de terra), segue a trilha para o sul e varre a mata dos dois lados com o Focus ligado — ela pode rosnar e passar a te caçar. Pin aproximado: marca a mata da zona, não um spawn exato; o sinal de que você está no ponto é o rosnado/rastro no Focus.", true, "caca"), progressKey: "animal-hunting-caca-14--loc-3" },
+    { ...L("grassrivers", 32.37, 37.30, "Den do Big Pine Creek (alternativo)",
+      "Alternativa citada por guias — não é onde o achado documentado nem a confirmação em jogo aconteceram. A toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros com o Focus ligado e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.", true, "caca"), progressKey: "animal-hunting-caca-14--loc-1" },
+    { ...L("grassrivers", 40.41, 45.76, "Ilha NW do Paradise RV Park (alternativo)",
+      "Alternativa citada por guias — não é onde o achado documentado nem a confirmação em jogo aconteceram. Mata da ilha a noroeste do Paradise RV Park: estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.", true, "caca"), progressKey: "animal-hunting-caca-14--loc-2" },
   ],
 };
-
-// A recomendação afeta apenas a abertura automática. Cliques explícitos
-// e dados salvos continuam usando o índice original de cada lugar.
-export function catalogStartIndex(locations: ItemLocation[], area?: MapArea): number {
-  const recommended = locations.findIndex((loc) => loc.recommended);
-  return recommended >= 0 ? recommended : Math.max(0, locations.findIndex((loc) => loc.area === area));
-}
 
 // Quantos lugares o item tem (1 = item comum, sem sub-pins).
 export function locationCount(itemId: string): number {

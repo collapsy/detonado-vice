@@ -296,7 +296,7 @@
     "area": "port-gellhorn",
     "x": 42.15,
     "y": 56,
-    "name": "Galpão abandonado — sala das fotos",
+    "name": "Armazém do assassino — sala de troféus",
     "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem).",
     "verified": true
    },
@@ -304,35 +304,32 @@
     "area": "port-gellhorn",
     "x": 39.85,
     "y": 46.6,
-    "name": "Foto do ferro-velho — carro rosa PRTYGRL",
-    "task": "Ferro-velho imediatamente a leste do Pay ’n’ Spray na Gellhorn Ave, em frente ao drive-in. Pule a cerca e procure o carro rosa PRTYGRL com um destroço empilhado no teto. Abra o porta-malas e interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
     "x": 43.68,
     "y": 36.38,
-    "name": "Foto do trailer — torre d’água",
-    "task": "Parque de trailers abandonado a oeste de Hank’s Waffles, ao pé da torre d’água. Contorne o trailer azul pela traseira, entre e examine as tábuas danificadas do piso. Interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "name": "Corpo 2 — Patrick Murray (trailer park)",
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
     "x": 31.6,
-    "y": 52.7,
-    "name": "Foto da árvore — carro submerso",
-    "task": "Entre a cidade e a pista, a sudeste do hangar de Wild Hog Point, procure a pequena enseada em C/U ligada a Borrachero Sound. Use a árvore torta na margem como referência e vá até o carro quase submerso. De dia fica mais fácil de ver. Examine o carro e interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "y": 52.9,
+    "name": "Corpo 3 — Donald Miller (carro submerso)",
+    "task": "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.",
+    "approx": true
    },
    {
     "area": "port-gellhorn",
     "x": 42.15,
     "y": 56,
-    "name": "Volta ao galpão — próximo marcador",
-    "task": "Após usar Reportar corpo nos três locais, espere o jogo marcar a volta à sala dos armários. Faça um save manual antes de entrar. Esta ficha para aqui para preservar a surpresa.",
+    "name": "Volta ao armazém — encontro final",
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta.",
     "verified": true
    }
   ],
@@ -1018,7 +1015,7 @@
     "area": "port-gellhorn",
     "x": 42.15,
     "y": 56,
-    "name": "Galpão abandonado — sala das fotos",
+    "name": "Armazém do assassino — sala de troféus",
     "task": "Armazém abandonado coberto de hera na Cavalry St, ao lado da Burnout Scooters e do outro lado da rua da Watkins Auto Parts (loja do Moses). A porta da frente trava: contorna pela direita e entra rastejando pelo buraco baixo na lateral (entre os barris vermelhos). Atravessa a sala vermelha (darkroom) e examina os 3 armários com fotos emolduradas — as fotos vão para o álbum Creepy Photos do celular e abrem os 3 locais dos corpos (Locais 4 a 6, em qualquer ordem).",
     "verified": true
    },
@@ -1026,35 +1023,32 @@
     "area": "port-gellhorn",
     "x": 39.85,
     "y": 46.6,
-    "name": "Foto do ferro-velho — carro rosa PRTYGRL",
-    "task": "Ferro-velho imediatamente a leste do Pay ’n’ Spray na Gellhorn Ave, em frente ao drive-in. Pule a cerca e procure o carro rosa PRTYGRL com um destroço empilhado no teto. Abra o porta-malas e interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "name": "Corpo 1 — Susanne Keeble (ferro-velho)",
+    "task": "Foto do ferro-velho: no ferro-velho atrás/a leste do Pay 'n' Spray da Gellhorn Ave, em frente ao drive-in. Pula a cerca (acalma o cachorro de guarda) e procura o carro rosa com placa PRTYGRL e outro destroço empilhado no teto: abre o porta-malas, examina e reporta o corpo na tip line antes de sair. O carro rosa é o marco.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
     "x": 43.68,
     "y": 36.38,
-    "name": "Foto do trailer — torre d’água",
-    "task": "Parque de trailers abandonado a oeste de Hank’s Waffles, ao pé da torre d’água. Contorne o trailer azul pela traseira, entre e examine as tábuas danificadas do piso. Interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "name": "Corpo 2 — Patrick Murray (trailer park)",
+    "task": "Foto do trailer park: no parque de trailers abandonado logo ao norte da torre de água do norte de Port Gellhorn (a oeste do Hank's Waffles). Entra pelo portão ao lado da torre e vai ao trailer azul/verde-azulado que dá para abrir, o mais perto da torre: levanta as tábuas quebradas do assoalho, à direita da porta, examina e reporta o corpo na tip line.",
+    "verified": true
    },
    {
     "area": "port-gellhorn",
     "x": 31.6,
-    "y": 52.7,
-    "name": "Foto da árvore — carro submerso",
-    "task": "Entre a cidade e a pista, a sudeste do hangar de Wild Hog Point, procure a pequena enseada em C/U ligada a Borrachero Sound. Use a árvore torta na margem como referência e vá até o carro quase submerso. De dia fica mais fácil de ver. Examine o carro e interaja de novo em Reportar corpo.",
-    "approx": true,
-    "sourceUrl": "https://www.powerpyx.com/gta-6-gellhorns-missing-tourists-walkthrough/"
+    "y": 52.9,
+    "name": "Corpo 3 — Donald Miller (carro submerso)",
+    "task": "Foto da árvore: no laguinho em forma de U entre a pista de Wild Hog Point e a cidade, a oeste de Port Gellhorn. Procura a árvore morta/torta na margem e entra na água ao lado dela: o carro enferrujado submerso (só o bagageiro aparece) guarda os restos — examina e reporta o corpo na tip line. Pin aproximado no lago em U; a árvore da foto é o marco exato.",
+    "approx": true
    },
    {
     "area": "port-gellhorn",
     "x": 42.15,
     "y": 56,
-    "name": "Volta ao galpão — próximo marcador",
-    "task": "Após usar Reportar corpo nos três locais, espere o jogo marcar a volta à sala dos armários. Faça um save manual antes de entrar. Esta ficha para aqui para preservar a surpresa.",
+    "name": "Volta ao armazém — encontro final",
+    "task": "Depois de reportar os 3 corpos, a tip line marca o encontro na sala de troféus (Return to the Trophy Room): salva manualmente antes de entrar. Ir com o parceiro rende os óculos Square Specs do Alvan West; ir sozinho leva ao resgate na mina abandonada em Lummox County — o jogo marca a mina no mapa, por isso ela não tem pin aqui. Há relato de travamento na troca de personagem: o save manual é a volta.",
     "verified": true
    }
   ],
@@ -1777,33 +1771,34 @@
   ],
   "animal-hunting-caca-14": [
    {
+    "area": "port-gellhorn",
+    "x": 59.2,
+    "y": 42.6,
+    "name": "Mata de North Kelly (zona roxa)",
+    "task": "Ponto principal: a mata na borda norte da zona roxa de North Kelly, a leste de Port Gellhorn e ao sul do rio. Entra pela bifurcação norte (estrada leste–oeste × trilha de terra), segue a trilha para o sul e varre a mata dos dois lados com o Focus ligado — ela pode rosnar e passar a te caçar. Pin aproximado: marca a mata da zona, não um spawn exato; o sinal de que você está no ponto é o rosnado/rastro no Focus.",
+    "approx": true,
+    "altGroup": "caca",
+    "progressKey": "animal-hunting-caca-14--loc-3"
+   },
+   {
     "area": "grassrivers",
     "x": 32.37,
     "y": 37.3,
-    "name": "Den do Big Pine Creek",
-    "task": "Alternativa em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.",
+    "name": "Den do Big Pine Creek (alternativo)",
+    "task": "Alternativa citada por guias — não é onde o achado documentado nem a confirmação em jogo aconteceram. A toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros com o Focus ligado e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.",
     "approx": true,
-    "altGroup": "caca"
+    "altGroup": "caca",
+    "progressKey": "animal-hunting-caca-14--loc-1"
    },
    {
     "area": "grassrivers",
     "x": 40.41,
     "y": 45.76,
-    "name": "Ilha NW do Paradise RV Park",
-    "task": "Alternativa a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.",
-    "approx": true,
-    "altGroup": "caca"
-   },
-   {
-    "area": "port-gellhorn",
-    "x": 56.6,
-    "y": 23.02,
-    "name": "Starlet Hill — mata do Monumento de Leonida",
-    "task": "No norte do condado de Kelly, a leste de Port Gellhorn: uns 170 m a sudeste do Monumento de Leonida, entra na mata do lado norte da estrada e procura a plataforma de caça na árvore. Tenta de dia primeiro. É uma área de busca: não há horário nem aparição garantidos.",
+    "name": "Ilha NW do Paradise RV Park (alternativo)",
+    "task": "Alternativa citada por guias — não é onde o achado documentado nem a confirmação em jogo aconteceram. Mata da ilha a noroeste do Paradise RV Park: estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.",
     "approx": true,
     "altGroup": "caca",
-    "recommended": true,
-    "sourceUrl": "https://www.reddit.com/r/GTAVI/comments/1yegw0q/little_tip_if_hunting_the_leonida_black_panther/"
+    "progressKey": "animal-hunting-caca-14--loc-2"
    }
   ]
  }

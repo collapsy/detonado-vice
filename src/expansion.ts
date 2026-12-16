@@ -6,8 +6,6 @@
 // convenção da leva 1; a ficha traz a referência exata e as
 // divergências ⚠️ entre guias. Checklist nos mesmos ids persistentes.
 import type { CatalogItem } from "./catalog";
-import { BLACK_PANTHER_FIRST_STOP } from "./hunting-pins";
-import { MISSING_PHOTOS_INTRO } from "./missing-photos";
 
 export const EXPANSION_ITEMS: CatalogItem[] = [
  {
@@ -2429,12 +2427,12 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "layer": "animais",
   "title": "Leonida Black Panther (Pantera-negra-de-Leonida)",
   "group": "Hunting (caça)",
-  "where": `Começa por ${BLACK_PANTHER_FIRST_STOP.name}. ${BLACK_PANTHER_FIRST_STOP.route} ${BLACK_PANTHER_FIRST_STOP.timing} Se não aparecer, tenta os sub-pins de Big Pine Creek ou da ilha a noroeste do Paradise RV Park. São alternativas de busca, não três etapas.`,
-  "detail": "O que fazer: Estude o animal vivo com o binóculo (zoom com ↑ até aparecer Study e segure R1/RB) ou pela mira do rifle. Não precisa matar — estudar registra a foto e o habitat no compêndio.\nDeck 5 do Bret (Pelugem Preta e Glândulas de Predador): diurna pelo compêndio, com relatos de encontro de dia (~11h e ~15h) e também à noite ⚠️ — tenta de dia primeiro e volta no entardecer/noite se não aparecer. Com Jason, começa na plataforma de caça em Starlet Hill e observa a mata com o Focus ligado. Big Pine Creek e a ilha a noroeste do Paradise RV Park são alternativas. Agressiva — pode matar: Shrewsbury SM-69 de longe, sem deixar ela chegar perto. O rosnado/rastro no Focus é o sinal de que você está no ponto certo. Pristine: arma certa + 1 tiro num ponto vermelho do Focus (L3+R3, cabeça/coração); tiro extra rebaixa — Good também conta (paga menos), arruinada não. Entrega por foto: anda até a carcaça e usa o prompt Take Photo for Bret no celular — o Bret recolhe e paga via BuckMe, uma coleta grande por vez. Se a foto não contar depois de tentar, salva e recarrega; o prompt pode ficar cinza por 10–15 min depois do uso ⚠️ (fonte única). Matar no campo, sozinho, não marca o deck. Em chuva forte, espera o tempo abrir.\n100%: Conta para os 100 animais estudados (de 255) que o 100% pede.",
+  "where": "Horário: diurna pelo compêndio — achado documentado às 8h e relatos de dia (~11h e ~15h), com relatos também à noite ⚠️; tenta de dia primeiro e volta no entardecer/noite se não aparecer. Ponto principal — Local 1, Mata de North Kelly (zona roxa): mata na borda norte da zona roxa de North Kelly, a leste de Port Gellhorn e ao sul do rio; entra pela bifurcação norte (estrada leste–oeste × trilha de terra), segue a trilha para o sul e varre a mata dos dois lados. Alternativas (marcar um ponto basta): Local 2 — Den do Big Pine Creek: bloco de pinheiros ao sul do creek, ~290 m a oeste do Big Pine Creek, da Richardson Hunting Supplies rumo sudeste. Local 3 — Ilha NW do Paradise RV Park: mata da ilha a noroeste do parque; estaciona na margem, observa da ponte e entra a pé na mata densa. Os Locais 2 e 3 são citados por guias — o achado documentado e a confirmação em jogo foram em North Kelly. Abordagem: entra na mata com o Focus ligado e anda devagar entre as árvores — ela pode rosnar e passar a te caçar; no rosnado (ou no brilho vermelho/borda laranja da tela), atira antes do bote, de longe. Variante rara que vaga na mata fechada — diferente do coiote e da raposa, não fica no campo aberto. Os 3 pins são aproximados (zona/referência), não coordenada exata do animal.",
+  "detail": "O que fazer: Estude o animal vivo com o binóculo (zoom com ↑ até aparecer Study e segure R1/RB) ou pela mira do rifle. Não precisa matar — estudar registra a foto e o habitat no compêndio.\nDeck 5 do Bret (Pelugem Preta e Glândulas de Predador): diurna pelo compêndio, com achado documentado às 8h, relatos de dia (~11h e ~15h) e também à noite ⚠️ — tenta de dia primeiro e volta no entardecer/noite se não aparecer. Abordagem: começa pela mata de North Kelly (Local 1) — entra pela bifurcação norte da zona roxa, segue a trilha de terra para o sul com o Focus ligado e anda devagar entre as árvores; ela pode rosnar e passar a te caçar, e no rosnado (ou no brilho vermelho/borda laranja da tela) atira antes do bote. Se não aparecer, os alternativos são o den do Big Pine Creek e a ilha NW do Paradise RV Park (citados por guias). Agressiva — pode matar: Shrewsbury SM-69 de longe, sem deixar ela chegar perto. O rosnado/rastro no Focus é o sinal de que você está no ponto certo. Pristine: arma certa + 1 tiro num ponto vermelho do Focus (L3+R3, cabeça/coração); tiro extra rebaixa — Good também conta (paga menos), arruinada não. Entrega por foto: anda até a carcaça e usa o prompt Take Photo for Bret no celular — o Bret recolhe e paga via BuckMe, uma coleta grande por vez. Se a foto não contar depois de tentar, salva e recarrega; o prompt pode ficar cinza por 10–15 min depois do uso ⚠️ (fonte única). Matar no campo, sozinho, não marca o deck. Em chuva forte, espera o tempo abrir.\n100%: Conta para os 100 animais estudados (de 255) que o 100% pede.",
   "meta": "Compêndio · Hunting (caça) · deck 5 do Bret",
-  "area": "grassrivers",
-  "x": 32.37,
-  "y": 37.3
+  "area": "port-gellhorn",
+  "x": 59.2,
+  "y": 42.6
  },
  {
   "id": "animal-hunting-caca-15",
@@ -6918,7 +6916,7 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "title": "Alvan West (Missing Persons)",
   "group": "Capítulo 2 · ambos",
   "where": "Ícone ? de Alvan West no mapa do jogo, em Port Gellhorn — aparece no capítulo 2",
-  "detail": `O que fazer: ${MISSING_PHOTOS_INTRO}\n100%: Não conta direto para o 100%, mas a cadeia conta para o troféu de atividades secundárias.`,
+  "detail": "O que fazer: Investigue os desaparecidos: Gellhorn's Missing Tourists e Missing Person. Lê os pôsteres no Starlet Motel (ou no 24/7 ao sul do Delights), entra no armazém coberto de hera ao lado da Burnout Scooters (em frente à loja do Moses) e examina os 3 armários; as fotos levam aos 3 corpos — Susanne no carro rosa do ferro-velho atrás do Pay 'n' Spray, Patrick sob o assoalho do trailer ao norte da torre de água, Donald no carro submerso do laguinho em U a oeste da cidade. Reporta cada corpo na tip line e volta ao armazém para o encontro final.\n100%: Não conta direto para o 100% (entra nas tarefas opcionais), mas conta para o troféu de completar 8 cadeias de personagens secundários.",
   "meta": "Personagem secundário · capítulo 2 · ambos",
   "area": "port-gellhorn",
   "x": 42,

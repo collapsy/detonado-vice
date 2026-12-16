@@ -19,6 +19,7 @@
 //   lugares marcados. Item marcado como feito antes desta base mantém
 //   todos os lugares marcados (migração no App).
 import type { MapArea } from "./data";
+import { BLACK_PANTHER_FIRST_STOP } from "./hunting-pins";
 
 export interface ItemLocation {
   area: MapArea;
@@ -41,6 +42,9 @@ export interface ItemLocation {
   // neste lugar não é garantia — outra visita pode dar outra carta,
   // dinheiro ou joia. Selo próprio na ficha.
   randomBox?: boolean;
+  // Sugestão para abrir a busca; não muda a ordem nem as chaves dos sub-pins.
+  recommended?: boolean;
+  sourceUrl?: string;
   // Chave de progresso estável quando lugares novos entram no meio da
   // cadeia (a posição muda, o check salvo não pode remapar).
   progressKey?: string;
@@ -581,13 +585,21 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
      do item). */
   "animal-hunting-caca-14": [
     L("grassrivers", 32.37, 37.30, "Den do Big Pine Creek",
-      "Ponto principal em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.", true, "caca"),
+      "Alternativa em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.", true, "caca"),
     L("grassrivers", 40.41, 45.76, "Ilha NW do Paradise RV Park",
-      "Fallback a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.", true, "caca"),
-    L("port-gellhorn", 56.60, 23.02, "Mata do Monumento de Kelly",
-      "Floresta ao norte da rua, ~170 m a sudeste do Monumento de Leonida, em Kelly. Varre a mata a leste da curva da estrada com o Focus. Pin aproximado pela referência do Monumento.", true, "caca"),
+      "Alternativa a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.", true, "caca"),
+    { ...L("port-gellhorn", 56.60, 23.02, BLACK_PANTHER_FIRST_STOP.name,
+      `${BLACK_PANTHER_FIRST_STOP.route} ${BLACK_PANTHER_FIRST_STOP.timing}`, true, "caca"),
+      recommended: true, sourceUrl: BLACK_PANTHER_FIRST_STOP.source },
   ],
 };
+
+// A recomendação afeta apenas a abertura automática. Cliques explícitos
+// e dados salvos continuam usando o índice original de cada lugar.
+export function catalogStartIndex(locations: ItemLocation[], area?: MapArea): number {
+  const recommended = locations.findIndex((loc) => loc.recommended);
+  return recommended >= 0 ? recommended : Math.max(0, locations.findIndex((loc) => loc.area === area));
+}
 
 // Quantos lugares o item tem (1 = item comum, sem sub-pins).
 export function locationCount(itemId: string): number {

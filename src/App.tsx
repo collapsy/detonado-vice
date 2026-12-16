@@ -96,6 +96,7 @@ type TypeIconKind,
 } from "./icons";
 import {
 ITEM_LOCATIONS,
+catalogStartIndex,
 locationCount,
 placeLetter,
 placeProgressId,
@@ -2095,7 +2096,7 @@ function GameMap({
                       if (Date.now() < suppressClickUntil.current) return;
                       onPick(entry.id, entry.key);
                     }}
-                    aria-label={`Ponto exato do pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}`}
+                    aria-label={`${entry.approx ? "Área de busca do pin" : "Centro do pin"} ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}`}
                     className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
                     style={{
                       left: screenX,
@@ -4493,7 +4494,7 @@ function PlacesList({
         Lugares deste item ({doneCount} de {locations.length} feitos) — toca num
         lugar para focar no mapa; o check é por lugar
         {allAlternative
-          ? ". São cópias alternativas: marcar qualquer uma fecha o item"
+          ? ". São lugares alternativos: marcar qualquer um fecha o item"
           : hasAlternative
             ? ". Lugares alternativos (cópia/começo equivalente): marcar um deles basta para aquele passo"
             : ""}
@@ -4554,6 +4555,7 @@ function PlacesList({
                   </span>
                   <span className="text-xs font-bold text-[var(--dim)]">
                     {AREAS[loc.area].label}
+                    {loc.recommended ? " · Tenta aqui primeiro" : ""}
                     {loc.randomBox
                       ? " · Caixa amarela — conteúdo aleatório (relato)"
                       : ""}
@@ -4571,6 +4573,9 @@ function PlacesList({
                   {loc.task}
                 </span>
               </button>
+              {loc.sourceUrl && (
+                <a href={loc.sourceUrl} target="_blank" rel="noreferrer" className="mt-1 shrink-0 text-xs font-bold underline" aria-label={`Referência externa: ${loc.name}`}>Print</a>
+              )}
               <ChevronRight className="mt-1 h-5 w-5 shrink-0 text-[var(--dim)]" aria-hidden />
             </li>
           );
@@ -5100,9 +5105,11 @@ function CatalogSection({
     // sem linha correspondente e o contador do foco fica órfão).
     setGroup(item.area ? "todos" : item.group);
     setStateFilter("todos");
-    if (item.area) setArea(item.area);
+    const locations = locationsOf(item);
+    const startIndex = catalogStartIndex(locations, item.area);
+    if (locations[startIndex]) setArea(locations[startIndex].area);
     setSelectedId(item.id);
-    setSelectedPlace(null);
+    setSelectedPlace(locations.length > 1 ? startIndex : null);
     setFocus((f) => ({ nonce: f.nonce + 1, zoom: true }));
     setPendingCross(null);
     setHistory([]);
@@ -5383,8 +5390,7 @@ function CatalogSection({
     const keepZoom = opts?.keepZoom ?? (selectedId !== null && selectedId !== item.id);
     const locations = locationsOf(item);
     const placeIndex =
-      opts?.placeIndex ??
-      Math.max(0, locations.findIndex((l) => l.area === area));
+      opts?.placeIndex ?? catalogStartIndex(locations, area);
     const loc = locations[placeIndex];
     setFocus((f) => ({ nonce: f.nonce + 1, zoom: !keepZoom }));
     setSelectedId(item.id);
@@ -8783,7 +8789,10 @@ export function App() {
       openCollectibleFromSearch(collectible);
       return true;
     }
-    const entry = allTudoEntries.find((e) => e.id === id);
+    const places = ITEM_LOCATIONS[id];
+    const recommendedIndex = places?.some((place) => place.recommended) ? catalogStartIndex(places) : null;
+    const entry = allTudoEntries.find((e) => e.id === id &&
+      (recommendedIndex == null || e.subIndex === recommendedIndex));
     if (entry) {
       prepareDestination("mapa");
       setTab("mapa");
@@ -9551,7 +9560,7 @@ export function App() {
         )}
         <FichaTexto className="mt-3" text={entry.detail} onde={entry.where} />
         <PlacesList
-          locations={placeEntries.map((e) => ({
+          locations={ITEM_LOCATIONS[entry.id] ?? placeEntries.map((e) => ({
             area: e.area,
             x: e.x,
             y: e.y,

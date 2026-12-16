@@ -6716,6 +6716,11 @@ export function App() {
   const navEntries = useRef<NavEntry[]>([]);
   const navIndex = useRef(0);
   const currentEntry = useRef<NavEntry | null>(null);
+  // Troca de hash externa (#item=<id> com a sessão aberta) cria uma
+  // entrada nova no navegador sem estado nosso; a primeira escrita de
+  // histórico da ação de foco adota essa entrada (replaceState) em
+  // vez de empilhar outra por cima dela.
+  const adoptHashEntryRef = useRef(false);
 
   function restoreScroll(t: Tab) {
     const y = scrollByTab.current[t] ?? 0;
@@ -6729,7 +6734,9 @@ export function App() {
       // vazia apaga o fragmento, e a entrada inicial apagava o deep
       // link antes de ele ser lido.
       const url = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-      if (mode === "push")
+      const adopt = adoptHashEntryRef.current;
+      if (adopt) adoptHashEntryRef.current = false;
+      if (mode === "push" && !adopt)
         window.history.pushState({ detonadoEntry: entry }, "", url);
       else window.history.replaceState({ detonadoEntry: entry }, "", url);
     } catch {
@@ -8670,32 +8677,81 @@ export function App() {
      (spoiler continua fechado). O hash acompanha o foco atual, então
      copiar a URL a qualquer momento leva ao pin que está na tela. */
   const deepLinkHandled = useRef(false);
-  useEffect(() => {
-    if (deepLinkHandled.current) return;
-    deepLinkHandled.current = true;
-    const match = window.location.hash.match(/#item=([a-z0-9-]+)/i);
-    if (!match?.[1]) return;
-    const id = decodeURIComponent(match[1]);
+  // Resolve um #item=<id> para o foco do item (mesma rota da carga
+  // fresca): segredo na camada Segredos, colecionável na aba dele,
+  // item de catálogo/carros na camada Tudo. Retorna false se o id
+  // não existe (hash ignorado, como na abertura).
+  function focusItemFromHash(id: string): boolean {
     const secret = ITEMS.find((i) => i.id === id && i.pin > 0);
     if (secret) {
       prepareDestination("mapa");
       setTab("mapa");
       setMapMode("segredos");
       pick(secret, { keepZoom: false });
-      return;
+      return true;
     }
     const collectible = COLLECTIBLE_ITEMS.find((i) => i.id === id);
     if (collectible) {
       openCollectibleFromSearch(collectible);
-      return;
+      return true;
     }
     const entry = allTudoEntries.find((e) => e.id === id);
     if (entry) {
       prepareDestination("mapa");
       setTab("mapa");
       pickTudo(entry, { keepZoom: false });
+      return true;
     }
-    // Só na abertura: o hash depois é saída (foco atual), não entrada.
+    return false;
+  }
+  const focusItemFromHashRef = useRef(focusItemFromHash);
+  focusItemFromHashRef.current = focusItemFromHash;
+  useEffect(() => {
+    if (deepLinkHandled.current) return;
+    deepLinkHandled.current = true;
+    const match = window.location.hash.match(/#item=([a-z0-9-]+)/i);
+    if (!match?.[1]) return;
+    focusItemFromHashRef.current(decodeURIComponent(match[1]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Troca de hash com a sessão já aberta (link tocado com o detonado
+  // aberto no Safari, hash editado): o navegador cria uma entrada
+  // nova sem estado nosso e dispara hashchange — foca o novo item
+  // igual à carga fresca, sem recarregar. Travessia (Voltar/Avançar)
+  // cai em entrada com detonadoEntry e já foi aplicada pelo popstate:
+  // ali o hash é consequência da entrada, não comando. A primeira
+  // escrita de histórico da ação adota a entrada criada pelo
+  // navegador (adoptHashEntryRef), então o Voltar depois da troca
+  // retorna ao foco anterior, sem "voltar morto".
+  useEffect(() => {
+    const onHashChange = () => {
+      if (!deepLinkHandled.current) return;
+      const state = window.history.state as {
+        detonadoEntry?: unknown;
+      } | null;
+      if (state && state.detonadoEntry !== undefined) return;
+      const match = window.location.hash.match(/#item=([a-z0-9-]+)/i);
+      if (!match?.[1]) return;
+      const id = decodeURIComponent(match[1]);
+      if (currentEntry.current?.focus?.itemId === id) return;
+      const focusedId =
+        tabRef.current === "mapa"
+          ? mapModeRef.current === "tudo"
+            ? tudoSelectedIdRef.current
+            : selectedIdRef.current
+          : tabRef.current === "colecionaveis"
+            ? colSelectedIdRef.current
+            : null;
+      if (focusedId === id) return;
+      setModalId(null);
+      setMaisOpen(false);
+      setSearchOpen(false);
+      adoptHashEntryRef.current = true;
+      if (!focusItemFromHashRef.current(id))
+        adoptHashEntryRef.current = false;
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const focusedShareId =

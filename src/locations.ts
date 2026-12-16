@@ -570,6 +570,23 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
     { ...L("key-lento", 66.75, 65.2, "Cópia citada — casa de praia na Sunset Dr, Key Lento",
       "Outro guia cita uma cópia (Issue 99) na ponta da mesa de jantar de uma casa de praia na Sunset Dr, perto da Christmas House (suba as escadas externas).", false, "copia"), exact: true },
   ],
+
+  /* ---------------- Animais: pontos de caça alternativos ----------------
+     Pantera-negra (deck 5 do Bret): 3 lugares equivalentes de caça —
+     marcar UM satisfaz o grupo "caca" (não é cadeia). Pins
+     aproximados por referência de fonte (distância/marco), conferidos
+     sobre a mata no satélite em 16/12/2026; o pin antigo (42/55)
+     caía sobre a estrada ao sul do Paradise RV Park e saiu. Item já
+     marcado como estudado mantém o feito (migração herda o estado
+     do item). */
+  "animal-hunting-caca-14": [
+    L("grassrivers", 32.37, 37.30, "Den do Big Pine Creek",
+      "Ponto principal em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.", true, "caca"),
+    L("grassrivers", 40.41, 45.76, "Ilha NW do Paradise RV Park",
+      "Fallback a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.", true, "caca"),
+    L("port-gellhorn", 56.60, 23.02, "Mata do Monumento de Kelly",
+      "Floresta ao norte da rua, ~170 m a sudeste do Monumento de Leonida, em Kelly. Varre a mata a leste da curva da estrada com o Focus. Pin aproximado pela referência do Monumento.", true, "caca"),
+  ],
 };
 
 // Quantos lugares o item tem (1 = item comum, sem sub-pins).

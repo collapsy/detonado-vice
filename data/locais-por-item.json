@@ -1768,6 +1768,35 @@
     "altGroup": "copia",
     "exact": true
    }
+  ],
+  "animal-hunting-caca-14": [
+   {
+    "area": "grassrivers",
+    "x": 32.37,
+    "y": 37.3,
+    "name": "Den do Big Pine Creek",
+    "task": "Ponto principal em Big Pine: a toca fica no bloco de pinheiros ao sul do Big Pine Creek, ~290 m a oeste do creek. Rota: da Richardson Hunting Supplies segue rumo sudeste (~1,0 km), cruza o creek e entra no bloco de pinheiros. Ela pode sair livre ou rosnar e passar a te caçar — entra com o Focus ligado (rastro/rosnado) e a Shrewsbury SM-69 pronta, de longe. Pin aproximado: a fonte dá a distância a partir do creek, não a coordenada do animal.",
+    "approx": true,
+    "altGroup": "caca"
+   },
+   {
+    "area": "grassrivers",
+    "x": 40.41,
+    "y": 45.76,
+    "name": "Ilha NW do Paradise RV Park",
+    "task": "Fallback a ~680 m a sudeste do den: mata da ilha a noroeste do Paradise RV Park. Estaciona na margem, observa da ponte e entra a pé na mata densa. Pin aproximado: a fonte dá a ilha, não a coordenada exata.",
+    "approx": true,
+    "altGroup": "caca"
+   },
+   {
+    "area": "port-gellhorn",
+    "x": 56.6,
+    "y": 23.02,
+    "name": "Mata do Monumento de Kelly",
+    "task": "Floresta ao norte da rua, ~170 m a sudeste do Monumento de Leonida, em Kelly. Varre a mata a leste da curva da estrada com o Focus. Pin aproximado pela referência do Monumento.",
+    "approx": true,
+    "altGroup": "caca"
+   }
   ]
  }
 }

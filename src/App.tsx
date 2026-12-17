@@ -58,6 +58,7 @@ import kalagaMapImg from "./assets/kalaga-map.webp";
 import { MAP_TILES } from "./tiles";
 import { SAT_TILES } from "./sat-tiles";
 import { EXT_CROPS } from "./ext-tiles";
+import { mapPreviewUrl, needsFullMapBase } from "./map-base";
 import { PLACE_LABELS } from "./places";
 import {
 AREAS,
@@ -829,9 +830,9 @@ function GameMap({
   const planeH = planeW * imgRatio;
 
   // Resolução nativa sob demanda, desenhada em canvas do tamanho da tela
-  // na escala do devicePixelRatio (retina 3× no iPhone): a imagem-base
-  // (3600px) cobre o zoom da região; quando a tela pede mais px/m do que
-  // ela tem — contando o DPR —, as fatias nativas dos tiles GTADB
+  // na escala do devicePixelRatio (retina 3× no iPhone): uma base leve
+  // cobre o mapa aberto, e a base de 3600 px entra no zoom intermediário.
+  // Quando a tela pede mais px/m, as fatias nativas dos tiles GTADB
   // (2 px/m) substituem a base de uma vez, só quando TODAS as fatias da
   // vista já carregaram (troca atômica: nada de metade nítida/metade
   // borrada com emenda). Enquanto carrega, a base fica como placeholder
@@ -856,10 +857,18 @@ function GameMap({
     height: number;
     current: boolean;
   }
-  const baseRects: TileRect[] = [];
+  const baseRects: (TileRect & { fullUrl: string })[] = [];
   const visibleTiles: TileRect[] = [];
   const visibleSatTiles: TileRect[] = [];
   const preloadUrls: string[] = [];
+  const addBase = (url: string, left: number, top: number, width: number, height: number, current: boolean) => {
+    const previewUrl = mapPreviewUrl(url);
+    const full = needsFullMapBase(width, dpr, showTiles);
+    baseRects.push({ url: previewUrl, fullUrl: url, left, top, width, height, current });
+    if (current) preloadUrls.unshift(previewUrl);
+    else preloadUrls.push(previewUrl);
+    if (full && url !== previewUrl) preloadUrls.push(url);
+  };
   if (view && size && pxPerM > 0) {
     const ordered = [...MAP_AREAS.filter((a) => a !== area), area];
     for (const a of ordered) {
@@ -880,15 +889,7 @@ function GameMap({
         )
           continue;
       } else {
-        baseRects.push({
-          url: MAP_IMAGE[a],
-          left: ox,
-          top: oy,
-          width: pw,
-          height: ph,
-          current,
-        });
-        preloadUrls.push(MAP_IMAGE[a]);
+        addBase(MAP_IMAGE[a], ox, oy, pw, ph, current);
       }
       if (!showTiles) continue;
       const collect = (
@@ -929,15 +930,7 @@ function GameMap({
       const ox = view.ox + (ext.gx - MAP_CROP[area].gx) * pxPerM;
       const oy = view.oy + (MAP_CROP[area].gyTop - ext.gyTop) * pxPerM;
       if (ox + pw > 0 && oy + ph > 0 && ox < size.w && oy < size.h) {
-        baseRects.push({
-          url: ext.base,
-          left: ox,
-          top: oy,
-          width: pw,
-          height: ph,
-          current: false,
-        });
-        preloadUrls.push(ext.base);
+        addBase(ext.base, ox, oy, pw, ph, false);
       }
       if (!showTiles) continue;
       const collectExt = (
@@ -997,10 +990,10 @@ function GameMap({
   // Redesenha quando alguma imagem da vista/margem termina de carregar.
   useEffect(() => {
     const bump = () => setImgTick((t) => t + 1);
-    const entries = [MAP_IMAGE[area], ...preloadKey.split("|").filter(Boolean)].map(cachedMapImage);
+    const entries = preloadKey.split("|").filter(Boolean).map(cachedMapImage);
     entries.forEach((e) => e.listeners.add(bump));
     return () => entries.forEach((e) => e.listeners.delete(bump));
-  }, [area, preloadKey]);
+  }, [preloadKey]);
 
   // Indicador de carregamento só se a camada nítida demorar (>300ms).
   useEffect(() => {
@@ -1094,7 +1087,23 @@ function GameMap({
     // Bases de todos os recortes que encostam na vista (vizinhos por
     // baixo, região atual por cima): além da borda do recorte o mapa
     // continua, sem faixa azul sólida.
-    for (const b of baseRects) drawRect(b.url, b.left, b.top, b.width, b.height);
+    const fallbacks = new Map<string, CachedMapImage>();
+    const repaint = () => setImgTick((n) => n + 1);
+    for (const b of baseRects) {
+      const preview = cachedMapImage(b.url);
+      const full = MAP_IMAGE_CACHE.get(b.fullUrl);
+      // Mantém a imagem maior se já estiver no cache, e cai para ela
+      // se a miniatura falhar. Nenhum recorte ou coordenada muda.
+      const url = full?.state === "loaded" || preview.state === "error" ? b.fullUrl : b.url;
+      if (preview.state === "error" && url !== b.url && !fallbacks.has(url)) {
+        const fallback = cachedMapImage(url);
+        if (fallback.state === "loading") {
+          fallback.listeners.add(repaint);
+          fallbacks.set(url, fallback);
+        }
+      }
+      drawRect(url, b.left, b.top, b.width, b.height);
+    }
     if (showTiles) {
       // Vizinhos entram conforme carregam; a região atual só troca
       // quando todas as fatias dela estão prontas (troca atômica).
@@ -1110,7 +1119,7 @@ function GameMap({
     if (satActive && satReady) {
       for (const t of visibleSatTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
     }
-
+    return () => fallbacks.forEach((entry) => entry.listeners.delete(repaint));
   });
   // Barra de escala: maior distância "redonda" que cabe em ~110px.
   const scaleBarM = [2000, 1000, 500, 200, 100, 50, 20, 10].find((m) => m * pxPerM <= 110) ?? 10;

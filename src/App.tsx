@@ -1,3 +1,4 @@
+import { MOBILE_DESTINATIONS, MOBILE_MAP_PRESETS, activeMapPreset, mobileDestinationFor } from "./mobile-navigation";
 import { MISSING_PHOTOS_ID, FIRST_PHOTO_INDEX, PHOTO_STOPS } from "./missing-photos";
 import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PhotoFocus } from "./PhotoFocus";
@@ -24,7 +25,6 @@ Layers,
 KeyRound,
 Landmark,
 Link2,
-LayoutGrid,
 LocateFixed,
 Lock,
 Map as MapIcon,
@@ -2690,12 +2690,11 @@ const NAV_GROUPS: Array<{ label: string; tabs: Tab[] }> = [
   { label: "Progresso", tabs: ["cem", "trofeus", "personagem"] },
 ];
 
-const BOTTOM_NAV: Array<{ key: Tab; label: string; icon: typeof Home }> = [
-  { key: "geral", label: "Início", icon: LayoutGrid },
-  { key: "mapa", label: "Mapa", icon: MapIcon },
-  { key: "colecionaveis", label: "Colecionáveis", icon: Layers },
-  { key: "capitulos", label: "Capítulos", icon: BookOpen },
-];
+const MOBILE_NAV = {
+  mapa: { label: "Mapa", icon: MapIcon },
+  geral: { label: "Detonado", icon: BookOpen },
+  cem: { label: "Progresso", icon: Flag },
+};
 
 const LAYER_TAB: Record<CatalogLayer, Tab> = {
   operacoes: "operacoes",
@@ -6496,6 +6495,7 @@ export function App() {
           : TUDO_GROUPS.map((g) => g.key),
       ),
   );
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [tudoState, setTudoState] = useState<"todos" | ItemState>(
     PERSISTED.tudoState ?? "todos",
   );
@@ -8758,6 +8758,27 @@ export function App() {
       return next;
     });
   }
+  function chooseMapPreset(key: (typeof MOBILE_MAP_PRESETS)[number]["key"]) {
+    if (key === "segredos") {
+      setMobileFiltersOpen(false);
+      changeMapMode("segredos");
+      return;
+    }
+    changeMapMode("tudo");
+    setTudoGroups(new Set(key === "tudo" ? TUDO_GROUPS.map((group) => group.key) : [key]));
+    setTudoListLimit(80);
+  }
+  function openPendingMap() {
+    clearMapFocus();
+    clearTudoFocus();
+    setMapMode("tudo");
+    setTudoGroups(new Set(TUDO_GROUPS.map((group) => group.key)));
+    setTudoState("pendente");
+    setTudoQuery("");
+    setTudoListLimit(80);
+    setMapSheet("recolhido");
+    goTab("mapa");
+  }
   function isolateTudoGroup(group: TudoGroup) {
     clearTudoFocus();
     setTudoListLimit(80);
@@ -9989,7 +10010,8 @@ export function App() {
     (key === "final" && !spoilers.has("final")) ||
     (key === "capitulos" && (!spoilers.has("cap-4") || !spoilers.has("cap-5")));
   const CurrentIcon = tabInfo(tab).icon;
-  const maisActive = !BOTTOM_NAV.some((b) => b.key === tab);
+  const currentMobileDestination = mobileDestinationFor(tab);
+  const currentMapPreset = activeMapPreset(mapMode, tudoGroups, TUDO_GROUPS.length);
 
   return (
     <SearchReturnContext.Provider value={searchReturn ? () => returnToSearch() : null}>
@@ -10022,7 +10044,7 @@ export function App() {
             </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-center gap-1.5 truncate text-base font-black leading-tight">
-                {tabInfo(tab).label}
+                {tab === "geral" ? "Detonado" : tab === "cem" ? "Progresso" : tabInfo(tab).label}
                 {tabLocked(tab) && (
                   <Lock className="h-4 w-4 shrink-0 text-[var(--amber)]" aria-label="(spoilers fechados)" />
                 )}
@@ -10040,7 +10062,11 @@ export function App() {
               className="flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-extrabold"
             >
               <Search className="h-5 w-5" aria-hidden />
-              <span>Buscar</span>
+              <span className="hidden min-[360px]:inline">Buscar</span>
+            </button>
+            <button type="button" onClick={openMais} aria-haspopup="dialog" aria-expanded={maisOpen}
+              aria-label="Mais seções" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] sm:hidden">
+              <Ellipsis className="h-5 w-5" aria-hidden />
             </button>
           </div>
         </header>
@@ -10515,6 +10541,7 @@ export function App() {
                 {[
                   { label: "Mapa", sub: tabCounters.mapa ? `${tabCounters.mapa} segredos` : "6 regiões", icon: MapIcon, open: () => goTab("mapa") },
                   { label: "Colecionáveis", sub: tabCounters.colecionaveis ? `${tabCounters.colecionaveis} marcados` : "14 tipos", icon: Layers, open: () => goTab("colecionaveis") },
+                  { label: "Capítulos", sub: "história e ordem segura", icon: BookOpen, open: () => goTab("capitulos") },
                   { label: "Garagem", sub: "teu plano de carros", icon: Car, open: () => goTab("garagem") },
                   { label: "Carros raros", sub: tabCounters.carros ? `${tabCounters.carros} marcados` : "Randy · Standouts · especiais · álbum", icon: KeyRound, open: () => goTab("carros") },
                   { label: "Buscar", sub: "no detonado inteiro", icon: Search, open: openSearch },
@@ -11245,7 +11272,7 @@ export function App() {
                     </button>
                   </div>
                   <div
-                    className="pointer-events-auto flex w-[calc(100%-60px)] gap-1.5"
+                    className="pointer-events-auto hidden w-[calc(100%-60px)] gap-1.5 sm:flex"
                     role="group"
                     aria-label="Camada do mapa"
                   >
@@ -11281,6 +11308,31 @@ export function App() {
                   {allTudoEntries.filter((e) => e.area === area).length}
                 </span>
               </button>
+            </div>
+
+            <div className="pointer-events-auto min-w-0 w-[calc(100%-54px)] sm:hidden">
+              <div role="group" aria-label="Tipo de pin no mapa" className="flex gap-1 overflow-x-auto pb-0.5 pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {MOBILE_MAP_PRESETS.map((preset) => (
+                  <button key={preset.key} type="button" aria-pressed={currentMapPreset === preset.key}
+                    onClick={() => chooseMapPreset(preset.key)}
+                    className="min-h-11 shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 px-2.5 text-xs font-extrabold shadow-lg aria-pressed:border-[var(--accent)] aria-pressed:bg-[var(--accent)] aria-pressed:text-[var(--on-accent)]">
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+              {mapMode === "tudo" && (
+                <div className="mt-0.5 flex flex-wrap gap-1">
+                  <button type="button" onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+                    aria-expanded={mobileFiltersOpen} className="min-h-11 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 px-3 text-xs font-extrabold shadow-lg">
+                    {mobileFiltersOpen ? "Recolher filtros" : "Mais filtros"}
+                  </button>
+                  <button type="button" aria-pressed={tudoState === "pendente"}
+                    onClick={() => { setTudoState(tudoState === "pendente" ? "todos" : "pendente"); setTudoListLimit(80); }}
+                    className="min-h-11 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 px-3 text-xs font-extrabold shadow-lg aria-pressed:border-[var(--accent)] aria-pressed:text-[var(--accent)]">
+                    Só pendentes
+                  </button>
+                </div>
+              )}
             </div>
 
             <nav
@@ -11327,7 +11379,7 @@ export function App() {
 
             {mapMode === "tudo" && (
               <div
-                className="pointer-events-auto flex w-[calc(100%-60px)] gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                className={`pointer-events-auto ${mobileFiltersOpen ? "flex" : "hidden sm:flex"} w-[calc(100%-60px)] gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
                 role="group"
                 aria-label="Grupos visíveis no mapa Tudo (legenda e filtro)"
               >
@@ -13402,6 +13454,18 @@ export function App() {
 
         {tab === "cem" && (
           <div className="mt-6 space-y-6">
+            <section className={card} aria-label="Seu progresso">
+              <h2 className="text-xl font-black">Seu progresso</h2>
+              <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+                <div><dt className="text-xs text-[var(--dim)]">Segredos</dt><dd className="font-black">{totals.done}/{totals.total - totals.lost}</dd></div>
+                <div><dt className="text-xs text-[var(--dim)]">Colecionáveis</dt><dd className="font-black">{colDoneTotal}/{colTotalAll}</dd></div>
+                <div><dt className="text-xs text-[var(--dim)]">Metas conferíveis</dt><dd className="font-black">{cemLinesMet}/22</dd></div>
+              </dl>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button type="button" onClick={openPendingMap} className="min-h-11 rounded-xl bg-[var(--accent)] px-3 text-sm font-extrabold text-[var(--on-accent)]">Ver pendentes no mapa</button>
+                <button type="button" onClick={() => goTab("colecionaveis")} className="min-h-11 rounded-xl border border-[var(--border)] px-3 text-sm font-extrabold">Checklist de colecionáveis</button>
+              </div>
+            </section>
             <section className={card} aria-label="Resumo dos 100%">
               <h2 className="flex items-center gap-2 text-2xl font-black">
                 <Trophy className="h-6 w-6 text-[var(--accent)]" aria-hidden /> 100% — 35 itens, nenhum perdível
@@ -13701,57 +13765,22 @@ export function App() {
         </footer>
       </main>
 
-      {/* Barra inferior (celular): 4 destinos + Mais, sempre ao alcance */}
-      <nav
-        aria-label="Navegação principal"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/97 backdrop-blur sm:hidden"
-      >
-        <div className="mx-auto grid max-w-5xl grid-cols-5 pb-safe">
-          {BOTTOM_NAV.map(({ key, label, icon: Icon }) => {
-            const active = tab === key && !maisOpen;
+      {/* No celular, detalhes e catálogos ficam no Detonado ou no mapa. */}
+      <nav aria-label="Navegação principal"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border)] bg-[var(--surface)]/97 backdrop-blur sm:hidden">
+        <div className="mx-auto grid max-w-5xl grid-cols-3 pb-safe">
+          {MOBILE_DESTINATIONS.map((key) => {
+            const { label, icon: Icon } = MOBILE_NAV[key];
+            const active = currentMobileDestination === key;
             return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => goTab(key)}
-                aria-current={tab === key ? "page" : undefined}
-                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[10px] font-extrabold leading-tight ${
-                  active ? "text-[var(--accent)]" : "text-[var(--dim)]"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`h-1 w-8 rounded-full ${active ? "bg-[var(--accent)]" : "bg-transparent"}`}
-                />
-                <Icon className="h-6 w-6" aria-hidden />
-                <span className="whitespace-nowrap">{label}</span>
+              <button key={key} type="button" onClick={() => goTab(key)}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-xs font-extrabold leading-tight ${active ? "text-[var(--accent)]" : "text-[var(--dim)]"}`}>
+                <span aria-hidden className={`h-1 w-8 rounded-full ${active ? "bg-[var(--accent)]" : "bg-transparent"}`} />
+                <Icon className="h-6 w-6" aria-hidden /><span>{label}</span>
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={openMais}
-            aria-haspopup="dialog"
-            aria-expanded={maisOpen}
-            aria-current={maisActive ? "page" : undefined}
-            aria-label={maisActive ? `Mais seções (atual: ${tabInfo(tab).label})` : "Mais seções"}
-            className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[10px] font-extrabold leading-tight ${
-              maisOpen || maisActive ? "text-[var(--accent)]" : "text-[var(--dim)]"
-            }`}
-          >
-            <span
-              aria-hidden
-              className={`h-1 w-8 rounded-full ${maisOpen || maisActive ? "bg-[var(--accent)]" : "bg-transparent"}`}
-            />
-            {maisActive ? (
-              <CurrentIcon className="h-6 w-6" aria-hidden />
-            ) : (
-              <Ellipsis className="h-6 w-6" aria-hidden />
-            )}
-            <span className="max-w-full truncate">
-              {maisActive ? tabInfo(tab).label : "Mais"}
-            </span>
-          </button>
         </div>
       </nav>
 

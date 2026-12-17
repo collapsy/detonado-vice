@@ -31,13 +31,31 @@ const assetUrlPlugin = {
 await mkdir("js", { recursive: true });
 await mkdir("css", { recursive: true });
 
+// O registro de fotos pode ficar fora da abertura. O nome contém o hash
+// do próprio arquivo, e a referência ao nome entra no hash do app.
+const photoResult = await Bun.build({
+  entrypoints: ["src/photo-data.ts"],
+  target: "browser",
+  format: "iife",
+  minify: true,
+  plugins: [assetUrlPlugin],
+});
+if (!photoResult.success || photoResult.outputs.length !== 1) {
+  for (const log of photoResult.logs) console.error(log);
+  throw new Error("build: não consegui gerar o catálogo de fotos");
+}
+const photoBytes = new Uint8Array(await photoResult.outputs[0].arrayBuffer());
+const photoHash = createHash("sha256").update(photoBytes).digest("hex").slice(0, 16);
+const photoPath = `js/photos-${photoHash}.js`;
+await writeFile(photoPath, photoBytes);
+
 const result = await Bun.build({
   entrypoints: ["src/main.tsx"],
   outdir: "js",
   naming: "[name].[ext]",
   minify: true,
   target: "browser",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', __PHOTO_SCRIPT__: JSON.stringify(photoPath) },
   plugins: [assetUrlPlugin, tailwind],
 });
 
@@ -86,5 +104,5 @@ await writeFile("index.html", stamped);
 console.log(
   "build ok:",
   result.outputs.map((o) => `${o.path} (${(o.size / 1024).toFixed(0)} KB)`).join(", "),
-  `· versão ${version}`,
+  `· fotos sob demanda: ${photoPath} · versão ${version}`,
 );

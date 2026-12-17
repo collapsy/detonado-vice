@@ -44,6 +44,7 @@ mostra os dois valores com ⚠️ em vez de escolher um em silêncio.
 ```
 index.html        página (meta tags, slot de anúncio desativado)
 js/app.js         bundle compilado (não edite à mão)
+js/photos-*.js    registro de fotos, carregado sob demanda (gerado)
 css/app.css       CSS compilado (não edite à mão)
 data/*.json       dados exportados (itens, pins, fichas, capítulos, 100%)
 assets/           mapas, fatias do mapa/satélite e fotos (webp)
@@ -79,7 +80,7 @@ prefira o servidor local.
 3. O site fica em `https://SEU-USUARIO.github.io/detonado-vice/`.
 
 Não precisa de build no Pages: `js/app.js` e `css/app.css` já vão
-compilados no repositório. (Não use Git LFS: o Pages não serve arquivos
+compilados no repositório, junto com o registro de fotos em `js/`. (Não use Git LFS: o Pages não serve arquivos
 LFS.)
 
 ### Vercel

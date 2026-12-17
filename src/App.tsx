@@ -87,11 +87,8 @@ COLLECTIBLE_ITEMS,
 type Collectible,
 type CollectibleType,
 } from "./collectibles";
-import {
-GENERIC_PHOTOS,
-ITEM_PHOTOS,
-type ItemPhoto,
-} from "./photos";
+import type { ItemPhoto } from "./photos";
+import { usePhotoData } from "./lazy-photos";
 import {
 TypeIcon,
 iconForCategory,
@@ -4512,14 +4509,15 @@ function FichaFoto({
   // sem precisar expandir o sheet. "ficha" = foto completa no artigo.
   variant?: "ficha" | "cover";
 }) {
-  const entry = ITEM_PHOTOS[itemId];
+  const data = usePhotoData();
+  const entry = data?.ITEM_PHOTOS[itemId];
   // Labels vêm dos dados e são preservados: ressalvas como "Modelo base:
   // … (sem foto do Standout publicada)" e "Um dos locais da revista"
   // precisam continuar visíveis mesmo com item + local lado a lado.
   const photos: ItemPhoto[] = entry
     ? [entry.item, entry.place].filter((p): p is ItemPhoto => Boolean(p))
-    : genericKey && GENERIC_PHOTOS[genericKey]
-      ? [GENERIC_PHOTOS[genericKey]]
+    : genericKey && data?.GENERIC_PHOTOS[genericKey]
+      ? [data.GENERIC_PHOTOS[genericKey]]
       : [];
   const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
   const [open, setOpen] = useState<ItemPhoto | null>(null);
@@ -4656,7 +4654,8 @@ function PhotoThumb({
   icon?: TypeIconKind;
   iconColor?: string;
 }) {
-  const entry = itemId ? ITEM_PHOTOS[itemId] : undefined;
+  const data = usePhotoData(Boolean(itemId));
+  const entry = itemId ? data?.ITEM_PHOTOS[itemId] : undefined;
   const photo = entry?.item ?? entry?.place;
   const [failed, setFailed] = useState(false);
   if (!photo && !icon) return null;

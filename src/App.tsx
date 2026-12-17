@@ -1,3 +1,5 @@
+import { CHAPTER_THREE_CHECKS } from "./chapter-three-audit";
+import { pinVisual } from "./pin-style";
 import { MOBILE_DESTINATIONS, MOBILE_MAP_PRESETS, activeMapPreset, mobileDestinationFor } from "./mobile-navigation";
 import { MISSING_PHOTOS_ID, FIRST_PHOTO_INDEX, PHOTO_STOPS } from "./missing-photos";
 import { createContext, useContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -1111,51 +1113,7 @@ function GameMap({
     if (satActive && satReady) {
       for (const t of visibleSatTiles) drawRect(t.url, t.left, t.top, t.width, t.height);
     }
-    // Camada densa ("Tudo"): ponto exato de cada pin direto no canvas
-    // (centenas de círculos custam nada; centenas de botões no DOM
-    // travariam o pan no celular). Anel tracejado menor marca pin de
-    // zona. O pin em foco ganha o destaque em DOM por cima.
-    if (dense) {
-      for (const entry of entries) {
-        const sx = view.ox + (entry.x / 100) * planeW;
-        const sy = view.oy + (entry.y / 100) * planeH;
-        if (sx < -30 || sx > size.w + 30 || sy < -30 || sy > size.h + 30) continue;
-        const color = entry.color.startsWith("#") ? entry.color : "#2ee6a8";
-        if (entry.zone && !isSelectedPin(entry)) {
-          ctx.beginPath();
-          ctx.arc(sx, sy, 13, 0, Math.PI * 2);
-          ctx.setLineDash([4, 3]);
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        // No foco de item multi-lugar, os outros sub-pins ficam
-        // esmaecidos/menores: contexto sem competir com o lugar atual.
-        const dimmed =
-          focused && entry.id === selectedId && !isSelectedPin(entry);
-        ctx.save();
-        if (dimmed) ctx.globalAlpha = 0.45;
-        ctx.beginPath();
-        ctx.arc(sx, sy, isSelectedPin(entry) ? 5.5 : dimmed ? 3 : 4, 0, Math.PI * 2);
-        ctx.fillStyle =
-          entry.state === "feito"
-            ? "#2ee6a8"
-            : entry.state === "perdi"
-              ? "#8a8a8a"
-              : color;
-        ctx.fill();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(sx, sy, isSelectedPin(entry) ? 6.4 : dimmed ? 3.9 : 4.9, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(0,0,0,0.65)";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.restore();
-      }
-    }
+
   });
   // Barra de escala: maior distância "redonda" que cabe em ~110px.
   const scaleBarM = [2000, 1000, 500, 200, 100, 50, 20, 10].find((m) => m * pxPerM <= 110) ?? 10;
@@ -1458,33 +1416,23 @@ function GameMap({
           ? Math.min(size.h - panelInset - 16, Math.max(topInset + 16, rawY))
           : rawY;
       if (cluster.entries.length > 1) {
-        // Pílula de grupo: min-w 44 + ícone + contagem (+ setas).
-        const arrows = new Set(
-          cluster.entries.map((e) => e.arrow).filter(Boolean),
-        ).size;
-        addObstacle(bx, by, 52 + arrows * 12, 34);
+        addObstacle(bx, by, 36, 29);
       } else {
         const entry = cluster.entries[0];
         if (!entry) continue;
         const isSel = isSelectedPin(entry);
-        const badge = isSel ? 34 : 26;
-        const labelW =
-          entry.state === "pendente"
-            ? entry.label.length * (isSel ? 8 : 7) + 10
-            : badge;
-        addObstacle(bx, by, Math.max(badge, labelW) + (entry.arrow ? 12 : 0) + 4, badge + 4);
+        const visual = pinVisual(visibleWidthM, isSel);
+        addObstacle(bx, by, visual.size + 4, visual.size + 4);
+        if (isSel) addObstacle(bx, by - 35, Math.min(200, entry.title.length * 7 + 16), 22);
       }
     }
-    // Pontos exatos (o pontinho com anel branco) de todos os pins.
     for (const entry of entries) {
+      if (!isSelectedPin(entry)) continue;
       const sx = view.ox + (entry.x / 100) * planeW;
       const sy = view.oy + (entry.y / 100) * planeH;
-      const d = isSelectedPin(entry) ? 34 : 18;
-      addObstacle(sx, sy, d, d);
+      addObstacle(sx, sy, 24, 24);
     }
-    // Controles: coluna direita (+/−/centro/[todos]/ajuda/Aa), botão
-    // Todos do foco, barra de escala, alternância Satélite/Mapa e a
-    // faixa do crédito no rodapé esquerdo.
+
     const controlCount = focused ? 5 : 6;
     const controlsTop = focused ? 6 : controlsTopInset + 6;
     obstacles.push({
@@ -1983,8 +1931,8 @@ function GameMap({
                   if (Math.hypot(bx - ax, by - ay) < 4) return null;
                   return (
                     <g key={cluster.key}>
-                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.55)" strokeWidth={3.5} />
-                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.95)" strokeWidth={1.8} strokeDasharray="4 2.5" />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.48)" strokeWidth={2.5} />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.66)" strokeWidth={1.15} strokeDasharray="3 3" />
                     </g>
                   );
                 }
@@ -1996,8 +1944,8 @@ function GameMap({
                   if (Math.hypot(bx - ax, by - ay) < 4) return null;
                   return (
                     <g key={entry.key}>
-                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.55)" strokeWidth={3.5} />
-                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.95)" strokeWidth={1.8} strokeDasharray="4 2.5" />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(0,0,0,0.48)" strokeWidth={2.5} />
+                      <line x1={ax} y1={ay} x2={bx} y2={by} stroke="rgba(255,255,255,0.66)" strokeWidth={1.15} strokeDasharray="3 3" />
                     </g>
                   );
                 });
@@ -2033,103 +1981,16 @@ function GameMap({
                 {l.name}
               </span>
             ))}
-            {/* Ponto exato de cada pin: sempre visível, em qualquer zoom,
-                mesmo dentro de um grupo. É ele que marca o local. */}
-            {entries.map((entry) => {
+            {/* O marcador escolhido destaca a própria âncora; os demais
+                têm uma única marca visível, sem um segundo ponto duplicado. */}
+            {entries.filter(isSelectedPin).map((entry) => {
               const screenX = view.ox + (entry.x / 100) * planeW;
               const screenY = view.oy + (entry.y / 100) * planeH;
               if (screenX < -16 || screenX > size.w + 16 || screenY < -16 || screenY > size.h + 16) return null;
-              const isSel = isSelectedPin(entry);
-              const dimmed = focused && entry.id === selectedId && !isSel;
-              // Denso: ponto exato já está no canvas; DOM só para o
-              // destaque do pin em foco (ping, anel de zona, contorno).
-              if (dense && !isSel) return null;
-              const dot = isSel ? 11 : dimmed ? 6 : 8;
-              // Contorno de ~15 m ao redor do ponto no zoom fundo:
-              // mostra a pegada de uma casa sem esconder o ponto.
-              const contour = Math.min(46, Math.max(20, 15 * pxPerM));
               return (
-                <span key={`dot-${entry.key}`}>
-                  {isSel && (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute h-11 w-11"
-                      style={{ left: screenX, top: screenY, transform: "translate(-50%, -50%)", zIndex: 3 }}
-                    >
-                      <span className="block h-full w-full animate-ping rounded-full border-[3px] border-white/90" />
-                    </span>
-                  )}
-                  {entry.zone && (
-                    // Pin de zona: anel tracejado = área (habitat/loja),
-                    // não ponto exato. No foco o anel abre para mostrar
-                    // o entorno que deve ser procurado.
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
-                      style={{
-                        left: screenX,
-                        top: screenY,
-                        width: isSel ? 104 : 52,
-                        height: isSel ? 104 : 52,
-                        border: `2px dashed ${entry.color}`,
-                        background: "rgba(0,0,0,0.08)",
-                        boxShadow: "0 0 0 1px rgba(0,0,0,0.35)",
-                        zIndex: 1,
-                      }}
-                    />
-                  )}
-                  {(isSel || (visibleWidthM < 450 && !dimmed)) && (
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
-                      style={{
-                        left: screenX,
-                        top: screenY,
-                        width: contour,
-                        height: contour,
-                        border: `2px solid ${isSel ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.55)"}`,
-                        boxShadow: "0 0 0 1px rgba(0,0,0,0.45)",
-                        zIndex: 2,
-                      }}
-                    />
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (Date.now() < suppressClickUntil.current) return;
-                      onPick(entry.id, entry.key);
-                    }}
-                    aria-label={`${entry.approx ? "Área de busca do pin" : "Centro do pin"} ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}`}
-                    className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
-                    style={{
-                      left: screenX,
-                      top: screenY,
-                      width: 44,
-                      height: 44,
-                      minHeight: 44,
-                      background: "transparent",
-                      zIndex: isSel ? 4 : 1,
-                    }}
-                  >
-                    <span
-                      aria-hidden
-                      className="block rounded-full"
-                      style={{
-                        width: dot,
-                        height: dot,
-                        background:
-                          entry.state === "feito"
-                            ? "var(--accent)"
-                            : entry.state === "perdi"
-                              ? "#8a8a8a"
-                              : entry.color,
-                        border: "2px solid #ffffff",
-                        opacity: dimmed ? 0.5 : 1,
-                        boxShadow: "0 0 0 1.5px rgba(0,0,0,0.65), 0 1px 4px rgba(0,0,0,0.6)",
-                      }}
-                    />
-                  </button>
-                </span>
+                <span key={`anchor-${entry.key}`} aria-hidden
+                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-black/70"
+                  style={{ left: screenX, top: screenY, width: 8, height: 8, zIndex: 4 }} />
               );
             })}
             {clusters.map((cluster) => {
@@ -2155,18 +2016,6 @@ function GameMap({
               if (cluster.entries.length > 1) {
                 const allDone = cluster.entries.every((e) => e.state === "feito");
                 const names = cluster.entries.slice(0, 3).map((e) => e.title).join(", ");
-                // Camada "Tudo": cluster de um grupo só herda a cor do
-                // grupo; misto fica neutro (branco) para não fingir que
-                // é de uma categoria só.
-                const clusterGroup = cluster.entries[0]?.group;
-                const singleGroup =
-                  clusterGroup !== undefined &&
-                  cluster.entries.every((e) => e.group === clusterGroup);
-                const clusterColor = singleGroup
-                  ? cluster.entries[0]!.color
-                  : clusterGroup !== undefined
-                    ? "#e8f3f0"
-                    : "var(--accent)";
                 const arrows = [
                   ...new Set(cluster.entries.map((e) => e.arrow).filter(Boolean)),
                 ].join("");
@@ -2203,34 +2052,12 @@ function GameMap({
                           ? `Grupo de ${cluster.entries.length} pins no mesmo ponto (${names}${cluster.entries.length > 3 ? "…" : ""}). Toca para escolher um pin.`
                           : `Grupo de ${cluster.entries.length} pins próximos (${names}${cluster.entries.length > 3 ? "…" : ""}). Toca para aproximar e separar.`
                     }
-                    // Selo de GRUPO ≠ selo de item: pílula escura larga
-                    // com ícone de camadas + contagem (item é círculo
-                    // preenchido na cor do grupo com o número dele).
-                    className="absolute flex h-[30px] min-w-[44px] items-center justify-center gap-1 rounded-full border-2 px-2 text-[11px] font-black shadow-lg"
-                    style={{
-                      ...badgeStyle,
-                      background: "#06222b",
-                      borderColor: clusterColor,
-                      borderStyle: cluster.entries.every((e) => e.zone)
-                        ? "dashed"
-                        : "solid",
-                      color: clusterColor,
-                      zIndex: 3,
-                    }}
+                    data-pin-visual="cluster"
+                    className="absolute flex h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
+                    style={{ ...badgeStyle, zIndex: 3 }}
                   >
-                    {(() => {
-                      const firstIcon = cluster.entries[0]?.icon;
-                      const homogeneous =
-                        firstIcon !== undefined &&
-                        cluster.entries.every((e) => e.icon === firstIcon);
-                      return homogeneous && firstIcon ? (
-                        <TypeIcon kind={firstIcon} className="h-4 w-4 shrink-0" />
-                      ) : (
-                        <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                      );
-                    })()}
-                    {allDone ? <Check className="h-3.5 w-3.5" aria-hidden /> : cluster.entries.length}
-                    {arrows && <span aria-hidden>{arrows}</span>}
+                    <span aria-hidden className="flex h-7 min-w-7 items-center justify-center gap-1 rounded-full border border-white/35 bg-slate-950/90 px-1.5 text-[11px] font-black text-white shadow"
+                      style={{ opacity: allDone ? 0.62 : 1 }}>{cluster.entries.length}{arrows && <span>{arrows}</span>}</span>
                   </button>
                 );
               }
@@ -2241,14 +2068,10 @@ function GameMap({
               const isSel = isSelectedPin(entry);
               const dimmed = focused && entry.id === selectedId && !isSel;
               const arrow = entry.arrow ?? "";
-              // Zoom médio (largura visível até ~2,6 km) e foco: o selo
-              // mostra o ícone do tipo com o número pequeno ao lado.
-              // No zoom aberto da região fica só o número — ícone em
-              // centenas de selos viraria confete ilegível.
-              const showIcon =
-                entry.icon !== undefined &&
-                (isSel || (visibleWidthM > 0 && visibleWidthM <= 2600));
-              const badgeSize = isSel ? 36 : dimmed ? 21 : showIcon ? 29 : 26;
+              const visual = pinVisual(visibleWidthM, isSel);
+              const dashed = !!(entry.zone || entry.approx);
+              const tint = done || lost ? "#a5b3b9" : entry.color;
+              const nameOffset = Math.min(0, size.w - 105 - screenX) + Math.max(0, 105 - screenX);
               return (
                 <button
                   key={cluster.key}
@@ -2259,40 +2082,28 @@ function GameMap({
                   }}
                   aria-label={`Pin ${entry.label}: ${entry.title}${entry.place ? ` (${entry.place})` : ""}${entry.subCount && entry.subCount > 1 ? ` — local ${(entry.subIndex ?? 0) + 1} de ${entry.subCount}` : ""}${entry.approx ? " (pin aproximado)" : ""}${arrow ? ` (fora do recorte, direção ${arrow})` : ""}${done ? " (feito)" : lost ? " (perdido)" : ""}`}
                   aria-pressed={isSel}
-                  className="absolute flex items-center justify-center gap-1 rounded-full border-2 px-1.5 font-black shadow-lg"
-                  style={{
-                    ...badgeStyle,
-                    // Largura automática: rótulo de 3+ caracteres (ex.:
-                    // carta 171) não vaza do círculo.
-                    height: badgeSize,
-                    minWidth: badgeSize,
-                    fontSize: isSel ? 13 : dimmed ? 9 : smallPins ? 10 : 11,
-                    opacity: dimmed ? 0.55 : 1,
-                    background: done ? "var(--surface)" : lost ? "#3a3a3a" : entry.color,
-                    borderColor: isSel ? "#ffffff" : "rgba(0,0,0,0.5)",
-                    borderStyle: entry.zone || entry.approx ? "dashed" : "solid",
-                    color: done ? "var(--accent)" : lost ? "#bbb" : "#04231a",
-                    zIndex: isSel ? 5 : 2,
-                  }}
+                  data-pin-visual={visual.kind}
+                  data-pin-precision={dashed ? "approx" : "point"}
+                  className="absolute flex items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-white"
+                  style={{ ...badgeStyle, width: visual.hit, height: visual.hit, zIndex: isSel ? 6 : 2 }}
                 >
-                  {done ? (
-                    <Check className="h-3.5 w-3.5" aria-hidden />
-                  ) : lost ? (
-                    <X className="h-4 w-4" aria-hidden />
-                  ) : showIcon && entry.icon ? (
-                    <>
-                      <TypeIcon
-                        kind={entry.icon}
-                        className={isSel ? "h-5 w-5 shrink-0" : "h-4 w-4 shrink-0"}
-                      />
-                      <span className={isSel ? "text-xs" : "text-[10px] leading-none"}>
-                        {entry.label}
-                      </span>
-                    </>
-                  ) : (
-                    <>{entry.label}</>
-                  )}
-                  {arrow && <span aria-hidden>{arrow}</span>}
+                  {isSel && <span aria-hidden
+                    className="pointer-events-none absolute bottom-full max-w-[190px] truncate rounded-md border border-white/30 bg-slate-950/95 px-2 py-1 text-xs font-bold text-white shadow"
+                    style={{ transform: `translateX(${nameOffset}px)` }}>{entry.subCount && entry.subCount > 1 ? entry.placeName ?? entry.title : entry.title}</span>}
+                  <span aria-hidden
+                    className="flex shrink-0 items-center justify-center gap-0.5 rounded-full shadow"
+                    style={{
+                      width: visual.size, height: visual.size,
+                      borderWidth: isSel ? 2 : 1.5,
+                      borderStyle: dashed ? "dashed" : "solid",
+                      borderColor: isSel ? "#fff" : visual.kind === "dot" && !dashed ? "#12202b" : tint,
+                      backgroundColor: visual.kind === "dot" && !dashed ? tint : "#111f2b",
+                      color: isSel ? "#fff" : tint,
+                      opacity: isSel ? 1 : done || lost || dimmed ? 0.48 : visual.kind === "dot" ? 0.76 : 0.95,
+                    }}>
+                    {visual.kind !== "dot" && (done ? <Check className="h-3.5 w-3.5" /> : lost ? <X className="h-3 w-3" /> : entry.icon ? <TypeIcon kind={entry.icon} className={isSel ? "h-[18px] w-[18px]" : "h-3.5 w-3.5"} /> : <MapPin className="h-3.5 w-3.5" />)}
+                  </span>
+                  {arrow && <span aria-hidden className="absolute left-[calc(50%+8px)] top-0 rounded bg-slate-950 px-0.5 text-xs font-black text-white">{arrow}</span>}
                 </button>
               );
             })}
@@ -10700,6 +10511,24 @@ export function App() {
                   </p>
                 </div>
               </div>
+                </HomeAccordion>
+
+                <HomeAccordion title="10 pontos revisados até o capítulo 3" sub="Marco, requisito e fonte. Sem spoilers depois do capítulo 3.">
+                  <p className="mt-2 text-sm text-[var(--dim)]">Conferência de referências e requisitos em fontes com imagens. Isso não é uma medição de coordenadas nem um teste dentro do teu save.</p>
+                  <ol className="mt-2 divide-y divide-[var(--border)]">
+                    {CHAPTER_THREE_CHECKS.map((check) => {
+                      const item = ITEMS.find((it) => it.id === check.itemId);
+                      return <li key={check.name} className="py-3">
+                        <button type="button" onClick={() => item && openItem(item, check.placeIndex)}
+                          className="min-h-11 text-left font-extrabold text-[var(--accent)]">
+                          {check.name}
+                        </button>
+                        <p className="text-sm"><strong>Marco: </strong>{check.landmark}</p>
+                        <p className="mt-1 text-sm"><strong>Requisito: </strong>{check.gate}</p>
+                        <p className="mt-1 text-xs font-bold text-[var(--dim)]">{check.confidence} · <a href={check.source} target="_blank" rel="noreferrer" className="underline" aria-label={`Fonte: ${check.name}`}>Fonte</a></p>
+                      </li>;
+                    })}
+                  </ol>
                 </HomeAccordion>
 
                 <HomeAccordion

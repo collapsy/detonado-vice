@@ -467,15 +467,15 @@
    "id": "pg-eclipse",
    "area": "port-gellhorn",
    "pin": 7,
-   "title": "Eclipse do Paul Walker",
-   "category": "Easter egg",
+   "title": "Maibatsu Penumbra de pista nº 83",
+   "category": "Carro",
    "status": "disponivel",
-   "where": "Contêiner no circuito de corrida do sul de Kelly County",
-   "how": "Penumbra FF verde num contêiner, placa HAD YOU — e uma cobra no porta-malas, cuidado ao abrir.",
-   "reward": "Maibatsu Penumbra FF '97 verde",
+   "where": "Contêiner amarelo SCOOP atrás dos portões brancos, no pátio cercado da ponta norte do Gellhorn International Raceway",
+   "how": "Abra o cadeado com a ferramenta de corte. O carro tem um dragão na lateral, adesivos Zenshin, aerofólio alto e o nº 83 no vidro. É a versão de pista, não a Penumbra FF verde.",
+   "reward": "Maibatsu Penumbra de corrida nº 83 (Zenshin)",
    "x": 37.66,
    "y": 66.37,
-   "verified": true
+   "approx": true
   },
   {
    "id": "pg-hermes",
@@ -868,12 +868,12 @@
    "title": "Eclipse do Paul Walker (Vespucci)",
    "category": "Carro",
    "status": "disponivel",
-   "where": "Garagem de villa na Neptune Circle, Vespucci Island (Rialto Islands)",
-   "how": "Pula a cerca viva; a portinha lateral dispara alarme — desativa no painel do fundo. Quebra o vidro e faz ligação direta (ou Slim Jim). Cuidado ao abrir o porta-malas: tem uma cobra. Registra num Pay 'n' Spray para ficar com ele.",
+   "where": "Garagem dupla da casa cinza moderna, em Vespucci Island (a ilha do meio dos Rialto Islands), logo ao norte da ponte",
+   "how": "Procure a cerca viva e o portão branco. Entre pela porta de vidro à direita da garagem, desligue o alarme no painel e abra a garagem por dentro. O carro é verde, com placa HAD YOU. Registre no Pay 'n' Spray se quiser ficar com ele.",
    "reward": "Maibatsu Penumbra FF '97 verde, placa HAD YOU",
    "x": 66.74,
    "y": 26.2,
-   "verified": true
+   "approx": true
   },
   {
    "id": "vc-russo",

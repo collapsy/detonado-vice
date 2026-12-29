@@ -232,7 +232,7 @@ export const ITEM_LOCATIONS: Record<string, ItemLocation[]> = {
     { ...L("port-gellhorn", 42.68, 57.68, "Kingpin Bowling — código 0300",
       "Cofre do Kingpin Bowling: código 0300 — o boliche repovoa no capítulo 3 se ficou valor pra trás."), exact: true },
   ],
-  "pg-ovni": UFO,
+  "pg-ovni": [UFO[0]!],
   "vc-ovo": [
     { ...L("vice-city", 9.31, 95.3, "Bluegrass Antenna Mast",
       "Ponto mais consistente dos guias (coordenadas do jogo X -2543, Y -2346): salva antes, pula a cerca e sobe as escadas internas (5–8 min); no topo, pega um ovo do ninho e joga com força máxima em direção à estrada para a cutscene do ovo no para-brisa.", false, "torre"), exact: true },

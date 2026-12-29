@@ -63,7 +63,7 @@ export interface CatalogItem {
   exact?: boolean;
   verified?: boolean;
   approx?: boolean;
-  spoiler?: "cap-4" | "cap-5";
+  spoiler?: "cap-4" | "cap-5" | "ufo-next";
   // Atalho opcional na ficha para outra aba do detonado (ex.: troféu →
   // aba que ajuda a pegar). linkTab é a chave da aba no App.
   linkTab?: string;

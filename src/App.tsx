@@ -1,3 +1,4 @@
+import { UFO_FIRST, UFO_NEXT_SPOILER, UFO_SECRET_ID, UFO_BONUS_ID, ufoSecretVisible } from "./ufo-first";
 import { CHAPTER_THREE_CHECKS } from "./chapter-three-audit";
 import { pinVisual } from "./pin-style";
 import { MOBILE_DESTINATIONS, MOBILE_MAP_PRESETS, activeMapPreset, mobileDestinationFor } from "./mobile-navigation";
@@ -4970,7 +4971,7 @@ function CatalogSection({
     () =>
       [...new Set(allItems.map((i) => i.spoiler).filter(Boolean))].filter(
         (k) => k && !spoilers.has(k),
-      ) as Array<"cap-4" | "cap-5">,
+      ) as Array<"cap-4" | "cap-5" | "ufo-next">,
     [allItems, spoilers],
   );
   const layerLocked = unlocked.length === 0 && lockedSpoilers.length > 0;
@@ -5552,9 +5553,9 @@ function CatalogSection({
           {lockedSpoilers.map((k) => (
             <div key={k} className="mt-4">
               <SpoilerPanel
-                title={`Itens do capítulo ${k === "cap-4" ? 4 : 5} nesta camada — contém spoilers`}
-                description="Parte desta lista só aparece nos capítulos finais, então fica atrás do bloqueio de spoiler existente."
-                revealLabel={`Revelar spoilers do capítulo ${k === "cap-4" ? 4 : 5}`}
+                title={k === UFO_NEXT_SPOILER ? "OVNI — continuação (spoilers)" : `Itens do capítulo ${k === "cap-4" ? 4 : 5} nesta camada — contém spoilers`}
+                description={k === UFO_NEXT_SPOILER ? "Abra apenas quando terminar o primeiro encontro." : "Parte desta lista só aparece nos capítulos finais, então fica atrás do bloqueio de spoiler existente."}
+                revealLabel={k === UFO_NEXT_SPOILER ? "Revelar continuação do OVNI" : `Revelar spoilers do capítulo ${k === "cap-4" ? 4 : 5}`}
                 onReveal={() => onRevealSpoiler(k)}
               />
             </div>
@@ -6453,6 +6454,7 @@ export function App() {
   const showUndo = (label: string, undo: () => void) =>
     setUndoToast({ id: Date.now(), label, undo });
   const [spoilers, setSpoilers] = useState<Set<string>>(new Set());
+  const visibleSecretItems = useMemo(() => ITEMS.filter((item) => ufoSecretVisible(item.id, spoilers)), [spoilers]);
   const [colType, setColType] = useState<CollectibleType>(
     PERSISTED.colType &&
       COLLECTIBLE_TYPES.some((t) => t.key === PERSISTED.colType)
@@ -6844,7 +6846,7 @@ export function App() {
       );
     }
     if (focus.surface === "mapa") {
-      const item = ITEMS.find((i) => i.id === focus.itemId);
+      const item = visibleSecretItems.find((i) => i.id === focus.itemId);
       if (!item) return null;
       const locs = secretLocations(item);
       if (locs.length <= 1) return null;
@@ -7164,7 +7166,7 @@ export function App() {
     return out;
   }, [doneIds, lostIds]);
 
-  const areaItems = useMemo(() => ITEMS.filter((i) => i.area === area), [area]);
+  const areaItems = useMemo(() => visibleSecretItems.filter((i) => i.area === area), [area, visibleSecretItems]);
   const visible = useMemo(
     () =>
       areaItems.filter((i) => {
@@ -7200,7 +7202,7 @@ export function App() {
   const secretPins = useMemo<PinEntry[]>(() => {
     const out: PinEntry[] = [];
     const mq = normalizeText(mapQuery.trim());
-    for (const item of ITEMS) {
+    for (const item of visibleSecretItems) {
       if (item.area === "capitulo-3") continue;
       if (stateFilter === "feito" && stateOf(item.id) !== "feito") continue;
       if (stateFilter === "perdi" && stateOf(item.id) !== "perdi") continue;
@@ -7244,7 +7246,7 @@ export function App() {
     // Item em foco sempre tem os sub-pins da região, mesmo se marcar
     // feito o tirar do filtro de pendentes no meio da navegação.
     if (selectedId && !out.some((pin) => pin.id === selectedId)) {
-      const item = ITEMS.find((i) => i.id === selectedId);
+      const item = visibleSecretItems.find((i) => i.id === selectedId);
       if (item) {
         const locations = secretLocations(item);
         locations.forEach((loc, index) => {
@@ -7270,7 +7272,7 @@ export function App() {
     }
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [area, stateFilter, category, mapQuery, selectedId, doneIds, lostIds, touchedIds]);
+  }, [area, stateFilter, category, mapQuery, selectedId, doneIds, lostIds, touchedIds, visibleSecretItems]);
 
   // Navegação do modo foco (segredos): itens com pin na região atual,
   // na ordem do catálogo de segredos.
@@ -7308,7 +7310,7 @@ export function App() {
     // Item multi-lugar: uma entrada por lugar (sub-pin com letra), em
     // todas as fontes. Número-base = posição do item na camada/região;
     // a letra é a posição global do lugar no item.
-    for (const item of ITEMS) {
+    for (const item of visibleSecretItems) {
       if (item.pin <= 0 || item.area === "capitulo-3") continue;
       const locations = secretLocations(item);
       locations.forEach((loc, index) => {
@@ -8166,8 +8168,8 @@ export function App() {
     );
   }
 
-  const selected = ITEMS.find((i) => i.id === selectedId) ?? null;
-  const modalItem = ITEMS.find((i) => i.id === modalId) ?? null;
+  const selected = visibleSecretItems.find((i) => i.id === selectedId) ?? null;
+  const modalItem = visibleSecretItems.find((i) => i.id === modalId) ?? null;
 
   // Ficha detalhada em painel sobreposto: é o destino dos alertas do
   // capítulo 3 (que não têm pin) e de qualquer item aberto fora do mapa.
@@ -8182,6 +8184,7 @@ export function App() {
     setQuery("");
   }
   function openItem(item: Item, placeIndex?: number) {
+    if (!ufoSecretVisible(item.id, spoilers)) return;
     if (item.area === "capitulo-3") {
       openDetail(item);
       return;
@@ -8667,7 +8670,7 @@ export function App() {
         return true;
       }
     }
-    const secret = ITEMS.find((i) => i.id === id && i.pin > 0);
+    const secret = visibleSecretItems.find((i) => i.id === id && i.pin > 0);
     if (secret) {
       prepareDestination("mapa");
       setTab("mapa");
@@ -8873,7 +8876,7 @@ export function App() {
         }
       }
     }
-    for (const item of ITEMS) {
+    for (const item of visibleSecretItems) {
       if (match(item.title, item.where, item.how, item.reward, AREAS[item.area].label)) {
         hits.push({
           key: `segredo-${item.id}`,
@@ -9258,6 +9261,24 @@ export function App() {
           }
           isSavingPlace={() => isSaving(item.id)}
         />
+        {item.id === UFO_SECRET_ID && (
+          <div className="mt-3">
+            <a className="mb-3 block text-sm font-bold underline" href={UFO_FIRST.source} target="_blank" rel="noreferrer">Referência externa do primeiro ponto</a>
+            {!spoilers.has(UFO_NEXT_SPOILER) ? (
+              <SpoilerPanel
+                title="Continuação do OVNI — fechada"
+                description="Termine o primeiro encontro antes de revelar os outros locais e etapas."
+                revealLabel="Revelar continuação do OVNI"
+                onReveal={() => toggleSpoiler(UFO_NEXT_SPOILER)}
+              />
+            ) : (
+              <button className={chipBtnClass(false)} type="button" onClick={() => {
+                const next = ALL_CATALOG_ITEMS.find((i) => i.id === UFO_BONUS_ID);
+                if (next) openCatalogFromSearch(next);
+              }}>Abrir guia da continuação</button>
+            )}
+          </div>
+        )}
         {item.id === "c3-snapmatic" && (
           <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-3">
             <p className="text-sm font-extrabold">

@@ -1,3 +1,4 @@
+import { UFO_FIRST } from "./ufo-first";
 // Expansão leva 2 do detonado (atividades, animais, troféus, cheats,
 // bônus permanentes, strangers e styles) — gerado das pesquisas em
 // ~/workspace/gta6-detonado/ (cobertura partes 2–4) e das listas
@@ -6789,12 +6790,13 @@ export const EXPANSION_ITEMS: CatalogItem[] = [
   "layer": "bonus",
   "title": "UFO / Alien Rescue (Alien Dreams)",
   "group": "Bônus permanente · Health + Stamina + Focus",
-  "where": "Estradas de terra a noroeste do Starlet Motel, à noite solo (após 2h é o mais confiável)",
+  "where": UFO_FIRST.where,
   "detail": "O que fazer: Capítulo 2+. Carro abandonado + mulher pedindo ajuda → abdução (troféu The Truth Is Out There). Dormir com o personagem abduzido até o sonho alienígena (chance aleatória): sala de ovos devagar pela esquerda, teclado: conte as barras de luz (dígitos 1–4 embaralhados por save), painel 4-3-4-3-1, leite na máquina. Laboratório real: South Point Airfield/Pelican Valley, sul de Hamlet. Falar antes com Bump (caçador de UFOs) ajuda a spawnar ⚠️.\nRecompensa: Aumento permanente de vida, stamina e Focus.\n100%: Não conta para o 100% e não bloqueia troféus — é bônus opcional.",
   "meta": "+Health + Stamina + Focus permanente",
   "area": "port-gellhorn",
-  "x": 39.6,
-  "y": 40.6
+  "x": UFO_FIRST.x,
+  "y": UFO_FIRST.y,
+  "approx": true
  },
  {
   "id": "bonus-iguana-contest-leonida-ecological-society",

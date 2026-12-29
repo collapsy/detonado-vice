@@ -1,3 +1,4 @@
+import { UFO_FIRST } from "./ufo-first";
 // Lugares de itens com mais de um ponto no mapa (sub-pins com letra:
 // 4a, 4b, 4c…). Um item pode ser uma cadeia de lugares (Missing
 // Persons: pôster → armazém), um conjunto de pontos equivalentes
@@ -140,8 +141,8 @@ const KYLE: ItemLocation[] = [
 ];
 
 const UFO: ItemLocation[] = [
-  { ...L("port-gellhorn", 55.87, 41.98, "Estrada a noroeste do Starlet Motel",
-    "Depois das 2h da manhã, sozinho: carro abandonado com luzes piscando e roupas espalhadas, trilha mato adentro até o feixe de luz. Quem é abduzido é você — depois dorme para os pesadelos do sonho alienígena. O mesmo evento tem outros pontos relatados na região; este é o da estrada a noroeste do Starlet."), verified: true },
+  { ...L("port-gellhorn", UFO_FIRST.x, UFO_FIRST.y, UFO_FIRST.where,
+    UFO_FIRST.task, true), sourceUrl: UFO_FIRST.source },
   { ...L("grassrivers", 77.57, 67.44, "South Point Airfield — laboratório",
     "Complexo cercado ao sul de Hamlet, nordeste do Cottonmouth Lake: liberta o alienígena no laboratório real do South Point."), verified: true },
 ];

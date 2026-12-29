@@ -1,3 +1,4 @@
+import { UFO_FIRST } from "./ufo-first";
 import { MISSING_PHOTOS_TITLE, MISSING_PHOTOS_SUMMARY, MISSING_PHOTOS_INTRO } from "./missing-photos";
 export type Area =
   | "key-lento"
@@ -241,9 +242,9 @@ export const ITEMS: Item[] = [
 
   // ---------- PORT GELLHORN — disponível agora ----------
   pg(1, "pg-ovni", "Abdução OVNI", "Easter egg",
-    "Estrada a noroeste do Starlet Motel, Kelly County",
-    "Depois das 2h da manhã, sozinho. Procura um carro abandonado com luzes piscando e roupas espalhadas, segue a trilha mato adentro até o feixe de luz, liberta a mulher e volta buscar o carro dela — quem é abduzido é você. Depois dorme para os pesadelos e liberta o alienígena no South Point Airfield.",
-    "Troféu The Truth Is Out There + bônus permanentes de Vida, Fôlego e Foco", 55.87, 41.98, "disponivel", "verified"),
+    UFO_FIRST.where,
+    UFO_FIRST.task,
+    "Troféu The Truth Is Out There (primeira etapa)", UFO_FIRST.x, UFO_FIRST.y, "disponivel", "approx"),
   pg(2, "pg-satanas", "Circles of Hell — luta com o Satanás", "Easter egg",
     "Garagem Hell Hole, norte de Port Gellhorn, perto do Hank's Waffles",
     "Entre meia-noite e 4h, sozinho: garagem aberta com luz vermelha e heavy metal no talo. Fala com os dois metaleiros, diz que está se divertindo, vai à fogueira e olha pras chamas segurando o botão. Na saliência vermelha da entrada tem a revista de tatuagem de caveira.",
